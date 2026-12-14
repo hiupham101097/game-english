@@ -10,17 +10,17 @@ namespace EnglishAdventure.Presentation
         private const int FirstQuestion = 2;
 
         private readonly FoundationUi ui;
-        private readonly Action continueToVillage;
+        private readonly Action openMenu;
         private readonly Action returnToMenu;
         private readonly int[] answers = new int[PlacementAssessment.Questions.Length];
         private int age = -1;
         private int goal = -1;
         private int step;
 
-        public PlacementOnboarding(FoundationUi ui, Action continueToVillage, Action returnToMenu)
+        public PlacementOnboarding(FoundationUi ui, Action openMenu, Action returnToMenu)
         {
             this.ui = ui;
-            this.continueToVillage = continueToVillage;
+            this.openMenu = openMenu;
             this.returnToMenu = returnToMenu;
             Array.Fill(answers, -1);
         }
@@ -30,7 +30,7 @@ namespace EnglishAdventure.Presentation
             if (step == 0)
             {
                 ui.ShowPlacementChoices("1 / 3  ·  Hồ sơ", "Bạn thuộc nhóm tuổi nào?",
-                    "Nhóm tuổi giúp chọn tình huống luyện tập phù hợp.", Ages, age, Choose, Back);
+                    "Nhóm tuổi giúp chọn tình huống luyện tập phù hợp.", Ages, age, Choose, returnToMenu);
                 return;
             }
 
@@ -48,7 +48,7 @@ namespace EnglishAdventure.Presentation
                 ui.ShowPlacementResult(profile, () =>
                 {
                     PlacementSave.Store(profile);
-                    continueToVillage();
+                    openMenu();
                 }, Back);
                 return;
             }
@@ -62,7 +62,7 @@ namespace EnglishAdventure.Presentation
         public void Back()
         {
             if (step == 0)
-                returnToMenu();
+                returnToMenu?.Invoke();
             else
             {
                 step--;

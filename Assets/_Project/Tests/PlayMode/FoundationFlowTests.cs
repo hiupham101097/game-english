@@ -11,8 +11,11 @@ namespace EnglishAdventure.Tests
     public sealed class FoundationFlowTests
     {
         private const string ProfileKey = "EnglishAdventure.Placement.v1";
+        private const string LessonKey = "EnglishAdventure.Mira.Introduction.v1";
         private bool hadProfile;
         private string previousProfile;
+        private bool hadLesson;
+        private int previousLesson;
 
         [SetUp]
         public void IsolatePlacement()
@@ -20,6 +23,9 @@ namespace EnglishAdventure.Tests
             hadProfile = PlayerPrefs.HasKey(ProfileKey);
             previousProfile = PlayerPrefs.GetString(ProfileKey);
             PlayerPrefs.DeleteKey(ProfileKey);
+            hadLesson = PlayerPrefs.HasKey(LessonKey);
+            previousLesson = PlayerPrefs.GetInt(LessonKey);
+            PlayerPrefs.DeleteKey(LessonKey);
         }
 
         [TearDown]
@@ -27,6 +33,8 @@ namespace EnglishAdventure.Tests
         {
             if (hadProfile) PlayerPrefs.SetString(ProfileKey, previousProfile);
             else PlayerPrefs.DeleteKey(ProfileKey);
+            if (hadLesson) PlayerPrefs.SetInt(LessonKey, previousLesson);
+            else PlayerPrefs.DeleteKey(LessonKey);
             PlayerPrefs.Save();
         }
 
@@ -34,9 +42,8 @@ namespace EnglishAdventure.Tests
         public IEnumerator BootstrapOpensVillageAndOnlyOffersMiraWhenNearby()
         {
             yield return SceneManager.LoadSceneAsync("Bootstrap");
-            yield return WaitForScene("MainMenu");
-            Assert.That(GameObject.Find("Interface/Safe Area/Vào làng"), Is.Null);
-            Click("Thiết lập lộ trình");
+            yield return WaitForScene("Bootstrap");
+            Assert.That(GameObject.Find("Interface/Safe Area/Bắt đầu chơi"), Is.Null);
             Click("Từ 18 tuổi", placement: true);
             Click("Du lịch", placement: true);
             Click("Quả táo", placement: true);
@@ -47,7 +54,10 @@ namespace EnglishAdventure.Tests
             Click("8 giờ", placement: true);
             Assert.That(GameObject.Find("Interface/Safe Area/Placement/Luyện vận dụng A1"), Is.Not.Null);
             Assert.That(PlayerPrefs.HasKey(ProfileKey), Is.False);
-            Click("Vào làng", placement: true);
+            Click("Tới menu chính", placement: true);
+            yield return WaitForScene("MainMenu");
+            Assert.That(GameObject.Find("Explorer"), Is.Null);
+            Click("Bắt đầu chơi");
             yield return WaitForScene("StarterVillage");
             Assert.That(PlayerPrefs.HasKey(ProfileKey), Is.True);
 
@@ -67,13 +77,29 @@ namespace EnglishAdventure.Tests
 
             Click("Gặp Mira");
             yield return WaitForScene("Learning");
-            Click("Về làng");
+            Click("Bắt đầu bài học");
+            Assert.That(Resources.Load<AudioClip>("LearningAudio/LibraryAtNine"), Is.Not.Null);
+            Assert.That(Resources.Load<AudioClip>("LearningAudio/IntroduceYourself"), Is.Not.Null);
+            Click("Nghe câu mẫu", placement: true);
+            Click("8 giờ", placement: true);
+            Click("Thử lại", placement: true);
+            Click("9 giờ", placement: true);
+            Click("Tiếp tục", placement: true);
+            Click("Đã luyện nói", placement: true);
+            Click("Tiếp tục", placement: true);
+            Click("Thứ Sáu", placement: true);
+            Click("Tiếp tục", placement: true);
+            foreach (string word in new[] { "I", "am", "here", "to", "learn" })
+                Click(word, placement: true);
+            Click("Tiếp tục", placement: true);
+            Assert.That(PlayerPrefs.GetInt(LessonKey), Is.EqualTo(15));
+            Click("Về làng", placement: true);
             yield return WaitForScene("StarterVillage");
             Assert.That(GameObject.Find("Interface/Safe Area/Gặp Mira"), Is.Null);
             Click("Về menu");
             yield return WaitForScene("MainMenu");
             Assert.That(GameObject.Find("Interface/Safe Area/Đánh giá lại"), Is.Not.Null);
-            Click("Vào làng");
+            Click("Bắt đầu chơi");
             yield return WaitForScene("StarterVillage");
         }
 
@@ -82,8 +108,8 @@ namespace EnglishAdventure.Tests
         {
             PlayerPrefs.SetString(ProfileKey, "broken");
             yield return SceneManager.LoadSceneAsync("StarterVillage");
-            yield return WaitForScene("MainMenu");
-            Assert.That(GameObject.Find("Interface/Safe Area/Vào làng"), Is.Null);
+            yield return WaitForScene("Bootstrap");
+            Assert.That(GameObject.Find("Interface/Safe Area/Bắt đầu chơi"), Is.Null);
         }
 
         private static void CheckCrystal()

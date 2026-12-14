@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace EnglishAdventure.Presentation
 {
-    public sealed class FoundationUi : MonoBehaviour
+    public sealed partial class FoundationUi : MonoBehaviour
     {
         private static readonly Color Ink = new Color32(20, 49, 57, 255);
         private static readonly Color Paper = new Color32(255, 246, 224, 255);
@@ -25,7 +25,7 @@ namespace EnglishAdventure.Presentation
 
         public static FoundationUi CreateMenuCanvas()
         {
-            var view = new GameObject("Screen Camera", typeof(Camera));
+            var view = new GameObject("Screen Camera", typeof(Camera), typeof(AudioListener));
             Camera camera = view.GetComponent<Camera>();
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = Ink;
@@ -73,7 +73,7 @@ namespace EnglishAdventure.Presentation
             safeArea.offsetMax = Vector2.zero;
         }
 
-        public void ShowWelcome(bool canEnter, Action primary, Action retake)
+        public void ShowWelcome(Action primary, Action retake)
         {
             ShowBackdrop();
             AddWelcomeShade();
@@ -82,13 +82,10 @@ namespace EnglishAdventure.Presentation
                 TextAnchor.MiddleLeft, true, true);
             Label(safeArea, "Adventure World", 48, Paper, left, new Vector2(257, 20), new Vector2(444, 65),
                 TextAnchor.MiddleLeft, true, true);
-            string description = canEnter ? "Gặp Mira tại quảng trường làng." : "Tìm điểm bắt đầu phù hợp với bạn.";
-            Label(safeArea, description, 23, Paper, left, new Vector2(238, -36), new Vector2(406, 42),
+            Label(safeArea, "Gặp Mira tại quảng trường làng.", 23, Paper, left, new Vector2(238, -36), new Vector2(406, 42),
                 TextAnchor.MiddleLeft, false, true);
-            string action = canEnter ? "Vào làng" : "Thiết lập lộ trình";
-            MakeButton(action, left, new Vector2(144, -106), new Vector2(220, 60), Amber, Ink, primary).Select();
-            if (canEnter)
-                MakeButton("Đánh giá lại", left, new Vector2(144, -178), new Vector2(220, 54), Teal, Paper, retake);
+            MakeButton("Bắt đầu chơi", left, new Vector2(144, -106), new Vector2(220, 60), Amber, Ink, primary).Select();
+            MakeButton("Đánh giá lại", left, new Vector2(144, -178), new Vector2(220, 54), Teal, Paper, retake);
         }
 
         internal void BeginPlacement()
@@ -98,6 +95,10 @@ namespace EnglishAdventure.Presentation
                 child.gameObject.SetActive(false);
                 Destroy(child.gameObject);
             }
+            if (transform.Find("Village illustration") == null)
+                ShowBackdrop();
+            if (transform.Find("Placement shade") == null)
+                Backplate(transform, "Placement shade", new Color32(16, 47, 55, 144));
         }
 
         internal void ShowPlacementChoices(string progress, string prompt, string guidance, string[] options,
@@ -121,7 +122,8 @@ namespace EnglishAdventure.Presentation
                 if (i == 0 || isSelected)
                     first = button;
             }
-            MakeButton("Quay lại", Center, new Vector2(-285, -192), new Vector2(150, 48), Ink, Paper, back, placementPage);
+            if (back != null)
+                MakeButton("Quay lại", Center, new Vector2(-285, -192), new Vector2(150, 48), Ink, Paper, back, placementPage);
             first?.Select();
         }
 
@@ -133,12 +135,12 @@ namespace EnglishAdventure.Presentation
             string summary = $"Đúng {profile.Total}/{PlacementAssessment.Questions.Length} câu trong bài đánh giá ngắn.";
             Label(placementPage, summary, 22, Teal, Center, new Vector2(0, 47), new Vector2(720, 42),
                 TextAnchor.MiddleLeft);
-            string plan = $"1. Gặp Mira ở Starter Village.\n2. {profile.Practice}\n3. {profile.GoalScenario}";
+            string plan = $"{profile.Practice}\nGặp Mira để luyện nghe, nói, đọc và viết.\nMục tiêu tiếp theo: {profile.GoalScenario}";
             Label(placementPage, plan, 24, Ink, Center, new Vector2(0, -44), new Vector2(720, 125), TextAnchor.MiddleLeft);
             Label(placementPage, "Kết quả chỉ gợi ý điểm bắt đầu trong A1.", 19, Teal, Center,
                 new Vector2(0, -130), new Vector2(720, 40), TextAnchor.MiddleLeft);
             MakeButton("Quay lại", Center, new Vector2(-285, -192), new Vector2(150, 48), Ink, Paper, back, placementPage);
-            MakeButton("Vào làng", Center, new Vector2(248, -192), new Vector2(224, 54), Amber, Ink, enter, placementPage).Select();
+            MakeButton("Tới menu chính", Center, new Vector2(248, -192), new Vector2(224, 54), Amber, Ink, enter, placementPage).Select();
         }
 
         private void ShowPlacementPage(string progress)
@@ -156,7 +158,7 @@ namespace EnglishAdventure.Presentation
                 new Vector2(720, 40), TextAnchor.MiddleLeft, true);
         }
 
-        internal void ShowMira(PlacementProfile profile, Action back)
+        internal void ShowMira(PlacementProfile profile, string lessonAction, Action start, Action back)
         {
             ShowBackdrop();
             Backplate(transform, "Evening shade", new Color32(16, 47, 55, 160));
@@ -171,9 +173,10 @@ namespace EnglishAdventure.Presentation
                 TextAnchor.MiddleLeft, true);
             Label(sheet, "“Hello! I’m Mira.”", 28, Teal, center, new Vector2(155, 24), new Vector2(356, 50),
                 TextAnchor.MiddleLeft, true);
-            Label(sheet, profile.Practice + "\nBài học đang được chuẩn bị.", 21, Ink, center,
+            Label(sheet, profile.Practice + "\nCùng luyện nghe, nói, đọc và viết.", 21, Ink, center,
                 new Vector2(155, -40), new Vector2(356, 83), TextAnchor.MiddleLeft);
-            MakeButton("Về làng", center, new Vector2(54, -113), new Vector2(156, 55), Teal, Paper, back).Select();
+            MakeButton("Về làng", center, new Vector2(39, -113), new Vector2(128, 55), Teal, Paper, back);
+            MakeButton(lessonAction, center, new Vector2(225, -113), new Vector2(206, 55), Amber, Ink, start).Select();
         }
 
         private void ShowBackdrop()

@@ -8,6 +8,7 @@ namespace EnglishAdventure.Bootstrap
     public sealed class SceneEntry : MonoBehaviour
     {
         private const string Menu = "MainMenu";
+        private const string Bootstrap = "Bootstrap";
         private const string Village = "StarterVillage";
         private const string Learning = "Learning";
         [SerializeField] private Shader villageShader = null;
@@ -16,17 +17,20 @@ namespace EnglishAdventure.Bootstrap
         private void Start()
         {
             string scene = gameObject.scene.name;
-            if ((scene == Village || scene == Learning) && PlacementSave.Load() == null)
+            if (scene != Bootstrap && PlacementSave.Load() == null)
             {
-                Open(Menu);
+                Open(Bootstrap);
                 return;
             }
 
             switch (scene)
             {
-                case "Bootstrap":
+                case Bootstrap:
                     PlaytestTrace.Mark(PlaytestEvent.BootstrapOpened);
-                    Open(Menu);
+                    if (PlacementSave.Load() == null)
+                        StartOnboarding(FoundationUi.CreateMenuCanvas(), false);
+                    else
+                        Open(Menu);
                     break;
                 case Menu:
                     CreateMenu();
@@ -51,6 +55,7 @@ namespace EnglishAdventure.Bootstrap
             switch (gameObject.scene.name)
             {
                 case Menu:
+                case Bootstrap:
                     onboarding?.Back();
                     break;
                 case Village:
@@ -65,28 +70,24 @@ namespace EnglishAdventure.Bootstrap
         private void CreateMenu()
         {
             FoundationUi ui = FoundationUi.CreateMenuCanvas();
-            bool canEnter = PlacementSave.Load() != null;
-            ui.ShowWelcome(canEnter, () =>
-            {
-                if (canEnter) Open(Village);
-                else StartOnboarding(ui);
-            }, () => StartOnboarding(ui));
+            ui.ShowWelcome(() => Open(Village), () => StartOnboarding(ui, true));
         }
 
-        private void StartOnboarding(FoundationUi ui)
+        private void StartOnboarding(FoundationUi ui, bool isRetake)
         {
             if (onboarding != null)
                 return;
 
             ui.BeginPlacement();
-            onboarding = new PlacementOnboarding(ui, () => Open(Village), () => Open(Menu));
+            onboarding = new PlacementOnboarding(ui, () => Open(Menu), isRetake ? (System.Action)(() => Open(Menu)) : null);
             onboarding.Render();
         }
 
         private void CreateLearning()
         {
             FoundationUi ui = FoundationUi.CreateMenuCanvas();
-            ui.ShowMira(PlacementSave.Load(), () => Open(Village));
+            var lesson = new MiraLesson(ui, PlacementSave.Load(), () => Open(Village));
+            lesson.ShowIntroduction();
         }
 
         private void Open(string scene)

@@ -17,11 +17,11 @@ Unity và NestJS nằm chung một repo Git để có thể cập nhật cùng t
 
 1. Trong Unity Hub, cài Editor `6000.5.8f1` và kích hoạt license. Để build Android, thêm **Android Build Support** cùng Android SDK/NDK và OpenJDK, hoặc cấu hình SDK có sẵn trong **Preferences → External Tools**.
 2. Dùng **Add → Add project from disk** và chọn thư mục gốc của repo. Mở `Assets/_Project/Scenes/Bootstrap.unity` rồi nhấn Play. Menu có tranh Starter Village. Cảnh chơi 3D có nhà mái ngói, đường lát đá và Knowledge Crystal. Màn Learning có chân dung Mira.
-3. Lần đầu, chọn **Thiết lập lộ trình**, chọn nhóm tuổi và mục tiêu, rồi trả lời 6 câu. Xem lộ trình gợi ý và chọn **Vào làng** để lưu và bắt đầu chơi. Các lần sau có thể vào thẳng làng hoặc chọn **Đánh giá lại** từ menu.
+3. Lần đầu, game mở màn đánh giá để bạn chọn nhóm tuổi, mục tiêu và trả lời 6 câu. Chọn **Tới menu chính** để lưu lộ trình. Chỉ khi chọn **Bắt đầu chơi** từ menu thì game mới mở làng. Lần sau, game mở menu chính và có nút **Đánh giá lại**.
 4. Dùng **WASD**, phím mũi tên hoặc các nút trên màn hình. Đi tới Mira ở quảng trường, bấm **Gặp Mira** hoặc **E**. Từ màn Learning, chọn **Về làng**. Dùng **Về menu** để quay về menu hoặc **Esc** để quay lại.
 5. Trong **File → Build Profiles**, chọn Android, kiểm tra bốn scene có trong danh sách với Bootstrap đứng đầu, rồi chọn **Build And Run**. Lặp lại luồng trên điện thoại và kiểm tra thao tác cảm ứng ở vùng an toàn của màn hình.
 
-Luồng Unity chạy độc lập bằng hình khối mẫu và màn Learning giữ chỗ. Vertical slice ở Phase 2 sẽ dùng Mira làm điểm vào cho một bài A1, Word Match, phản hồi và lưu tiến độ.
+Mira có bài A1 mẫu gồm nghe rồi chọn giờ, nói theo câu chào mẫu, đọc thông báo thư viện và xếp từ thành câu. Các câu nghe, đọc và xếp từ có phản hồi. Phần nói là tự luyện. Tiến độ bài được lưu trên thiết bị và có thể luyện lại sau khi hoàn thành. Mẫu giọng Anh Mỹ được tạo bằng Microsoft Zira Desktop cho bản thử nội bộ. Kiểm tra chất lượng ngôn ngữ và quyền sử dụng giọng trước khi phát hành.
 
 Bài đánh giá mẫu chấm điểm từ vựng, ngữ pháp và đọc hiểu để gợi ý mức bắt đầu trong A1. Nhóm tuổi có lựa chọn bỏ qua và mục tiêu dùng để gợi ý tình huống luyện tập. Hồ sơ lưu bằng PlayerPrefs trên thiết bị. Nội dung câu hỏi và ngưỡng xếp mức cần được người có chuyên môn tiếng Anh rà soát trước khi dùng để xếp lớp thực tế.
 
