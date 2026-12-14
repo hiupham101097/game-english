@@ -9,7 +9,7 @@ Thời gian dưới đây là ước lượng định hướng cho cá nhân/nh�
 - Chốt asset style guide.
 **Gate:** PRD, GDD, wireframe và backlog được chủ dự án duyệt; chương trình A1 được rà chuyên môn. Theo dõi bằng chứng và các mục chờ trong [hồ sơ nghiệm thu Phase 0](09_PHASE_0_DISCOVERY.md).
 
-**Trạng thái hiện tại:** Chờ duyệt Phase 0. Chỉ chuyển sang Phase 1 sau khi chốt các mục trong hồ sơ nghiệm thu.
+**Trạng thái hiện tại:** Thiết kế Phase 0 đã duyệt ngày 14/12/2026. Chờ kết luận rà chuyên môn tiếng Anh trước khi chuyển sang Phase 1.
 
 ## Phase 1 — Technical foundation (1–2 tuần)
 - Tạo Unity project.

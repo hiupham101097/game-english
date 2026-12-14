@@ -1,6 +1,6 @@
 # Phase 0 — Hồ sơ nghiệm thu Discovery
 
-**Trạng thái: Chờ duyệt.** Tài liệu và logic đã được rà ở mức thiết kế. Phần mềm hiện có dùng làm bản thử để kiểm tra giả thuyết. Bằng chứng nghiệm thu của từng phase sẽ quyết định trạng thái của phase đó.
+**Trạng thái: Đã duyệt thiết kế, chờ rà chuyên môn tiếng Anh.** Chủ dự án đồng ý trong cuộc trao đổi ngày 14/12/2026 về luồng vào game, phạm vi bài A1 đầu tiên và định hướng hình ảnh. Phần mềm hiện có dùng làm bản thử để kiểm tra giả thuyết.
 
 [Bản bấm thử](../phase-0-preview.html) đi qua thiết lập, đánh giá, menu chính và điểm bắt đầu chơi. Bản này dùng dữ liệu tạm trong trang và không ghi hồ sơ Unity.
 
@@ -132,6 +132,13 @@ Mỗi nhóm từ vựng, ngữ pháp và đọc có hai câu. Câu trả lời �
 
 Người có chuyên môn tiếng Anh rà bảng trên và đối chiếu [bộ câu hỏi](../../Assets/_Project/Scripts/Game/PlacementAssessment.cs), [bài Mira](../../Assets/_Project/Scripts/Game/MiraLesson.cs) và [Word Match](../../Assets/_Project/Scripts/Game/WordMatchProgress.cs). Kiểm tra mức từ vựng, độ khó, đáp án thay thế và cách phân biệt câu làm có gợi ý với câu làm độc lập. Nghe clip mẫu và so với transcript. Kết quả duyệt cần có tên người duyệt, ngày và các mục cần sửa. [Mô tả CEFR của Hội đồng Châu Âu](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search)
 
+| Clip cần nghe | Lời dự kiến | Kết quả kiểm tra tự động ngày 14/12/2026 |
+| --- | --- | --- |
+| [Giờ mở thư viện](../../Assets/_Project/Resources/LearningAudio/LibraryAtNine.wav) | The library opens at nine. | Bộ nhận dạng tiếng Anh Mỹ trên máy cho kết quả khớp. |
+| [Lời chào của Mira](../../Assets/_Project/Resources/LearningAudio/IntroduceYourself.wav) | Hello, I’m Mira. Nice to meet you. | Bộ nhận dạng chép tên thành “Myra”. Cần người nghe xác nhận cách phát âm tên và độ rõ của câu. |
+
+Kết quả tự động chỉ hỗ trợ xác định chỗ cần nghe lại.
+
 #### Các nhánh cần xác minh
 
 | Ca kiểm tra | Kết quả rà Phase 0 |
@@ -157,9 +164,9 @@ Người có chuyên môn tiếng Anh rà bảng trên và đối chiếu [bộ 
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Đối tượng, phạm vi và thứ tự onboarding → menu → chơi | Đã thống nhất trong hồ sơ, PRD và GDD. Chờ chủ dự án duyệt toàn bộ hồ sơ. |
-| Wireframe, bố cục Starter Village, định hướng hình ảnh | Có bản đặc tả để duyệt. |
+| Đối tượng, phạm vi và thứ tự onboarding → menu → chơi | Chủ dự án duyệt phạm vi bài A1 đầu tiên và thứ tự vào game ngày 14/12/2026. |
+| Wireframe, bố cục Starter Village, định hướng hình ảnh | Chủ dự án duyệt bản bấm thử và hướng hình ảnh ngày 14/12/2026. |
 | Thiết kế A1 và ánh xạ kỹ năng | Đã so với mô tả CEFR, rà 6 câu đầu vào và soạn 12 nhiệm vụ mẫu có tiêu chí đạt. Chờ người có chuyên môn tiếng Anh xác nhận. |
-| Backlog Phase 1 và tiêu chí kiểm tra | Đã viết theo thứ tự phụ thuộc và bằng chứng cần có. Chờ chủ dự án duyệt cùng PRD và GDD. |
+| Backlog Phase 1 và tiêu chí kiểm tra | Đã viết theo thứ tự phụ thuộc và bằng chứng cần có. Sẵn sàng triển khai sau khi Phase 0 qua rà soát chuyên môn. |
 
-Chốt Phase 0 khi chủ dự án duyệt phạm vi, wireframe và backlog, đồng thời có kết luận rà chuyên môn A1. Ghi ngày và bằng chứng duyệt trong bảng này trước khi mở Phase 1.
+Hạng mục còn mở là kết luận rà chuyên môn A1. Ghi người duyệt, ngày và nội dung cần sửa trong bảng này trước khi mở Phase 1.
