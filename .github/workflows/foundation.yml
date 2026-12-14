@@ -37,5 +37,5 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
       - run: npm test
-      - run: node --test tools/playtest/review.test.mjs
+      - run: node --test tools/playtest/review.test.mjs tools/learning-review/review.test.mjs
         working-directory: .

@@ -1,3 +1,5 @@
+import { structuredResponse } from '../shared/openai-responses.mjs';
+
 const priorities = ['fix', 'improve', 'verify'];
 const schema = {
   type: 'object',
@@ -34,32 +36,9 @@ const instructions = [
 ].join(' ');
 
 export async function reviewWithOpenAi(evidence, { apiKey, model, request = fetch }) {
-  if (!apiKey) throw new Error('Set OPENAI_API_KEY before running AI review.');
-  const response = await request('https://api.openai.com/v1/responses', {
-    method: 'POST',
-    redirect: 'error',
-    signal: AbortSignal.timeout(60_000),
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model,
-      store: false,
-      instructions,
-      input: JSON.stringify(evidence),
-      reasoning: { effort: 'low' },
-      max_output_tokens: 2000,
-      text: { format: { type: 'json_schema', name: 'playtest_review', strict: true, schema } },
-    }),
+  const review = await structuredResponse(evidence, {
+    apiKey, model, instructions, schema, request, name: 'playtest_review', label: 'playtest review',
   });
-  if (!response.ok) throw new Error(`OpenAI review failed (HTTP ${response.status}).`);
-
-  const result = await response.json();
-  if (result.status !== 'completed') throw new Error('OpenAI did not complete the playtest review.');
-  const content = (result.output ?? []).filter((item) => item.type === 'message').flatMap((item) => item.content);
-  if (content.some((part) => part.type === 'refusal')) throw new Error('OpenAI declined the playtest review.');
-  const output = content.find((part) => part.type === 'output_text');
-  if (!output) throw new Error('OpenAI returned no playtest review.');
-
-  const review = JSON.parse(output.text);
   const availableIds = new Set(evidence.events.map((event) => event.id));
   if (!validReview(review, availableIds)) {
     throw new Error('OpenAI returned an invalid review or referenced events outside this playtest.');

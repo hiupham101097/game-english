@@ -100,6 +100,15 @@ MENU CHÍNH                               STARTER VILLAGE
 
 [Mở phiếu rà soát A1](../phase-0-a1-review.html) để xem câu hỏi, nghe hai clip, ghi kết luận theo nhóm và tải biên bản. Kết quả do người rà soát điền. Phiếu không gửi dữ liệu qua mạng.
 
+[Công cụ AI soạn và rà câu hỏi](../../tools/learning-review/run.mjs) tạo bộ trắc nghiệm nháp theo chủ đề A1. Bước rà AI làm lại từng câu mà không xem đáp án đã khai báo, rồi báo đáp án khớp, lệch, mơ hồ hoặc thiếu đáp án. Khi chấm, công cụ đối chiếu lựa chọn với đáp án trong bộ câu hỏi và ghi rõ kết quả thử nếu bộ câu hỏi còn nháp. Báo cáo AI là đầu vào cho người duyệt chuyên môn.
+
+| Bước kiểm tra công cụ AI | Bằng chứng hiện tại |
+| --- | --- |
+| Soạn nháp A1 có đáp án và giải thích | Kiểm thử phản hồi mô phỏng, số lượng câu và quy tắc giữ trạng thái nháp đã đạt. |
+| Rà độc lập rồi đối chiếu đáp án | Kiểm thử phản hồi mô phỏng đã đạt cho đáp án khớp, lệch và câu mơ hồ. Đáp án gốc không có trong dữ liệu gửi AI ở bước rà. |
+| Chấm lựa chọn bằng key | Chạy cục bộ bằng [bộ mẫu](../../tools/learning-review/sample-bank.json), thu được 1 đúng, 1 sai, 1 chưa trả lời. |
+| Chạy quy trình với AI thật | Chờ cấu hình `OPENAI_API_KEY` trên máy phát triển. |
+
 #### Đáp án đối chiếu và giới hạn đo
 
 | Câu | Đáp án đối chiếu | Bằng chứng và giới hạn |

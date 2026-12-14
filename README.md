@@ -53,6 +53,21 @@ node --env-file-if-exists=.env tools/playtest/review.mjs .playtest/session.json 
 
 So sánh các phiên trước và sau khi sửa. Các mốc thiếu là đề bài để kiểm tra lại. Xác nhận thao tác cảm ứng, khả năng đọc và cảm nhận chơi bằng một phiên trên thiết bị. Chạy `node --test tools/playtest/review.test.mjs` để kiểm thử công cụ bằng dữ liệu mẫu và phản hồi API mô phỏng.
 
+### AI soạn và rà câu hỏi A1 ở Phase 0
+
+Từ thư mục gốc, dùng `OPENAI_API_KEY` trong môi trường hoặc tệp `.env` cục bộ cho hai lệnh gọi AI. `OPENAI_LEARNING_MODEL` cho phép chọn model khác hỗ trợ Structured Outputs.
+
+```powershell
+New-Item -ItemType Directory -Force .learning-review
+node --env-file-if-exists=.env tools/learning-review/run.mjs draft reading 'Starter Village và thư viện' --count 3 --out .learning-review/draft.json
+node --env-file-if-exists=.env tools/learning-review/run.mjs audit .learning-review/draft.json --out .learning-review/audit.json
+node tools/learning-review/run.mjs score tools/learning-review/sample-bank.json tools/learning-review/sample-answers.json
+```
+
+Lệnh `draft` tạo câu hỏi, lựa chọn, đáp án và giải thích. Các kỹ năng hỗ trợ là từ vựng, ngữ pháp, đọc và nghe dạng trắc nghiệm. Câu nghe có transcript để chuẩn bị audio. Lệnh `audit` gửi nội dung câu hỏi cho AI tự giải độc lập và đối chiếu với đáp án đã khai báo. Báo cáo đánh dấu đáp án lệch, câu mơ hồ, thiếu đáp án và lỗi nội dung để người duyệt kiểm tra. Nếu AI đồng ý đáp án, kết quả vẫn là ý kiến tham khảo.
+
+Lệnh `score` chạy cục bộ. Tệp lựa chọn dùng ID câu hỏi và số thứ tự đáp án từ 0; dùng `null` nếu bỏ qua. Bộ câu hỏi nháp chỉ cho điểm thử. Sau khi người có chuyên môn duyệt, ghi `status: "reviewed"` và tên người duyệt trong trường `reviewer`. Công cụ không tự sửa bộ câu hỏi và không đẩy dữ liệu vào Unity. Chỉ dùng nội dung biên soạn và câu trả lời mẫu trong Phase 0.
+
 ### Chạy API và PostgreSQL
 
 Chạy từ thư mục gốc trên PowerShell. Cần Node.js 24 và Docker Compose. Nếu đã có PostgreSQL 17 riêng, dùng cơ sở dữ liệu trống phù hợp và đổi `DATABASE_URL` trong `backend/.env`.

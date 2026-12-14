@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "level": "A1",
+  "status": "draft",
+  "topic": "Starter Village và thư viện",
+  "questions": [
+    {
+      "id": "q1",
+      "skill": "vocabulary",
+      "objective": "Nhận biết một địa điểm quen thuộc",
+      "prompt": "“Library” có nghĩa là gì?",
+      "options": [
+        "Thư viện",
+        "Nhà ga",
+        "Quán cà phê"
+      ],
+      "correctIndex": 0,
+      "explanation": "“Library” là thư viện, nơi có thể đọc hoặc mượn sách.",
+      "transcript": null
+    },
+    {
+      "id": "q2",
+      "skill": "reading",
+      "objective": "Đọc một thông tin về giờ mở cửa",
+      "prompt": "The library opens at nine.\nThư viện mở lúc mấy giờ?",
+      "options": [
+        "8 giờ",
+        "9 giờ",
+        "10 giờ"
+      ],
+      "correctIndex": 1,
+      "explanation": "“Opens at nine” nghĩa là mở lúc 9 giờ.",
+      "transcript": null
+    },
+    {
+      "id": "q3",
+      "skill": "listening",
+      "objective": "Nhận ra một thời điểm khi nghe câu ngắn",
+      "prompt": "Nghe Mira nói. Thư viện đóng cửa lúc mấy giờ?",
+      "options": [
+        "4 giờ",
+        "5 giờ",
+        "6 giờ"
+      ],
+      "correctIndex": 1,
+      "explanation": "“Closes at five” nghĩa là đóng cửa lúc 5 giờ.",
+      "transcript": "The library closes at five."
+    }
+  ]
+}
