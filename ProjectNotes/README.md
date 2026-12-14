@@ -2,6 +2,8 @@
 
 Bộ tài liệu khởi tạo dự án game học tiếng Anh. Tài liệu được viết để Codex có thể đọc, lập kế hoạch và triển khai từng module.
 
+Điểm vào hiện tại là [hồ sơ nghiệm thu Phase 0](docs/09_PHASE_0_DISCOVERY.md), gồm luồng, wireframe, mục tiêu A1 và backlog đã xếp thứ tự.
+
 ## Quyết định mặc định trong bộ tài liệu
 - Game engine: **Unity 3D**
 - Phong cách: **3D Cartoon Fantasy Adventure RPG**

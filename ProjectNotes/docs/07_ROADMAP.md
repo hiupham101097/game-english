@@ -7,7 +7,9 @@ Thời gian dưới đây là ước lượng định hướng cho cá nhân/nh�
 - Kiểm chứng chương trình A1 với người có chuyên môn.
 - Tạo wireframe và flow.
 - Chốt asset style guide.
-**Gate:** PRD, GDD và backlog được duyệt.
+**Gate:** PRD, GDD, wireframe và backlog được chủ dự án duyệt; chương trình A1 được rà chuyên môn. Theo dõi bằng chứng và các mục chờ trong [hồ sơ nghiệm thu Phase 0](09_PHASE_0_DISCOVERY.md).
+
+**Trạng thái hiện tại:** Chờ duyệt Phase 0. Chỉ chuyển sang Phase 1 sau khi chốt các mục trong hồ sơ nghiệm thu.
 
 ## Phase 1 — Technical foundation (1–2 tuần)
 - Tạo Unity project.
@@ -24,7 +26,7 @@ Thời gian dưới đây là ước lượng định hướng cho cá nhân/nh�
 - Lưu attempt và progress.
 **Gate:** người dùng đi từ NPC tới lesson, chơi, nhận feedback, lưu tiến độ.
 
-**Trạng thái bản thử:** Đã kiểm tra logic cục bộ và biên dịch C#. Phase 2 còn chờ chạy Play Mode và nghiệm thu trên Android. Cần thử từ lần mở đầu qua menu, vào làng gặp Mira, hoàn thành các bài luyện và Word Match. Khi thử Word Match, chọn sai để kiểm tra gợi ý, rồi đóng và mở lại game để kiểm tra điểm tiếp tục. Nội dung A1 và giọng mẫu còn chờ rà soát chuyên môn.
+**Bằng chứng sẵn có từ bản thử:** Đã kiểm tra logic cục bộ và biên dịch C#. Khi tới Phase 2, kiểm chứng toàn bộ luồng, phản hồi khi chọn sai và khôi phục tiến độ sau khi mở lại game.
 
 ## Phase 3 — Learning MVP (3–5 tuần)
 - 3 unit A1.

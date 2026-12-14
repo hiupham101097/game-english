@@ -39,9 +39,9 @@ Phát hành prototype có thể kiểm chứng vòng lặp: **Explore → Learn 
 - Là người chơi, tôi muốn nhận phần thưởng khi hoàn thành nhiệm vụ học.
 
 ## 4. Luồng người dùng chính
-1. Launch → onboarding.
-2. Chọn mục tiêu và làm placement quiz ngắn.
-3. Vào Starter Village.
+1. Lần đầu mở game, chọn nhóm tuổi hoặc bỏ qua.
+2. Chọn mục tiêu, làm bài đánh giá ngắn và xác nhận lộ trình đề xuất.
+3. Mở menu chính sau khi lưu hồ sơ. **Bắt đầu chơi** đưa người chơi vào Starter Village. Người đã có hồ sơ mở thẳng menu và có thể đánh giá lại.
 4. Nhận quest từ NPC.
 5. Mở lesson.
 6. Học từ/cấu trúc.
@@ -89,7 +89,7 @@ Phát hành prototype có thể kiểm chứng vòng lặp: **Explore → Learn 
 ## 7. Tiêu chí nghiệm thu MVP
 - Người dùng mới có thể hoàn tất onboarding.
 - Có thể vào Starter Village và tương tác NPC.
-- Có thể hoàn thành tối thiểu 3 lesson A1.
+- Có thể học qua ba unit A1 đã xác định. Mốc Phase 2 kiểm chứng một bài đầu-cuối trước khi mở rộng.
 - Word Match và Sentence Builder chạy được.
 - Đáp án sai có giải thích hữu ích.
 - Tiến độ còn nguyên sau khi đóng/mở app.

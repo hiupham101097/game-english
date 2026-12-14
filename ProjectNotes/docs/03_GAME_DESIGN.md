@@ -4,7 +4,9 @@
 Người chơi là một nhà thám hiểm đến Starter Village. Ngôi làng đang mất đi các “Knowledge Crystals”; người chơi giúp cư dân khôi phục chúng bằng cách học và sử dụng tiếng Anh.
 
 ## 2. Core loop
-Explore → Talk to NPC → Accept Quest → Learn → Play Challenge → Get Feedback → Earn Reward → Unlock next activity.
+Lần đầu: Thiết lập lộ trình → Xem gợi ý → Menu chính → Bắt đầu chơi.
+
+Trong làng: Explore → Talk to NPC → Accept Quest → Learn → Play Challenge → Get Feedback → Earn Reward → Unlock next activity. Bản thử Phase 2 dùng Mira và một bài mẫu để kiểm chứng phần khám phá, luyện tập, phản hồi và lưu tiến độ.
 
 ## 3. World
 MVP chỉ có một khu vực nhỏ: Starter Village.
@@ -15,7 +17,7 @@ MVP chỉ có một khu vực nhỏ: Starter Village.
 - Quest Board: nhiệm vụ hằng ngày.
 
 ## 4. NPC
-- Mira: hướng dẫn onboarding và vocabulary.
+- Mira: hướng dẫn trong làng và bài luyện đầu tiên sau khi người chơi hoàn tất thiết lập lộ trình.
 - Theo: grammar.
 - Pip: listening.
 - Shopkeeper: reward/cosmetics.

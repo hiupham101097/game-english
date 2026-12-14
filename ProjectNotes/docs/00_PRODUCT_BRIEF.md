@@ -18,7 +18,7 @@ Người học thường:
 5. Cá nhân hóa nội dung ôn tập theo lỗi sai và lịch sử ghi nhớ.
 
 ## 4. Đối tượng
-MVP nhắm tới người học tiếng Anh trưởng thành hoặc thanh thiếu niên từ trình độ mới bắt đầu A1. Thiết kế thân thiện, dễ hiểu, không giả định người dùng đã có kiến thức ngữ pháp.
+MVP tập trung người mới bắt đầu A1, ưu tiên kiểm thử với người từ 13 tuổi trở lên và người trưởng thành. Từ đầu, thiết kế hình ảnh và thao tác cũng phục vụ trẻ em, với phương án kiểm thử có người lớn đi cùng. Xem [hồ sơ Phase 0](09_PHASE_0_DISCOVERY.md) để biết các nhóm người chơi và phạm vi kiểm thử đề xuất.
 
 ## 5. Nền tảng và công nghệ mặc định
 - Unity 3D, C#.
