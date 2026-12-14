@@ -2,6 +2,8 @@
 
 **Trạng thái: Chờ duyệt.** Tài liệu và logic đã được rà ở mức thiết kế. Phần mềm hiện có dùng làm bản thử để kiểm tra giả thuyết. Bằng chứng nghiệm thu của từng phase sẽ quyết định trạng thái của phase đó.
 
+[Bản bấm thử](../phase-0-preview.html) đi qua thiết lập, đánh giá, menu chính và điểm bắt đầu chơi. Bản này dùng dữ liệu tạm trong trang và không ghi hồ sơ Unity.
+
 ## 1. Người chơi và phạm vi
 
 | Nhóm | Việc họ muốn làm | Quyết định thiết kế |

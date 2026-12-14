@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Adventure World · Duyệt Phase 0</title>
+  <style>
+    :root { color-scheme: light; --ink:#193738; --muted:#46605c; --paper:#fff8e6; --teal:#23605c; --gold:#ffcf68; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; background:#153e3c; color:var(--ink); font:1rem/1.55 system-ui,sans-serif; }
+    .frame { width:min(68rem, calc(100% - 2rem)); margin:clamp(1rem, 5vh, 3.5rem) auto; }
+    .top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.4rem 1rem; color:var(--paper); margin-bottom:1rem; }
+    .top a { color:var(--paper); text-underline-offset:.25rem; }
+    .stage { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); background:var(--paper); min-height:30rem;
+      border-radius:1.25rem; overflow:hidden; }
+    main { padding:clamp(1.15rem, 4vw, 3rem); min-width:0; }
+    .scene { width:100%; height:100%; min-height:0; object-fit:cover; object-position:73% center; }
+    .progress { color:var(--teal); font-weight:700; margin:0 0 .55rem; }
+    h1 { font:700 clamp(1.7rem, 4.2vw, 2.75rem)/1.13 Georgia,serif; margin:0 0 1rem; }
+    h1:focus { outline:none; }
+    p { margin:.4rem 0 1rem; }
+    .lead { color:var(--muted); white-space:pre-line; }
+    .options, .actions { display:grid; gap:.65rem; }
+    .options { grid-template-columns:repeat(2,minmax(0,1fr)); margin:1.3rem 0; }
+    .actions { display:flex; flex-wrap:wrap; margin-top:1.4rem; }
+    button { background:var(--teal); color:white; border:1px solid transparent; border-radius:.6rem;
+      padding:.6rem .85rem; min-height:3rem; font:inherit; font-weight:650; text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+    button:hover { background:#164541; }
+    button.primary { background:var(--gold); color:var(--ink); }
+    button.primary:hover { background:#ffd981; }
+    button.secondary { color:var(--teal); background:transparent; border-color:#75928a; }
+    button.secondary:hover { background:#e9efda; }
+    :is(button,a):focus-visible { outline:3px solid #2c77ae; outline-offset:3px; }
+    ul, ol { padding-left:1.3rem; }
+    li + li { margin-top:.35rem; }
+    @media (max-width:45rem) {
+      .stage { grid-template-columns:minmax(0,1fr); }
+      .scene { order:-1; height:clamp(7rem, 32vw, 13rem); object-position:70% 53%; }
+    }
+    @media (max-width:27rem) { .options { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header class="top"><strong>English Adventure World</strong><a href="docs/09_PHASE_0_DISCOVERY.md">Hồ sơ Phase 0</a></header>
+    <div class="stage">
+      <main id="screen" aria-labelledby="heading"></main>
+      <img class="scene" src="../Assets/_Project/Resources/Visuals/VillageWelcome.png" alt="Minh họa Starter Village, với lối đá dẫn tới quảng trường và Mira">
+    </div>
+  </div>
+  <script>
+    const ages = ['Dưới 13 tuổi', '13–17 tuổi', 'Từ 18 tuổi', 'Không muốn trả lời'];
+    const goals = ['Giao tiếp hằng ngày', 'Học ở trường', 'Du lịch', 'Công việc'];
+    const goalExamples = ['Chào hỏi và nói về sở thích', 'Hỏi về đồ dùng và lịch học', 'Hỏi đường và xem giờ tàu', 'Giới thiệu bản thân và hỏi giờ hẹn'];
+    const questions = [
+      ['“Apple” có nghĩa là gì?', ['Quả cam', 'Quả táo', 'Quả chuối'], 1],
+      ['Điền từ còn thiếu: I ___ a student.', ['am', 'is', 'are'], 0],
+      ['Mia has a blue bag.\nTúi của Mia màu gì?', ['Đỏ', 'Xanh lá', 'Xanh dương'], 2],
+      ['“Breakfast” là bữa nào?', ['Bữa trưa', 'Bữa tối', 'Bữa sáng'], 2],
+      ['Điền từ còn thiếu: She ___ to school every day.', ['go', 'goes', 'going'], 1],
+      ['The train leaves at nine. Tom gets to the station at eight.\nTom đến ga lúc mấy giờ?', ['8 giờ', '9 giờ', '10 giờ'], 0],
+    ];
+    const chosen = [];
+    const screen = document.querySelector('#screen');
+    const resultStep = questions.length + 2;
+    const menuStep = resultStep + 1;
+    const villageStep = menuStep + 1;
+    let saved;
+    let step = 0;
+
+    function content(tag, text, parent = screen, className) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      parent.append(node);
+      return node;
+    }
+
+    function action(parent, label, callback, variant) {
+      const button = content('button', label, parent, variant);
+      button.type = 'button';
+      button.addEventListener('click', callback);
+    }
+
+    function jump(next) {
+      step = next;
+      render();
+    }
+
+    function display(title, progress, description) {
+      screen.replaceChildren();
+      content('p', progress, screen, 'progress');
+      const heading = content('h1', title);
+      heading.id = 'heading';
+      heading.tabIndex = -1;
+      heading.focus();
+      if (description) content('p', description, screen, 'lead');
+    }
+
+    function choices(title, progress, description, options) {
+      const [prompt, detail] = title.split('\n');
+      display(prompt, progress, detail || description);
+      const group = content('div', '', screen, 'options');
+      options.forEach((label, index) => {
+        action(group, label, () => {
+          chosen[step] = index;
+          jump(step + 1);
+        }, chosen[step] === index ? 'primary' : undefined);
+      });
+      const actions = content('div', '', screen, 'actions');
+      if (step > 0) action(actions, 'Quay lại', () => jump(step - 1), 'secondary');
+      else if (saved) action(actions, 'Về menu', () => jump(menuStep), 'secondary');
+    }
+
+    function render() {
+      if (step === 0) {
+        choices('Bạn thuộc nhóm tuổi nào?', 'Thiết lập · 1/3', 'Bản bấm thử Phase 0. Có thể bỏ qua câu hỏi tuổi.', ages);
+      } else if (step === 1) {
+        choices('Bạn muốn dùng tiếng Anh để làm gì?', 'Mục tiêu · 2/3', 'Chọn mục tiêu quan trọng nhất hiện tại.', goals);
+      } else if (step < resultStep) {
+        const index = step - 2;
+        const [prompt, options] = questions[index];
+        choices(prompt, `Đánh giá · Câu ${index + 1}/${questions.length}`, '', [...options, 'Chưa biết']);
+      } else if (step === resultStep) {
+        const score = questions.filter((question, index) => chosen[index + 2] === question[2]).length;
+        const label = score <= 2 ? 'Làm quen với A1' : score <= 4 ? 'Củng cố A1' : 'Luyện vận dụng A1';
+        display(label, 'Lộ trình đề xuất', `Đúng ${score}/${questions.length} câu. Kết quả chỉ gợi ý điểm bắt đầu trong A1.`);
+        const plan = content('ol', '');
+        content('li', 'Gặp Mira và luyện chào hỏi.', plan);
+        content('li', 'Luyện nghe, nói, đọc và viết trong tình huống ngắn.', plan);
+        content('li', goalExamples[chosen[1]] + '.', plan);
+        const actions = content('div', '', screen, 'actions');
+        action(actions, 'Tới menu chính', () => { saved = { score, label, goal: chosen[1] }; jump(menuStep); }, 'primary');
+        action(actions, 'Quay lại', () => jump(step - 1), 'secondary');
+      } else if (step === menuStep) {
+        display('English Adventure World', 'Menu chính', `${saved.label} · ${goals[saved.goal]}`);
+        const actions = content('div', '', screen, 'actions');
+        action(actions, 'Bắt đầu chơi', () => jump(villageStep), 'primary');
+        action(actions, 'Đánh giá lại', () => { chosen.length = 0; jump(0); }, 'secondary');
+      } else {
+        display('Starter Village', 'Ranh giới bắt đầu chơi', 'Trong game, người chơi đi theo lối đá tới quảng trường để gặp Mira. Đây là điểm kết thúc bản bấm thử.');
+        const actions = content('div', '', screen, 'actions');
+        action(actions, 'Về menu', () => jump(menuStep), 'primary');
+      }
+    }
+    render();
+  </script>
+</body>
+</html>
