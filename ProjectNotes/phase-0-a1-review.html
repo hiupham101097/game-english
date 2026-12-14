@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Adventure World · Phiếu rà soát nội dung A1</title>
+<style>
+  :root {color-scheme:light;--ink:#193738;--teal:#235c56;--paper:#fffaf0;--line:#b5c4b7}
+  *{box-sizing:border-box}
+  body{margin:0;background:#153e3c;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+  main{max-width:64rem;margin:clamp(.75rem,4vw,3rem) auto;padding:clamp(1rem,4vw,3rem);background:var(--paper)}
+  h1,h2{font-family:Georgia,serif;line-height:1.15}
+  h1{font-size:clamp(2rem,4vw,3rem);margin:.35em 0}
+  h2{font-size:1.65rem;margin:1.75rem 0 .55rem}
+  a{color:var(--teal);text-underline-offset:.2em}
+  :is(a,button,input,select,textarea):focus-visible{outline:3px solid #2256a0;outline-offset:2px}
+  section{border-top:1px solid var(--line);margin-top:1.5rem}
+  ol{padding-left:1.55rem}
+  li{margin-bottom:.55rem;overflow-wrap:anywhere}
+  p{margin:.5rem 0 .95rem}
+  .fields{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  label{display:block;font-weight:650}
+  input,select,textarea,button{font:inherit;min-height:2.75rem}
+  input,select,textarea{display:block;width:100%;max-width:100%;padding:.45rem .65rem;color:var(--ink);background:white;border:1px solid #68837a;border-radius:.3rem}
+  textarea{min-height:5rem;resize:vertical}
+  audio{width:min(100%,28rem);display:block;margin:.35rem 0 1.2rem}
+  button{padding:.55rem 1rem;background:var(--teal);color:white;border:0;border-radius:.35rem;cursor:pointer}
+  button:hover{background:#19443f}
+  [hidden]{display:none!important}
+  .result-fields{display:grid;gap:.6rem;margin:1rem 0}
+  #feedback{font-weight:650}
+  @media (max-width:36rem){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p>English Adventure World · Phase 0</p>
+    <h1>Phiếu rà soát nội dung A1</h1>
+    <p>Xin rà nội dung dưới đây theo mức người mới bắt đầu. Sáu câu đầu vào chỉ dùng để gợi ý bài học. Bài nói theo mẫu dùng để luyện tập. Chọn kết luận ở từng nhóm và tải biên bản để trả lại cho chủ dự án.</p>
+    <p><a href="https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search">Mô tả năng lực CEFR của Hội đồng Châu Âu</a> · <a href="docs/09_PHASE_0_DISCOVERY.md">Hồ sơ Phase 0</a></p>
+  </header>
+  <form id="review-form">
+    <div class="fields">
+      <label>Người rà soát<input name="reviewer" autocomplete="name" required maxlength="120"></label>
+      <label>Ngày rà soát<input type="date" name="date" required></label>
+    </div>
+    <div id="sections"></div>
+    <label>Ghi chú chung (nếu có)<textarea name="notes" maxlength="4000"></textarea></label>
+    <p><button type="submit">Tải biên bản rà soát</button></p>
+    <p id="feedback" role="status"></p>
+  </form>
+</main>
+<script>
+const audioFolder = '../Assets/_Project/Resources/LearningAudio/';
+const groups = [
+  {
+    id: 'placement', heading: '1. Sáu câu đầu vào',
+    criteria: 'Kiểm tra câu dẫn, độ khó, phương án nhiễu và đáp án. Mỗi câu có thêm lựa chọn “Chưa biết”.',
+    items: [
+      'P1 · “Apple” có nghĩa là gì? Quả cam / Quả táo / Quả chuối. Đáp án: Quả táo.',
+      'P2 · I ___ a student. am / is / are. Đáp án: am.',
+      'P3 · Mia has a blue bag. Túi của Mia màu gì? Đỏ / Xanh lá / Xanh dương. Đáp án: Xanh dương.',
+      'P4 · “Breakfast” là bữa nào? Bữa trưa / Bữa tối / Bữa sáng. Đáp án: Bữa sáng.',
+      'P5 · She ___ to school every day. go / goes / going. Đáp án: goes.',
+      'P6 · The train leaves at nine. Tom gets to the station at eight. Tom đến ga lúc mấy giờ? 8 giờ / 9 giờ / 10 giờ. Đáp án: 8 giờ.',
+    ],
+  },
+  {
+    id: 'skills', heading: '2. Nhiệm vụ học theo bốn kỹ năng',
+    criteria: 'Kiểm tra 12 nhiệm vụ mẫu. Phân biệt việc người học tự diễn đạt với việc nhận diện hoặc làm theo mẫu. Chấp nhận phương án diễn đạt khác nếu vẫn truyền đạt đúng thông tin cần có.',
+    items: [
+      'U1–Nghe · “Hello, I’m Mira.” → nhận ra tên Mira.',
+      'U1–Nói · “What’s your name?” → giới thiệu bằng tên giả định, ví dụ “I’m Sam.”',
+      'U1–Đọc · “Hello! I’m Ben.” → nhận ra người đang chào là Ben.',
+      'U1–Viết · Viết một lời chào có tên mẫu, ví dụ “Hello! I’m Sam.”',
+      'U2–Nghe · “I have breakfast at seven.” → chọn 7 giờ.',
+      'U2–Nói · “What time do you get up?” với thẻ 7:00 → nói được giờ thức dậy.',
+      'U2–Đọc · “Lunch is at twelve.” → nhận ra bữa trưa lúc 12 giờ.',
+      'U2–Viết · Viết một câu về giờ đi học theo tranh và thẻ 8:00.',
+      'U3–Nghe · “Turn left at the library.” → chọn hướng trái tại thư viện.',
+      'U3–Nói · “Where’s the library?” với tranh thư viện cạnh trường → chỉ đúng vị trí bằng lời.',
+      'U3–Đọc · “Library on the left.” → chọn lối trái.',
+      'U3–Viết · Viết lời hẹn có đủ nơi và giờ, ví dụ “Meet me at the library at nine.”',
+    ],
+  },
+  {
+    id: 'matching', heading: '3. Word Match',
+    criteria: 'Kiểm tra cặp từ–nghĩa, phương án nhiễu, gợi ý và ví dụ song ngữ.',
+    items: [
+      'W1 · library → thư viện (lựa chọn khác: lớp học, hiệu sách). Gợi ý: nơi mượn sách. “I read at the library.” · Tôi đọc sách ở thư viện.',
+      'W2 · book → quyển sách (lựa chọn khác: cây bút, chiếc túi). Gợi ý: có thể lật trang để đọc. “I have a book.” · Tôi có một quyển sách.',
+      'W3 · school → trường học (lựa chọn khác: bưu điện, nhà ga). Gợi ý: học sinh học ở đây cùng thầy cô. “I go to school.” · Tôi đi học.',
+    ],
+  },
+  {
+    id: 'audio', heading: '4. Nghe lại giọng mẫu',
+    criteria: 'Nghe từng đoạn một lần trước khi nhìn lời thoại. Kiểm tra câu có dễ hiểu, tốc độ có phù hợp và lời thoại có khớp không.',
+    clips: [
+      ['A1 · Giờ mở thư viện', 'LibraryAtNine.wav', 'The library opens at nine.'],
+      ['A2 · Giới thiệu tên', 'IntroduceYourself.wav', 'Please tell me your name.'],
+    ],
+  },
+];
+const root = document.querySelector('#sections');
+
+function add(parent, tag, text) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+for (const group of groups) {
+  const section = add(root, 'section');
+  add(section, 'h2', group.heading);
+  add(section, 'p', group.criteria);
+  if (group.items) {
+    const list = add(section, 'ol');
+    for (const item of group.items) add(list, 'li', item);
+  } else {
+    for (const [title, file, transcript] of group.clips) {
+      const caption = add(section, 'p', title);
+      caption.id = file.split('.')[0];
+      const player = add(section, 'audio');
+      player.controls = true;
+      player.preload = 'metadata';
+      player.src = audioFolder + file;
+      player.setAttribute('aria-labelledby', caption.id);
+      const details = add(section, 'details');
+      add(details, 'summary', 'Xem lời thoại');
+      add(details, 'p', transcript);
+    }
+  }
+  const fields = add(section, 'div');
+  fields.className = 'result-fields';
+  const verdictLabel = add(fields, 'label', 'Kết luận nhóm');
+  const verdict = add(verdictLabel, 'select');
+  verdict.name = group.id;
+  verdict.required = true;
+  for (const [value, label] of [['', 'Chọn kết luận'], ['Đạt', 'Đạt'], ['Cần sửa', 'Cần sửa']]) {
+    const option = add(verdict, 'option', label);
+    option.value = value;
+  }
+  const notesLabel = add(fields, 'label', 'Mã mục và nội dung cần lưu ý');
+  const notes = add(notesLabel, 'textarea');
+  notes.name = group.id + '-notes';
+  notes.maxLength = 4000;
+  verdict.addEventListener('change', () => { notes.required = verdict.value === 'Cần sửa'; });
+}
+
+document.querySelector('#review-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  for (const field of [form.elements.reviewer, ...groups.map(group => form.elements[group.id + '-notes'])]) {
+    field.value = field.value.trim();
+  }
+  if (!form.reportValidity()) return;
+  const data = new FormData(form);
+  const lines = [
+    '# Biên bản rà soát A1 — English Adventure World',
+    '',
+    'Người rà soát: ' + data.get('reviewer'),
+    'Ngày: ' + data.get('date'),
+    'Phiên bản phiếu: phase0-a1-v1',
+  ];
+  for (const group of groups) {
+    lines.push('', '## ' + group.heading, data.get(group.id), data.get(group.id + '-notes') || '');
+  }
+  const verdict = groups.every(group => data.get(group.id) === 'Đạt') ? 'Đạt' : 'Cần sửa';
+  lines.push('', '## Kết luận chung', verdict, data.get('notes').trim(), '');
+  const url = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/markdown;charset=utf-8'}));
+  const download = document.createElement('a');
+  download.href = url;
+  download.download = 'phase-0-a1-bien-ban.md';
+  download.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  document.querySelector('#feedback').textContent = 'Đã tạo tệp biên bản. Gửi tệp này lại cho chủ dự án.';
+});
+</script>
+</body>
+</html>

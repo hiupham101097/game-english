@@ -98,6 +98,8 @@ MENU CHÍNH                               STARTER VILLAGE
 
 ### Bàn giao rà soát chuyên môn
 
+[Mở phiếu rà soát A1](../phase-0-a1-review.html) để xem câu hỏi, nghe hai clip, ghi kết luận theo nhóm và tải biên bản. Kết quả do người rà soát điền. Phiếu không gửi dữ liệu qua mạng.
+
 #### Đáp án đối chiếu và giới hạn đo
 
 | Câu | Đáp án đối chiếu | Bằng chứng và giới hạn |
