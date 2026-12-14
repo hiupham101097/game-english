@@ -9,6 +9,21 @@ namespace EnglishAdventure.Presentation
     {
         private AudioSource practiceAudio;
 
+        internal void ShowWordMatch(WordMatchCard card, int index, Action<int> choose, Action back)
+        {
+            ShowPlacementPage($"Ghép từ với Mira  ·  {index + 1}/{WordMatchContent.Cards.Length}");
+            PracticeText("Chọn nghĩa tiếng Việt của từ này.", 98, 55, 25);
+            Label(placementPage, card.Word, 64, Teal, Center, new Vector2(0, 14),
+                new Vector2(720, 105), TextAnchor.MiddleCenter, true);
+            for (int i = 0; i < card.Options.Length; i++)
+            {
+                int option = i;
+                Button button = PracticeButton(card.Options[i], (i - 1) * 234, -104, 205, () => choose(option));
+                if (i == 0) button.Select();
+            }
+            PracticeButton("Về làng", -280, -192, 152, back);
+        }
+
         internal void ShowPracticeQuestion(string skill, string question, string[] options, int correct,
             string explanation, Action<bool, string> answer, string audio, string transcript,
             Action toggleTranscript, Action back)

@@ -30,6 +30,7 @@ namespace EnglishAdventure.Presentation
     internal sealed class MiraLesson
     {
         private const string ProgressKey = "EnglishAdventure.Mira.Introduction.v1";
+        private const string WordMatchKey = "EnglishAdventure.Mira.WordMatch.v1";
         private const int AllSkills = 15;
         private readonly FoundationUi ui;
         private readonly PlacementProfile profile;
@@ -39,6 +40,8 @@ namespace EnglishAdventure.Presentation
         private int completed;
         private PracticeSkill current;
         private bool showTranscript;
+        private WordMatchProgress wordMatch;
+        private bool replaying;
 
         public MiraLesson(FoundationUi ui, PlacementProfile profile, Action returnToVillage)
         {
@@ -48,16 +51,24 @@ namespace EnglishAdventure.Presentation
             route = MiraLessonContent.Route(profile);
             int saved = PlayerPrefs.GetInt(ProgressKey);
             completed = saved >= 0 && saved <= AllSkills ? saved : 0;
+            wordMatch = LoadWordMatch();
         }
 
         public void ShowIntroduction() => ui.ShowMira(profile,
-            completed == AllSkills ? "Luyện lại" : completed > 0 ? "Luyện tiếp" : "Bắt đầu bài học",
+            LessonFinished ? "Luyện lại" : completed > 0 ? "Luyện tiếp" : "Bắt đầu bài học",
             () =>
             {
                 ui.BeginPlacement();
-                if (completed == AllSkills) completed = 0;
+                replaying = LessonFinished;
+                if (replaying)
+                {
+                    completed = 0;
+                    wordMatch = new WordMatchProgress();
+                }
                 Next();
             }, returnToVillage);
+
+        private bool LessonFinished => completed == AllSkills && wordMatch.Finished;
 
         private void Next()
         {
@@ -70,9 +81,54 @@ namespace EnglishAdventure.Presentation
                 Render();
                 return;
             }
-            ui.ShowPracticeFeedback("Đã hoàn thành buổi luyện với Mira",
-                "Bạn đã luyện nghe, nói, đọc và viết trong bài mở đầu.",
-                profile.GoalScenario, "Về làng", returnToVillage, null, null);
+            ShowWordMatch();
+        }
+
+        private void ShowWordMatch()
+        {
+            if (wordMatch.Finished)
+            {
+                int total = WordMatchContent.Cards.Length;
+                ui.ShowPracticeFeedback("Đã hoàn thành buổi luyện với Mira",
+                    $"Bạn đã ghép đúng {total}/{total} từ. Đúng ngay lần đầu: {wordMatch.FirstTryCount}/{total}.",
+                    profile.GoalScenario, "Về làng", returnToVillage, null, null);
+                return;
+            }
+
+            int index = wordMatch.solved;
+            WordMatchCard card = WordMatchContent.Cards[index];
+            ui.ShowWordMatch(card, index, choice =>
+            {
+                bool correct = wordMatch.RecordChoice(index, choice);
+                if (!replaying || wordMatch.Finished)
+                {
+                    PlayerPrefs.SetString(WordMatchKey, JsonUtility.ToJson(wordMatch));
+                    PlayerPrefs.Save();
+                }
+                string pair = $"{card.Word}  ·  {card.Options[card.CorrectOption]}";
+                ui.ShowPracticeFeedback(correct ? "Ghép đúng rồi!" : "Cùng thử lại",
+                    $"{pair}\n{card.Example}", null, correct ? "Tiếp tục" : "Thử lại",
+                    ShowWordMatch, "Về làng", returnToVillage);
+            }, returnToVillage);
+        }
+
+        private static WordMatchProgress LoadWordMatch()
+        {
+            string saved = PlayerPrefs.GetString(WordMatchKey);
+            if (saved.Length > 0)
+            {
+                try
+                {
+                    var progress = JsonUtility.FromJson<WordMatchProgress>(saved);
+                    if (progress != null && progress.IsValid())
+                        return progress;
+                }
+                catch (ArgumentException)
+                {
+                    // An invalid save starts the matching round again.
+                }
+            }
+            return new WordMatchProgress();
         }
 
         private void Render()

@@ -12,10 +12,13 @@ namespace EnglishAdventure.Tests
     {
         private const string ProfileKey = "EnglishAdventure.Placement.v1";
         private const string LessonKey = "EnglishAdventure.Mira.Introduction.v1";
+        private const string WordMatchKey = "EnglishAdventure.Mira.WordMatch.v1";
         private bool hadProfile;
         private string previousProfile;
         private bool hadLesson;
         private int previousLesson;
+        private bool hadWordMatch;
+        private string previousWordMatch;
 
         [SetUp]
         public void IsolatePlacement()
@@ -26,6 +29,9 @@ namespace EnglishAdventure.Tests
             hadLesson = PlayerPrefs.HasKey(LessonKey);
             previousLesson = PlayerPrefs.GetInt(LessonKey);
             PlayerPrefs.DeleteKey(LessonKey);
+            hadWordMatch = PlayerPrefs.HasKey(WordMatchKey);
+            previousWordMatch = PlayerPrefs.GetString(WordMatchKey);
+            PlayerPrefs.DeleteKey(WordMatchKey);
         }
 
         [TearDown]
@@ -35,6 +41,8 @@ namespace EnglishAdventure.Tests
             else PlayerPrefs.DeleteKey(ProfileKey);
             if (hadLesson) PlayerPrefs.SetInt(LessonKey, previousLesson);
             else PlayerPrefs.DeleteKey(LessonKey);
+            if (hadWordMatch) PlayerPrefs.SetString(WordMatchKey, previousWordMatch);
+            else PlayerPrefs.DeleteKey(WordMatchKey);
             PlayerPrefs.Save();
         }
 
@@ -93,6 +101,22 @@ namespace EnglishAdventure.Tests
                 Click(word, placement: true);
             Click("Tiếp tục", placement: true);
             Assert.That(PlayerPrefs.GetInt(LessonKey), Is.EqualTo(15));
+            Click("Hiệu sách", placement: true);
+            Click("Thử lại", placement: true);
+            Click("Thư viện", placement: true);
+            Click("Về làng", placement: true);
+            yield return WaitForScene("StarterVillage");
+            // The saved round must resume at the next word after leaving Learning.
+            yield return SceneManager.LoadSceneAsync("Learning");
+            yield return WaitForScene("Learning");
+            Click("Luyện tiếp");
+            Assert.That(GameObject.Find("Interface/Safe Area/Placement/book"), Is.Not.Null);
+            Click("Quyển sách", placement: true);
+            Click("Tiếp tục", placement: true);
+            Click("Trường học", placement: true);
+            Click("Tiếp tục", placement: true);
+            Assert.That(GameObject.Find("Interface/Safe Area/Placement/Đã hoàn thành buổi luyện với Mira"), Is.Not.Null);
+            StringAssert.Contains("\"attempts\":[2,1,1]", PlayerPrefs.GetString(WordMatchKey));
             Click("Về làng", placement: true);
             yield return WaitForScene("StarterVillage");
             Assert.That(GameObject.Find("Interface/Safe Area/Gặp Mira"), Is.Null);

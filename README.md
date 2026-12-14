@@ -23,6 +23,8 @@ Unity và NestJS nằm chung một repo Git để có thể cập nhật cùng t
 
 Mira có bài A1 mẫu gồm nghe rồi chọn giờ, nói theo câu chào mẫu, đọc thông báo thư viện và xếp từ thành câu. Các câu nghe, đọc và xếp từ có phản hồi. Phần nói là tự luyện. Tiến độ bài được lưu trên thiết bị và có thể luyện lại sau khi hoàn thành. Mẫu giọng Anh Mỹ được tạo bằng Microsoft Zira Desktop cho bản thử nội bộ. Kiểm tra chất lượng ngôn ngữ và quyền sử dụng giọng trước khi phát hành.
 
+Sau bốn phần, người chơi ghép ba từ tiếng Anh với nghĩa tiếng Việt trong **Word Match**. Mỗi câu có ví dụ song ngữ và có thể thử lại. Game lưu số lần chọn và từ đã ghép trên thiết bị trong lượt đầu. Khi quay lại Mira, **Luyện tiếp** mở lại từ đang dở. Kết quả cuối buổi hiện số câu đúng ngay lần đầu.
+
 Bài đánh giá mẫu chấm điểm từ vựng, ngữ pháp và đọc hiểu để gợi ý mức bắt đầu trong A1. Nhóm tuổi có lựa chọn bỏ qua và mục tiêu dùng để gợi ý tình huống luyện tập. Hồ sơ lưu bằng PlayerPrefs trên thiết bị. Nội dung câu hỏi và ngưỡng xếp mức cần được người có chuyên môn tiếng Anh rà soát trước khi dùng để xếp lớp thực tế.
 
 Tranh menu và chân dung Mira là minh họa tạo mới theo ảnh tham khảo, nằm trong `Assets/_Project/Resources/Visuals/`. Cả hai ảnh dùng màu sRGB và tắt mipmap cho uGUI. Chữ, nút và lời chào vẫn là phần tử Unity chỉnh sửa được.
