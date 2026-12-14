@@ -1,6 +1,6 @@
 # English Adventure World
 
-Đặc tả sản phẩm và roadmap nằm ở [bộ mô tả](../english_adventure_codex_pack/README.md).
+Đặc tả sản phẩm và roadmap nằm ở [bộ mô tả](ProjectNotes/README.md).
 
 ## Phase 1 — Nền tảng kỹ thuật
 
@@ -16,39 +16,41 @@ Unity và NestJS nằm chung một repo Git để có thể cập nhật cùng t
 ### Chạy Unity
 
 1. Trong Unity Hub, cài Editor `6000.5.8f1` và kích hoạt license. Để build Android, thêm **Android Build Support** cùng Android SDK/NDK và OpenJDK, hoặc cấu hình SDK có sẵn trong **Preferences → External Tools**.
-2. Dùng **Add → Add project from disk** và chọn thư mục `unity/`. Mở `Assets/_Project/Scenes/Bootstrap.unity` rồi nhấn Play. Hình khối của làng và Knowledge Crystal xuất hiện khi chạy scene.
+2. Dùng **Add → Add project from disk** và chọn thư mục gốc của repo. Mở `Assets/_Project/Scenes/Bootstrap.unity` rồi nhấn Play. Menu có tranh Starter Village. Cảnh chơi 3D có nhà mái ngói, đường lát đá và Knowledge Crystal. Màn Learning có chân dung Mira.
 3. Chọn **Vào làng**. Dùng **WASD**, phím mũi tên hoặc các nút trên màn hình. Đi tới Mira ở quảng trường, bấm **Gặp Mira** hoặc **E**. Từ màn Learning, chọn **Về làng**. Dùng **Về menu** để quay về menu hoặc **Esc** để quay lại từ làng hay màn Learning.
 4. Trong **File → Build Profiles**, chọn Android, kiểm tra bốn scene có trong danh sách với Bootstrap đứng đầu, rồi chọn **Build And Run**. Lặp lại luồng trên điện thoại và kiểm tra thao tác cảm ứng ở vùng an toàn của màn hình.
 
 Luồng Unity chạy độc lập bằng hình khối mẫu và màn Learning giữ chỗ. Vertical slice ở Phase 2 sẽ dùng Mira làm điểm vào cho một bài A1, Word Match, phản hồi và lưu tiến độ.
+
+Tranh menu và chân dung Mira là minh họa tạo mới theo ảnh tham khảo, nằm trong `Assets/_Project/Resources/Visuals/`. Cả hai ảnh dùng màu sRGB và tắt mipmap cho uGUI. Chữ, nút và lời chào vẫn là phần tử Unity chỉnh sửa được.
 
 ### Kiểm thử Unity
 
 Từ thư mục workspace, chạy:
 
 ```powershell
-unity test ./english_adventure_app/unity --editor-version 6000.5.8f1 --mode PlayMode
+unity test . --editor-version 6000.5.8f1 --mode PlayMode
 ```
 
 Trong Editor, mở **Test Runner → PlayMode** và chạy `FoundationFlowTests`. Bài kiểm thử đi từ Bootstrap đến Mira, kiểm tra nút tương tác theo khoảng cách, màn Learning, đường quay lại và hình học của Knowledge Crystal. Kiểm tra thao tác cảm ứng, hiển thị và hiệu năng trên thiết bị Android.
 
 ### Phân tích playtest bằng AI
 
-1. Trong Unity Editor, mở `Bootstrap.unity` và chọn **Tools → English Adventure → Record Next Playtest**. Nhấn Play, thử đi từ menu tới Mira rồi dừng Play Mode. Console hiện đường dẫn JSON trong `english_adventure_app/.playtest/`.
-2. Từ thư mục `english_adventure_app/`, thay `session.json` bằng tên file thật. Lệnh đầu tính thời gian giữa các mốc ngay trên máy. Lệnh sau gửi các mốc đã lọc tới OpenAI và trả đề xuất cải thiện bằng tiếng Việt kèm ID sự kiện và cách kiểm chứng.
+1. Trong Unity Editor, mở `Bootstrap.unity` và chọn **Tools → English Adventure → Record Next Playtest**. Nhấn Play, thử đi từ menu tới Mira rồi dừng Play Mode. Console hiện đường dẫn JSON trong `.playtest/`.
+2. Từ thư mục gốc, thay `session.json` bằng tên file thật. Lệnh đầu tính thời gian giữa các mốc ngay trên máy. Lệnh sau gửi các mốc đã lọc tới OpenAI và trả đề xuất cải thiện bằng tiếng Việt kèm ID sự kiện và cách kiểm chứng.
 
 ```powershell
 node tools/playtest/review.mjs .playtest/session.json
 node --env-file-if-exists=.env tools/playtest/review.mjs .playtest/session.json --ai
 ```
 
-Để bật AI, cấu hình `OPENAI_API_KEY` trong môi trường terminal hoặc trong `english_adventure_app/.env` cục bộ. `OPENAI_PLAYTEST_MODEL` cho phép đổi model. Trình ghi chỉ chạy trong Editor khi đã bật cho phiên kế tiếp. Bản ghi gồm tên mốc và thời gian, còn file JSON được loại khỏi Git. Nếu API lỗi, công cụ vẫn in số liệu cục bộ và trả exit code khác 0.
+Để bật AI, cấu hình `OPENAI_API_KEY` trong môi trường terminal hoặc trong `.env` cục bộ. `OPENAI_PLAYTEST_MODEL` cho phép đổi model. Trình ghi chỉ chạy trong Editor khi đã bật cho phiên kế tiếp. Bản ghi gồm tên mốc và thời gian, còn file JSON được loại khỏi Git. Nếu API lỗi, công cụ vẫn in số liệu cục bộ và trả exit code khác 0.
 
 So sánh các phiên trước và sau khi sửa. Các mốc thiếu là đề bài để kiểm tra lại. Xác nhận thao tác cảm ứng, khả năng đọc và cảm nhận chơi bằng một phiên trên thiết bị. Chạy `node --test tools/playtest/review.test.mjs` để kiểm thử công cụ bằng dữ liệu mẫu và phản hồi API mô phỏng.
 
 ### Chạy API và PostgreSQL
 
-Chạy từ thư mục `english_adventure_app/` trên PowerShell. Cần Node.js 24 và Docker Compose. Nếu đã có PostgreSQL 17 riêng, dùng cơ sở dữ liệu trống phù hợp và đổi `DATABASE_URL` trong `backend/.env`.
+Chạy từ thư mục gốc trên PowerShell. Cần Node.js 24 và Docker Compose. Nếu đã có PostgreSQL 17 riêng, dùng cơ sở dữ liệu trống phù hợp và đổi `DATABASE_URL` trong `backend/.env`.
 
 ```powershell
 docker compose up -d --wait postgres

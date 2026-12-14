@@ -54,14 +54,13 @@ namespace EnglishAdventure.Bootstrap
         private void CreateMenu()
         {
             FoundationUi ui = FoundationUi.CreateMenuCanvas();
-            ui.ShowScreen("English Adventure World", "Gặp Mira tại quảng trường làng.", "Vào làng", () => Open(Village));
+            ui.ShowWelcome(() => Open(Village));
         }
 
         private void CreateLearning()
         {
             FoundationUi ui = FoundationUi.CreateMenuCanvas();
-            ui.ShowScreen("Học cùng Mira", "Bài học sẽ được bổ sung ở giai đoạn tiếp theo.",
-                "Về làng", () => Open(Village));
+            ui.ShowMira(() => Open(Village));
         }
 
         private void Open(string scene)

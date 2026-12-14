@@ -104,7 +104,7 @@ namespace EnglishAdventure.Diagnostics
 
             try
             {
-                string folder = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", ".playtest"));
+                string folder = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".playtest"));
                 Directory.CreateDirectory(folder);
                 string name = "session-" + Guid.NewGuid().ToString("N") + ".json";
                 string file = Path.Combine(folder, name);

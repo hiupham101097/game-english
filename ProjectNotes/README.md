@@ -17,11 +17,11 @@ Các lựa chọn về phong cách và công nghệ là giả định khởi đ�
 - `codex/`: hướng dẫn và prompt để Codex làm việc an toàn theo từng bước.
 - `unity/`: đề xuất cấu trúc và quy ước kỹ thuật cho Unity.
 - `backend/`: đề xuất cấu trúc và quy ước API cho NestJS.
-- Mã ứng dụng và hướng dẫn chạy nằm trong [english_adventure_app](../english_adventure_app/README.md).
+- [Hướng dẫn chạy](../README.md) và project Unity nằm ở thư mục gốc. Skill nằm trong `skills/` và nguồn tham khảo cục bộ trong `SkillSources/`.
 
 ## Cách dùng với Codex
 1. Giải nén thư mục.
-2. Mở workspace cha chứa `english_adventure_app/` và `english_adventure_codex_pack/` bằng Codex.
+2. Mở thư mục gốc của project bằng Codex.
 3. Đọc `codex/AGENTS.md` và `docs/00_PRODUCT_BRIEF.md`.
 4. Yêu cầu Codex lập kế hoạch trước, chưa sinh toàn bộ dự án cùng lúc.
 5. Thực hiện lần lượt theo `docs/07_ROADMAP.md`, bắt đầu từ Phase 0 và Phase 1.
