@@ -73,3 +73,20 @@ npm.cmd start
 Mở `http://127.0.0.1:3000/api/v1/docs` để thử đăng ký, đăng nhập và gọi `GET /api/v1/users/me` bằng Bearer token. `GET /api/v1/health` kiểm tra kết nối và bảng người dùng. Auth Phase 1 phát access token 15 phút; refresh, logout và giới hạn tần suất sẽ cần bổ sung trước khi mở API cho người dùng thật.
 
 Chạy `npm.cmd test` trong `backend/` để kiểm tra API với PostgreSQL. Tài khoản kết nối cần quyền tạo schema kiểm thử. Bộ test tự tạo và dọn schema riêng.
+
+### Cloudflare Tunnel cho staging
+
+Tunnel dùng để kiểm tra NestJS từ xa qua HTTPS. Mẫu cấu hình chỉ định tuyến `/api/v1/health` tới `127.0.0.1:3000`; các URL khác trả 404. Giữ backend và `cloudflared` trên cùng máy, giữ cổng API và PostgreSQL ở loopback. [Tài liệu cấu hình ingress](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/configuration-file/)
+
+1. Khi cần bật staging, cài `cloudflared`, đăng nhập vào Cloudflare, rồi tạo Named Tunnel cục bộ bằng `cloudflared tunnel create english-adventure-staging`. Dùng một hostname thuộc domain do tài khoản Cloudflare của bạn quản lý. [Hướng dẫn tạo tunnel](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/create-local-tunnel/)
+2. Từ thư mục gốc, copy `backend/cloudflare/tunnel.example.yml` thành `backend/cloudflare/tunnel.local.yml`. Thay UUID, đường dẫn file chứng thực trong thư mục `.cloudflared` và hostname. Giữ file chứng thực ngoài repo.
+3. Kiểm tra origin và quy tắc định tuyến trước khi thêm DNS. Thay `api-staging.example.com` bằng hostname đã chọn.
+
+```powershell
+curl.exe -fsS http://127.0.0.1:3000/api/v1/health
+cloudflared tunnel --config backend/cloudflare/tunnel.local.yml ingress validate
+cloudflared tunnel --config backend/cloudflare/tunnel.local.yml ingress rule https://api-staging.example.com/api/v1/health
+cloudflared tunnel --config backend/cloudflare/tunnel.local.yml ingress rule https://api-staging.example.com/api/v1/users/me
+```
+
+4. Khi muốn công bố endpoint health, dùng `cloudflared tunnel route dns english-adventure-staging api-staging.example.com` rồi chạy `cloudflared tunnel --config backend/cloudflare/tunnel.local.yml run english-adventure-staging`. Xác nhận health trả 200 qua HTTPS và `/api/v1/users/me` trả 404. Dừng connector và bỏ bản ghi DNS staging khi ngừng sử dụng.

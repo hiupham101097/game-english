@@ -28,6 +28,7 @@ coverage/
 .env
 .env.*
 !.env.example
+/backend/cloudflare/tunnel.local.yml
 
 # IDE
 .vscode/

@@ -1,0 +1,9 @@
+# Copy to tunnel.local.yml and replace the tunnel ID, credential path and hostname.
+tunnel: 00000000-0000-0000-0000-000000000000
+credentials-file: 'C:/Users/YOUR_USER/.cloudflared/TUNNEL_ID.json'
+
+ingress:
+  - hostname: api-staging.example.com
+    path: '^/api/v1/health$'
+    service: http://127.0.0.1:3000
+  - service: http_status:404

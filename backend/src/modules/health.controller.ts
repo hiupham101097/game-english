@@ -1,4 +1,4 @@
-import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
+import { Controller, Get, Header, ServiceUnavailableException } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Database } from '../database/database.service';
 
@@ -8,6 +8,7 @@ export class HealthController {
   constructor(private readonly database: Database) {}
 
   @Get()
+  @Header('Cache-Control', 'no-store')
   async check() {
     try {
       await this.database.pool.query('SELECT id FROM users LIMIT 0');

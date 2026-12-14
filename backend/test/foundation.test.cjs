@@ -55,6 +55,9 @@ test('readiness reflects pending migrations and concurrent migration runs are re
   await Promise.all([migrate(), migrate()]);
   const health = await request('/health');
   assert.deepEqual(health, { status: 200, data: { status: 'ok', database: 'up' } });
+  const statusResponse = await fetch(baseUrl + '/health');
+  assert.equal(statusResponse.headers.get('cache-control'), 'no-store');
+  await statusResponse.body.cancel();
 
   const swagger = await request('/docs-json');
   assert.equal(swagger.status, 200);
