@@ -96,7 +96,50 @@ MENU CHÍNH                               STARTER VILLAGE
 
 ### Bàn giao rà soát chuyên môn
 
-Người có chuyên môn tiếng Anh rà [bộ câu hỏi](../../Assets/_Project/Scripts/Game/PlacementAssessment.cs), [bài Mira](../../Assets/_Project/Scripts/Game/MiraLesson.cs) và [Word Match](../../Assets/_Project/Scripts/Game/WordMatchProgress.cs). Ghi rõ các mục cần sửa, kết luận đạt hay cần sửa, tên người duyệt và ngày duyệt. Riêng clip giọng mẫu cần nghe và so với transcript trước khi chấp nhận cho nghiệm thu nội dung.
+#### Đáp án đối chiếu và giới hạn đo
+
+| Câu | Đáp án đối chiếu | Bằng chứng và giới hạn |
+| --- | --- | --- |
+| 1. Nghĩa của “apple” | Quả táo | Hai lựa chọn còn lại là tên các loại quả khác. Câu này đo nhận diện nghĩa của một từ đơn. |
+| 2. “I ___ a student.” | am | Chủ ngữ `I` đi với `am`. Câu này đo chọn dạng động từ đã cho. |
+| 3. “Mia has a blue bag.” | Xanh dương | Tính từ `blue` đứng trước `bag`. Câu này đo tìm một thông tin trực tiếp. |
+| 4. Nghĩa của “breakfast” | Bữa sáng | Ba phương án là các bữa trong ngày. Câu này đo nhận diện nghĩa một từ. |
+| 5. “She ___ to school every day.” | goes | `She` đi với `goes` trong câu khẳng định hiện tại đơn. Câu này đo chọn dạng động từ đã cho. |
+| 6. Giờ Tom đến ga | 8 giờ | `at eight` là giờ đến, `at nine` là giờ tàu rời ga. Đề xuất thay `gets there` bằng `gets to the station` trong bản nội dung tiếp theo. |
+
+Mỗi nhóm từ vựng, ngữ pháp và đọc có hai câu. Câu trả lời đúng được một điểm, lựa chọn **Chưa biết** được không điểm. Khi hòa, bản thử ưu tiên từ vựng rồi ngữ pháp. Một hoặc hai câu đúng chỉ là tín hiệu chọn dạng luyện đầu tiên. Điểm đầu vào không đo nghe, nói hoặc viết tự do. Khi dùng bản chép lời cho câu nghe, ghi nhận là luyện có hỗ trợ. Nút **Đã luyện nói** xác nhận đã tự luyện, không dùng để đo khả năng phát âm. Bài xếp từ đo trật tự từ, chưa đo khả năng tự viết câu.
+
+#### Mẫu nhiệm vụ và cách nhận biết người học đạt được mục tiêu
+
+Đây là mẫu đề để duyệt, mỗi mục thể hiện một đầu ra quan sát được. Ở phần nói, người nghe kiểm tra thông tin cần truyền đạt. Ở phần viết, mẫu đáp án minh họa ý cần có. Thử thêm một biến thể tương đương trước khi kết luận người học vận dụng được kỹ năng.
+
+| Unit | Kỹ năng | Nhiệm vụ mẫu | Dấu hiệu đạt |
+| --- | --- | --- | --- |
+| Gặp cư dân trong làng | Nghe | Nghe “Hello, I’m Mira” và chọn tên. | Chọn Mira khi chưa xem transcript. |
+| Gặp cư dân trong làng | Nói | Trả lời “What’s your name?” bằng tên nhân vật giả định. | Dùng một cụm nói được tên, chẳng hạn “I’m Sam” hoặc “My name is Sam”. |
+| Gặp cư dân trong làng | Đọc | Đọc “Hello! I’m Ben” trên thẻ và chọn người đang chào. | Chọn Ben. |
+| Gặp cư dân trong làng | Viết | Viết một lời chào ngắn, ký tên nhân vật giả định. | Có lời chào và tên, ví dụ “Hello! I’m Sam.” |
+| Sinh hoạt hằng ngày | Nghe | Nghe “I have breakfast at seven” và chọn giờ. | Chọn 7 giờ trước khi đọc transcript. |
+| Sinh hoạt hằng ngày | Nói | Trả lời “What time do you get up?” theo thẻ giờ 7:00. | Nói được hoạt động và giờ, ví dụ “I get up at seven.” |
+| Sinh hoạt hằng ngày | Đọc | Đọc dòng “Lunch is at twelve.” | Nhận ra giờ ăn trưa là 12 giờ. |
+| Sinh hoạt hằng ngày | Viết | Viết một câu về giờ đi học theo tranh và mốc 8:00. | Có hoạt động đi học và giờ 8, ví dụ “I go to school at eight.” |
+| Tìm đường quanh làng | Nghe | Nghe “Turn left at the library” và chọn hướng tại thư viện. | Chọn trái trước khi đọc transcript. |
+| Tìm đường quanh làng | Nói | Nhìn tranh thư viện cạnh trường rồi trả lời “Where’s the library?” | Nói được quan hệ vị trí, ví dụ “Next to the school.” |
+| Tìm đường quanh làng | Đọc | Đọc bảng chỉ hướng “Library on the left”. | Chọn đúng lối bên trái. |
+| Tìm đường quanh làng | Viết | Viết một lời hẹn có địa điểm và giờ đã cho. | Nêu đúng cả hai, ví dụ “Meet me at the library at nine.” |
+
+Người có chuyên môn tiếng Anh rà bảng trên và đối chiếu [bộ câu hỏi](../../Assets/_Project/Scripts/Game/PlacementAssessment.cs), [bài Mira](../../Assets/_Project/Scripts/Game/MiraLesson.cs) và [Word Match](../../Assets/_Project/Scripts/Game/WordMatchProgress.cs). Kiểm tra mức từ vựng, độ khó, đáp án thay thế và cách phân biệt câu làm có gợi ý với câu làm độc lập. Nghe clip mẫu và so với transcript. Kết quả duyệt cần có tên người duyệt, ngày và các mục cần sửa. [Mô tả CEFR của Hội đồng Châu Âu](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search)
+
+#### Các nhánh cần xác minh
+
+| Ca kiểm tra | Kết quả rà Phase 0 |
+| --- | --- |
+| Hồ sơ trống hoặc hỏng | Qua đọc mã, scene sẽ chuyển về thiết lập. Chờ kiểm tra trên thiết bị. |
+| Thoát trước khi xác nhận kết quả | Qua đọc mã, chưa lưu hồ sơ mới. Chờ kiểm tra đóng và mở ứng dụng. |
+| Sửa đáp án bằng nút quay lại | Qua đọc mã, đáp án trước được giữ và thay bằng lựa chọn mới. Chờ kiểm tra thao tác màn hình. |
+| Chỉ thay nhóm tuổi hoặc mục tiêu | Đã chạy 65.536 tổ hợp bằng mã chấm điểm hiện tại (4.096 tổ hợp đáp án × 4 nhóm tuổi × 4 mục tiêu). Điểm, điểm từng nhóm kỹ năng, mức gợi ý và quy tắc ưu tiên khi hòa đều khớp. |
+| Có hồ sơ hợp lệ | Qua đọc mã, mở menu chính; cảnh làng chỉ bắt đầu từ nút bắt đầu trong luồng thông thường. Chờ kiểm tra trên thiết bị. |
+| Thoát khi đánh giá lại | Qua đọc mã, hồ sơ đã lưu tiếp tục dùng. Chờ kiểm tra trên thiết bị. |
 
 ## 5. Danh sách Phase 1 theo thứ tự
 
@@ -114,7 +157,7 @@ Người có chuyên môn tiếng Anh rà [bộ câu hỏi](../../Assets/_Projec
 | --- | --- |
 | Đối tượng, phạm vi và thứ tự onboarding → menu → chơi | Đã thống nhất trong hồ sơ, PRD và GDD. Chờ chủ dự án duyệt toàn bộ hồ sơ. |
 | Wireframe, bố cục Starter Village, định hướng hình ảnh | Có bản đặc tả để duyệt. |
-| Thiết kế A1 và ánh xạ kỹ năng | Đã so với mô tả CEFR và rà nội dung mẫu. Chờ người có chuyên môn tiếng Anh xác nhận. |
+| Thiết kế A1 và ánh xạ kỹ năng | Đã so với mô tả CEFR, rà 6 câu đầu vào và soạn 12 nhiệm vụ mẫu có tiêu chí đạt. Chờ người có chuyên môn tiếng Anh xác nhận. |
 | Backlog Phase 1 và tiêu chí kiểm tra | Đã viết theo thứ tự phụ thuộc và bằng chứng cần có. Chờ chủ dự án duyệt cùng PRD và GDD. |
 
 Chốt Phase 0 khi chủ dự án duyệt phạm vi, wireframe và backlog, đồng thời có kết luận rà chuyên môn A1. Ghi ngày và bằng chứng duyệt trong bảng này trước khi mở Phase 1.
