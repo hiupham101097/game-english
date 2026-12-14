@@ -1,0 +1,35 @@
+# English Adventure World — Codex Project Pack
+
+Bộ tài liệu khởi tạo dự án game học tiếng Anh. Tài liệu được viết để Codex có thể đọc, lập kế hoạch và triển khai từng module.
+
+## Quyết định mặc định trong bộ tài liệu
+- Game engine: **Unity 3D**
+- Phong cách: **3D Cartoon Fantasy Adventure RPG**
+- Backend: **NestJS**
+- Database: **PostgreSQL**
+- MVP: người học A1, mở rộng A2 trở lên sau khi MVP được kiểm chứng.
+- Mục tiêu: học thông qua nhiệm vụ, khám phá, hội thoại và mini-game; không chỉ làm quiz có điểm thưởng.
+
+Các lựa chọn về phong cách và công nghệ là giả định khởi đầu dựa trên định hướng đã trao đổi. Có thể thay đổi trước khi triển khai.
+
+## Cấu trúc
+- `docs/`: Product brief, PRD, learning design, gameplay, architecture, roadmap, data model, API, QA.
+- `codex/`: hướng dẫn và prompt để Codex làm việc an toàn theo từng bước.
+- `unity/`: đề xuất cấu trúc và quy ước kỹ thuật cho Unity.
+- `backend/`: đề xuất cấu trúc và quy ước API cho NestJS.
+- Mã ứng dụng và hướng dẫn chạy nằm trong [english_adventure_app](../english_adventure_app/README.md).
+
+## Cách dùng với Codex
+1. Giải nén thư mục.
+2. Mở workspace cha chứa `english_adventure_app/` và `english_adventure_codex_pack/` bằng Codex.
+3. Đọc `codex/AGENTS.md` và `docs/00_PRODUCT_BRIEF.md`.
+4. Yêu cầu Codex lập kế hoạch trước, chưa sinh toàn bộ dự án cùng lúc.
+5. Thực hiện lần lượt theo `docs/07_ROADMAP.md`, bắt đầu từ Phase 0 và Phase 1.
+6. Sau mỗi phase: chạy test, cập nhật tài liệu, review thay đổi rồi mới tiếp tục.
+
+## Nguyên tắc quan trọng
+- Không tạo nội dung học thuật tùy tiện; mọi bài học phải có mục tiêu, cấp độ, đáp án và giải thích.
+- Không dùng AI làm nguồn chân lý duy nhất cho đáp án ngữ pháp/phát âm.
+- Không lưu API key trong Unity client.
+- Không xây toàn bộ game 3D, AI, multiplayer và mọi cấp CEFR trong MVP.
+- Dữ liệu bài học phải tách khỏi UI và gameplay để có thể cập nhật qua CMS/backend.

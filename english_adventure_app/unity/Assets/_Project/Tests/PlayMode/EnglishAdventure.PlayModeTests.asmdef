@@ -1,0 +1,5 @@
+{
+  "name": "EnglishAdventure.PlayModeTests",
+  "references": ["UnityEngine.UI"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

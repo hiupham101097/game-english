@@ -117,9 +117,9 @@ namespace EnglishAdventure.Presentation
             }
 
             Shape("Crystal Plinth", PrimitiveType.Cylinder, new Vector3(0, .25f, 7.3f), new Vector3(1.5f, .25f, 1.5f), stone);
-            var gem = Shape("Knowledge Crystal", PrimitiveType.Cube, new Vector3(0, 1.03f, 7.3f),
-                new Vector3(.5f, .9f, .5f), crystal, false);
-            gem.transform.rotation = Quaternion.Euler(30, 45, 25);
+            var gem = new GameObject("Knowledge Crystal");
+            gem.transform.SetPositionAndRotation(new Vector3(0, .5f, 7.3f), Quaternion.Euler(0, 15, 0));
+            gem.AddComponent<KnowledgeCrystal>().Initialize(crystal);
 
             var mira = new GameObject("Mira");
             mira.transform.position = MiraPosition;
