@@ -91,7 +91,7 @@ MENU CHÍNH                               STARTER VILLAGE
 
 | Nội dung hiện có | Kết quả rà trên tài liệu và mã | Điều kiện duyệt |
 | --- | --- | --- |
-| Sáu câu đầu vào | Mỗi câu có một đáp án dự kiến. Hai câu đọc lấy thông tin hiển thị trực tiếp. Câu về Tom nên ghi rõ “Tom gets to the station at eight” để tự đứng độc lập. | Người duyệt xác nhận độ khó, đáp án, phương án nhiễu và cách mô tả kết quả. |
+| Sáu câu đầu vào | Mỗi câu có một đáp án dự kiến. Hai câu đọc lấy thông tin hiển thị trực tiếp. Câu về Tom đã ghi rõ “Tom gets to the station at eight” trong bản bấm thử và bộ câu hỏi Unity. | Người duyệt xác nhận độ khó, đáp án, phương án nhiễu và cách mô tả kết quả. |
 | Ba mức nội bộ A1 | Ngưỡng hiện tại là 0–2, 3–4 và 5–6 câu. Chỉ dùng để chọn thứ tự luyện trong vùng A1. | Xem lại ngưỡng sau thử nghiệm trước khi dùng để xếp người học thực tế. |
 | Bài của Mira | Nghe giờ và đọc ngày là hai bài nhận diện thông tin; phần nói là tự luyện, phần viết xếp từ luyện trật tự câu. | Phân biệt bài tập có hỗ trợ với nhiệm vụ nói/viết tự tạo đầu ra. Kiểm tra giọng đọc và transcript. |
 | Word Match | Ba từ khớp với nghĩa trong ngữ cảnh làng. Gợi ý dùng trước khi hiện ví dụ đáp án. | Người duyệt xác nhận nghĩa, ví dụ song ngữ và mức phù hợp cho người mới. |
@@ -107,7 +107,7 @@ MENU CHÍNH                               STARTER VILLAGE
 | 3. “Mia has a blue bag.” | Xanh dương | Tính từ `blue` đứng trước `bag`. Câu này đo tìm một thông tin trực tiếp. |
 | 4. Nghĩa của “breakfast” | Bữa sáng | Ba phương án là các bữa trong ngày. Câu này đo nhận diện nghĩa một từ. |
 | 5. “She ___ to school every day.” | goes | `She` đi với `goes` trong câu khẳng định hiện tại đơn. Câu này đo chọn dạng động từ đã cho. |
-| 6. Giờ Tom đến ga | 8 giờ | `at eight` là giờ đến, `at nine` là giờ tàu rời ga. Đề xuất thay `gets there` bằng `gets to the station` trong bản nội dung tiếp theo. |
+| 6. Giờ Tom đến ga | 8 giờ | `at eight` là giờ đến, `at nine` là giờ tàu rời ga. Dùng `gets to the station` để xác định rõ địa điểm. |
 
 Mỗi nhóm từ vựng, ngữ pháp và đọc có hai câu. Câu trả lời đúng được một điểm, lựa chọn **Chưa biết** được không điểm. Khi hòa, bản thử ưu tiên từ vựng rồi ngữ pháp. Một hoặc hai câu đúng chỉ là tín hiệu chọn dạng luyện đầu tiên. Điểm đầu vào không đo nghe, nói hoặc viết tự do. Khi dùng bản chép lời cho câu nghe, ghi nhận là luyện có hỗ trợ. Nút **Đã luyện nói** xác nhận đã tự luyện, không dùng để đo khả năng phát âm. Bài xếp từ đo trật tự từ, chưa đo khả năng tự viết câu.
 
@@ -134,10 +134,10 @@ Người có chuyên môn tiếng Anh rà bảng trên và đối chiếu [bộ 
 
 | Clip cần nghe | Lời dự kiến | Kết quả kiểm tra tự động ngày 14/12/2026 |
 | --- | --- | --- |
-| [Giờ mở thư viện](../../Assets/_Project/Resources/LearningAudio/LibraryAtNine.wav) | The library opens at nine. | Bộ nhận dạng tiếng Anh Mỹ trên máy cho kết quả khớp. |
-| [Lời chào của Mira](../../Assets/_Project/Resources/LearningAudio/IntroduceYourself.wav) | Hello, I’m Mira. Nice to meet you. | Bộ nhận dạng chép tên thành “Myra”. Cần người nghe xác nhận cách phát âm tên và độ rõ của câu. |
+| [Giờ mở thư viện](../../Assets/_Project/Resources/LearningAudio/LibraryAtNine.wav) | The library opens at nine. | Clip tạo lại bằng Piper, nhận dạng tiếng Anh Mỹ trên máy khớp transcript. |
+| [Mira mời giới thiệu tên](../../Assets/_Project/Resources/LearningAudio/IntroduceYourself.wav) | Please tell me your name. | Clip thay đoạn giới thiệu cũ. Nhận dạng tiếng Anh Mỹ trên máy khớp transcript. Mẫu để người học trả lời là “I’m [tên bạn]. Nice to meet you!” |
 
-Kết quả tự động chỉ hỗ trợ xác định chỗ cần nghe lại.
+Hai clip dùng LJSpeech Medium của Piper. Model card ghi dữ liệu LJ Speech thuộc phạm vi công cộng. Repo chứa WAV, tách khỏi mô hình và bộ tổng hợp. Kết quả tự động kiểm tra nội dung lời thoại; người duyệt nghe lại để xác nhận độ rõ, tốc độ và tính phù hợp cho người học. [Nguồn giọng và model card](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD)
 
 #### Các nhánh cần xác minh
 

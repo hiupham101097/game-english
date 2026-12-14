@@ -36,7 +36,7 @@ namespace EnglishAdventure.Presentation
                 "Bữa trưa", "Bữa tối", "Bữa sáng"),
             new PlacementQuestion(PlacementSkill.Grammar, "Điền từ còn thiếu: She ___ to school every day.", 1,
                 "go", "goes", "going"),
-            new PlacementQuestion(PlacementSkill.Reading, "The train leaves at nine. Tom gets there at eight.\nTom đến ga lúc mấy giờ?", 0,
+            new PlacementQuestion(PlacementSkill.Reading, "The train leaves at nine. Tom gets to the station at eight.\nTom đến ga lúc mấy giờ?", 0,
                 "8 giờ", "9 giờ", "10 giờ"),
         };
 

@@ -93,6 +93,7 @@ namespace EnglishAdventure.Tests
             Click("Thử lại", placement: true);
             Click("9 giờ", placement: true);
             Click("Tiếp tục", placement: true);
+            Click("Nghe Mira hỏi", placement: true);
             Click("Đã luyện nói", placement: true);
             Click("Tiếp tục", placement: true);
             Click("Thứ Sáu", placement: true);

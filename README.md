@@ -21,7 +21,7 @@ Unity và NestJS nằm chung một repo Git để có thể cập nhật cùng t
 4. Dùng **WASD**, phím mũi tên hoặc các nút trên màn hình. Đi tới Mira ở quảng trường, bấm **Gặp Mira** hoặc **E**. Từ màn Learning, chọn **Về làng**. Dùng **Về menu** để quay về menu hoặc **Esc** để quay lại.
 5. Trong **File → Build Profiles**, chọn Android, kiểm tra bốn scene có trong danh sách với Bootstrap đứng đầu, rồi chọn **Build And Run**. Lặp lại luồng trên điện thoại và kiểm tra thao tác cảm ứng ở vùng an toàn của màn hình.
 
-Mira có bài A1 mẫu gồm nghe rồi chọn giờ, nói theo câu chào mẫu, đọc thông báo thư viện và xếp từ thành câu. Các câu nghe, đọc và xếp từ có phản hồi. Phần nói là tự luyện. Tiến độ bài được lưu trên thiết bị và có thể luyện lại sau khi hoàn thành. Mẫu giọng Anh Mỹ được tạo bằng Microsoft Zira Desktop cho bản thử nội bộ. Kiểm tra chất lượng ngôn ngữ và quyền sử dụng giọng trước khi phát hành.
+Mira có bài A1 mẫu gồm nghe rồi chọn giờ, trả lời lời mời giới thiệu tên, đọc thông báo thư viện và xếp từ thành câu. Các câu nghe, đọc và xếp từ có phản hồi. Phần nói là tự luyện. Tiến độ bài được lưu trên thiết bị và có thể luyện lại sau khi hoàn thành. Hai mẫu giọng Anh Mỹ được tạo cục bộ bằng Piper, giọng LJSpeech Medium; dự án chỉ chứa WAV. [Nguồn giọng và thông tin giấy phép dữ liệu](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD)
 
 Sau bốn phần, người chơi ghép ba từ tiếng Anh với nghĩa tiếng Việt trong **Word Match**. Chọn sai sẽ nhận gợi ý để tự thử lại. Ghép đúng sẽ hiện nghĩa và ví dụ song ngữ. Game lưu số lần chọn và từ đã ghép trên thiết bị trong lượt đầu. Khi quay lại Mira, **Luyện tiếp** mở lại từ đang dở. Kết quả cuối buổi hiện số câu đúng ngay lần đầu.
 

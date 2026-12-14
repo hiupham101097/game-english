@@ -50,13 +50,13 @@ namespace EnglishAdventure.Presentation
             PracticeButton("Về làng", -280, -192, 152, back).Select();
         }
 
-        internal void ShowSpeaking(string model, string audio, Action done, Action back)
+        internal void ShowSpeaking(string prompt, string model, string audio, Action done, Action back)
         {
             ShowPlacementPage("Học cùng Mira  ·  Nói");
-            PracticeText("Nghe Mira rồi nói lại thành tiếng.", 91, 52, 32, true);
-            PracticeText(model, 26, 50, 30, true);
-            PracticeText("Thử thay “Mira” bằng tên của bạn.", -38, 47, 23);
-            AddAudioButton("Nghe câu mẫu", audio, -221, -110).Select();
+            PracticeText("Nghe Mira hỏi rồi trả lời thành tiếng.", 91, 52, 30, true);
+            PracticeText(prompt, 26, 50, 27, true);
+            PracticeText(model, -38, 47, 25);
+            AddAudioButton("Nghe Mira hỏi", audio, -221, -110).Select();
             PracticeButton("Đã luyện nói", 221, -110, 230, done, true);
             PracticeButton("Về làng", -280, -192, 152, back);
         }

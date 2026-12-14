@@ -11,7 +11,8 @@ namespace EnglishAdventure.Presentation
         public const string ListeningAudio = "LibraryAtNine";
         public const string ListeningTranscript = "The library opens at nine.";
         public const string SpeakingAudio = "IntroduceYourself";
-        public const string SpeakingModel = "Hello, I’m Mira. Nice to meet you.";
+        public const string SpeakingPrompt = "Please tell me your name.";
+        public const string SpeakingModel = "I’m [tên bạn]. Nice to meet you!";
         public const string WritingModel = "I am here to learn";
         public static readonly string[] Times = { "8 giờ", "9 giờ", "10 giờ" };
         public static readonly string[] Days = { "Thứ Hai", "Thứ Tư", "Thứ Sáu" };
@@ -142,8 +143,9 @@ namespace EnglishAdventure.Presentation
                         () => { showTranscript = !showTranscript; Render(); }, returnToVillage);
                     break;
                 case PracticeSkill.Speaking:
-                    ui.ShowSpeaking(MiraLessonContent.SpeakingModel, MiraLessonContent.SpeakingAudio,
-                        () => Complete("Đã luyện nói", "Bạn có thể đổi tên Mira thành tên của mình để giới thiệu."),
+                    ui.ShowSpeaking(MiraLessonContent.SpeakingPrompt, MiraLessonContent.SpeakingModel,
+                        MiraLessonContent.SpeakingAudio,
+                        () => Complete("Đã luyện nói", "Bạn có thể thử lại với tên khác để luyện cách giới thiệu."),
                         returnToVillage);
                     break;
                 case PracticeSkill.Reading:
