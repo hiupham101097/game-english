@@ -20,6 +20,8 @@ namespace EnglishAdventure.Presentation
         private Sprite panelSprite;
         private Texture2D panelTexture;
         private Texture2D backdropShade;
+        private RectTransform placementPage;
+        private static readonly Vector2 Center = new Vector2(.5f, .5f);
 
         public static FoundationUi CreateMenuCanvas()
         {
@@ -71,7 +73,7 @@ namespace EnglishAdventure.Presentation
             safeArea.offsetMax = Vector2.zero;
         }
 
-        public void ShowWelcome(Action enter)
+        public void ShowWelcome(bool canEnter, Action primary, Action retake)
         {
             ShowBackdrop();
             AddWelcomeShade();
@@ -80,12 +82,81 @@ namespace EnglishAdventure.Presentation
                 TextAnchor.MiddleLeft, true, true);
             Label(safeArea, "Adventure World", 48, Paper, left, new Vector2(257, 20), new Vector2(444, 65),
                 TextAnchor.MiddleLeft, true, true);
-            Label(safeArea, "Gặp Mira tại quảng trường làng.", 23, Paper, left, new Vector2(238, -36), new Vector2(406, 42),
+            string description = canEnter ? "Gặp Mira tại quảng trường làng." : "Tìm điểm bắt đầu phù hợp với bạn.";
+            Label(safeArea, description, 23, Paper, left, new Vector2(238, -36), new Vector2(406, 42),
                 TextAnchor.MiddleLeft, false, true);
-            MakeButton("Vào làng", left, new Vector2(131, -106), new Vector2(194, 60), Amber, Ink, enter).Select();
+            string action = canEnter ? "Vào làng" : "Thiết lập lộ trình";
+            MakeButton(action, left, new Vector2(144, -106), new Vector2(220, 60), Amber, Ink, primary).Select();
+            if (canEnter)
+                MakeButton("Đánh giá lại", left, new Vector2(144, -178), new Vector2(220, 54), Teal, Paper, retake);
         }
 
-        public void ShowMira(Action back)
+        internal void BeginPlacement()
+        {
+            foreach (Transform child in safeArea)
+            {
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
+        }
+
+        internal void ShowPlacementChoices(string progress, string prompt, string guidance, string[] options,
+            int selected, Action<int> choose, Action back)
+        {
+            ShowPlacementPage(progress);
+            Label(placementPage, prompt, guidance == null ? 30 : 34, Ink, Center, new Vector2(0, 70),
+                new Vector2(720, 93), TextAnchor.MiddleLeft, true);
+            if (guidance != null)
+                Label(placementPage, guidance, 22, Teal, Center, new Vector2(0, 7), new Vector2(720, 44),
+                    TextAnchor.MiddleLeft);
+
+            Button first = null;
+            for (int i = 0; i < options.Length; i++)
+            {
+                int option = i;
+                bool isSelected = i == selected;
+                Button button = MakeButton(options[i], Center, new Vector2(i % 2 == 0 ? -183 : 183, -52 - (i / 2) * 70),
+                    new Vector2(344, 56), isSelected ? Amber : Teal, isSelected ? Ink : Paper,
+                    () => choose(option), placementPage);
+                if (i == 0 || isSelected)
+                    first = button;
+            }
+            MakeButton("Quay lại", Center, new Vector2(-285, -192), new Vector2(150, 48), Ink, Paper, back, placementPage);
+            first?.Select();
+        }
+
+        internal void ShowPlacementResult(PlacementProfile profile, Action enter, Action back)
+        {
+            ShowPlacementPage("Lộ trình đề xuất");
+            Label(placementPage, profile.StartingPoint, 38, Ink, Center, new Vector2(0, 95), new Vector2(720, 58),
+                TextAnchor.MiddleLeft, true);
+            string summary = $"Đúng {profile.Total}/{PlacementAssessment.Questions.Length} câu trong bài đánh giá ngắn.";
+            Label(placementPage, summary, 22, Teal, Center, new Vector2(0, 47), new Vector2(720, 42),
+                TextAnchor.MiddleLeft);
+            string plan = $"1. Gặp Mira ở Starter Village.\n2. {profile.Practice}\n3. {profile.GoalScenario}";
+            Label(placementPage, plan, 24, Ink, Center, new Vector2(0, -44), new Vector2(720, 125), TextAnchor.MiddleLeft);
+            Label(placementPage, "Kết quả chỉ gợi ý điểm bắt đầu trong A1.", 19, Teal, Center,
+                new Vector2(0, -130), new Vector2(720, 40), TextAnchor.MiddleLeft);
+            MakeButton("Quay lại", Center, new Vector2(-285, -192), new Vector2(150, 48), Ink, Paper, back, placementPage);
+            MakeButton("Vào làng", Center, new Vector2(248, -192), new Vector2(224, 54), Amber, Ink, enter, placementPage).Select();
+        }
+
+        private void ShowPlacementPage(string progress)
+        {
+            if (placementPage != null)
+            {
+                placementPage.gameObject.SetActive(false);
+                Destroy(placementPage.gameObject);
+            }
+
+            placementPage = Rect("Placement", safeArea);
+            Place(placementPage, Center, Vector2.zero, new Vector2(790, 462));
+            Panel(placementPage, Paper, false);
+            Label(placementPage, progress, 21, Teal, Center, new Vector2(0, 176),
+                new Vector2(720, 40), TextAnchor.MiddleLeft, true);
+        }
+
+        internal void ShowMira(PlacementProfile profile, Action back)
         {
             ShowBackdrop();
             Backplate(transform, "Evening shade", new Color32(16, 47, 55, 160));
@@ -100,8 +171,8 @@ namespace EnglishAdventure.Presentation
                 TextAnchor.MiddleLeft, true);
             Label(sheet, "“Hello! I’m Mira.”", 28, Teal, center, new Vector2(155, 24), new Vector2(356, 50),
                 TextAnchor.MiddleLeft, true);
-            Label(sheet, "Mira chào bạn ở Starter Village.\nBài học đang được chuẩn bị.", 21, Ink, center,
-                new Vector2(155, -40), new Vector2(356, 66), TextAnchor.MiddleLeft);
+            Label(sheet, profile.Practice + "\nBài học đang được chuẩn bị.", 21, Ink, center,
+                new Vector2(155, -40), new Vector2(356, 83), TextAnchor.MiddleLeft);
             MakeButton("Về làng", center, new Vector2(54, -113), new Vector2(156, 55), Teal, Paper, back).Select();
         }
 
@@ -198,9 +269,9 @@ namespace EnglishAdventure.Presentation
         }
 
         private Button MakeButton(string title, Vector2 anchor, Vector2 position, Vector2 size,
-            Color background, Color foreground, Action onClick)
+            Color background, Color foreground, Action onClick, Transform parent = null)
         {
-            RectTransform rect = Rect(title, safeArea);
+            RectTransform rect = Rect(title, parent != null ? parent : safeArea);
             Place(rect, anchor, position, size);
             Image image = Panel(rect, background, true);
             var shadow = rect.gameObject.AddComponent<Shadow>();

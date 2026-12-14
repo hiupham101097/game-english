@@ -10,13 +10,46 @@ namespace EnglishAdventure.Tests
 {
     public sealed class FoundationFlowTests
     {
+        private const string ProfileKey = "EnglishAdventure.Placement.v1";
+        private bool hadProfile;
+        private string previousProfile;
+
+        [SetUp]
+        public void IsolatePlacement()
+        {
+            hadProfile = PlayerPrefs.HasKey(ProfileKey);
+            previousProfile = PlayerPrefs.GetString(ProfileKey);
+            PlayerPrefs.DeleteKey(ProfileKey);
+        }
+
+        [TearDown]
+        public void RestorePlacement()
+        {
+            if (hadProfile) PlayerPrefs.SetString(ProfileKey, previousProfile);
+            else PlayerPrefs.DeleteKey(ProfileKey);
+            PlayerPrefs.Save();
+        }
+
         [UnityTest]
         public IEnumerator BootstrapOpensVillageAndOnlyOffersMiraWhenNearby()
         {
             yield return SceneManager.LoadSceneAsync("Bootstrap");
             yield return WaitForScene("MainMenu");
-            Click("Vào làng");
+            Assert.That(GameObject.Find("Interface/Safe Area/Vào làng"), Is.Null);
+            Click("Thiết lập lộ trình");
+            Click("Từ 18 tuổi", placement: true);
+            Click("Du lịch", placement: true);
+            Click("Quả táo", placement: true);
+            Click("am", placement: true);
+            Click("Xanh dương", placement: true);
+            Click("Bữa sáng", placement: true);
+            Click("goes", placement: true);
+            Click("8 giờ", placement: true);
+            Assert.That(GameObject.Find("Interface/Safe Area/Placement/Luyện vận dụng A1"), Is.Not.Null);
+            Assert.That(PlayerPrefs.HasKey(ProfileKey), Is.False);
+            Click("Vào làng", placement: true);
             yield return WaitForScene("StarterVillage");
+            Assert.That(PlayerPrefs.HasKey(ProfileKey), Is.True);
 
             Assert.That(GameObject.Find("Interface/Safe Area/Gặp Mira"), Is.Null);
             GameObject explorer = GameObject.Find("Explorer");
@@ -39,6 +72,18 @@ namespace EnglishAdventure.Tests
             Assert.That(GameObject.Find("Interface/Safe Area/Gặp Mira"), Is.Null);
             Click("Về menu");
             yield return WaitForScene("MainMenu");
+            Assert.That(GameObject.Find("Interface/Safe Area/Đánh giá lại"), Is.Not.Null);
+            Click("Vào làng");
+            yield return WaitForScene("StarterVillage");
+        }
+
+        [UnityTest]
+        public IEnumerator OpeningVillageDirectlyRedirectsWhenProfileIsInvalid()
+        {
+            PlayerPrefs.SetString(ProfileKey, "broken");
+            yield return SceneManager.LoadSceneAsync("StarterVillage");
+            yield return WaitForScene("MainMenu");
+            Assert.That(GameObject.Find("Interface/Safe Area/Vào làng"), Is.Null);
         }
 
         private static void CheckCrystal()
@@ -52,9 +97,10 @@ namespace EnglishAdventure.Tests
             Assert.That(crystal.GetComponent<Collider>(), Is.Null);
         }
 
-        private static void Click(string label)
+        private static void Click(string label, bool placement = false)
         {
-            GameObject target = GameObject.Find("Interface/Safe Area/" + label);
+            string parent = placement ? "Interface/Safe Area/Placement/" : "Interface/Safe Area/";
+            GameObject target = GameObject.Find(parent + label);
             Assert.That(target, Is.Not.Null, label);
             Assert.That(target.GetComponent<Button>().IsInteractable(), Is.True, label);
             var click = new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left };

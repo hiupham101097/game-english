@@ -11,10 +11,18 @@ namespace EnglishAdventure.Bootstrap
         private const string Village = "StarterVillage";
         private const string Learning = "Learning";
         [SerializeField] private Shader villageShader = null;
+        private PlacementOnboarding onboarding;
 
         private void Start()
         {
-            switch (gameObject.scene.name)
+            string scene = gameObject.scene.name;
+            if ((scene == Village || scene == Learning) && PlacementSave.Load() == null)
+            {
+                Open(Menu);
+                return;
+            }
+
+            switch (scene)
             {
                 case "Bootstrap":
                     PlaytestTrace.Mark(PlaytestEvent.BootstrapOpened);
@@ -42,6 +50,9 @@ namespace EnglishAdventure.Bootstrap
 
             switch (gameObject.scene.name)
             {
+                case Menu:
+                    onboarding?.Back();
+                    break;
                 case Village:
                     Open(Menu);
                     break;
@@ -54,13 +65,28 @@ namespace EnglishAdventure.Bootstrap
         private void CreateMenu()
         {
             FoundationUi ui = FoundationUi.CreateMenuCanvas();
-            ui.ShowWelcome(() => Open(Village));
+            bool canEnter = PlacementSave.Load() != null;
+            ui.ShowWelcome(canEnter, () =>
+            {
+                if (canEnter) Open(Village);
+                else StartOnboarding(ui);
+            }, () => StartOnboarding(ui));
+        }
+
+        private void StartOnboarding(FoundationUi ui)
+        {
+            if (onboarding != null)
+                return;
+
+            ui.BeginPlacement();
+            onboarding = new PlacementOnboarding(ui, () => Open(Village), () => Open(Menu));
+            onboarding.Render();
         }
 
         private void CreateLearning()
         {
             FoundationUi ui = FoundationUi.CreateMenuCanvas();
-            ui.ShowMira(() => Open(Village));
+            ui.ShowMira(PlacementSave.Load(), () => Open(Village));
         }
 
         private void Open(string scene)
