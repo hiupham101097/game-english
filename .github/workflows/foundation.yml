@@ -37,3 +37,5 @@ jobs:
           cache-dependency-path: english_adventure_app/backend/package-lock.json
       - run: npm ci
       - run: npm test
+      - run: node --test tools/playtest/review.test.mjs
+        working-directory: english_adventure_app

@@ -1,3 +1,4 @@
+using EnglishAdventure.Diagnostics;
 using EnglishAdventure.Presentation;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -16,16 +17,20 @@ namespace EnglishAdventure.Bootstrap
             switch (gameObject.scene.name)
             {
                 case "Bootstrap":
+                    PlaytestTrace.Mark(PlaytestEvent.BootstrapOpened);
                     Open(Menu);
                     break;
                 case Menu:
                     CreateMenu();
+                    PlaytestTrace.Mark(PlaytestEvent.MenuOpened);
                     break;
                 case Village:
                     gameObject.AddComponent<VillageScene>().Initialize(villageShader, () => Open(Menu), () => Open(Learning));
+                    PlaytestTrace.Mark(PlaytestEvent.VillageOpened);
                     break;
                 case Learning:
                     CreateLearning();
+                    PlaytestTrace.Mark(PlaytestEvent.LearningOpened);
                     break;
             }
         }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using EnglishAdventure.Diagnostics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,6 +16,9 @@ namespace EnglishAdventure.Presentation
         private Button talkButton;
         private Action talk;
         private Shader surfaceShader;
+#if UNITY_EDITOR
+        private bool movementObserved;
+#endif
 
         public void Initialize(Shader shader, Action back, Action meetMira)
         {
@@ -47,11 +51,23 @@ namespace EnglishAdventure.Presentation
             var keyboard = new Vector2(
                 Axis(KeyCode.D, KeyCode.RightArrow, KeyCode.A, KeyCode.LeftArrow),
                 Axis(KeyCode.W, KeyCode.UpArrow, KeyCode.S, KeyCode.DownArrow));
-            player.Move(keyboard + ui.TouchMove, Time.deltaTime);
+            Vector2 movement = keyboard + ui.TouchMove;
+#if UNITY_EDITOR
+            if (!movementObserved && movement.sqrMagnitude > 0.01f)
+            {
+                movementObserved = true;
+                PlaytestTrace.Mark(PlaytestEvent.MovementInputStarted);
+            }
+#endif
+            player.Move(movement, Time.deltaTime);
 
             bool canTalk = IsNearMira();
             if (talkButton.gameObject.activeSelf != canTalk)
+            {
                 talkButton.gameObject.SetActive(canTalk);
+                if (canTalk)
+                    PlaytestTrace.Mark(PlaytestEvent.MiraInRange);
+            }
 
             if (Input.GetKeyDown(KeyCode.E))
                 TryTalk();
@@ -66,7 +82,10 @@ namespace EnglishAdventure.Presentation
         private void TryTalk()
         {
             if (IsNearMira())
+            {
+                PlaytestTrace.Mark(PlaytestEvent.MiraInteracted);
                 talk();
+            }
         }
 
         private bool IsNearMira()

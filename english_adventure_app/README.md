@@ -32,6 +32,20 @@ unity test ./english_adventure_app/unity --editor-version 6000.5.8f1 --mode Play
 
 Trong Editor, mở **Test Runner → PlayMode** và chạy `FoundationFlowTests`. Bài kiểm thử đi từ Bootstrap đến Mira, kiểm tra nút tương tác theo khoảng cách, màn Learning, đường quay lại và hình học của Knowledge Crystal. Kiểm tra thao tác cảm ứng, hiển thị và hiệu năng trên thiết bị Android.
 
+### Phân tích playtest bằng AI
+
+1. Trong Unity Editor, mở `Bootstrap.unity` và chọn **Tools → English Adventure → Record Next Playtest**. Nhấn Play, thử đi từ menu tới Mira rồi dừng Play Mode. Console hiện đường dẫn JSON trong `english_adventure_app/.playtest/`.
+2. Từ thư mục `english_adventure_app/`, thay `session.json` bằng tên file thật. Lệnh đầu tính thời gian giữa các mốc ngay trên máy. Lệnh sau gửi các mốc đã lọc tới OpenAI và trả đề xuất cải thiện bằng tiếng Việt kèm ID sự kiện và cách kiểm chứng.
+
+```powershell
+node tools/playtest/review.mjs .playtest/session.json
+node --env-file-if-exists=.env tools/playtest/review.mjs .playtest/session.json --ai
+```
+
+Để bật AI, cấu hình `OPENAI_API_KEY` trong môi trường terminal hoặc trong `english_adventure_app/.env` cục bộ. `OPENAI_PLAYTEST_MODEL` cho phép đổi model. Trình ghi chỉ chạy trong Editor khi đã bật cho phiên kế tiếp. Bản ghi gồm tên mốc và thời gian, còn file JSON được loại khỏi Git. Nếu API lỗi, công cụ vẫn in số liệu cục bộ và trả exit code khác 0.
+
+So sánh các phiên trước và sau khi sửa. Các mốc thiếu là đề bài để kiểm tra lại. Xác nhận thao tác cảm ứng, khả năng đọc và cảm nhận chơi bằng một phiên trên thiết bị. Chạy `node --test tools/playtest/review.test.mjs` để kiểm thử công cụ bằng dữ liệu mẫu và phản hồi API mô phỏng.
+
 ### Chạy API và PostgreSQL
 
 Chạy từ thư mục `english_adventure_app/` trên PowerShell. Cần Node.js 24 và Docker Compose. Nếu đã có PostgreSQL 17 riêng, dùng cơ sở dữ liệu trống phù hợp và đổi `DATABASE_URL` trong `backend/.env`.
