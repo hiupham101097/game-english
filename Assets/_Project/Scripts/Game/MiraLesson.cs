@@ -107,7 +107,7 @@ namespace EnglishAdventure.Presentation
                 }
                 string pair = $"{card.Word}  ·  {card.Options[card.CorrectOption]}";
                 ui.ShowPracticeFeedback(correct ? "Ghép đúng rồi!" : "Cùng thử lại",
-                    $"{pair}\n{card.Example}", null, correct ? "Tiếp tục" : "Thử lại",
+                    correct ? $"{pair}\n{card.Example}" : card.Hint, null, correct ? "Tiếp tục" : "Thử lại",
                     ShowWordMatch, "Về làng", returnToVillage);
             }, returnToVillage);
         }

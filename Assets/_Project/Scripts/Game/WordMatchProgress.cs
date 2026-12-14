@@ -60,13 +60,15 @@ namespace EnglishAdventure.Presentation
         public readonly string[] Options;
         public readonly int CorrectOption;
         public readonly string Example;
+        public readonly string Hint;
 
-        public WordMatchCard(string word, int correctOption, string example, params string[] options)
+        public WordMatchCard(string word, int correctOption, string example, string hint, params string[] options)
         {
             Word = word;
             Options = options;
             CorrectOption = correctOption;
             Example = example;
+            Hint = hint;
         }
     }
 
@@ -75,10 +77,13 @@ namespace EnglishAdventure.Presentation
         public static readonly WordMatchCard[] Cards =
         {
             new WordMatchCard("library", 1, "I read at the library. · Tôi đọc sách ở thư viện.",
+                "Ở đây, bạn có thể mượn sách về đọc.",
                 "Lớp học", "Thư viện", "Hiệu sách"),
             new WordMatchCard("book", 0, "I have a book. · Tôi có một quyển sách.",
+                "Bạn lật các trang của vật này để đọc.",
                 "Quyển sách", "Cây bút", "Chiếc túi"),
             new WordMatchCard("school", 2, "I go to school. · Tôi đi học.",
+                "Học sinh đến đây để học cùng thầy cô.",
                 "Bưu điện", "Nhà ga", "Trường học"),
         };
     }

@@ -102,6 +102,9 @@ namespace EnglishAdventure.Tests
             Click("Tiếp tục", placement: true);
             Assert.That(PlayerPrefs.GetInt(LessonKey), Is.EqualTo(15));
             Click("Hiệu sách", placement: true);
+            Assert.That(GameObject.Find("Interface/Safe Area/Placement/Ở đây, bạn có thể mượn sách về đọc."), Is.Not.Null);
+            foreach (Text label in GameObject.Find("Interface/Safe Area/Placement").GetComponentsInChildren<Text>())
+                StringAssert.DoesNotContain("Thư viện", label.text);
             Click("Thử lại", placement: true);
             Click("Thư viện", placement: true);
             Click("Về làng", placement: true);

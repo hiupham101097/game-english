@@ -24,6 +24,8 @@ Thời gian dưới đây là ước lượng định hướng cho cá nhân/nh�
 - Lưu attempt và progress.
 **Gate:** người dùng đi từ NPC tới lesson, chơi, nhận feedback, lưu tiến độ.
 
+**Trạng thái bản thử:** Đã kiểm tra logic cục bộ và biên dịch C#. Phase 2 còn chờ chạy Play Mode và nghiệm thu trên Android. Cần thử từ lần mở đầu qua menu, vào làng gặp Mira, hoàn thành các bài luyện và Word Match. Khi thử Word Match, chọn sai để kiểm tra gợi ý, rồi đóng và mở lại game để kiểm tra điểm tiếp tục. Nội dung A1 và giọng mẫu còn chờ rà soát chuyên môn.
+
 ## Phase 3 — Learning MVP (3–5 tuần)
 - 3 unit A1.
 - Vocabulary, grammar, listening playback.
