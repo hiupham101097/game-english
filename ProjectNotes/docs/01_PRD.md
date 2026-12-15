@@ -78,7 +78,7 @@ Phát hành prototype có thể kiểm chứng vòng lặp: **Explore → Learn 
 - Không tự động ghi âm người dùng khi chưa xin quyền.
 
 ## 6. Yêu cầu phi chức năng
-- Tối ưu thiết bị Android tầm trung.
+- Kiểm thử hiệu năng trên Windows x64 trước. Khi tích hợp Android, tối ưu cho thiết bị tầm trung.
 - Màn hình học phải đọc rõ trên điện thoại nhỏ.
 - API có version `/api/v1`.
 - Có logging, error handling và crash reporting.

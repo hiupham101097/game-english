@@ -1,7 +1,7 @@
 # Learning Architecture — Khung nội dung và năng lực
 
 ## 1. Nguyên tắc
-Dùng CEFR làm khung tham chiếu, nhưng nội dung MVP chỉ tập trung A1. Không gắn nhãn cấp độ tùy tiện; nội dung cần được người có chuyên môn tiếng Anh rà soát.
+Dùng CEFR làm khung tham chiếu. Nội dung MVP tập trung A1. AI rà và tự duyệt trắc nghiệm cho bản thử nội bộ theo tiêu chí trong [hồ sơ Phase 0](09_PHASE_0_DISCOVERY.md). Kết quả đầu vào gợi ý bài luyện A1 trong game.
 
 ## 2. Các miền kiến thức
 1. Vocabulary: nghĩa, từ loại, word family, collocation, synonyms/antonyms.

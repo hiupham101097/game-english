@@ -1,0 +1,121 @@
+{
+  "topic": "Sinh hoạt hằng ngày",
+  "vocabulary": [
+    {
+      "id": "library",
+      "term": "library",
+      "meaning": "Thư viện",
+      "example": "I read at the library.",
+      "translation": "Tôi đọc sách ở thư viện."
+    },
+    {
+      "id": "book",
+      "term": "book",
+      "meaning": "Quyển sách",
+      "example": "I have a book.",
+      "translation": "Tôi có một quyển sách."
+    },
+    {
+      "id": "school",
+      "term": "school",
+      "meaning": "Trường học",
+      "example": "I go to school.",
+      "translation": "Tôi đi học."
+    },
+    {
+      "id": "wake-up",
+      "term": "wake up",
+      "meaning": "Thức dậy",
+      "example": "I wake up at six.",
+      "translation": "Tôi thức dậy lúc sáu giờ."
+    },
+    {
+      "id": "get-dressed",
+      "term": "get dressed",
+      "meaning": "Mặc quần áo",
+      "example": "I get dressed before breakfast.",
+      "translation": "Tôi mặc quần áo trước khi ăn sáng."
+    },
+    {
+      "id": "have-breakfast",
+      "term": "have breakfast",
+      "meaning": "Ăn sáng",
+      "example": "We have breakfast at seven.",
+      "translation": "Chúng tôi ăn sáng lúc bảy giờ."
+    },
+    {
+      "id": "go-to-school",
+      "term": "go to school",
+      "meaning": "Đi học",
+      "example": "I go to school by bus.",
+      "translation": "Tôi đi học bằng xe buýt."
+    },
+    {
+      "id": "go-home",
+      "term": "go home",
+      "meaning": "Về nhà",
+      "example": "We go home at four.",
+      "translation": "Chúng tôi về nhà lúc bốn giờ."
+    },
+    {
+      "id": "do-homework",
+      "term": "do homework",
+      "meaning": "Làm bài tập về nhà",
+      "example": "I do homework after school.",
+      "translation": "Tôi làm bài tập về nhà sau giờ học."
+    },
+    {
+      "id": "go-to-bed",
+      "term": "go to bed",
+      "meaning": "Đi ngủ",
+      "example": "I go to bed at ten.",
+      "translation": "Tôi đi ngủ lúc mười giờ."
+    }
+  ],
+  "listening": {
+    "prompt": "Thư viện mở cửa lúc mấy giờ?",
+    "options": ["8 giờ", "9 giờ", "10 giờ"],
+    "answer": "9 giờ",
+    "hint": "Nghe lại và chú ý số đứng sau từ “at”.",
+    "explanation": "“Opens at nine” nghĩa là mở cửa lúc 9 giờ.",
+    "audio": "LibraryAtNine",
+    "transcript": "The library opens at nine."
+  },
+  "speaking": {
+    "prompt": "Please tell me your name.",
+    "model": "I’m [tên bạn]. Nice to meet you!",
+    "audio": "IntroduceYourself",
+    "feedback": "Thử giới thiệu lại với tên khác để luyện cách đặt câu."
+  },
+  "reading": {
+    "prompt": "“The library is closed on Friday.”\nThư viện đóng cửa vào ngày nào?",
+    "options": ["Thứ Hai", "Thứ Tư", "Thứ Sáu"],
+    "answer": "Thứ Sáu",
+    "hint": "Tìm tên ngày trong tuần sau từ “on”.",
+    "explanation": "“Closed on Friday” nghĩa là đóng cửa vào thứ Sáu."
+  },
+  "writing": {
+    "prompt": "Xếp từ thành câu: “Tôi đến đây để học.”",
+    "words": ["learn", "I", "here", "to", "am"],
+    "answer": "I am here to learn",
+    "hint": "Bắt đầu bằng “I”. Sau đó ghép phần nói bạn ở đâu với mục đích bạn đến đó.",
+    "explanation": "I am here to learn. · Tôi đến đây để học."
+  },
+  "wordMatch": [
+    {
+      "vocabularyId": "library",
+      "options": ["Lớp học", "Thư viện", "Hiệu sách"],
+      "hint": "Ở đây, bạn có thể mượn sách về đọc."
+    },
+    {
+      "vocabularyId": "book",
+      "options": ["Quyển sách", "Cây bút", "Chiếc túi"],
+      "hint": "Bạn lật các trang của vật này để đọc."
+    },
+    {
+      "vocabularyId": "school",
+      "options": ["Bưu điện", "Nhà ga", "Trường học"],
+      "hint": "Học sinh đến đây để học cùng thầy cô."
+    }
+  ]
+}

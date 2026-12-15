@@ -29,15 +29,13 @@ namespace EnglishAdventure.Presentation
         {
             if (step == 0)
             {
-                ui.ShowPlacementChoices("1 / 3  ·  Hồ sơ", "Bạn thuộc nhóm tuổi nào?",
-                    "Nhóm tuổi giúp chọn tình huống luyện tập phù hợp.", Ages, age, Choose, returnToMenu);
+                ui.ShowPlacementChoices("1/3 · Độ tuổi", "Bạn thuộc nhóm tuổi nào?", Ages, age, Choose, returnToMenu);
                 return;
             }
 
             if (step == 1)
             {
-                ui.ShowPlacementChoices("2 / 3  ·  Mục tiêu", "Bạn muốn dùng tiếng Anh để làm gì?",
-                    "Chọn mục tiêu quan trọng nhất với bạn lúc này.", Goals, goal, Choose, Back);
+                ui.ShowPlacementChoices("2/3 · Mục tiêu", "Bạn muốn dùng tiếng Anh để làm gì?", Goals, goal, Choose, Back);
                 return;
             }
 
@@ -55,8 +53,8 @@ namespace EnglishAdventure.Presentation
 
             PlacementQuestion question = PlacementAssessment.Questions[index];
             string[] options = { question.Options[0], question.Options[1], question.Options[2], "Chưa biết" };
-            ui.ShowPlacementChoices($"3 / 3  ·  Câu {index + 1}/{answers.Length}", question.Prompt,
-                null, options, answers[index], Choose, Back);
+            ui.ShowPlacementChoices($"3/3 · Câu {index + 1}/{answers.Length}", question.Prompt,
+                options, answers[index], Choose, Back);
         }
 
         public void Back()

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using EnglishAdventure.Diagnostics;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace EnglishAdventure.Presentation
@@ -12,6 +13,7 @@ namespace EnglishAdventure.Presentation
         private static readonly Vector3 MiraPosition = new Vector3(0f, 0f, 4f);
         private readonly List<Material> materials = new List<Material>();
         private FoundationUi ui;
+        private StandaloneInputModule inputModule;
         private PlayerMotor player;
         private Button talkButton;
         private Action talk;
@@ -20,7 +22,7 @@ namespace EnglishAdventure.Presentation
         private bool movementObserved;
 #endif
 
-        public void Initialize(Shader shader, Action back, Action meetMira)
+        internal void Initialize(Shader shader, MiraLessonStatus lessonStatus, Action back, Action meetMira)
         {
             talk = meetMira;
             surfaceShader = shader;
@@ -42,15 +44,15 @@ namespace EnglishAdventure.Presentation
             cameraObject.AddComponent<FollowCamera>().Follow(explorer.transform);
 
             ui = FoundationUi.Create();
-            talkButton = ui.ShowVillageControls(back, TryTalk);
+            inputModule = EventSystem.current.GetComponent<StandaloneInputModule>();
+            talkButton = ui.ShowVillageControls(lessonStatus, back, TryTalk);
             talkButton.gameObject.SetActive(false);
         }
 
         private void Update()
         {
-            var keyboard = new Vector2(
-                Axis(KeyCode.D, KeyCode.RightArrow, KeyCode.A, KeyCode.LeftArrow),
-                Axis(KeyCode.W, KeyCode.UpArrow, KeyCode.S, KeyCode.DownArrow));
+            BaseInput input = inputModule.input;
+            var keyboard = new Vector2(input.GetAxisRaw("Village Horizontal"), input.GetAxisRaw("Village Vertical"));
             Vector2 movement = keyboard + ui.TouchMove;
 #if UNITY_EDITOR
             if (!movementObserved && movement.sqrMagnitude > 0.01f)
@@ -69,7 +71,7 @@ namespace EnglishAdventure.Presentation
                     PlaytestTrace.Mark(PlaytestEvent.MiraInRange);
             }
 
-            if (Input.GetKeyDown(KeyCode.E))
+            if (input.GetButtonDown("Talk to Mira"))
                 TryTalk();
         }
 
@@ -92,13 +94,6 @@ namespace EnglishAdventure.Presentation
         {
             Vector3 offset = player.transform.position - MiraPosition;
             return new Vector2(offset.x, offset.z).sqrMagnitude <= TalkRadius * TalkRadius;
-        }
-
-        private static float Axis(KeyCode positive, KeyCode alternatePositive, KeyCode negative, KeyCode alternateNegative)
-        {
-            float forward = Input.GetKey(positive) || Input.GetKey(alternatePositive) ? 1f : 0f;
-            float backward = Input.GetKey(negative) || Input.GetKey(alternateNegative) ? 1f : 0f;
-            return forward - backward;
         }
 
         private void BuildVillage()

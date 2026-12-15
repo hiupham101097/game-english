@@ -1,24 +1,83 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace EnglishAdventure.Presentation
 {
     internal enum PracticeSkill { Listening, Speaking, Reading, Writing }
+    internal enum MiraLessonStatus { NotStarted, InProgress, Finished }
 
-    internal static class MiraLessonContent
+    internal sealed class MiraLesson
     {
-        public const string ListeningAudio = "LibraryAtNine";
-        public const string ListeningTranscript = "The library opens at nine.";
-        public const string SpeakingAudio = "IntroduceYourself";
-        public const string SpeakingPrompt = "Please tell me your name.";
-        public const string SpeakingModel = "I’m [tên bạn]. Nice to meet you!";
-        public const string WritingModel = "I am here to learn";
-        public static readonly string[] Times = { "8 giờ", "9 giờ", "10 giờ" };
-        public static readonly string[] Days = { "Thứ Hai", "Thứ Tư", "Thứ Sáu" };
-        public static readonly string[] Words = { "learn", "I", "here", "to", "am" };
+        private const int CompletionXp = 20;
+        private readonly FoundationUi ui;
+        private readonly MiraLessonData lesson;
+        private readonly Action returnToVillage;
+        private readonly PracticeSkill[] route;
+        private readonly List<int> wordOrder = new List<int>();
+        private MiraPracticeProgress progress;
+        private PracticeSkill current;
+        private bool showTranscript;
+        private WordMatchProgress wordMatch;
+        private bool replaying;
+        private bool viewingVocabulary;
 
-        public static PracticeSkill[] Route(PlacementProfile profile)
+        public MiraLesson(FoundationUi ui, PlacementProfile profile, MiraLessonData lesson, Action returnToVillage)
+        {
+            this.ui = ui;
+            this.lesson = lesson;
+            this.returnToVillage = returnToVillage;
+            route = Route(profile);
+            progress = MiraPracticeProgress.Load();
+            wordMatch = WordMatchProgress.Load(lesson.WordMatchCards.Length);
+        }
+
+        internal static MiraLessonStatus LoadStatus(MiraLessonData lesson) => lesson == null
+            ? MiraLessonStatus.NotStarted
+            : GetStatus(MiraPracticeProgress.Load(), WordMatchProgress.Load(lesson.WordMatchCards.Length));
+
+        public void Back()
+        {
+            if (viewingVocabulary)
+                ShowIntroduction();
+            else
+                returnToVillage();
+        }
+
+        public void ShowIntroduction()
+        {
+            viewingVocabulary = false;
+            MiraLessonStatus status = GetStatus(progress, wordMatch);
+            string label = status switch
+            {
+                MiraLessonStatus.Finished => "Luyện lại",
+                MiraLessonStatus.InProgress => "Luyện tiếp",
+                _ => "Bắt đầu bài học",
+            };
+            string overview = status == MiraLessonStatus.Finished
+                ? $"Word Match lượt đầu\nĐúng ngay: {wordMatch.FirstTryCount}/{lesson.WordMatchCards.Length} từ\nĐã nhận {CompletionXp} XP"
+                : "“Hello! I’m Mira.”";
+            ui.ShowMira(overview, label, () =>
+            {
+                ui.BeginPlacement();
+                replaying = status == MiraLessonStatus.Finished;
+                if (replaying)
+                {
+                    progress = new MiraPracticeProgress();
+                    wordMatch = new WordMatchProgress(lesson.WordMatchCards.Length);
+                }
+                Next();
+            }, () =>
+            {
+                viewingVocabulary = true;
+                ui.BeginPlacement();
+                ShowVocabulary(0);
+            }, returnToVillage);
+        }
+
+        private void ShowVocabulary(int page) =>
+            ui.ShowVocabulary(lesson.topic, lesson.vocabulary, page, ShowVocabulary, ShowIntroduction);
+
+        private static PracticeSkill[] Route(PlacementProfile profile)
         {
             if (profile.Total == PlacementAssessment.Questions.Length)
                 return new[] { PracticeSkill.Listening, PracticeSkill.Speaking, PracticeSkill.Reading, PracticeSkill.Writing };
@@ -26,56 +85,18 @@ namespace EnglishAdventure.Presentation
                 return new[] { PracticeSkill.Writing, PracticeSkill.Reading, PracticeSkill.Listening, PracticeSkill.Speaking };
             return new[] { PracticeSkill.Reading, PracticeSkill.Listening, PracticeSkill.Speaking, PracticeSkill.Writing };
         }
-    }
 
-    internal sealed class MiraLesson
-    {
-        private const string ProgressKey = "EnglishAdventure.Mira.Introduction.v1";
-        private const string WordMatchKey = "EnglishAdventure.Mira.WordMatch.v1";
-        private const int AllSkills = 15;
-        private readonly FoundationUi ui;
-        private readonly PlacementProfile profile;
-        private readonly Action returnToVillage;
-        private readonly PracticeSkill[] route;
-        private readonly List<int> wordOrder = new List<int>();
-        private int completed;
-        private PracticeSkill current;
-        private bool showTranscript;
-        private WordMatchProgress wordMatch;
-        private bool replaying;
-
-        public MiraLesson(FoundationUi ui, PlacementProfile profile, Action returnToVillage)
+        private static MiraLessonStatus GetStatus(MiraPracticeProgress practice, WordMatchProgress words)
         {
-            this.ui = ui;
-            this.profile = profile;
-            this.returnToVillage = returnToVillage;
-            route = MiraLessonContent.Route(profile);
-            int saved = PlayerPrefs.GetInt(ProgressKey);
-            completed = saved >= 0 && saved <= AllSkills ? saved : 0;
-            wordMatch = LoadWordMatch();
+            if (practice.Finished && words.Finished) return MiraLessonStatus.Finished;
+            return practice.HasStarted || words.HasStarted ? MiraLessonStatus.InProgress : MiraLessonStatus.NotStarted;
         }
-
-        public void ShowIntroduction() => ui.ShowMira(profile,
-            LessonFinished ? "Luyện lại" : completed > 0 ? "Luyện tiếp" : "Bắt đầu bài học",
-            () =>
-            {
-                ui.BeginPlacement();
-                replaying = LessonFinished;
-                if (replaying)
-                {
-                    completed = 0;
-                    wordMatch = new WordMatchProgress();
-                }
-                Next();
-            }, returnToVillage);
-
-        private bool LessonFinished => completed == AllSkills && wordMatch.Finished;
 
         private void Next()
         {
             foreach (PracticeSkill skill in route)
             {
-                if ((completed & (1 << (int)skill)) != 0) continue;
+                if (progress.IsComplete(skill)) continue;
                 current = skill;
                 showTranscript = false;
                 wordOrder.Clear();
@@ -87,49 +108,28 @@ namespace EnglishAdventure.Presentation
 
         private void ShowWordMatch()
         {
+            int total = lesson.WordMatchCards.Length;
             if (wordMatch.Finished)
             {
-                int total = WordMatchContent.Cards.Length;
-                ui.ShowPracticeFeedback("Đã hoàn thành buổi luyện với Mira",
-                    $"Bạn đã ghép đúng {total}/{total} từ. Đúng ngay lần đầu: {wordMatch.FirstTryCount}/{total}.",
-                    profile.GoalScenario, "Về làng", returnToVillage, null, null);
+                string result = $"Word Match: {wordMatch.FirstTryCount}/{total} từ đúng ngay.";
+                if (!replaying)
+                    result += $"\n+{CompletionXp} XP";
+                ui.ShowPracticeFeedback("Hoàn thành bài với Mira", result, "Về làng", returnToVillage, null, null);
                 return;
             }
 
             int index = wordMatch.solved;
-            WordMatchCard card = WordMatchContent.Cards[index];
-            ui.ShowWordMatch(card, index, choice =>
+            WordMatchCard card = lesson.WordMatchCards[index];
+            ui.ShowWordMatch(card, index, total, choice =>
             {
-                bool correct = wordMatch.RecordChoice(index, choice);
-                if (!replaying || wordMatch.Finished)
-                {
-                    PlayerPrefs.SetString(WordMatchKey, JsonUtility.ToJson(wordMatch));
-                    PlayerPrefs.Save();
-                }
-                string pair = $"{card.Word}  ·  {card.Options[card.CorrectOption]}";
+                bool correct = wordMatch.RecordChoice(index, card, choice);
+                if (!replaying) wordMatch.Save();
+                VocabularyEntry entry = card.Entry;
                 ui.ShowPracticeFeedback(correct ? "Ghép đúng rồi!" : "Cùng thử lại",
-                    correct ? $"{pair}\n{card.Example}" : card.Hint, null, correct ? "Tiếp tục" : "Thử lại",
+                    correct ? $"{entry.term}  ·  {entry.meaning}\n{entry.example} · {entry.translation}" : card.Hint,
+                    correct ? "Tiếp tục" : "Thử lại",
                     ShowWordMatch, "Về làng", returnToVillage);
             }, returnToVillage);
-        }
-
-        private static WordMatchProgress LoadWordMatch()
-        {
-            string saved = PlayerPrefs.GetString(WordMatchKey);
-            if (saved.Length > 0)
-            {
-                try
-                {
-                    var progress = JsonUtility.FromJson<WordMatchProgress>(saved);
-                    if (progress != null && progress.IsValid())
-                        return progress;
-                }
-                catch (ArgumentException)
-                {
-                    // An invalid save starts the matching round again.
-                }
-            }
-            return new WordMatchProgress();
         }
 
         private void Render()
@@ -137,64 +137,63 @@ namespace EnglishAdventure.Presentation
             switch (current)
             {
                 case PracticeSkill.Listening:
-                    ui.ShowPracticeQuestion("Nghe", "Thư viện mở cửa lúc mấy giờ?", MiraLessonContent.Times,
-                        1, "“Opens at nine” nghĩa là mở cửa lúc 9 giờ.", Answer,
-                        MiraLessonContent.ListeningAudio, showTranscript ? MiraLessonContent.ListeningTranscript : null,
-                        () => { showTranscript = !showTranscript; Render(); }, returnToVillage);
+                    ShowQuestion("Nghe", lesson.listening, () => { showTranscript = !showTranscript; Render(); });
                     break;
                 case PracticeSkill.Speaking:
-                    ui.ShowSpeaking(MiraLessonContent.SpeakingPrompt, MiraLessonContent.SpeakingModel,
-                        MiraLessonContent.SpeakingAudio,
-                        () => Complete("Đã luyện nói", "Bạn có thể thử lại với tên khác để luyện cách giới thiệu."),
+                    ui.ShowSpeaking(lesson.speaking.prompt, lesson.speaking.model, lesson.speaking.audio,
+                        ConfirmSpeakingPractice,
                         returnToVillage);
                     break;
                 case PracticeSkill.Reading:
-                    ui.ShowPracticeQuestion("Đọc", "“The library is closed on Friday.”\nThư viện đóng cửa vào ngày nào?",
-                        MiraLessonContent.Days, 2, "“Closed on Friday” nghĩa là đóng cửa vào thứ Sáu.",
-                        Answer, null, null, null, returnToVillage);
+                    ShowQuestion("Đọc", lesson.reading, null);
                     break;
                 case PracticeSkill.Writing:
-                    ui.ShowWriting(MiraLessonContent.Words, wordOrder, AddWord,
+                    ui.ShowWriting(lesson.writing.prompt, lesson.writing.words, wordOrder, AddWord,
                         () => { wordOrder.Clear(); Render(); }, returnToVillage);
                     break;
             }
         }
 
+        private void ShowQuestion(string label, PracticeQuestion question, Action toggleTranscript) =>
+            ui.ShowPracticeQuestion(label, question.prompt, question.options,
+                choice => Answer(question.options[choice] == question.answer, question.explanation, question.hint),
+                question.audio, question.transcript, showTranscript, toggleTranscript, returnToVillage);
+
         private void AddWord(int index)
         {
-            if (wordOrder.Contains(index) || wordOrder.Count >= MiraLessonContent.Words.Length)
+            if (wordOrder.Contains(index) || wordOrder.Count >= lesson.writing.words.Length)
                 return;
 
             wordOrder.Add(index);
-            if (wordOrder.Count < MiraLessonContent.Words.Length)
+            if (wordOrder.Count < lesson.writing.words.Length)
             {
                 Render();
                 return;
             }
 
-            var words = wordOrder.ConvertAll(i => MiraLessonContent.Words[i]);
-            Answer(string.Join(" ", words) == MiraLessonContent.WritingModel,
-                "I am here to learn. · Tôi đến đây để học.");
+            var words = wordOrder.ConvertAll(i => lesson.writing.words[i]);
+            Answer(string.Join(" ", words) == lesson.writing.answer, lesson.writing.explanation, lesson.writing.hint);
         }
 
-        private void Answer(bool correct, string explanation)
+        private void Answer(bool correct, string explanation, string hint)
         {
+            progress.RecordAnswer(current, correct);
+            if (!replaying) progress.Save();
             if (correct)
-                Complete("Chính xác!", explanation);
+                ShowCompletion("Chính xác!", explanation);
             else
-                ui.ShowPracticeFeedback("Cùng thử lại", explanation, null, "Thử lại",
+                ui.ShowPracticeFeedback("Chưa đúng", hint, "Thử lại",
                     () => { wordOrder.Clear(); Render(); }, "Về làng", returnToVillage);
         }
 
-        private void Complete(string title, string explanation)
+        private void ConfirmSpeakingPractice()
         {
-            completed |= 1 << (int)current;
-            int saved = PlayerPrefs.GetInt(ProgressKey);
-            // Replaying a completed lesson must not erase earlier progress.
-            if (saved < 0 || saved > AllSkills) saved = 0;
-            PlayerPrefs.SetInt(ProgressKey, saved | completed);
-            PlayerPrefs.Save();
-            ui.ShowPracticeFeedback(title, explanation, null, "Tiếp tục", Next, "Về làng", returnToVillage);
+            progress.Complete(PracticeSkill.Speaking);
+            if (!replaying) progress.Save();
+            ShowCompletion("Đã luyện nói", lesson.speaking.feedback);
         }
+
+        private void ShowCompletion(string title, string explanation) =>
+            ui.ShowPracticeFeedback(title, explanation, "Tiếp tục", Next, "Về làng", returnToVillage);
     }
 }

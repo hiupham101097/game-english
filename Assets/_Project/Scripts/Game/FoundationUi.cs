@@ -82,8 +82,6 @@ namespace EnglishAdventure.Presentation
                 TextAnchor.MiddleLeft, true, true);
             Label(safeArea, "Adventure World", 48, Paper, left, new Vector2(257, 20), new Vector2(444, 65),
                 TextAnchor.MiddleLeft, true, true);
-            Label(safeArea, "Gặp Mira tại quảng trường làng.", 23, Paper, left, new Vector2(238, -36), new Vector2(406, 42),
-                TextAnchor.MiddleLeft, false, true);
             MakeButton("Bắt đầu chơi", left, new Vector2(144, -106), new Vector2(220, 60), Amber, Ink, primary).Select();
             MakeButton("Đánh giá lại", left, new Vector2(144, -178), new Vector2(220, 54), Teal, Paper, retake);
         }
@@ -101,15 +99,12 @@ namespace EnglishAdventure.Presentation
                 Backplate(transform, "Placement shade", new Color32(16, 47, 55, 144));
         }
 
-        internal void ShowPlacementChoices(string progress, string prompt, string guidance, string[] options,
+        internal void ShowPlacementChoices(string progress, string prompt, string[] options,
             int selected, Action<int> choose, Action back)
         {
             ShowPlacementPage(progress);
-            Label(placementPage, prompt, guidance == null ? 30 : 34, Ink, Center, new Vector2(0, 70),
+            Label(placementPage, prompt, 30, Ink, Center, new Vector2(0, 70),
                 new Vector2(720, 93), TextAnchor.MiddleLeft, true);
-            if (guidance != null)
-                Label(placementPage, guidance, 22, Teal, Center, new Vector2(0, 7), new Vector2(720, 44),
-                    TextAnchor.MiddleLeft);
 
             Button first = null;
             for (int i = 0; i < options.Length; i++)
@@ -132,18 +127,16 @@ namespace EnglishAdventure.Presentation
             ShowPlacementPage("Lộ trình đề xuất");
             Label(placementPage, profile.StartingPoint, 38, Ink, Center, new Vector2(0, 95), new Vector2(720, 58),
                 TextAnchor.MiddleLeft, true);
-            string summary = $"Đúng {profile.Total}/{PlacementAssessment.Questions.Length} câu trong bài đánh giá ngắn.";
+            string summary = $"Đúng {profile.Total}/{PlacementAssessment.Questions.Length} câu";
             Label(placementPage, summary, 22, Teal, Center, new Vector2(0, 47), new Vector2(720, 42),
                 TextAnchor.MiddleLeft);
-            string plan = $"{profile.Practice}\nGặp Mira để luyện nghe, nói, đọc và viết.\nMục tiêu tiếp theo: {profile.GoalScenario}";
-            Label(placementPage, plan, 24, Ink, Center, new Vector2(0, -44), new Vector2(720, 125), TextAnchor.MiddleLeft);
-            Label(placementPage, "Kết quả chỉ gợi ý điểm bắt đầu trong A1.", 19, Teal, Center,
-                new Vector2(0, -130), new Vector2(720, 40), TextAnchor.MiddleLeft);
+            string plan = $"{profile.Practice}\nMục tiêu luyện: {profile.GoalScenario}";
+            Label(placementPage, plan, 24, Ink, Center, new Vector2(0, -31), new Vector2(720, 100), TextAnchor.MiddleLeft);
             MakeButton("Quay lại", Center, new Vector2(-285, -192), new Vector2(150, 48), Ink, Paper, back, placementPage);
             MakeButton("Tới menu chính", Center, new Vector2(248, -192), new Vector2(224, 54), Amber, Ink, enter, placementPage).Select();
         }
 
-        private void ShowPlacementPage(string progress)
+        private void ShowPlacementPage(string progress = null)
         {
             if (placementPage != null)
             {
@@ -154,27 +147,26 @@ namespace EnglishAdventure.Presentation
             placementPage = Rect("Placement", safeArea);
             Place(placementPage, Center, Vector2.zero, new Vector2(790, 462));
             Panel(placementPage, Paper, false);
-            Label(placementPage, progress, 21, Teal, Center, new Vector2(0, 176),
-                new Vector2(720, 40), TextAnchor.MiddleLeft, true);
+            if (progress != null)
+                Label(placementPage, progress, 21, Teal, Center, new Vector2(0, 176),
+                    new Vector2(720, 40), TextAnchor.MiddleLeft, true);
         }
 
-        internal void ShowMira(PlacementProfile profile, string lessonAction, Action start, Action back)
+        internal void ShowMira(string overview, string lessonAction, Action start, Action vocabulary, Action back)
         {
-            ShowBackdrop();
-            Backplate(transform, "Evening shade", new Color32(16, 47, 55, 160));
+            BeginPlacement();
             Vector2 center = new Vector2(.5f, .5f);
             RectTransform sheet = Rect("Mira dialogue", safeArea);
-            Place(sheet, center, Vector2.zero, new Vector2(740, 334));
+            Place(sheet, center, Vector2.zero, new Vector2(740, 400));
             Panel(sheet, Paper, false);
             RectTransform portrait = Rect("Mira portrait", sheet);
-            Place(portrait, center, new Vector2(-195, 0), new Vector2(290, 290));
+            Place(portrait, center, new Vector2(-195, 27), new Vector2(290, 290));
             AddArtwork(portrait, "MiraPortrait");
             Label(sheet, "Học cùng Mira", 40, Ink, center, new Vector2(155, 88), new Vector2(356, 62),
                 TextAnchor.MiddleLeft, true);
-            Label(sheet, "“Hello! I’m Mira.”", 28, Teal, center, new Vector2(155, 24), new Vector2(356, 50),
-                TextAnchor.MiddleLeft, true);
-            Label(sheet, profile.Practice + "\nCùng luyện nghe, nói, đọc và viết.", 21, Ink, center,
-                new Vector2(155, -40), new Vector2(356, 83), TextAnchor.MiddleLeft);
+            Label(sheet, overview, 23, Ink, center,
+                new Vector2(155, -13), new Vector2(356, 91), TextAnchor.MiddleLeft);
+            MakeButton("Từ vựng", center, new Vector2(-195, -151), new Vector2(175, 52), Teal, Paper, vocabulary);
             MakeButton("Về làng", center, new Vector2(39, -113), new Vector2(128, 55), Teal, Paper, back);
             MakeButton(lessonAction, center, new Vector2(225, -113), new Vector2(206, 55), Amber, Ink, start).Select();
         }
@@ -235,13 +227,19 @@ namespace EnglishAdventure.Presentation
             image.raycastTarget = false;
         }
 
-        public Button ShowVillageControls(Action back, Action talk)
+        internal Button ShowVillageControls(MiraLessonStatus status, Action back, Action talk)
         {
             MakeButton("Về menu", new Vector2(0, 1), new Vector2(82, -42), new Vector2(132, 54), Ink, Paper, back);
+            string objective = status switch
+            {
+                MiraLessonStatus.InProgress => "Gặp Mira để luyện tiếp",
+                MiraLessonStatus.Finished => "Đã hoàn thành bài với Mira",
+                _ => "Đi tới chỗ Mira",
+            };
             RectTransform hint = Rect("Village objective", safeArea);
-            Place(hint, new Vector2(.5f, 1), new Vector2(0, -42), new Vector2(216, 50));
+            Place(hint, new Vector2(.5f, 1), new Vector2(0, -42), new Vector2(340, 50));
             Panel(hint, Teal, false);
-            Label(hint, "Đi tới chỗ Mira", 24, Paper, new Vector2(.5f, .5f), Vector2.zero, hint.sizeDelta);
+            Label(hint, objective, 24, Paper, Center, Vector2.zero, new Vector2(312, 50));
 
             AddDirection(0, "▲", Vector2.up, new Vector2(110, 139));
             AddDirection(1, "◀", Vector2.left, new Vector2(48, 77));

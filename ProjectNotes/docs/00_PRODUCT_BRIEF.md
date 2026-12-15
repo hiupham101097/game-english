@@ -22,7 +22,7 @@ MVP tập trung người mới bắt đầu A1, ưu tiên kiểm thử với ng�
 
 ## 5. Nền tảng và công nghệ mặc định
 - Unity 3D, C#.
-- Android trước; iOS sau khi quy trình build ổn định.
+- Windows x64 trước. Tích hợp Android và iOS khi bản desktop ổn định.
 - NestJS REST API.
 - PostgreSQL.
 - Object storage cho audio/image.

@@ -12,7 +12,9 @@ namespace EnglishAdventure.Bootstrap
         private const string Village = "StarterVillage";
         private const string Learning = "Learning";
         [SerializeField] private Shader villageShader = null;
+        private readonly IMiraLessonRepository miraLessons = new OfflineMiraLessonRepository();
         private PlacementOnboarding onboarding;
+        private MiraLesson miraLesson;
 
         private void Start()
         {
@@ -37,7 +39,8 @@ namespace EnglishAdventure.Bootstrap
                     PlaytestTrace.Mark(PlaytestEvent.MenuOpened);
                     break;
                 case Village:
-                    gameObject.AddComponent<VillageScene>().Initialize(villageShader, () => Open(Menu), () => Open(Learning));
+                    MiraLessonStatus status = MiraLesson.LoadStatus(miraLessons.Load());
+                    gameObject.AddComponent<VillageScene>().Initialize(villageShader, status, () => Open(Menu), () => Open(Learning));
                     PlaytestTrace.Mark(PlaytestEvent.VillageOpened);
                     break;
                 case Learning:
@@ -62,7 +65,10 @@ namespace EnglishAdventure.Bootstrap
                     Open(Menu);
                     break;
                 case Learning:
-                    Open(Village);
+                    if (miraLesson == null)
+                        Open(Village);
+                    else
+                        miraLesson.Back();
                     break;
             }
         }
@@ -86,8 +92,17 @@ namespace EnglishAdventure.Bootstrap
         private void CreateLearning()
         {
             FoundationUi ui = FoundationUi.CreateMenuCanvas();
-            var lesson = new MiraLesson(ui, PlacementSave.Load(), () => Open(Village));
-            lesson.ShowIntroduction();
+            MiraLessonData data = miraLessons.Load();
+            if (data == null)
+            {
+                ui.BeginPlacement();
+                ui.ShowPracticeFeedback("Bài với Mira chưa sẵn sàng", "Hãy thử mở lại bài.",
+                    "Về làng", () => Open(Village), null, null);
+                return;
+            }
+
+            miraLesson = new MiraLesson(ui, PlacementSave.Load(), data, () => Open(Village));
+            miraLesson.ShowIntroduction();
         }
 
         private void Open(string scene)

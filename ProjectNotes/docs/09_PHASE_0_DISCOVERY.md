@@ -1,6 +1,6 @@
 # Phase 0 — Hồ sơ nghiệm thu Discovery
 
-**Trạng thái: Đã duyệt thiết kế, chờ rà chuyên môn tiếng Anh.** Chủ dự án đồng ý trong cuộc trao đổi ngày 14/12/2026 về luồng vào game, phạm vi bài A1 đầu tiên và định hướng hình ảnh. Phần mềm hiện có dùng làm bản thử để kiểm tra giả thuyết.
+**Đã chốt Phase 0 cho bản thử nội bộ ngày 14/12/2026.** Chủ dự án duyệt thiết kế và chọn AI duyệt nội dung A1. Nội dung mẫu đã được rà và quy trình soạn, tự duyệt, chấm đã chạy đầu cuối qua Gemini API.
 
 [Bản bấm thử](../phase-0-preview.html) đi qua thiết lập, đánh giá, menu chính và điểm bắt đầu chơi. Bản này dùng dữ liệu tạm trong trang và không ghi hồ sơ Unity.
 
@@ -12,7 +12,7 @@
 | Người lớn mới học | Giao tiếp cơ bản trong sinh hoạt, du lịch hoặc công việc | Cho chọn mục tiêu và đổi ngữ cảnh ví dụ theo mục tiêu. Giữ câu chữ ngắn, phong cách minh họa tươi sáng. |
 | Trẻ dưới 13 tuổi | Khám phá và thực hành với sự hỗ trợ của người lớn | Thiết kế dễ đọc và thao tác đơn giản. Đề xuất kiểm thử có người lớn đi cùng; nhóm kiểm thử độc lập đầu tiên là người 13 tuổi trở lên và người lớn. |
 
-Nhóm tuổi giúp chọn ngữ cảnh, không quyết định điểm. Người chơi có thể bỏ qua câu hỏi tuổi. Mục tiêu là một trong bốn lựa chọn: giao tiếp hằng ngày, học ở trường, du lịch hoặc công việc. MVP dùng Android ngang, tiếng Việt cho hướng dẫn và tiếng Anh cho nội dung học. Phạm vi phát hành công khai cho trẻ em sẽ được xem xét riêng trước khi tuyển người dùng ở nhóm tuổi này.
+Nhóm tuổi giúp chọn ngữ cảnh, không quyết định điểm. Người chơi có thể bỏ qua câu hỏi tuổi. Mục tiêu là một trong bốn lựa chọn: giao tiếp hằng ngày, học ở trường, du lịch hoặc công việc. MVP dùng màn hình ngang, tiếng Việt cho hướng dẫn và tiếng Anh cho nội dung học. Kế hoạch nền tảng cập nhật ngày 15/12/2026 ưu tiên Windows x64. Android và iOS được tích hợp sau khi bản desktop ổn định. Phạm vi phát hành công khai cho trẻ em sẽ được xem xét riêng trước khi tuyển người dùng ở nhóm tuổi này.
 
 | Mốc | Phạm vi |
 | --- | --- |
@@ -89,25 +89,27 @@ MENU CHÍNH                               STARTER VILLAGE
 | 2. Sinh hoạt hằng ngày | Nhận ra giờ và hoạt động quen thuộc | Hỏi hoặc nói ngắn về một thói quen | Tìm giờ và nội dung trong lịch đơn giản | Viết một câu về giờ và hoạt động |
 | 3. Tìm đường quanh làng | Nhận ra tên địa điểm và hướng cơ bản | Hỏi đường và đáp lại bằng cụm từ ngắn | Tìm địa điểm hoặc giờ trên bảng chỉ dẫn | Viết lời nhắn ngắn về nơi hoặc giờ gặp |
 
-| Nội dung hiện có | Kết quả rà trên tài liệu và mã | Điều kiện duyệt |
+| Nội dung hiện có | Kết quả AI rà trên tài liệu và mã | Phạm vi áp dụng |
 | --- | --- | --- |
-| Sáu câu đầu vào | Mỗi câu có một đáp án dự kiến. Hai câu đọc lấy thông tin hiển thị trực tiếp. Câu về Tom đã ghi rõ “Tom gets to the station at eight” trong bản bấm thử và bộ câu hỏi Unity. | Người duyệt xác nhận độ khó, đáp án, phương án nhiễu và cách mô tả kết quả. |
+| Sáu câu đầu vào | Cả sáu câu có một đáp án phù hợp và khớp key trong mã. Các phương án nhiễu khác nghĩa hoặc sai cấu trúc. Hai câu đọc lấy thông tin trực tiếp. | Đạt cho bước gợi ý nội dung A1 nội bộ. |
 | Ba mức nội bộ A1 | Ngưỡng hiện tại là 0–2, 3–4 và 5–6 câu. Chỉ dùng để chọn thứ tự luyện trong vùng A1. | Xem lại ngưỡng sau thử nghiệm trước khi dùng để xếp người học thực tế. |
-| Bài của Mira | Nghe giờ và đọc ngày là hai bài nhận diện thông tin; phần nói là tự luyện, phần viết xếp từ luyện trật tự câu. | Phân biệt bài tập có hỗ trợ với nhiệm vụ nói/viết tự tạo đầu ra. Kiểm tra giọng đọc và transcript. |
-| Word Match | Ba từ khớp với nghĩa trong ngữ cảnh làng. Gợi ý dùng trước khi hiện ví dụ đáp án. | Người duyệt xác nhận nghĩa, ví dụ song ngữ và mức phù hợp cho người mới. |
+| Bài của Mira | Đáp án giờ mở cửa là 9 giờ, ngày đóng cửa là thứ Sáu. “Please tell me your name.” và câu trả lời mẫu khớp mục tiêu giới thiệu tên. Bộ từ ghép được thành “I am here to learn”. | Đạt cho luyện nhận diện và luyện có hỗ trợ. |
+| Word Match | `library` → thư viện, `book` → quyển sách, `school` → trường học. Ví dụ song ngữ dùng đúng nghĩa của từng từ. Gợi ý phân biệt thư viện với hiệu sách qua việc mượn sách. | Đạt cho bài nhận diện từ trong ngữ cảnh làng. |
 
-### Bàn giao rà soát chuyên môn
+### Rà soát và tự duyệt bằng AI
 
-[Mở phiếu rà soát A1](../phase-0-a1-review.html) để xem câu hỏi, nghe hai clip, ghi kết luận theo nhóm và tải biên bản. Kết quả do người rà soát điền. Phiếu không gửi dữ liệu qua mạng.
+Codex đã rà bộ nội dung mẫu ngày 14/12/2026 theo bảng dưới đây và đối chiếu mã nguồn. Kết luận đạt cho bản thử nội bộ. Phiếu A1 dùng để xem lại câu hỏi và nghe clip. [Phiếu rà soát A1](../phase-0-a1-review.html)
 
-[Công cụ AI soạn và rà câu hỏi](../../tools/learning-review/run.mjs) tạo bộ trắc nghiệm nháp theo chủ đề A1. Bước rà AI làm lại từng câu mà không xem đáp án đã khai báo, rồi báo đáp án khớp, lệch, mơ hồ hoặc thiếu đáp án. Khi chấm, công cụ đối chiếu lựa chọn với đáp án trong bộ câu hỏi và ghi rõ kết quả thử nếu bộ câu hỏi còn nháp. Báo cáo AI là đầu vào cho người duyệt chuyên môn.
+Công cụ tạo bộ trắc nghiệm nháp theo chủ đề A1. Khi tự duyệt, cùng một model giải hai lượt tách biệt với mọi phương án được chuyển vị trí ở lượt hai. Câu đọc và nghe có thêm lượt rà đề và transcript khi ẩn các lựa chọn, để phát hiện các câu có nhiều cách trả lời dù phương án chỉ liệt kê một. Công cụ duyệt khi cả hai lượt giải cùng khớp đáp án gốc và các câu đọc, nghe đều qua rà ngữ cảnh. Câu bị gắn cờ giữ cả bộ ở trạng thái nháp và ghi lý do. Bước chấm đối chiếu lựa chọn với đáp án trên máy. [Công cụ AI soạn và duyệt câu hỏi](../../tools/learning-review/run.mjs)
 
 | Bước kiểm tra công cụ AI | Bằng chứng hiện tại |
 | --- | --- |
-| Soạn nháp A1 có đáp án và giải thích | Kiểm thử phản hồi mô phỏng, số lượng câu và quy tắc giữ trạng thái nháp đã đạt. |
-| Rà độc lập rồi đối chiếu đáp án | Kiểm thử phản hồi mô phỏng đã đạt cho đáp án khớp, lệch và câu mơ hồ. Đáp án gốc không có trong dữ liệu gửi AI ở bước rà. |
-| Chấm lựa chọn bằng key | Chạy cục bộ bằng [bộ mẫu](../../tools/learning-review/sample-bank.json), thu được 1 đúng, 1 sai, 1 chưa trả lời. |
-| Chạy quy trình với AI thật | Chờ cấu hình `OPENAI_API_KEY` trên máy phát triển. |
+| Soạn nháp A1 có đáp án và giải thích | Gemini 3.5 Flash-Lite tạo bộ 3 câu đọc và một câu nghe có transcript. |
+| Tự giải và rà ngữ cảnh | API thật duyệt đủ 6 câu đầu vào trích từ Unity, duyệt bộ đọc mới và câu nghe theo transcript. Hai ca mơ hồ bị giữ ở bản nháp gồm câu hỏi một ngày khi đoạn đọc nêu hai ngày và câu hỏi một màu khi có hai chiếc túi khác màu. |
+| Chạy `draft → approve → score` | Đạt với Gemini API và bộ 3 câu đọc mới. Chấm cục bộ cho 1 đúng, 1 sai, 1 bỏ qua. |
+| Kiểm thử tự động | 18 ca đạt với `node --test tools/playtest/review.test.mjs tools/learning-review/review.test.mjs`. Ca mô phỏng gồm phản hồi thiếu, đáp án lệch, lỗi xác thực và thử lại lỗi tạm thời. |
+
+Kết quả chạy thật lưu cục bộ trong `.learning-review/phase-0-verified-20261214-145452/`. Các tệp `check-draft.json` và `check-ambiguous.json` ghi hai ca bị chặn. `check-placement-draft.json` ghi lượt rà bộ đề Unity. `check-listening-draft.json` ghi lượt rà theo transcript. `reading-review.json` và `reading-score.json` ghi kết quả cuối của bộ đọc mới.
 
 #### Đáp án đối chiếu và giới hạn đo
 
@@ -124,7 +126,7 @@ Mỗi nhóm từ vựng, ngữ pháp và đọc có hai câu. Câu trả lời �
 
 #### Mẫu nhiệm vụ và cách nhận biết người học đạt được mục tiêu
 
-Đây là mẫu đề để duyệt, mỗi mục thể hiện một đầu ra quan sát được. Ở phần nói, người nghe kiểm tra thông tin cần truyền đạt. Ở phần viết, mẫu đáp án minh họa ý cần có. Thử thêm một biến thể tương đương trước khi kết luận người học vận dụng được kỹ năng.
+AI duyệt 12 nhiệm vụ mẫu dưới đây cho thiết kế bản thử. Mỗi mục có đầu ra quan sát được. Phần nói và viết chấp nhận cách diễn đạt khác nếu truyền đủ ý. Thử thêm một biến thể tương đương trước khi kết luận người học vận dụng được kỹ năng.
 
 | Unit | Kỹ năng | Nhiệm vụ mẫu | Dấu hiệu đạt |
 | --- | --- | --- | --- |
@@ -141,14 +143,14 @@ Mỗi nhóm từ vựng, ngữ pháp và đọc có hai câu. Câu trả lời �
 | Tìm đường quanh làng | Đọc | Đọc bảng chỉ hướng “Library on the left”. | Chọn đúng lối bên trái. |
 | Tìm đường quanh làng | Viết | Viết một lời hẹn có địa điểm và giờ đã cho. | Nêu đúng cả hai, ví dụ “Meet me at the library at nine.” |
 
-Người có chuyên môn tiếng Anh rà bảng trên và đối chiếu [bộ câu hỏi](../../Assets/_Project/Scripts/Game/PlacementAssessment.cs), [bài Mira](../../Assets/_Project/Scripts/Game/MiraLesson.cs) và [Word Match](../../Assets/_Project/Scripts/Game/WordMatchProgress.cs). Kiểm tra mức từ vựng, độ khó, đáp án thay thế và cách phân biệt câu làm có gợi ý với câu làm độc lập. Nghe clip mẫu và so với transcript. Kết quả duyệt cần có tên người duyệt, ngày và các mục cần sửa. [Mô tả CEFR của Hội đồng Châu Âu](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search)
+Codex đối chiếu độ khó, đáp án thay thế và cách ghi nhận luyện tập có hỗ trợ với nội dung đang có. Mỗi nhiệm vụ nghe và đọc hỏi một thông tin dễ nhận ra. Nhiệm vụ hỏi đường và viết lời hẹn cần tranh hoặc thẻ ngữ cảnh để người học biết thông tin nào phải dùng. [Bộ câu hỏi](../../Assets/_Project/Scripts/Game/PlacementAssessment.cs) · [Bài Mira](../../Assets/_Project/Scripts/Game/MiraLesson.cs) · [Word Match](../../Assets/_Project/Scripts/Game/WordMatchProgress.cs)
 
 | Clip cần nghe | Lời dự kiến | Kết quả kiểm tra tự động ngày 14/12/2026 |
 | --- | --- | --- |
 | [Giờ mở thư viện](../../Assets/_Project/Resources/LearningAudio/LibraryAtNine.wav) | The library opens at nine. | Clip tạo lại bằng Piper, nhận dạng tiếng Anh Mỹ trên máy khớp transcript. |
 | [Mira mời giới thiệu tên](../../Assets/_Project/Resources/LearningAudio/IntroduceYourself.wav) | Please tell me your name. | Clip thay đoạn giới thiệu cũ. Nhận dạng tiếng Anh Mỹ trên máy khớp transcript. Mẫu để người học trả lời là “I’m [tên bạn]. Nice to meet you!” |
 
-Hai clip dùng LJSpeech Medium của Piper. Model card ghi dữ liệu LJ Speech thuộc phạm vi công cộng. Repo chứa WAV, tách khỏi mô hình và bộ tổng hợp. Kết quả tự động kiểm tra nội dung lời thoại; người duyệt nghe lại để xác nhận độ rõ, tốc độ và tính phù hợp cho người học. [Nguồn giọng và model card](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD)
+Hai clip dùng LJSpeech Medium của Piper. Model card ghi dữ liệu LJ Speech thuộc phạm vi công cộng. Repo chứa WAV, tách khỏi mô hình và bộ tổng hợp. Lượt kiểm tra tự động khớp lời thoại của cả hai clip. Việc đo mức độ dễ nghe của người mới học sẽ dùng dữ liệu từ bản thử. [Nguồn giọng và model card](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD)
 
 #### Các nhánh cần xác minh
 
@@ -165,10 +167,10 @@ Hai clip dùng LJSpeech Medium của Piper. Model card ghi dữ liệu LJ Speech
 
 | Thứ tự | Công việc | Bằng chứng nghiệm thu |
 | --- | --- | --- |
-| 1 | Chuẩn bị Editor, license và Android Build Support. | Project import được bằng phiên bản Unity đã chốt và Android là đích build hợp lệ. |
+| 1 | Chuẩn bị Editor, license và Windows Build Support. | Project import được bằng phiên bản Unity đã chốt và có thể build Windows x64. |
 | 2 | Kiểm tra Bootstrap, scene, input, camera và UI nền. | Play Mode chạy đúng thứ tự từ đánh giá tới menu; từ menu vào làng bằng nút bắt đầu; kiểm tra bàn phím/cảm ứng theo môi trường. |
 | 3 | Kiểm tra PostgreSQL, migration, health và xác thực NestJS. | Migration chạy lại an toàn. Health phản ánh trạng thái DB. Tài khoản đọc được hồ sơ của mình bằng token hợp lệ. |
-| 4 | Kiểm tra CI và tạo bản Android nội bộ. | Có kết quả CI và log build. Mở bản build trên Android và chạy luồng nền từ đầu. |
+| 4 | Kiểm tra CI và tạo bản Windows x64 nội bộ. | Có kết quả CI và log build. Mở bản Windows và chạy luồng nền từ đầu. |
 | 5 | Chốt Phase 1. | Log/test và ghi chú thiết bị cho các mục trên, mọi lỗi chặn luồng nền đã được xử lý. |
 
 ## 6. Điểm chốt Phase 0
@@ -177,7 +179,6 @@ Hai clip dùng LJSpeech Medium của Piper. Model card ghi dữ liệu LJ Speech
 | --- | --- |
 | Đối tượng, phạm vi và thứ tự onboarding → menu → chơi | Chủ dự án duyệt phạm vi bài A1 đầu tiên và thứ tự vào game ngày 14/12/2026. |
 | Wireframe, bố cục Starter Village, định hướng hình ảnh | Chủ dự án duyệt bản bấm thử và hướng hình ảnh ngày 14/12/2026. |
-| Thiết kế A1 và ánh xạ kỹ năng | Đã so với mô tả CEFR, rà 6 câu đầu vào và soạn 12 nhiệm vụ mẫu có tiêu chí đạt. Chờ người có chuyên môn tiếng Anh xác nhận. |
-| Backlog Phase 1 và tiêu chí kiểm tra | Đã viết theo thứ tự phụ thuộc và bằng chứng cần có. Sẵn sàng triển khai sau khi Phase 0 qua rà soát chuyên môn. |
-
-Hạng mục còn mở là kết luận rà chuyên môn A1. Ghi người duyệt, ngày và nội dung cần sửa trong bảng này trước khi mở Phase 1.
+| Thiết kế A1 và ánh xạ kỹ năng | Codex duyệt nội bộ 6 câu đầu vào, 12 nhiệm vụ mẫu, bài Mira và 3 thẻ Word Match ngày 14/12/2026. Hai tệp WAV khớp transcript khi chạy nhận dạng cục bộ. |
+| Tự duyệt trắc nghiệm bằng AI | Đã chạy đầu cuối với Gemini API, gồm ca đạt và hai ca bị giữ ở bản nháp. |
+| Backlog Phase 1 và tiêu chí kiểm tra | Đã ghi thứ tự phụ thuộc và bằng chứng cần có ở mục 5. |

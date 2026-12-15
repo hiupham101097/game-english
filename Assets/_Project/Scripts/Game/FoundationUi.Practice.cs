@@ -9,11 +9,34 @@ namespace EnglishAdventure.Presentation
     {
         private AudioSource practiceAudio;
 
-        internal void ShowWordMatch(WordMatchCard card, int index, Action<int> choose, Action back)
+        internal void ShowVocabulary(string topic, VocabularyEntry[] entries, int page, Action<int> changePage, Action back)
         {
-            ShowPlacementPage($"Ghép từ với Mira  ·  {index + 1}/{WordMatchContent.Cards.Length}");
-            PracticeText("Chọn nghĩa tiếng Việt của từ này.", 98, 55, 25);
-            Label(placementPage, card.Word, 64, Teal, Center, new Vector2(0, 14),
+            const int perPage = 2;
+            int pageCount = (entries.Length + perPage - 1) / perPage;
+            ShowPlacementPage($"Từ vựng · {topic}  ·  {page + 1}/{pageCount}");
+            int start = page * perPage;
+            for (int i = start; i < Mathf.Min(start + perPage, entries.Length); i++)
+            {
+                VocabularyEntry entry = entries[i];
+                float y = 115 - (i - start) * 132;
+                PracticeText($"{entry.term}  ·  {entry.meaning}", y, 39, 29, true);
+                PracticeText($"{entry.example}\n{entry.translation}", y - 51, 63, 25);
+            }
+
+            bool lastPage = page + 1 == pageCount;
+            Button returnButton = PracticeButton("Về chỗ Mira", -257, -192, 206, back, lastPage);
+            if (page > 0)
+                PracticeButton("Trang trước", 45, -192, 180, () => changePage(page - 1));
+            Button primary = lastPage ? returnButton
+                : PracticeButton("Trang sau", 262, -192, 190, () => changePage(page + 1), true);
+            primary.Select();
+        }
+
+        internal void ShowWordMatch(WordMatchCard card, int index, int total, Action<int> choose, Action back)
+        {
+            ShowPlacementPage($"Word Match · {index + 1}/{total}");
+            PracticeText("Chọn nghĩa tiếng Việt.", 98, 55, 25);
+            Label(placementPage, card.Entry.term, 64, Teal, Center, new Vector2(0, 14),
                 new Vector2(720, 105), TextAnchor.MiddleCenter, true);
             for (int i = 0; i < card.Options.Length; i++)
             {
@@ -24,36 +47,40 @@ namespace EnglishAdventure.Presentation
             PracticeButton("Về làng", -280, -192, 152, back);
         }
 
-        internal void ShowPracticeQuestion(string skill, string question, string[] options, int correct,
-            string explanation, Action<bool, string> answer, string audio, string transcript,
+        internal void ShowPracticeQuestion(string skill, string question, string[] options,
+            Action<int> answer, string audio, string transcript, bool showTranscript,
             Action toggleTranscript, Action back)
         {
-            ShowPlacementPage("Học cùng Mira  ·  " + skill);
+            ShowPlacementPage(skill);
             PracticeText(question, 78, 105, 30, true);
-            if (audio != null)
+            Button first = null;
+            if (toggleTranscript != null)
             {
-                AddAudioButton("Nghe câu mẫu", audio, -251, -5);
-                if (Resources.Load<AudioClip>("LearningAudio/" + audio) == null)
-                    PracticeText("Âm thanh chưa sẵn sàng. " + MiraLessonContent.ListeningTranscript, -164, 35, 19);
+                Button audioButton = AddAudioButton("Nghe câu mẫu", audio, -251, -5);
+                if (!audioButton.interactable)
+                    PracticeText("Âm thanh chưa sẵn sàng. " + transcript, -164, 35, 19);
                 else
                 {
-                    PracticeButton(transcript == null ? "Xem lời thoại" : "Ẩn lời thoại", 253, -5, 195, toggleTranscript);
-                    if (transcript != null) PracticeText(transcript, -43, 34, 23);
+                    first = audioButton;
+                    PracticeButton(showTranscript ? "Ẩn lời thoại" : "Xem lời thoại", 253, -5, 195, toggleTranscript);
+                    if (showTranscript) PracticeText(transcript, -43, 34, 23);
                 }
             }
 
             for (int i = 0; i < options.Length; i++)
             {
-                bool matches = i == correct;
-                PracticeButton(options[i], (i - 1) * 234, -104, 205, () => answer(matches, explanation));
+                int option = i;
+                Button button = PracticeButton(options[i], (i - 1) * 234, -104, 205, () => answer(option));
+                if (first == null) first = button;
             }
-            PracticeButton("Về làng", -280, -192, 152, back).Select();
+            PracticeButton("Về làng", -280, -192, 152, back);
+            first?.Select();
         }
 
         internal void ShowSpeaking(string prompt, string model, string audio, Action done, Action back)
         {
-            ShowPlacementPage("Học cùng Mira  ·  Nói");
-            PracticeText("Nghe Mira hỏi rồi trả lời thành tiếng.", 91, 52, 30, true);
+            ShowPlacementPage("Nói");
+            PracticeText("Trả lời thành tiếng.", 91, 52, 30, true);
             PracticeText(prompt, 26, 50, 27, true);
             PracticeText(model, -38, 47, 25);
             AddAudioButton("Nghe Mira hỏi", audio, -221, -110).Select();
@@ -61,13 +88,12 @@ namespace EnglishAdventure.Presentation
             PracticeButton("Về làng", -280, -192, 152, back);
         }
 
-        internal void ShowWriting(string[] words, List<int> order, Action<int> add, Action clear, Action back)
+        internal void ShowWriting(string prompt, string[] words, List<int> order, Action<int> add, Action clear, Action back)
         {
-            ShowPlacementPage("Học cùng Mira  ·  Viết");
-            PracticeText("Xếp từ thành câu: “Tôi đến đây để học.”", 93, 80, 30, true);
-            string attempt = order.Count == 0 ? "Chọn từng từ theo thứ tự." :
-                string.Join(" ", order.ConvertAll(index => words[index]));
-            PracticeText(attempt, 13, 69, 29, true);
+            ShowPlacementPage("Viết");
+            PracticeText(prompt, 93, 80, 30, true);
+            if (order.Count > 0)
+                PracticeText(string.Join(" ", order.ConvertAll(index => words[index])), 13, 69, 29, true);
 
             Button first = null;
             for (int i = 0; i < words.Length; i++)
@@ -82,14 +108,12 @@ namespace EnglishAdventure.Presentation
             PracticeButton("Xóa câu", 280, -192, 152, clear).interactable = order.Count > 0;
         }
 
-        internal void ShowPracticeFeedback(string title, string message, string detail, string action, Action next,
+        internal void ShowPracticeFeedback(string title, string message, string action, Action next,
             string secondary, Action secondaryAction)
         {
-            ShowPlacementPage("Học cùng Mira");
-            PracticeText(title, 94, 70, 35, true);
-            PracticeText(message, 3, 94, 26);
-            if (detail != null)
-                PracticeText("Mục tiêu tiếp theo: " + detail, -92, 64, 23);
+            ShowPlacementPage();
+            PracticeText(title, 122, 70, 35, true);
+            PracticeText(message, 29, 102, 26);
             PracticeButton(action, 230, -192, 232, next, true).Select();
             if (secondaryAction != null)
                 PracticeButton(secondary, -280, -192, 152, secondaryAction);

@@ -1,14 +1,19 @@
 using System;
+using UnityEngine;
 
 namespace EnglishAdventure.Presentation
 {
     [Serializable]
     internal sealed class WordMatchProgress
     {
+        private const string SaveKey = "EnglishAdventure.Mira.WordMatch.v1";
         public int solved;
-        public int[] attempts = new int[WordMatchContent.Cards.Length];
+        public int[] attempts;
 
-        public bool Finished => solved == WordMatchContent.Cards.Length;
+        public WordMatchProgress(int cardCount) => attempts = new int[cardCount];
+
+        public bool HasStarted => solved > 0 || attempts[0] > 0;
+        public bool Finished => solved == attempts.Length;
 
         public int FirstTryCount
         {
@@ -21,16 +26,16 @@ namespace EnglishAdventure.Presentation
             }
         }
 
-        public bool RecordChoice(int cardIndex, int choice)
+        public bool RecordChoice(int cardIndex, WordMatchCard card, int choice)
         {
             if (Finished || cardIndex != solved)
                 throw new InvalidOperationException("Only the current word can be answered.");
 
-            WordMatchCard card = WordMatchContent.Cards[cardIndex];
             if (choice < 0 || choice >= card.Options.Length)
                 throw new ArgumentOutOfRangeException(nameof(choice));
 
-            attempts[cardIndex]++;
+            if (attempts[cardIndex] < int.MaxValue)
+                attempts[cardIndex]++;
             if (choice != card.CorrectOption)
                 return false;
 
@@ -38,10 +43,34 @@ namespace EnglishAdventure.Presentation
             return true;
         }
 
-        public bool IsValid()
+        public void Save()
         {
-            if (solved < 0 || solved > WordMatchContent.Cards.Length ||
-                attempts == null || attempts.Length != WordMatchContent.Cards.Length)
+            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(this));
+            PlayerPrefs.Save();
+        }
+
+        public static WordMatchProgress Load(int cardCount)
+        {
+            string saved = PlayerPrefs.GetString(SaveKey);
+            if (saved.Length > 0)
+            {
+                try
+                {
+                    var progress = JsonUtility.FromJson<WordMatchProgress>(saved);
+                    if (progress != null && progress.IsValid(cardCount))
+                        return progress;
+                }
+                catch (ArgumentException)
+                {
+                    // An invalid save starts the matching round again.
+                }
+            }
+            return new WordMatchProgress(cardCount);
+        }
+
+        private bool IsValid(int cardCount)
+        {
+            if (solved < 0 || solved > cardCount || attempts?.Length != cardCount)
                 return false;
 
             for (int i = 0; i < attempts.Length; i++)
@@ -54,37 +83,4 @@ namespace EnglishAdventure.Presentation
         }
     }
 
-    internal sealed class WordMatchCard
-    {
-        public readonly string Word;
-        public readonly string[] Options;
-        public readonly int CorrectOption;
-        public readonly string Example;
-        public readonly string Hint;
-
-        public WordMatchCard(string word, int correctOption, string example, string hint, params string[] options)
-        {
-            Word = word;
-            Options = options;
-            CorrectOption = correctOption;
-            Example = example;
-            Hint = hint;
-        }
-    }
-
-    internal static class WordMatchContent
-    {
-        public static readonly WordMatchCard[] Cards =
-        {
-            new WordMatchCard("library", 1, "I read at the library. · Tôi đọc sách ở thư viện.",
-                "Ở đây, bạn có thể mượn sách về đọc.",
-                "Lớp học", "Thư viện", "Hiệu sách"),
-            new WordMatchCard("book", 0, "I have a book. · Tôi có một quyển sách.",
-                "Bạn lật các trang của vật này để đọc.",
-                "Quyển sách", "Cây bút", "Chiếc túi"),
-            new WordMatchCard("school", 2, "I go to school. · Tôi đi học.",
-                "Học sinh đến đây để học cùng thầy cô.",
-                "Bưu điện", "Nhà ga", "Trường học"),
-        };
-    }
 }

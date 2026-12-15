@@ -16,7 +16,7 @@ export function validateBank(bank) {
     throw new Error(`Expected an A1 bank with version 1 and 1–${maxQuestions} questions.`);
   }
   if (bank.status === 'reviewed' && !isText(bank.reviewer, 120)) {
-    throw new Error('A reviewed bank must identify its human reviewer.');
+    throw new Error('A reviewed bank must identify its reviewer.');
   }
 
   const ids = new Set();
