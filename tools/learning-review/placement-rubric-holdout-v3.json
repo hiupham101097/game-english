@@ -1,0 +1,8 @@
+[
+  {"id":"v3-child-room-move-complete","taskId":"child-4-write","response":"Craft club is moving to Room 12. The art room has a broken window, so we cannot use it. Bring a glue stick.","expected":["met","met","met","met"]},
+  {"id":"v3-teen-borrow-return-missing","taskId":"teen-0-write","response":"Hello, could I borrow your compass on Thursday for the geometry test? Mine has a bent point.","expected":["met","missing"]},
+  {"id":"v3-teen-borrow-indirect-return","taskId":"teen-0-write","response":"Could I use your dictionary for English class until the end of the day?","expected":["met","met"]},
+  {"id":"v3-adult-invite-negative","taskId":"adult-0-write","response":"Want to play table tennis with me? I'm unavailable on Tuesday and Wednesday.","expected":["met","conflict"]},
+  {"id":"v3-b2-one-sided-policy","taskId":"adult-6-write","response":"Free sessions let more residents take part. I would offer free places to residents on low incomes so they can join regularly.","expected":["met","missing","met"]},
+  {"id":"v3-teen-hobby-all","taskId":"teen-0-speak","response":"I practise photography in the town square on Sunday mornings.","expected":["met","met","met"]}
+]

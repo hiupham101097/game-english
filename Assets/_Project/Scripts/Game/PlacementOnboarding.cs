@@ -7,60 +7,196 @@ namespace EnglishAdventure.Presentation
     {
         private static readonly string[] Ages = { "Dưới 13 tuổi", "13–17 tuổi", "Từ 18 tuổi", "Không muốn trả lời" };
         private static readonly string[] Goals = { "Giao tiếp hằng ngày", "Học ở trường", "Du lịch", "Công việc" };
-        private const int FirstQuestion = 2;
+        private static readonly string[] ChildGoals = { Goals[0], Goals[1], Goals[2] };
+        private static readonly string[] Levels = { "A1", "A2", "B1", "B2", "C1", "C2", "Pre-A1", "Làm bài đánh giá" };
 
         private readonly FoundationUi ui;
         private readonly Action openMenu;
         private readonly Action returnToMenu;
-        private readonly int[] answers = new int[PlacementAssessment.Questions.Length];
+        private readonly PlacementMark[] marks = new PlacementMark[4];
+        private readonly string[] notes = new string[4];
+        private Action screenBack;
         private int age = -1;
         private int goal = -1;
         private int step;
+        private int form;
+        private int section;
+        private EnglishLevel band;
+        private EnglishLevel recommended;
+        private string draft = "";
 
         public PlacementOnboarding(FoundationUi ui, Action openMenu, Action returnToMenu)
         {
             this.ui = ui;
             this.openMenu = openMenu;
             this.returnToMenu = returnToMenu;
-            Array.Fill(answers, -1);
         }
 
         public void Render()
         {
-            if (step == 0)
+            screenBack = BackSetup;
+            switch (step)
             {
-                ui.ShowPlacementChoices("1/3 · Độ tuổi", "Bạn thuộc nhóm tuổi nào?", Ages, age, Choose, returnToMenu);
-                return;
+                case 0:
+                    ui.ShowPlacementChoices("Độ tuổi", "Bạn thuộc nhóm tuổi nào?", Ages, age, Choose, returnToMenu);
+                    break;
+                case 1:
+                    ui.ShowPlacementChoices("Mục tiêu", "Bạn muốn dùng tiếng Anh để làm gì?",
+                        age == (int)AgeBand.Child ? ChildGoals : Goals, goal, Choose, Back);
+                    break;
+                default:
+                    ui.ShowPlacementChoices("Điểm bắt đầu", "Chọn cấp bạn đang học hoặc làm bài đánh giá.", Levels, -1, Begin, Back);
+                    break;
             }
-
-            if (step == 1)
-            {
-                ui.ShowPlacementChoices("2/3 · Mục tiêu", "Bạn muốn dùng tiếng Anh để làm gì?", Goals, goal, Choose, Back);
-                return;
-            }
-
-            int index = step - FirstQuestion;
-            if (index == answers.Length)
-            {
-                PlacementProfile profile = PlacementAssessment.Score((AgeBand)age, (LearningGoal)goal, answers);
-                ui.ShowPlacementResult(profile, () =>
-                {
-                    PlacementSave.Store(profile);
-                    openMenu();
-                }, Back);
-                return;
-            }
-
-            PlacementQuestion question = PlacementAssessment.Questions[index];
-            string[] options = { question.Options[0], question.Options[1], question.Options[2], "Chưa biết" };
-            ui.ShowPlacementChoices($"3/3 · Câu {index + 1}/{answers.Length}", question.Prompt,
-                options, answers[index], Choose, Back);
         }
 
-        public void Back()
+        private void Begin(int choice)
         {
-            if (step == 0)
-                returnToMenu?.Invoke();
+            if (choice < Levels.Length - 1)
+            {
+                bool basics = Levels[choice] == "Pre-A1";
+                ShowResult(new PlacementProfile((AgeBand)age, (LearningGoal)goal, 0, 0, 0,
+                    basics ? EnglishLevel.A1 : (EnglishLevel)choice, false, startWithBasics: basics));
+                return;
+            }
+            string rotationKey = PlacementLevelChecks.RotationKey((AgeBand)age);
+            form = Mathf.Clamp(PlayerPrefs.GetInt(rotationKey), 0, PlacementLevelChecks.FormCount - 1);
+            PlayerPrefs.SetInt(rotationKey, (form + 1) % PlacementLevelChecks.FormCount);
+            PlayerPrefs.Save();
+            recommended = EnglishLevel.A1;
+            BeginBand(EnglishLevel.A1);
+        }
+
+        private void BeginBand(EnglishLevel level)
+        {
+            band = level;
+            section = 0;
+            draft = "";
+            Array.Clear(marks, 0, marks.Length);
+            Array.Clear(notes, 0, notes.Length);
+            RenderSection();
+        }
+
+        private void RenderSection()
+        {
+            screenBack = BackSection;
+            PlacementForm test = PlacementLevelChecks.GetForAge((AgeBand)age, band, form);
+            if (test == null)
+            {
+                ui.ShowPracticeFeedback("Chưa mở được đề đánh giá", "Hãy quay lại để mở lại bài đánh giá.",
+                    "Quay lại", Render, null, null);
+                return;
+            }
+            switch ((PlacementSection)section)
+            {
+                case PlacementSection.Listening:
+                    ui.ShowPlacementReceptive(band + " · Nghe (1/4)", test.ListeningPrompt,
+                        test.ListeningOptions, choice => SubmitChoice(choice, test.ListeningAnswer, test.ListeningOptions,
+                            test.AudioScript, "Lời thoại"), BackSection,
+                        PlacementLevelChecks.AudioForAge((AgeBand)age, band, form));
+                    break;
+                case PlacementSection.Speaking:
+                    ui.ShowMicrophone(band.ToString(), test.SpeakingPrompt, false, BackSection,
+                        assessment: SubmitReview, skipAssessment: Skip, criteria: PlacementRubrics.Find(test.SpeakingPrompt));
+                    break;
+                case PlacementSection.Reading:
+                    ui.ShowPlacementReceptive(band + " · Đọc (3/4)", test.ReadingPrompt,
+                        test.ReadingOptions, choice => SubmitChoice(choice, test.ReadingAnswer, test.ReadingOptions,
+                            test.ReadingPrompt, "Đoạn đọc"), BackSection);
+                    break;
+                case PlacementSection.Writing:
+                    ui.ShowPlacementWriting(band.ToString(), test.Writing, draft, value => draft = value,
+                        SubmitReview, Skip, BackSection, PlacementRubrics.Find(test.Writing.Prompt));
+                    break;
+            }
+        }
+
+        private static PlacementMark Mark(SpokenResult result) => result.Accepted ? PlacementMark.MeetsTask :
+            result.Assessed ? PlacementMark.NeedsPractice : PlacementMark.NotAssessed;
+
+        private void Skip()
+        {
+            notes[section] = null;
+            Submit(PlacementMark.NotAssessed);
+        }
+
+        private void SubmitChoice(int selected, int correct, string[] options, string source, string title)
+        {
+            if (selected < 0)
+            {
+                Skip();
+                return;
+            }
+            notes[section] = $"Bạn chọn: {options[selected]}\nĐáp án: {options[correct]}\n\n{title}\n{source}";
+            Submit(selected == correct ? PlacementMark.MeetsTask : PlacementMark.NeedsPractice);
+        }
+
+        private void SubmitReview(SpokenResult result)
+        {
+            notes[section] = result.Summary + (string.IsNullOrWhiteSpace(result.Transcript)
+                ? "" : "\n\n" + (section == (int)PlacementSection.Speaking ? "Lời nhận dạng" : "Bài của bạn") + "\n" + result.Transcript);
+            Submit(Mark(result));
+        }
+
+        private void Submit(PlacementMark mark)
+        {
+            marks[section++] = mark;
+            if (section < marks.Length)
+            {
+                RenderSection();
+                return;
+            }
+            bool meetsBand = PlacementLevelChecks.MeetsBand(marks);
+            recommended = meetsBand || band == EnglishLevel.A1 ? band : band - 1;
+            int reading = marks[(int)PlacementSection.Reading] == PlacementMark.MeetsTask ? 2 : 0;
+            int writing = marks[(int)PlacementSection.Writing] == PlacementMark.MeetsTask ? 2 : 0;
+            int speaking = marks[(int)PlacementSection.Speaking] == PlacementMark.MeetsTask ? 2 : 0;
+            bool basics = band == EnglishLevel.A1 &&
+                marks[(int)PlacementSection.Listening] == PlacementMark.NeedsPractice &&
+                marks[(int)PlacementSection.Reading] == PlacementMark.NeedsPractice;
+            var profile = new PlacementProfile((AgeBand)age, (LearningGoal)goal, speaking, writing, reading,
+                recommended, true, band, (PlacementMark[])marks.Clone(), basics);
+            ShowResult(profile, meetsBand && band < EnglishLevel.C2 ? () => BeginBand(band + 1) : null);
+        }
+
+        private void BackSection()
+        {
+            if (section == 0) Render();
+            else
+            {
+                section--;
+                RenderSection();
+            }
+        }
+
+        private void ShowResult(PlacementProfile profile, Action nextCheck = null)
+        {
+            screenBack = profile.Marks == null ? Render : BackToWriting;
+            Action editWriting = profile.Marks != null &&
+                profile.Marks[(int)PlacementSection.Writing] != PlacementMark.MeetsTask ? BackToWriting : null;
+            Action review = Array.Exists(notes, note => !string.IsNullOrEmpty(note)) && profile.Marks != null
+                ? () => ui.ShowPlacementReview(profile.TestedBand, notes, () => ShowResult(profile, nextCheck),
+                    action => screenBack = action, editWriting)
+                : null;
+            ui.ShowPlacementResult(profile, () =>
+            {
+                PlacementSave.Store(profile);
+                openMenu();
+            }, Back, nextCheck, review);
+        }
+
+        private void BackToWriting()
+        {
+            // Return to the draft even when the previous submission met the band.
+            section = (int)PlacementSection.Writing;
+            RenderSection();
+        }
+
+        public void Back() => screenBack?.Invoke();
+
+        private void BackSetup()
+        {
+            if (step == 0) returnToMenu?.Invoke();
             else
             {
                 step--;
@@ -70,10 +206,12 @@ namespace EnglishAdventure.Presentation
 
         private void Choose(int option)
         {
-            if (step == 0) age = option;
-            else if (step == 1) goal = option;
-            else answers[step - FirstQuestion] = option;
-
+            if (step == 0)
+            {
+                age = option;
+                if (age == (int)AgeBand.Child && goal == (int)LearningGoal.Work) goal = -1;
+            }
+            else goal = option;
             step++;
             Render();
         }
@@ -85,21 +223,52 @@ namespace EnglishAdventure.Presentation
 
         public static PlacementProfile Load()
         {
-            string[] fields = PlayerPrefs.GetString(Key).Split(':');
-            if (fields.Length != 5 ||
+            string raw = PlayerPrefs.GetString(Key);
+            const string basicsSuffix = ":pre-a1";
+            bool basics = raw.EndsWith(basicsSuffix, StringComparison.Ordinal);
+            if (basics) raw = raw.Substring(0, raw.Length - basicsSuffix.Length);
+            string[] fields = raw.Split(':');
+            if ((fields.Length != 5 && fields.Length != 7 && fields.Length != 9) ||
                 !int.TryParse(fields[0], out int age) || age < 0 || age > (int)AgeBand.PreferNotToSay ||
                 !int.TryParse(fields[1], out int goal) || goal < 0 || goal > (int)LearningGoal.Work ||
                 !ReadSkill(fields[2], out int vocabulary) || !ReadSkill(fields[3], out int grammar) ||
                 !ReadSkill(fields[4], out int reading))
                 return null;
 
-            return new PlacementProfile((AgeBand)age, (LearningGoal)goal, vocabulary, grammar, reading);
+            if (fields.Length == 5)
+                return basics ? null : new PlacementProfile((AgeBand)age, (LearningGoal)goal, vocabulary, grammar, reading);
+            if (!int.TryParse(fields[5], out int level) || level < 0 || level > (int)EnglishLevel.C2 ||
+                (fields[6] != "0" && fields[6] != "1") || (basics && level != (int)EnglishLevel.A1))
+                return null;
+            PlacementMark[] marks = null;
+            EnglishLevel band = (EnglishLevel)level;
+            if (fields.Length == 9)
+            {
+                if (!int.TryParse(fields[7], out int tested) || tested < 0 || tested > (int)EnglishLevel.C2 ||
+                    fields[8].Length != 4) return null;
+                band = (EnglishLevel)tested;
+                marks = new PlacementMark[4];
+                for (int i = 0; i < marks.Length; i++)
+                {
+                    int mark = fields[8][i] - '0';
+                    if (mark < (int)PlacementMark.NotAssessed || mark > (int)PlacementMark.MeetsTask) return null;
+                    marks[i] = (PlacementMark)mark;
+                }
+            }
+            return new PlacementProfile((AgeBand)age, (LearningGoal)goal, vocabulary, grammar, reading,
+                (EnglishLevel)level, fields[6] == "1", band, marks, basics);
         }
 
         public static void Store(PlacementProfile profile)
         {
-            PlayerPrefs.SetString(Key, FormattableString.Invariant(
-                $"{(int)profile.Age}:{(int)profile.Goal}:{profile.Vocabulary}:{profile.Grammar}:{profile.Reading}"));
+            string data = FormattableString.Invariant(
+                $"{(int)profile.Age}:{(int)profile.Goal}:{profile.Vocabulary}:{profile.Grammar}:{profile.Reading}:{(int)profile.Level}:{(profile.FromCheck ? 1 : 0)}");
+            if (profile.Marks != null)
+            {
+                data += ":" + (int)profile.TestedBand + ":";
+                foreach (PlacementMark mark in profile.Marks) data += (int)mark;
+            }
+            PlayerPrefs.SetString(Key, profile.StartWithBasics ? data + ":pre-a1" : data);
             PlayerPrefs.Save();
         }
 

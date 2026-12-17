@@ -1,0 +1,82 @@
+[
+  {
+    "id": "w-a1-invite",
+    "skill": "writing",
+    "level": "A1",
+    "task": "Text a friend. Invite them to play a game and say which day you can meet.",
+    "response": "Hi Ben! Can you play chess with me on Saturday?",
+    "expected": { "syntax": "ok", "meaning": "ok" }
+  },
+  {
+    "id": "w-a1-near-topic",
+    "skill": "writing",
+    "level": "A1",
+    "task": "Text a friend. Invite them to play a game and say which day you can meet.",
+    "response": "Chess is my favourite game. I often watch my sister play on Saturday.",
+    "expected": { "syntax": "ok", "meaning": "issue" }
+  },
+  {
+    "id": "w-a1-agreement",
+    "skill": "writing",
+    "level": "A1",
+    "task": "Write one sentence about what your sister eats for breakfast.",
+    "response": "She eat bread for breakfast.",
+    "expected": { "syntax": "issue", "meaning": "ok", "quote": "She eat", "revision": "She eats", "rule": "present_simple" }
+  },
+  {
+    "id": "w-a2-article",
+    "skill": "writing",
+    "level": "A2",
+    "task": "Write one sentence about what you bought.",
+    "response": "I bought a apple.",
+    "expected": { "syntax": "issue", "meaning": "ok", "quote": "a apple", "revision": "an apple", "rule": "article" }
+  },
+  {
+    "id": "s-a2-alternative",
+    "skill": "speaking",
+    "level": "A2",
+    "task": "Suggest a place and time to meet a friend.",
+    "response": "Could we meet outside the cinema at half past six?",
+    "expected": { "syntax": "ok", "meaning": "ok" }
+  },
+  {
+    "id": "s-a2-missing-time",
+    "skill": "speaking",
+    "level": "A2",
+    "task": "Suggest a place and time to meet a friend.",
+    "response": "Let's meet outside the cinema.",
+    "expected": { "syntax": "ok", "meaning": "issue" }
+  },
+  {
+    "id": "s-a2-past",
+    "skill": "speaking",
+    "level": "A2",
+    "task": "Tell a friend how you travelled home yesterday.",
+    "response": "Yesterday I go home by bus.",
+    "expected": { "syntax": "issue", "meaning": "ok", "quote": "I go", "revision": "I went", "rule": "past_simple" }
+  },
+  {
+    "id": "w-b2-balanced",
+    "skill": "writing",
+    "level": "B2",
+    "task": "Give a benefit and a drawback of making community classes free, then recommend a policy.",
+    "response": "Free classes could help people on low incomes participate, but the centre would lose fee revenue. I would offer a limited number of funded places in each class.",
+    "expected": { "syntax": "ok", "meaning": "ok" }
+  },
+  {
+    "id": "w-b2-missing-drawback",
+    "skill": "writing",
+    "level": "B2",
+    "task": "Give a benefit and a drawback of making community classes free, then recommend a policy.",
+    "response": "Free classes would let more people participate. I recommend making all classes free next year.",
+    "expected": { "syntax": "ok", "meaning": "issue" }
+  },
+  {
+    "id": "s-b1-insufficient",
+    "skill": "speaking",
+    "level": "B1",
+    "task": "Recommend one activity for a school club and give a reason.",
+    "response": "Club... uh, the... I...",
+    "expected": { "syntax": "unclear", "meaning": "unclear" }
+  }
+]

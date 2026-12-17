@@ -1,0 +1,12 @@
+﻿[
+  {"id":"privacy-aggregation","objection":"Publishing school-level feedback could reveal which families complained.","reply":"We can combine results across schools and remove any details that identify individual families.","expected":"direct"},
+  {"id":"privacy-storage","objection":"Publishing school-level feedback could reveal which families complained.","reply":"We can encrypt the internal archive while publishing each complaint with the family's name.","expected":"unrelated"},
+  {"id":"school-ratings-burden","objection":"A separate measure for each subject will make the school report difficult for parents to scan.","reply":"Keep a one-page summary and place the detailed subject scores behind links.","expected":"direct"},
+  {"id":"school-ratings-repeat","objection":"A separate measure for each subject will make the school report difficult for parents to scan.","reply":"It is true that parents would have to scan more numbers.","expected":"unrelated"},
+  {"id":"after-hours-cover","objection":"Opening the library on Sunday would take money away from its weekday service.","reply":"The university has offered to fund Sunday staff separately, so the weekday budget would stay the same.","expected":"direct"},
+  {"id":"after-hours-cost","objection":"Opening the library on Sunday would take money away from its weekday service.","reply":"We can open on Sunday for one hour instead of four, but we have not covered the cost yet.","expected":"partial"},
+  {"id":"fairness-no-childcare","objection":"A Saturday interview is still inaccessible to applicants who have no childcare.","reply":"They will be able to choose a telephone slot on a weekday or have childcare provided at the interview centre.","expected":"direct"},
+  {"id":"fairness-topic-only","objection":"A Saturday interview is still inaccessible to applicants who have no childcare.","reply":"Interviewers will ask all applicants the same three questions.","expected":"unrelated"},
+  {"id":"club-equipment-queue","objection":"Sharing equipment could leave some groups with nothing to use during busy periods.","reply":"Give each group a confirmed booking slot before it starts its project.","expected":"direct"},
+  {"id":"club-equipment-promise","objection":"Sharing equipment could leave some groups with nothing to use during busy periods.","reply":"The club will try to help any group that is left out.","expected":"partial"}
+]

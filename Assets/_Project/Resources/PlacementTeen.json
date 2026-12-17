@@ -1,0 +1,268 @@
+{
+  "packs": [
+    {
+      "audioScript": "Film club meets in room five today. Bring your school card, but you do not need to bring a ticket.",
+      "listeningPrompt": "What do you need to bring?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "Your school card",
+        "A film ticket",
+        "Your headphones"
+      ],
+      "readingPrompt": "The gym is closed on Friday. Basketball practice is on Thursday at four this week.\nWhen is practice this week?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "Friday at four",
+        "Thursday at four",
+        "Thursday at five"
+      ],
+      "speakingPrompt": "Tell us about a hobby. Name it and say where and when you do it.",
+      "writingGenre": "Tin nhắn",
+      "writingPrompt": "Message a classmate. Ask to borrow something for school and say when you will give it back.",
+      "minimum": 8,
+      "maximum": 30
+    },
+    {
+      "audioScript": "Please send your team photo on Monday. I need the photo, not the team list.",
+      "listeningPrompt": "What should you send?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "A list",
+        "A photo",
+        "A message with your address"
+      ],
+      "readingPrompt": "I have a guitar lesson at six. I can meet you at the bus stop at five.\nWhere can they meet?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "At the guitar lesson",
+        "At school",
+        "At the bus stop"
+      ],
+      "speakingPrompt": "Describe your usual weekend. Say what you do and who you usually see.",
+      "writingGenre": "Miêu tả",
+      "writingPrompt": "Describe your school bag or sports bag. Name two things in it and say why you need one of them.",
+      "minimum": 8,
+      "maximum": 30
+    },
+    {
+      "audioScript": "We booked room nine for rehearsal, but it is locked. Meet outside the music room at half past three instead. I will bring the sheet music.",
+      "listeningPrompt": "Where should the group go now?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "Inside room nine",
+        "Outside the music room",
+        "To the school entrance"
+      ],
+      "readingPrompt": "Luis signed up for an art workshop but left early because his bus was cancelled. A friend sent him photos of the last activity so he could finish at home.\nWhy did Luis get the photos?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "So he could book a bus",
+        "So he could cancel the workshop",
+        "So he could finish the activity later"
+      ],
+      "speakingPrompt": "Suggest a weekend plan for a friend. Give the time and place and explain why they might enjoy it.",
+      "writingGenre": "Email",
+      "writingPrompt": "Email a group member who missed practice. Explain what the group did and tell them how to prepare for the next session.",
+      "minimum": 20,
+      "maximum": 60
+    },
+    {
+      "audioScript": "There is no need to print the club poster. Upload it before six and include your team's name in the file name.",
+      "listeningPrompt": "What should the file name contain?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "The printer number",
+        "Your home address",
+        "Your team's name"
+      ],
+      "readingPrompt": "Amal borrowed a camera from the media club. She tested it before the match and found the battery was empty, so she asked a teammate to bring a spare.\nWhy did Amal contact her teammate?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "She needed a charged battery.",
+        "She wanted to change the match time.",
+        "The club asked for the camera back."
+      ],
+      "speakingPrompt": "Tell us about a plan that changed this week. Say what you expected and what you did instead.",
+      "writingGenre": "Kể chuyện",
+      "writingPrompt": "Write about something you tried for the first time. Say why you tried it, what happened and how you felt.",
+      "minimum": 20,
+      "maximum": 65
+    },
+    {
+      "audioScript": "The showcase stays on Friday, but the stage lights will be tested that afternoon. If your act needs a rehearsal, book a morning slot with the organisers by Wednesday.",
+      "listeningPrompt": "What should performers do if they need stage time?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "Move their act to Wednesday.",
+        "Test the lights on Friday.",
+        "Reserve a morning slot by Wednesday."
+      ],
+      "readingPrompt": "The student paper made interviews shorter because readers often stopped halfway. It kept the full recordings online for people who wanted more detail.\nWhy did the paper keep the recordings?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "To offer more detail to interested readers",
+        "To reduce the number of interviews",
+        "To make paper articles longer"
+      ],
+      "speakingPrompt": "Recommend a club for new students. Explain what they could do there and how the club could make their first visit easier.",
+      "writingGenre": "Thông báo",
+      "writingPrompt": "Write a notice about a school showcase. Explain a schedule change, say where to check in and tell performers one thing to bring.",
+      "minimum": 32,
+      "maximum": 85
+    },
+    {
+      "audioScript": "Peer tutoring sessions are on Tuesday this term. The library is smaller than our previous room, so please use the sign-up form. That way we can set up enough seats.",
+      "listeningPrompt": "Why do participants need to sign up?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "So the organisers can plan seating",
+        "So they can choose a different day",
+        "So the tutors can charge a fee"
+      ],
+      "readingPrompt": "The debate club invited members to send ideas before meetings. More people now contribute, including some who rarely speak in front of the group. The chair still leaves time for new ideas during the meeting.\nWhat changed after the club added written submissions?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "Meetings stopped taking suggestions.",
+        "More members began sharing ideas.",
+        "Only experienced speakers could contribute."
+      ],
+      "speakingPrompt": "Explain a problem your team faced on a project. Describe what you agreed to do and one thing you would change next time.",
+      "writingGenre": "Đánh giá",
+      "writingPrompt": "Review a study app or school club for other students. Describe one advantage, one limitation and who would benefit most.",
+      "minimum": 32,
+      "maximum": 90
+    },
+    {
+      "audioScript": "The digital sign-up was quick for students who already knew the link. New members had trouble finding it, though. A QR code on the noticeboard might help without bringing back the old queue.",
+      "listeningPrompt": "What does the speaker propose?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "Make the existing sign-up easier to find.",
+        "Bring back the paper queue.",
+        "Accept only returning members."
+      ],
+      "readingPrompt": "A school replaced group marks with individual marks. Participation became easier to track, but students began dividing tasks so strictly that they rarely discussed each other's work.\nWhat was an unintended effect?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "Individual participation became harder to track.",
+        "Students collaborated less across tasks.",
+        "Students stopped dividing their tasks."
+      ],
+      "speakingPrompt": "Should a team project use shared or individual marks? Compare the two approaches, justify a choice and suggest a safeguard.",
+      "writingGenre": "Bài lập luận",
+      "writingPrompt": "Should students be allowed to use phones during project work? Weigh a benefit and a drawback, then defend a rule for your class.",
+      "minimum": 42,
+      "maximum": 115
+    },
+    {
+      "audioScript": "Recorded lessons helped me revise missed material. They did not help me practise asking questions. I think the videos should stay, alongside a short live session for discussion.",
+      "listeningPrompt": "Which arrangement does the speaker prefer?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "Replace the recordings with notes.",
+        "Keep the recordings and add live discussion.",
+        "Use recordings as the only support."
+      ],
+      "readingPrompt": "A youth club advertised free workshops on one platform. Places filled, but most went to existing members. The organisers plan to keep online booking while asking schools to post the next announcement.\nWhy will the organisers change their publicity?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "To stop existing members from booking",
+        "To replace online booking",
+        "To reach people outside their usual audience"
+      ],
+      "speakingPrompt": "Compare an online club with an in-person club for a new student. Recommend one starting point and explain who might prefer the other.",
+      "writingGenre": "Thư đề xuất",
+      "writingPrompt": "Email student council about low attendance at club meetings. Describe one barrier, propose a trial and say how the council could judge it.",
+      "minimum": 42,
+      "maximum": 115
+    },
+    {
+      "audioScript": "The survey shows a strong preference for later club meetings, but it was sent only to students who already attend. It does not tell us whether an earlier start would help those who currently cannot come.",
+      "listeningPrompt": "Which group is missing from the evidence?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "Members who filled in the survey",
+        "Students unable to attend under the current arrangements",
+        "Club leaders who chose a meeting time"
+      ],
+      "readingPrompt": "Teachers let students choose how to present a project. Some chose video, while others wrote reports. A review warned that access to equipment could influence marks even when all students had the same choice of format.\nWhat hidden factor might influence marks?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "Whether the assignment had a deadline",
+        "Whether every student knew the topic",
+        "Unequal access to equipment"
+      ],
+      "speakingPrompt": "A student survey uses responses from only one club. Explain how this limits its conclusions and design a stronger follow-up.",
+      "writingGenre": "Báo cáo",
+      "writingPrompt": "A digital planner reduced missed deadlines among students who installed it, but few students installed it. Interpret both results and recommend a follow-up.",
+      "minimum": 50,
+      "maximum": 130
+    },
+    {
+      "audioScript": "The podcast was downloaded by many students. That's useful evidence of interest, but we cannot tell how many heard the full episode. I'd ask a few listeners what they took from it before calling it a success.",
+      "listeningPrompt": "What does the speaker want to measure beyond downloads?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "How long the file name is",
+        "What time the file was shared",
+        "What listeners gained from the episode"
+      ],
+      "readingPrompt": "A careers event offered an online sign-up with ten minutes' notice. Organisers described it as open to all, but students in practical lessons were unable to check their phones in time.\nWhat flaw does the writer identify?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "Access depended on being available at short notice.",
+        "The event was only open to practical classes.",
+        "The form collected too little information."
+      ],
+      "speakingPrompt": "Two posts report the same exam statistic but make opposing claims. Explain how to judge the claims and give an example of information you would check.",
+      "writingGenre": "Phản hồi chính thức",
+      "writingPrompt": "Reply to a student unable to attend a team event after a last-minute venue change. Acknowledge the impact, propose a remedy and explain how to prevent a repeat.",
+      "minimum": 50,
+      "maximum": 130
+    },
+    {
+      "audioScript": "We offered the same submission deadline to everyone, but some students could edit at home and others could work only at school. Identical deadlines are easy to administer. Whether they give comparable opportunity is another question.",
+      "listeningPrompt": "What two things does the speaker distinguish?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "An early submission and a late submission",
+        "Editing a video and recording a video",
+        "A uniform rule and an equivalent chance to complete the work"
+      ],
+      "readingPrompt": "The school ranked projects by the number of online votes. The rule looked neutral, but projects from larger classes started with a larger audience. A reviewer argued that the numbers were accurate while the comparison they suggested was misleading.\nWhat does the reviewer object to?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "The inference drawn from votes across unequal audiences",
+        "The arithmetic used to total the votes",
+        "The technical accuracy of the voting site"
+      ],
+      "speakingPrompt": "A council wants one attendance figure to compare very different clubs. Explain the benefit and the distortion, answer an objection and propose a fairer comparison.",
+      "writingGenre": "Bình luận",
+      "writingPrompt": "Comment on publishing one exam ranking for a school. Explain what the figure makes comparable, what it hides and how to report context without losing clarity.",
+      "minimum": 60,
+      "maximum": 150
+    },
+    {
+      "audioScript": "The student forum promised to show all suggestions, but posts without votes were hidden by default. A suggestion can have no votes because nobody agrees or because nobody has seen it. The display makes those two situations look the same.",
+      "listeningPrompt": "What ambiguity does the speaker identify?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "A lack of votes could reflect either disagreement or low visibility.",
+        "Submitted suggestions might use different file types.",
+        "Popular suggestions might receive several vote totals."
+      ],
+      "readingPrompt": "The editors made a student poll anonymous to encourage honest replies. They then shared breakdowns by class and club. In a few tiny groups, the combinations could still identify individual respondents.\nWhat tension does the writer point out?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "Anonymity prevents all useful comparisons.",
+        "Detailed reporting can undermine anonymity.",
+        "Grouping replies makes the survey more representative."
+      ],
+      "speakingPrompt": "Your team settled a disagreement by writing a statement each person interpreted differently. Explain when that helps, when it fails and how you would check a shared understanding.",
+      "writingGenre": "Đề xuất chính sách",
+      "writingPrompt": "Propose a way to publish feedback on a school club without exposing small groups. Weigh transparency against privacy, set safeguards and say when to review them.",
+      "minimum": 60,
+      "maximum": 150
+    }
+  ]
+}

@@ -1,7 +1,20 @@
 # Learning Architecture — Khung nội dung và năng lực
 
 ## 1. Nguyên tắc
-Dùng CEFR làm khung tham chiếu. Nội dung MVP tập trung A1. AI rà và tự duyệt trắc nghiệm cho bản thử nội bộ theo tiêu chí trong [hồ sơ Phase 0](09_PHASE_0_DISCOVERY.md). Kết quả đầu vào gợi ý bài luyện A1 trong game.
+Dùng CEFR làm khung tham chiếu. Bản Windows có bài nhập môn A1 với Mira và một bài mẫu cho từng cấp A1–C2 ở thư viện. Người chơi chọn cấp hiện tại hoặc làm bài đánh giá từ A1. Mỗi cấp A1–C2 có hai bộ luân phiên cho từng nhóm tuổi, mỗi bộ gồm một đoạn nghe có câu hỏi, một đề trả lời qua micro, một đoạn đọc hiểu và một đề tự viết. Nói và Viết được nhận xét bằng AI chạy cục bộ. Cả bốn kỹ năng phải đạt yêu cầu mới có thể thử cấp tiếp theo. Màn hình kết quả báo trạng thái từng kỹ năng ở cấp vừa làm và gợi ý cấp bắt đầu. Hồ sơ cũ vẫn đọc được. Mục **Bài của bạn** dùng cấp đã lưu, với đề nói và viết chọn theo nhóm tuổi và mục đích. Các cấp khác vẫn có thể mở trực tiếp trong thư viện.
+
+| Cấp | Chủ đề và kỹ năng luyện |
+| --- | --- |
+| A1 | Gặp bạn mới. Nhận ra thông tin ngắn, giới thiệu bản thân và viết lời hẹn đơn giản. |
+| A2 | Đổi kế hoạch. Nghe thông báo, đọc tin nhắn, giải thích thay đổi và đưa phương án khác. |
+| B1 | Tổ chức sự kiện. Theo dõi lý do và quyết định, kể lại sự việc và viết hướng dẫn cho nhóm. |
+| B2 | So sánh phương án. Nhận ra quan điểm, cân nhắc ưu nhược điểm và bảo vệ đề xuất. |
+| C1 | Đọc hàm ý. Xác định điều kiện trong lập luận, phát hiện giới hạn của bằng chứng và viết đề xuất có điều kiện. |
+| C2 | Tổng hợp và điều chỉnh giọng điệu. Nhận ra nhượng bộ tinh tế, dung hòa hai ý kiến và đổi cách trình bày theo người nghe. |
+
+Thư viện dùng `LibraryLessons.json` cùng audio ngoại tuyến. Bài nghe và đọc hiểu ghi hoàn thành khi chọn đúng. Bài đọc thành tiếng đối chiếu bản nhận dạng với câu mẫu. Bài nói dùng bản nhận dạng để đánh giá ngữ pháp và mức độ đáp ứng đề theo hai tiêu chí riêng. Bài viết và bài mẫu cho phép tự đối chiếu. Đây là các hoạt động ngắn để luyện theo cấp. Việc đánh giá năng lực toàn cấp cần thêm nhiều nhiệm vụ, rubric và dữ liệu thực hành. [Thang mô tả CEFR](https://rm.coe.int/common-european-framework-reference-for-languages-learning-teaching/16809ea0d4)
+
+Hồ sơ v1 gồm năm trường vẫn đọc được với cấp A1. Bản lưu mới thêm cấp bắt đầu và cách xác định cấp, trong cùng khóa để giữ tuổi, mục đích và tiến độ cũ. Người dưới 13 tuổi có các lựa chọn giao tiếp, học ở trường và du lịch. Bản nháp theo tình huống được lưu riêng để khi đổi mục đích, bài của chủ đề cũ vẫn còn.
 
 ## 2. Các miền kiến thức
 1. Vocabulary: nghĩa, từ loại, word family, collocation, synonyms/antonyms.

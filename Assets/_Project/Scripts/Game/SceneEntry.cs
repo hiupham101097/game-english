@@ -11,16 +11,24 @@ namespace EnglishAdventure.Bootstrap
         private const string Bootstrap = "Bootstrap";
         private const string Village = "StarterVillage";
         private const string Learning = "Learning";
-        [SerializeField] private Shader villageShader = null;
+        private enum LearningPage { Mira, Library, Vocabulary, GardenSpeaking, GardenWriting }
+        private enum VillageArrival { Entrance, GardenGate, Garden }
+        private static LearningPage nextLearningPage;
+        private static VillageArrival nextVillageArrival;
+        private static AdventureRegion? nextAdventure;
         private readonly IMiraLessonRepository miraLessons = new OfflineMiraLessonRepository();
         private PlacementOnboarding onboarding;
         private MiraLesson miraLesson;
+        private bool inBreakfast;
+        private LibraryLearning library;
+        private AdventureScene adventure;
 
         private void Start()
         {
             string scene = gameObject.scene.name;
             if (scene != Bootstrap && PlacementSave.Load() == null)
             {
+                nextAdventure = null;
                 Open(Bootstrap);
                 return;
             }
@@ -39,8 +47,10 @@ namespace EnglishAdventure.Bootstrap
                     PlaytestTrace.Mark(PlaytestEvent.MenuOpened);
                     break;
                 case Village:
-                    MiraLessonStatus status = MiraLesson.LoadStatus(miraLessons.Load());
-                    gameObject.AddComponent<VillageScene>().Initialize(villageShader, status, () => Open(Menu), () => Open(Learning));
+                    if (nextAdventure.HasValue)
+                        CreateAdventure();
+                    else
+                        CreateVillage();
                     PlaytestTrace.Mark(PlaytestEvent.VillageOpened);
                     break;
                 case Learning:
@@ -62,13 +72,20 @@ namespace EnglishAdventure.Bootstrap
                     onboarding?.Back();
                     break;
                 case Village:
-                    Open(Menu);
+                    if (adventure == null)
+                        Open(Menu);
+                    else if (!adventure.TryCloseEncounter())
+                        OpenVillage(VillageArrival.Garden);
                     break;
                 case Learning:
-                    if (miraLesson == null)
+                    if (inBreakfast)
                         Open(Village);
-                    else
+                    else if (library != null)
+                        library.Back();
+                    else if (miraLesson != null)
                         miraLesson.Back();
+                    else
+                        Open(Village);
                     break;
             }
         }
@@ -77,6 +94,29 @@ namespace EnglishAdventure.Bootstrap
         {
             FoundationUi ui = FoundationUi.CreateMenuCanvas();
             ui.ShowWelcome(() => Open(Village), () => StartOnboarding(ui, true));
+        }
+
+        private void CreateVillage()
+        {
+            VillageArrival arrival = nextVillageArrival;
+            nextVillageArrival = VillageArrival.Entrance;
+            bool garden = arrival == VillageArrival.Garden;
+            MiraLessonStatus status = MiraLesson.LoadStatus(miraLessons.Load());
+            gameObject.AddComponent<VillageScene>().Initialize(status, PlacementSave.Load().Level, garden,
+                arrival == VillageArrival.GardenGate, () => Open(Menu), () => OpenLearning(LearningPage.Mira),
+                () => OpenLearning(LearningPage.Library), () => OpenLearning(LearningPage.Vocabulary),
+                () => OpenVillage(garden ? VillageArrival.GardenGate : VillageArrival.Garden),
+                () => OpenLearning(LearningPage.GardenSpeaking), () => OpenLearning(LearningPage.GardenWriting),
+                () => OpenAdventure(AdventureRegion.Forest));
+        }
+
+        private void CreateAdventure()
+        {
+            AdventureRegion region = nextAdventure.Value;
+            nextAdventure = null;
+            adventure = gameObject.AddComponent<AdventureScene>();
+            adventure.Initialize(region, PlacementSave.Load().Level, () => OpenVillage(VillageArrival.Garden),
+                () => OpenAdventure((AdventureRegion)((int)region + 1)));
         }
 
         private void StartOnboarding(FoundationUi ui, bool isRetake)
@@ -91,7 +131,22 @@ namespace EnglishAdventure.Bootstrap
 
         private void CreateLearning()
         {
+            LearningPage page = nextLearningPage;
+            nextLearningPage = LearningPage.Mira;
             FoundationUi ui = FoundationUi.CreateMenuCanvas();
+            bool garden = page == LearningPage.GardenSpeaking || page == LearningPage.GardenWriting;
+            if (page == LearningPage.Library || garden)
+            {
+                ui.BeginPlacement();
+                library = new LibraryLearning(ui, PlacementSave.Load(),
+                    () => OpenVillage(garden ? VillageArrival.Garden : VillageArrival.Entrance));
+                if (garden)
+                    library.OpenPlanSkill(page == LearningPage.GardenSpeaking ? PracticeSkill.Speaking : PracticeSkill.Writing);
+                else
+                    library.ShowLevels();
+                return;
+            }
+
             MiraLessonData data = miraLessons.Load();
             if (data == null)
             {
@@ -101,8 +156,51 @@ namespace EnglishAdventure.Bootstrap
                 return;
             }
 
-            miraLesson = new MiraLesson(ui, PlacementSave.Load(), data, () => Open(Village));
-            miraLesson.ShowIntroduction();
+            PlacementProfile profile = PlacementSave.Load();
+            MiraBreakfastUnit unit = page == LearningPage.Mira ? MiraBreakfastUnit.Load() : null;
+            MiraBreakfast breakfast = null;
+            if (unit != null)
+                breakfast = new MiraBreakfast(ui, unit, () =>
+                {
+                    inBreakfast = false;
+                    miraLesson.ShowIntroduction();
+                }, () => Open(Village));
+            System.Action openBreakfast = breakfast == null ? null : () =>
+            {
+                inBreakfast = true;
+                breakfast.Start();
+            };
+            miraLesson = new MiraLesson(ui, profile, data, () => Open(Village), openBreakfast);
+            if (page == LearningPage.Vocabulary)
+                miraLesson.OpenVillageVocabulary();
+            else if (profile.StartWithBasics && breakfast != null && !breakfast.Finished)
+                openBreakfast();
+            else
+                miraLesson.ShowIntroduction();
+        }
+
+        private void OpenLearning(LearningPage page)
+        {
+            if (!enabled)
+                return;
+            nextLearningPage = page;
+            Open(Learning);
+        }
+
+        private void OpenVillage(VillageArrival arrival)
+        {
+            if (!enabled)
+                return;
+            nextVillageArrival = arrival;
+            Open(Village);
+        }
+
+        private void OpenAdventure(AdventureRegion region)
+        {
+            if (!enabled)
+                return;
+            nextAdventure = region;
+            Open(Village);
         }
 
         private void Open(string scene)

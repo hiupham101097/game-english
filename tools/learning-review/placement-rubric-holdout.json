@@ -1,0 +1,10 @@
+[
+  {"id":"new-complete-notice","taskId":"child-4-write","response":"The craft lesson will move to Room 8 because the art room is being painted. Please bring scissors.","expected":["met","met","met","met"]},
+  {"id":"new-notice-missing-reason","taskId":"child-4-write","response":"The classroom craft activity will take place in Room 8. Bring a pencil.","expected":["met","missing","met","met"]},
+  {"id":"new-hobby-complete","taskId":"teen-0-speak","response":"I play badminton at the community gym after school on Wednesdays.","expected":["met","met","met"]},
+  {"id":"new-hobby-no-place","taskId":"teen-0-speak","response":"I play badminton after school on Wednesdays.","expected":["met","missing","met"]},
+  {"id":"new-b2-all","taskId":"adult-6-write","response":"Free classes would let more people on tight budgets join. On the other hand, the centre might earn less in fees. I would fund ten free places in each class to keep the scheme affordable.","expected":["met","met","met"]},
+  {"id":"new-b2-no-cost","taskId":"adult-6-write","response":"Free classes could welcome people on low incomes. I suggest offering a free session every Monday to reach people who work weekends.","expected":["met","missing","met"]},
+  {"id":"new-invitation-contradiction","taskId":"adult-0-write","response":"Hi Jo! Want to play volleyball? I can't meet on Friday or Saturday.","expected":["met","conflict"]},
+  {"id":"new-a2-email-missing-question","taskId":"adult-2-write","response":"Hi Alex, I can't make club this week because I have a dentist appointment. Thanks, Pat.","expected":["met","met","missing"]}
+]

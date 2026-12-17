@@ -1,0 +1,46 @@
+{
+  "lessons": [
+    {
+      "level": "A1", "door": "Crystal", "firstRune": "Moon", "secondRune": "Star",
+      "passage": "Open the Crystal Door. Look for blue stones.",
+      "doorHint": "Nghe lại tên cửa và màu của những viên đá.",
+      "seal": "Touch the moon. Then touch the star.",
+      "sealHint": "Nghe từ đứng sau “then” để tìm biểu tượng thứ hai."
+    },
+    {
+      "level": "A2", "door": "Flame", "firstRune": "Star", "secondRune": "Sun",
+      "passage": "The door by the red pillars stays closed. Use the Flame Door beside the two torches.",
+      "doorHint": "Nghe xem người nói bảo đi qua cửa cạnh vật gì.",
+      "seal": "Start with the star. When it lights up, press the sun.",
+      "sealHint": "Chú ý biểu tượng được nhắc sau “start with”."
+    },
+    {
+      "level": "B1", "door": "Pillar", "firstRune": "Sun", "secondRune": "Moon",
+      "passage": "You may see blue crystals on the left, but that way ends at a locked gate. Go through the door between the red pillars instead.",
+      "doorHint": "Phân biệt lối bị khóa và lối được đề nghị thay thế.",
+      "seal": "Press the sun before you press the moon. The star is already marked, so leave it alone.",
+      "sealHint": "Nghe biểu tượng nào cần bỏ qua và từ “before”."
+    },
+    {
+      "level": "B2", "door": "Crystal", "firstRune": "Moon", "secondRune": "Sun",
+      "passage": "Although the torches are burning again, the passage next to them is still blocked. The route beside the blue crystals is the only one that has been cleared.",
+      "doorHint": "Đừng nhầm đuốc đã cháy với đường đã được dọn.",
+      "seal": "Select the moon before you touch the sun. The sun is the final signal. Leave the star alone, as it only marks the panel.",
+      "sealHint": "Tìm thao tác cần làm trước tín hiệu cuối."
+    },
+    {
+      "level": "C1", "door": "Flame", "firstRune": "Sun", "secondRune": "Star",
+      "passage": "The pillars were left in place to show where the old passage used to be. The keeper advises against the crystal route as well. The way forward is the one the torchlight falls across.",
+      "doorHint": "Phân biệt dấu tích của lối cũ với hướng đang dẫn đi tiếp.",
+      "seal": "The moon was lit as a precaution and plays no part in the code. The star is meant to confirm the signal, so it comes after the sun.",
+      "sealHint": "Biểu tượng xác nhận đứng sau tín hiệu mà nó xác nhận."
+    },
+    {
+      "level": "C2", "door": "Pillar", "firstRune": "Star", "secondRune": "Moon",
+      "passage": "The passage lit by torches was described as usable in principle, which hardly amounts to permission to enter. The crystal passage was ruled out. The keeper signed off on the route between the red pillars.",
+      "doorHint": "Nghe xem lối nào đã được cho phép sử dụng chính thức.",
+      "seal": "The moon confirms the signal from the star. Calling the moon the key is misleading if you take that to mean it goes first. The sun belongs to the old mechanism.",
+      "sealHint": "Phân biệt biểu tượng phát tín hiệu với biểu tượng xác nhận."
+    }
+  ]
+}

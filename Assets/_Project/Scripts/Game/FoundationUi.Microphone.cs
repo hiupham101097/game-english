@@ -1,0 +1,93 @@
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace EnglishAdventure.Presentation
+{
+    public sealed partial class FoundationUi
+    {
+        internal void ShowMicrophone(string level, string target, bool readAloud, Action back, Action accept = null,
+            Action<SpokenResult> assessment = null, Action skipAssessment = null, string[] criteria = null)
+        {
+            ShowPlacementPage(level + (assessment != null ? " · Nói (2/4)" :
+                readAloud ? " · Đọc thành tiếng" : " · Nói qua micro"));
+            AddSpokenText(target, 65, 160, 24);
+            Text status = Label(placementPage, readAloud ? "Đọc đoạn văn thành tiếng." : "Trả lời thành tiếng.",
+                20, Teal, Center, new Vector2(0, -57), new Vector2(720, 52), TextAnchor.MiddleLeft, true).GetComponent<Text>();
+            Button replay = PracticeButton("Nghe bản ghi", -244, -122, 220, null);
+            Button submit = PracticeButton("Kiểm tra", 0, -122, 210, null, true);
+            Button start = PracticeButton("Bắt đầu thu", 244, -122, 220, null, true);
+            Button stop = PracticeButton("Dừng thu", 244, -122, 220, null, true);
+            PracticeButton("Quay lại", -282, -192, 152, back);
+            if (skipAssessment != null)
+                PracticeButton("Chưa thu âm", 246, -192, 222, skipAssessment);
+            Action retry = () => ShowMicrophone(level, target, readAloud, back, accept);
+            placementPage.gameObject.AddComponent<MicrophonePractice>().Setup(this, status, start, stop, replay, submit,
+                level, target, readAloud, result =>
+                {
+                    if (assessment != null)
+                    {
+                        if (result.Assessed)
+                            assessment(result);
+                        else
+                            ShowSpokenResult(result, false,
+                                () => ShowMicrophone(level, target, readAloud, back, accept, assessment, skipAssessment, criteria),
+                                back, null, criteria == null || string.IsNullOrEmpty(result.Transcript)
+                                    ? skipAssessment : () => assessment(result));
+                    }
+                    else ShowSpokenResult(result, false, retry, back, accept);
+                }, criteria);
+            start.Select();
+        }
+
+        private void ShowSpokenResult(SpokenResult result, bool transcript, Action retry, Action back, Action accept,
+            Action skip = null)
+        {
+            ShowPlacementPage(result.Heading);
+            AddSpokenText(transcript ? result.Transcript : result.Summary, 30, 230, 22);
+            if (!string.IsNullOrWhiteSpace(result.Transcript))
+                PracticeButton(transcript ? "Xem nhận xét" : "Lời nhận dạng", 242, -123, 225,
+                    () => ShowSpokenResult(result, !transcript, retry, back, accept, skip));
+            PracticeButton("Quay lại", -282, -192, 152, back);
+            if (skip != null) PracticeButton("Chưa chấm bài nói", 0, -192, 220, skip);
+            if (accept != null && result.Accepted)
+            {
+                PracticeButton("Thu lại", 0, -192, 175, retry);
+                PracticeButton("Tiếp tục", 246, -192, 222, accept, true).Select();
+            }
+            else
+                PracticeButton("Thu lại", 246, -192, 222, retry, true).Select();
+        }
+
+        private void AddSpokenText(string words, float y, float height, int size)
+        {
+            RectTransform area = Rect("Speech text", placementPage);
+            Place(area, Center, new Vector2(0, y), new Vector2(720, height));
+            Panel(area, new Color32(241, 235, 215, 255), false).raycastTarget = true;
+            area.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = Rect("Speech scroll content", area);
+            content.anchorMin = new Vector2(0, 1);
+            content.anchorMax = new Vector2(1, 1);
+            content.pivot = new Vector2(.5f, 1);
+            content.anchoredPosition = Vector2.zero;
+            content.sizeDelta = new Vector2(0, height);
+
+            RectTransform label = Label(content, words, size, Ink, new Vector2(.5f, 1), new Vector2(0, -12),
+                new Vector2(680, height - 24), TextAnchor.UpperLeft);
+            label.pivot = new Vector2(.5f, 1);
+            Text text = label.GetComponent<Text>();
+            text.supportRichText = false;
+            float textHeight = Mathf.Max(height - 24, text.preferredHeight + 2f);
+            label.sizeDelta = new Vector2(680, textHeight);
+            content.sizeDelta = new Vector2(0, textHeight + 24);
+
+            var scroll = area.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = area;
+            scroll.content = content;
+            scroll.horizontal = false;
+            scroll.vertical = textHeight + 24 > height;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 26f;
+        }
+    }
+}

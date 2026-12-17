@@ -1,0 +1,268 @@
+{
+  "packs": [
+    {
+      "audioScript": "Put your picture on the table. Your crayons go in the green box.",
+      "listeningPrompt": "Where do the crayons go?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "In the green box",
+        "On the table",
+        "In your bag"
+      ],
+      "readingPrompt": "Noah has two cats. The small cat sleeps on his bed. The big cat sleeps by the door.\nWhere does the small cat sleep?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "By the door",
+        "On his bed",
+        "Under the table"
+      ],
+      "speakingPrompt": "Tell me about a toy or game you like. Say what it is and when you play with it.",
+      "writingGenre": "Tin nhắn",
+      "writingPrompt": "Write a short note to a friend. Ask them to bring one thing for your game and tell them where to meet.",
+      "minimum": 8,
+      "maximum": 30
+    },
+    {
+      "audioScript": "The class picnic is on Tuesday. Bring water and a sandwich. The school will give you fruit.",
+      "listeningPrompt": "What will the school give you?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "A sandwich",
+        "Fruit",
+        "Water"
+      ],
+      "readingPrompt": "Please leave your wet boots by the classroom door. Put your lunch bag on the shelf.\nWhere should you put your lunch bag?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "By the door",
+        "Under your desk",
+        "On the shelf"
+      ],
+      "speakingPrompt": "Describe a pet you know or would like. Say what it looks like and what it does.",
+      "writingGenre": "Miêu tả",
+      "writingPrompt": "Describe what you usually do after school. Name two activities and say when you do one of them.",
+      "minimum": 8,
+      "maximum": 30
+    },
+    {
+      "audioScript": "You can use the playground after lunch today. The swings are wet, so use the slide or play on the grass.",
+      "listeningPrompt": "What should children avoid today?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "The slide",
+        "The swings",
+        "The grass"
+      ],
+      "readingPrompt": "Maya brought a book of jokes. She wanted to read it at lunch, but her friend forgot her own book. Maya lent her the jokes and drew a picture instead.\nWhy did Maya draw a picture?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "She had no lunch.",
+        "The book was too hard.",
+        "Her friend was using the book."
+      ],
+      "speakingPrompt": "Tell us about a game you played recently. Explain who played with you and what happened.",
+      "writingGenre": "Lời nhắn",
+      "writingPrompt": "Write to your teacher about a picture you left in the classroom. Describe it and ask where you can collect it.",
+      "minimum": 20,
+      "maximum": 60
+    },
+    {
+      "audioScript": "Don't put the bean plant by the heater. That corner gets too hot. Move it to the window and give it a little water.",
+      "listeningPrompt": "Why should the plant be moved?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "The window is closed.",
+        "The plant has too much water.",
+        "The heater makes the corner too hot."
+      ],
+      "readingPrompt": "When Eli lost his library card, he looked in his school bag first. Then he called the library. A librarian found it in the book he had returned.\nWhere was the card?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "Inside a returned book",
+        "In his school bag",
+        "Under a library desk"
+      ],
+      "speakingPrompt": "A new pupil has joined your class. Suggest two things you can do to help them and say which you would do first.",
+      "writingGenre": "Kể chuyện",
+      "writingPrompt": "Write about a small problem you solved at home or at school. Say what went wrong, what you did and what happened next.",
+      "minimum": 20,
+      "maximum": 65
+    },
+    {
+      "audioScript": "For the science display, groups can make labels this morning. Leave the models in the classroom until lunch. The hall floor is being cleaned, and we need to carry the models in after it dries.",
+      "listeningPrompt": "Why must the groups wait to move their models?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "The models are still missing labels.",
+        "The hall doors will close at lunch.",
+        "The hall floor needs to dry."
+      ],
+      "readingPrompt": "A class set up a seed exchange. Children who had no seeds helped by making signs. The teacher decided they could take seeds too, because their work helped the exchange take place.\nWhy could children without seeds take some?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "They contributed by making signs.",
+        "They were the only ones who could grow them.",
+        "The class had cancelled the exchange."
+      ],
+      "speakingPrompt": "Recommend one way your class could make a new pupil feel welcome. Say how to try it and how you would tell if it helped.",
+      "writingGenre": "Thông báo",
+      "writingPrompt": "Write a notice that moves a classroom craft activity to another room. Give a reason, the new room and one thing to bring.",
+      "minimum": 32,
+      "maximum": 85
+    },
+    {
+      "audioScript": "I liked using the school garden for stories. There was room to spread out. But we could not hear people on the far side, so next time we could read in smaller circles.",
+      "listeningPrompt": "What problem does the speaker want to solve?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "Some children could not hear each other.",
+        "There was too little space to sit.",
+        "The garden gates were locked."
+      ],
+      "readingPrompt": "The class voted to display everyone's drawings. The wall was too small, so a different set went up each week. Some children preferred this because their work stayed visible for a whole week.\nWhat advantage did the weekly change have?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "Everyone could see every drawing at once.",
+        "Each set got time on the wall.",
+        "It made the wall bigger."
+      ],
+      "speakingPrompt": "Explain the rules of a game to a classmate. Describe a common mistake and how to avoid it.",
+      "writingGenre": "Đánh giá",
+      "writingPrompt": "Review a book or game for your class. Explain one strength and one weakness, and say which classmates might enjoy it.",
+      "minimum": 32,
+      "maximum": 90
+    },
+    {
+      "audioScript": "The school is trying a quieter lunch area. It helps pupils who need a break, but the room is small. We could offer short turns so more children can use it without making it noisy.",
+      "listeningPrompt": "Why does the speaker suggest short turns?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "To give more pupils a chance to use the small room",
+        "To make lunch time shorter for everyone",
+        "To move noisy games into the room"
+      ],
+      "readingPrompt": "A class moved story time outdoors to make it easier to show pictures to a larger group. Children at the back then reported that they could not hear. More pupils could attend, but some could not follow the story.\nWhat trade-off did the move create?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "Fewer possible seats, but louder reading",
+        "More room, but weaker access to the story for some",
+        "Better sound at every seat"
+      ],
+      "speakingPrompt": "Your class can add a reading corner or buy materials for a games club. Compare the benefits, then explain which you would choose first.",
+      "writingGenre": "Bài lập luận",
+      "writingPrompt": "Should pupils help choose the books read in class? Weigh one benefit and one drawback, then defend a practical rule.",
+      "minimum": 42,
+      "maximum": 115
+    },
+    {
+      "audioScript": "The costume box is popular, but several pieces were lost when pupils took them home. A sign-out sheet might help, as long as everyone can understand the labels without asking an adult.",
+      "listeningPrompt": "What condition does the speaker place on the sign-out sheet?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "Only adults should read it.",
+        "Children should be able to use it independently.",
+        "Pupils should stop borrowing costumes."
+      ],
+      "readingPrompt": "Pupils wasted less paper after the teacher limited printing. Some work required a detailed picture, so the class agreed to allow extra pages when they were genuinely useful.\nWhat does the class's change show?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "Limiting printing had no effect.",
+        "Every activity needed the same amount of paper.",
+        "A general rule can allow well-justified exceptions."
+      ],
+      "speakingPrompt": "Discuss the advantages and disadvantages of sharing classroom materials. Suggest a rule for when two groups need the same thing.",
+      "writingGenre": "Thư đề xuất",
+      "writingPrompt": "Write to the school librarian to propose a short book swap. Explain who would benefit, address a possible problem and suggest a small trial.",
+      "minimum": 42,
+      "maximum": 115
+    },
+    {
+      "audioScript": "The class survey shows that most children liked the story corner. It was offered only to the children attending story club, though. It tells us what regular readers thought, and leaves open why other pupils stayed away.",
+      "listeningPrompt": "What limitation does the speaker point out?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "Regular readers were excluded from the survey.",
+        "The survey missed pupils outside the club.",
+        "No pupils were asked about stories."
+      ],
+      "readingPrompt": "The playground map marked quiet areas clearly, but the labels included words younger children did not know. One pupil observed that a map can be complete for its maker and incomplete for someone trying to use it.\nWhat does 'incomplete' mean here?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "Some areas are physically missing from the drawing.",
+        "Its colours have not been filled in.",
+        "It does not communicate equally well to every user."
+      ],
+      "speakingPrompt": "Your class tried a group activity and only the children who finished gave feedback. Explain what the results miss and how you would make the next review fairer.",
+      "writingGenre": "Báo cáo",
+      "writingPrompt": "The class reading challenge increased how many books were borrowed, but some pupils finished fewer books than before. Explain both results and suggest what else to find out.",
+      "minimum": 50,
+      "maximum": 130
+    },
+    {
+      "audioScript": "The playground project got more votes when pupils could draw their ideas. That makes the vote easier to join. It still leaves a question: did each idea get an equally clear explanation before anyone chose?",
+      "listeningPrompt": "What question remains after participation improved?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "Whether anyone was allowed to draw",
+        "Whether votes were counted by class",
+        "Whether voters had equally clear information"
+      ],
+      "readingPrompt": "The school moved a plant display from the entrance to the garden. It was easier to see in daylight, but pupils who stayed indoors could no longer visit it. One review argued that a change could improve a display and reduce its audience at the same time.\nWhat distinction does the review make?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "Quality of viewing and ability to visit",
+        "Plant health and watering times",
+        "Visitors' ages and their class sizes"
+      ],
+      "speakingPrompt": "A school notice uses words only older pupils know. Explain who may be left out and how to make the message work for both groups.",
+      "writingGenre": "Phản hồi",
+      "writingPrompt": "Reply to a younger pupil who missed a club meeting because its room changed. Acknowledge the problem, offer a solution and suggest how to share future changes.",
+      "minimum": 50,
+      "maximum": 130
+    },
+    {
+      "audioScript": "Every class may borrow art equipment, but some classes can walk next door while others have to cross the school and ask for a key. Being on the same list is one kind of fairness. Having a real chance of borrowing is another.",
+      "listeningPrompt": "What distinction is the speaker making?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "Drawing and writing skills",
+        "Class size and equipment size",
+        "Formal permission and practical access"
+      ],
+      "readingPrompt": "A display card called an old ball 'worn out'. Children who had used it called it 'well loved'. The facts about its condition did not change, but the label had already suggested whose view mattered.\nWhat is the writer chiefly questioning?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "The viewpoint implied by the description",
+        "Whether the ball was actually old",
+        "The size of the display card"
+      ],
+      "speakingPrompt": "Two classes disagree about what sharing a room fairly means. Compare equal time with meeting different needs, answer an objection and suggest a fair trial.",
+      "writingGenre": "Bình luận",
+      "writingPrompt": "Comment on a rule that gives every class exactly the same outdoor time. Explain what equal time achieves, what it misses and how you would review exceptions.",
+      "minimum": 60,
+      "maximum": 150
+    },
+    {
+      "audioScript": "Everyone who finished the treasure hunt said the clues were easy. We didn't ask the children who stopped. Their absence from the votes might tell us something, even though we cannot tell exactly what from this list alone.",
+      "listeningPrompt": "Why is the conclusion about the clues uncertain?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "The views of children who stopped are missing.",
+        "Children who finished made no comments.",
+        "Some clues were deliberately left blank."
+      ],
+      "readingPrompt": "A class agreed to keep its library 'tidy'. Some children took this to mean books could always be found. Others thought a tidy room should contain fewer books. The agreement lasted until someone had to decide which books to remove.\nWhy did the agreement break down?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "The class forgot it had made an agreement.",
+        "The children meant different things by the same word.",
+        "There were too few books to organise."
+      ],
+      "speakingPrompt": "A class says a competition is for everyone, though some pupils have less practice time. Explain the trade-off, address one objection and suggest a way to check fairness.",
+      "writingGenre": "Đề xuất",
+      "writingPrompt": "Write a proposal for choosing a class project when children disagree. Explain how you would hear quieter voices, set a fair rule and decide when to revise it.",
+      "minimum": 60,
+      "maximum": 150
+    }
+  ]
+}

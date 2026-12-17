@@ -1,0 +1,634 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "adult-0-speak",
+      "prompt": "Tell us about your morning. Say when you get up and one thing you do before lunch.",
+      "criteria": [
+        "State when you get up",
+        "Name an activity before lunch"
+      ]
+    },
+    {
+      "id": "adult-0-write",
+      "prompt": "Text a friend. Invite them to play a game and say which day you can meet.",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ]
+    },
+    {
+      "id": "adult-1-speak",
+      "prompt": "Describe a room you know. Name two things in the room and say where one is.",
+      "criteria": [
+        "Name two distinct items in one room",
+        "State where one item is"
+      ]
+    },
+    {
+      "id": "adult-1-write",
+      "prompt": "Write about food you like. Name a food and say when you usually eat it.",
+      "criteria": [
+        "Name a food you like",
+        "State when you usually eat it"
+      ]
+    },
+    {
+      "id": "adult-2-speak",
+      "prompt": "A friend is visiting your town for the afternoon. Suggest two things to do and explain which one to do first.",
+      "criteria": [
+        "Suggest two activities for the visitor",
+        "Choose which activity to do first",
+        "Explain why that activity should come first"
+      ]
+    },
+    {
+      "id": "adult-2-write",
+      "prompt": "Email a club leader to say you cannot come this week. Explain why and ask when the next meeting is.",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ]
+    },
+    {
+      "id": "adult-3-speak",
+      "prompt": "Tell us about a day that did not go as planned. Say what changed and what you did next.",
+      "criteria": [
+        "Describe how the plan changed",
+        "Describe what you did next"
+      ]
+    },
+    {
+      "id": "adult-3-write",
+      "prompt": "Write about a time you helped someone. Say what they needed, what you did and how it ended.",
+      "criteria": [
+        "Say what help the person needed",
+        "Describe what you did",
+        "Describe the outcome"
+      ]
+    },
+    {
+      "id": "adult-4-speak",
+      "prompt": "Your group can spend one afternoon planting trees or collecting litter. Recommend one option and explain how you would organise it.",
+      "criteria": [
+        "Recommend either planting trees or collecting litter",
+        "Explain how to organise the activity"
+      ]
+    },
+    {
+      "id": "adult-4-write",
+      "prompt": "Write a notice saying a community sports event will move indoors. Give a reason, the new location and one instruction for visitors.",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ]
+    },
+    {
+      "id": "adult-5-speak",
+      "prompt": "Recommend a useful skill to learn outside class. Say why it is useful and suggest how a beginner could practise.",
+      "criteria": [
+        "Name a skill to learn outside class",
+        "Explain why it is useful",
+        "Suggest a way a beginner can practise"
+      ]
+    },
+    {
+      "id": "adult-5-write",
+      "prompt": "Review a public place you have used. Describe a strength and a weakness, then say who would benefit from visiting it.",
+      "criteria": [
+        "Describe one strength of the public place",
+        "Describe one weakness of the public place",
+        "Identify who would benefit from visiting"
+      ]
+    },
+    {
+      "id": "adult-6-speak",
+      "prompt": "Your community can repair a rough cycle path or add more bicycle parking. Compare the effects of both options and justify a priority.",
+      "criteria": [
+        "Explain the effect of repairing the path",
+        "Explain the effect of adding bicycle parking",
+        "Choose a priority and justify it"
+      ]
+    },
+    {
+      "id": "adult-6-write",
+      "prompt": "Should a community centre make some classes free? Weigh a benefit and a cost, then defend a policy.",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ]
+    },
+    {
+      "id": "adult-7-speak",
+      "prompt": "A school wants to replace its printed newsletter with an online version. Discuss one advantage and a risk, then propose a practical safeguard.",
+      "criteria": [
+        "Explain an advantage of an online newsletter",
+        "Explain a risk",
+        "Propose a safeguard against the risk"
+      ]
+    },
+    {
+      "id": "adult-7-write",
+      "prompt": "Email a bus company about unreliable evening services. Explain the impact, suggest a pilot change and say how it could be evaluated.",
+      "criteria": [
+        "Explain the impact of unreliable evening buses",
+        "Propose a pilot change",
+        "Give a way to measure the result"
+      ]
+    },
+    {
+      "id": "adult-8-speak",
+      "prompt": "A trial was popular with people who signed up, but many other people never heard about it. Explain the limitation and propose a fairer follow-up.",
+      "criteria": [
+        "Explain how limited awareness could bias the trial result",
+        "Propose a fairer follow-up"
+      ]
+    },
+    {
+      "id": "adult-8-write",
+      "prompt": "A new appointment system reduced the average wait but increased missed appointments. Write a report that interprets both findings and recommends what to investigate next.",
+      "criteria": [
+        "Interpret the shorter average wait",
+        "Interpret the increase in missed appointments",
+        "Recommend what to investigate next"
+      ]
+    },
+    {
+      "id": "adult-9-speak",
+      "prompt": "Two news outlets quote the same figure but draw different conclusions. Explain how an audience could evaluate the claims and give a concrete example.",
+      "criteria": [
+        "Explain a method for checking competing claims",
+        "Give a concrete example of information you would check"
+      ]
+    },
+    {
+      "id": "adult-9-write",
+      "prompt": "Respond to a complaint about a venue advertising step-free access when its lift was out of service. Acknowledge the impact, offer a remedy and explain a preventive measure.",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ]
+    },
+    {
+      "id": "adult-10-speak",
+      "prompt": "A panel calls a policy neutral because everyone can apply, but applicants have unequal time and resources. Distinguish procedural and practical fairness, address an objection, and propose a test of your view.",
+      "criteria": [
+        "Distinguish formal eligibility from practical access",
+        "Address an objection",
+        "Propose a test for fairness"
+      ]
+    },
+    {
+      "id": "adult-10-write",
+      "prompt": "Comment on a proposal to give schools a single performance score. Distinguish comparability from completeness, address a counterargument and propose a way to report results with less distortion.",
+      "criteria": [
+        "Distinguish comparability from completeness",
+        "Address a counterargument",
+        "Propose less distorted reporting"
+      ]
+    },
+    {
+      "id": "adult-11-speak",
+      "prompt": "A group finds consensus by using a phrase each side interprets differently. Explain when that can help, when it can backfire and how to write a follow-up agreement.",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ]
+    },
+    {
+      "id": "adult-11-write",
+      "prompt": "Advise a civic group on publishing survey results from a small, unrepresentative sample. Weigh openness against misinterpretation, specify safeguards and explain when the group should revise its position.",
+      "criteria": [
+        "Explain a reason to publish and a risk of misinterpretation",
+        "Give a safeguard",
+        "State when the group should revise its position"
+      ]
+    },
+    {
+      "id": "child-0-speak",
+      "prompt": "Tell me about a toy or game you like. Say what it is and when you play with it.",
+      "criteria": [
+        "Name a toy or game you like",
+        "Say when you play with it"
+      ]
+    },
+    {
+      "id": "child-0-write",
+      "prompt": "Write a short note to a friend. Ask them to bring one thing for your game and tell them where to meet.",
+      "criteria": [
+        "Ask a friend to bring one thing for the game",
+        "State a meeting place"
+      ]
+    },
+    {
+      "id": "child-1-speak",
+      "prompt": "Describe a pet you know or would like. Say what it looks like and what it does.",
+      "criteria": [
+        "Describe what the pet looks like",
+        "Say what the pet does"
+      ]
+    },
+    {
+      "id": "child-1-write",
+      "prompt": "Describe what you usually do after school. Name two activities and say when you do one of them.",
+      "criteria": [
+        "Name two distinct after-school activities",
+        "Say when you do at least one of them"
+      ]
+    },
+    {
+      "id": "child-2-speak",
+      "prompt": "Tell us about a game you played recently. Explain who played with you and what happened.",
+      "criteria": [
+        "Name a game you played recently",
+        "Say who played with you",
+        "Say what happened"
+      ]
+    },
+    {
+      "id": "child-2-write",
+      "prompt": "Write to your teacher about a picture you left in the classroom. Describe it and ask where you can collect it.",
+      "criteria": [
+        "Describe the picture left in the classroom",
+        "Ask where you can collect the picture"
+      ]
+    },
+    {
+      "id": "child-3-speak",
+      "prompt": "A new pupil has joined your class. Suggest two things you can do to help them and say which you would do first.",
+      "criteria": [
+        "Suggest two actions to help the new pupil",
+        "Say which action to do first"
+      ]
+    },
+    {
+      "id": "child-3-write",
+      "prompt": "Write about a small problem you solved at home or at school. Say what went wrong, what you did and what happened next.",
+      "criteria": [
+        "State the problem",
+        "Explain what you did",
+        "Say what happened next"
+      ]
+    },
+    {
+      "id": "child-4-speak",
+      "prompt": "Recommend one way your class could make a new pupil feel welcome. Say how to try it and how you would tell if it helped.",
+      "criteria": [
+        "Recommend a way to welcome a new pupil",
+        "Explain how to try it",
+        "Explain how to check if it helped"
+      ]
+    },
+    {
+      "id": "child-4-write",
+      "prompt": "Write a notice that moves a classroom craft activity to another room. Give a reason, the new room and one thing to bring.",
+      "criteria": [
+        "Announce the room change",
+        "Give the reason",
+        "Name the new room",
+        "Name one thing to bring"
+      ]
+    },
+    {
+      "id": "child-5-speak",
+      "prompt": "Explain the rules of a game to a classmate. Describe a common mistake and how to avoid it.",
+      "criteria": [
+        "Explain how to play the game",
+        "Name a common mistake",
+        "Explain how to avoid that mistake"
+      ]
+    },
+    {
+      "id": "child-5-write",
+      "prompt": "Review a book or game for your class. Explain one strength and one weakness, and say which classmates might enjoy it.",
+      "criteria": [
+        "Describe one strength of the book or game",
+        "Describe one weakness",
+        "Say which classmates would enjoy it"
+      ]
+    },
+    {
+      "id": "child-6-speak",
+      "prompt": "Your class can add a reading corner or buy materials for a games club. Compare the benefits, then explain which you would choose first.",
+      "criteria": [
+        "Explain a benefit of a reading corner",
+        "Explain a benefit of games-club materials",
+        "Choose which to fund first and explain why"
+      ]
+    },
+    {
+      "id": "child-6-write",
+      "prompt": "Should pupils help choose the books read in class? Weigh one benefit and one drawback, then defend a practical rule.",
+      "criteria": [
+        "Explain a benefit of pupil choice",
+        "Explain a drawback of pupil choice",
+        "Defend a practical rule"
+      ]
+    },
+    {
+      "id": "child-7-speak",
+      "prompt": "Discuss the advantages and disadvantages of sharing classroom materials. Suggest a rule for when two groups need the same thing.",
+      "criteria": [
+        "Explain a benefit of sharing materials",
+        "Explain a drawback of sharing materials",
+        "Suggest a rule for conflicting needs"
+      ]
+    },
+    {
+      "id": "child-7-write",
+      "prompt": "Write to the school librarian to propose a short book swap. Explain who would benefit, address a possible problem and suggest a small trial.",
+      "criteria": [
+        "Propose the book swap and say who would benefit",
+        "Address a possible problem",
+        "Suggest a small trial"
+      ]
+    },
+    {
+      "id": "child-8-speak",
+      "prompt": "Your class tried a group activity and only the children who finished gave feedback. Explain what the results miss and how you would make the next review fairer.",
+      "criteria": [
+        "Identify what the results miss",
+        "Propose a fairer review"
+      ]
+    },
+    {
+      "id": "child-8-write",
+      "prompt": "The class reading challenge increased how many books were borrowed, but some pupils finished fewer books than before. Explain both results and suggest what else to find out.",
+      "criteria": [
+        "Interpret the increase in borrowed books",
+        "Interpret why fewer books might have been finished",
+        "Suggest a question or further check"
+      ]
+    },
+    {
+      "id": "child-9-speak",
+      "prompt": "A school notice uses words only older pupils know. Explain who may be left out and how to make the message work for both groups.",
+      "criteria": [
+        "Explain who may be left out",
+        "Suggest an adaptation for both age groups"
+      ]
+    },
+    {
+      "id": "child-9-write",
+      "prompt": "Reply to a younger pupil who missed a club meeting because its room changed. Acknowledge the problem, offer a solution and suggest how to share future changes.",
+      "criteria": [
+        "Acknowledge the missed meeting",
+        "Offer a solution",
+        "Suggest how to communicate future changes"
+      ]
+    },
+    {
+      "id": "child-10-speak",
+      "prompt": "Two classes disagree about what sharing a room fairly means. Compare equal time with meeting different needs, answer an objection and suggest a fair trial.",
+      "criteria": [
+        "Compare equal time and meeting different needs",
+        "Address an objection",
+        "Suggest a fair trial"
+      ]
+    },
+    {
+      "id": "child-10-write",
+      "prompt": "Comment on a rule that gives every class exactly the same outdoor time. Explain what equal time achieves, what it misses and how you would review exceptions.",
+      "criteria": [
+        "Explain what equal outdoor time achieves",
+        "Explain what equal time misses",
+        "Propose a way to review exceptions"
+      ]
+    },
+    {
+      "id": "child-11-speak",
+      "prompt": "A class says a competition is for everyone, though some pupils have less practice time. Explain the trade-off, address one objection and suggest a way to check fairness.",
+      "criteria": [
+        "Explain the trade-off in an open competition with unequal practice time",
+        "Address an objection",
+        "Propose a way to check fairness"
+      ]
+    },
+    {
+      "id": "child-11-write",
+      "prompt": "Write a proposal for choosing a class project when children disagree. Explain how you would hear quieter voices, set a fair rule and decide when to revise it.",
+      "criteria": [
+        "Explain how to hear quieter pupils",
+        "Give a fair decision rule",
+        "Say when to revise the rule"
+      ]
+    },
+    {
+      "id": "teen-0-speak",
+      "prompt": "Tell us about a hobby. Name it and say where and when you do it.",
+      "criteria": [
+        "Name a hobby",
+        "Say where you do it",
+        "Say when you do it"
+      ]
+    },
+    {
+      "id": "teen-0-write",
+      "prompt": "Message a classmate. Ask to borrow something for school and say when you will give it back.",
+      "criteria": [
+        "Ask to borrow an item for school",
+        "Say when you will return it"
+      ]
+    },
+    {
+      "id": "teen-1-speak",
+      "prompt": "Describe your usual weekend. Say what you do and who you usually see.",
+      "criteria": [
+        "Describe a usual weekend activity",
+        "Say who you usually see"
+      ]
+    },
+    {
+      "id": "teen-1-write",
+      "prompt": "Describe your school bag or sports bag. Name two things in it and say why you need one of them.",
+      "criteria": [
+        "Name two distinct items in the bag",
+        "Say why you need at least one of them"
+      ]
+    },
+    {
+      "id": "teen-2-speak",
+      "prompt": "Suggest a weekend plan for a friend. Give the time and place and explain why they might enjoy it.",
+      "criteria": [
+        "Suggest a weekend activity",
+        "Give a time",
+        "Give a place",
+        "Say why the friend might enjoy it"
+      ]
+    },
+    {
+      "id": "teen-2-write",
+      "prompt": "Email a group member who missed practice. Explain what the group did and tell them how to prepare for the next session.",
+      "criteria": [
+        "Explain what the group did in practice",
+        "Give a way to prepare for the next session"
+      ]
+    },
+    {
+      "id": "teen-3-speak",
+      "prompt": "Tell us about a plan that changed this week. Say what you expected and what you did instead.",
+      "criteria": [
+        "Explain what you originally expected",
+        "Describe what you did instead"
+      ]
+    },
+    {
+      "id": "teen-3-write",
+      "prompt": "Write about something you tried for the first time. Say why you tried it, what happened and how you felt.",
+      "criteria": [
+        "Explain why you tried the new activity",
+        "Say what happened",
+        "Say how you felt"
+      ]
+    },
+    {
+      "id": "teen-4-speak",
+      "prompt": "Recommend a club for new students. Explain what they could do there and how the club could make their first visit easier.",
+      "criteria": [
+        "Recommend a club for new students",
+        "Describe an activity in the club",
+        "Suggest a way to make first visits easier"
+      ]
+    },
+    {
+      "id": "teen-4-write",
+      "prompt": "Write a notice about a school showcase. Explain a schedule change, say where to check in and tell performers one thing to bring.",
+      "criteria": [
+        "Explain the schedule change",
+        "Say where performers check in",
+        "Tell performers one thing to bring"
+      ]
+    },
+    {
+      "id": "teen-5-speak",
+      "prompt": "Explain a problem your team faced on a project. Describe what you agreed to do and one thing you would change next time.",
+      "criteria": [
+        "Describe a problem your project team faced",
+        "Describe the agreed response",
+        "Suggest a change for next time"
+      ]
+    },
+    {
+      "id": "teen-5-write",
+      "prompt": "Review a study app or school club for other students. Describe one advantage, one limitation and who would benefit most.",
+      "criteria": [
+        "Describe one advantage of the app or club",
+        "Describe one limitation",
+        "Say who would benefit most"
+      ]
+    },
+    {
+      "id": "teen-6-speak",
+      "prompt": "Should a team project use shared or individual marks? Compare the two approaches, justify a choice and suggest a safeguard.",
+      "criteria": [
+        "Compare shared and individual marks",
+        "Choose one and justify it",
+        "Suggest a safeguard"
+      ]
+    },
+    {
+      "id": "teen-6-write",
+      "prompt": "Should students be allowed to use phones during project work? Weigh a benefit and a drawback, then defend a rule for your class.",
+      "criteria": [
+        "Explain a benefit of using phones",
+        "Explain a drawback of using phones",
+        "Defend a rule for project work"
+      ]
+    },
+    {
+      "id": "teen-7-speak",
+      "prompt": "Compare an online club with an in-person club for a new student. Recommend one starting point and explain who might prefer the other.",
+      "criteria": [
+        "Compare online and in-person clubs",
+        "Recommend one starting point",
+        "Explain who might prefer the alternative"
+      ]
+    },
+    {
+      "id": "teen-7-write",
+      "prompt": "Email student council about low attendance at club meetings. Describe one barrier, propose a trial and say how the council could judge it.",
+      "criteria": [
+        "Describe a barrier to attendance",
+        "Propose a trial",
+        "Say how the council could judge the result"
+      ]
+    },
+    {
+      "id": "teen-8-speak",
+      "prompt": "A student survey uses responses from only one club. Explain how this limits its conclusions and design a stronger follow-up.",
+      "criteria": [
+        "Explain how using only one club limits the survey",
+        "Design a stronger follow-up"
+      ]
+    },
+    {
+      "id": "teen-8-write",
+      "prompt": "A digital planner reduced missed deadlines among students who installed it, but few students installed it. Interpret both results and recommend a follow-up.",
+      "criteria": [
+        "Interpret the reduction in missed deadlines among users",
+        "Interpret low adoption",
+        "Recommend a follow-up"
+      ]
+    },
+    {
+      "id": "teen-9-speak",
+      "prompt": "Two posts report the same exam statistic but make opposing claims. Explain how to judge the claims and give an example of information you would check.",
+      "criteria": [
+        "Explain a way to judge the competing claims",
+        "Give a concrete example of additional information to check"
+      ]
+    },
+    {
+      "id": "teen-9-write",
+      "prompt": "Reply to a student unable to attend a team event after a last-minute venue change. Acknowledge the impact, propose a remedy and explain how to prevent a repeat.",
+      "criteria": [
+        "Acknowledge the impact of the late venue change",
+        "Offer a remedy",
+        "Explain how to prevent a repeat"
+      ]
+    },
+    {
+      "id": "teen-10-speak",
+      "prompt": "A council wants one attendance figure to compare very different clubs. Explain the benefit and the distortion, answer an objection and propose a fairer comparison.",
+      "criteria": [
+        "Explain a benefit of a single attendance measure",
+        "Explain how the measure can distort comparisons",
+        "Address an objection",
+        "Propose a fairer comparison"
+      ]
+    },
+    {
+      "id": "teen-10-write",
+      "prompt": "Comment on publishing one exam ranking for a school. Explain what the figure makes comparable, what it hides and how to report context without losing clarity.",
+      "criteria": [
+        "Explain what the ranking makes comparable",
+        "Explain what the ranking hides",
+        "Propose how to report context clearly"
+      ]
+    },
+    {
+      "id": "teen-11-speak",
+      "prompt": "Your team settled a disagreement by writing a statement each person interpreted differently. Explain when that helps, when it fails and how you would check a shared understanding.",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it fails",
+        "Propose a way to check understanding"
+      ]
+    },
+    {
+      "id": "teen-11-write",
+      "prompt": "Propose a way to publish feedback on a school club without exposing small groups. Weigh transparency against privacy, set safeguards and say when to review them.",
+      "criteria": [
+        "Weigh transparency and privacy",
+        "State safeguards for small groups",
+        "Say when to review the safeguards"
+      ]
+    }
+  ]
+}

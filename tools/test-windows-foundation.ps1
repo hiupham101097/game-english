@@ -8,7 +8,7 @@ $editor = (Resolve-Path -LiteralPath $EditorPath).Path
 $project = Split-Path -Parent $PSScriptRoot
 $run = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $logs = Join-Path $project "Logs/phase-1-windows-acceptance-$run"
-$output = Join-Path $project "Builds/WindowsQA/$run"
+$output = Join-Path $logs 'Player'
 $exe = Join-Path $output 'WindowsFoundationTests.exe'
 New-Item -ItemType Directory -Path $logs, $output | Out-Null
 
@@ -50,18 +50,24 @@ try {
         $env:ENGLISH_FOUNDATION_STAGE = $stage
         $env:ENGLISH_FOUNDATION_RESULTS = Join-Path $logs "$stage.xml"
         $playerLog = Join-Path $logs "$stage.log"
+        $checksSpeech = $stage -eq 'save' -and $env:ENGLISH_SPEECH_QA_FIXTURES -and $env:ENGLISH_SPEECH_QA_ROOT
+        $timeout = if ($checksSpeech) { 320 } else { 150 }
         $playerExit = Invoke-Hidden $exe @('-batchmode', '-screen-fullscreen', '0', '-screen-width', '1152',
-            '-screen-height', '648', '-logFile', "`"$playerLog`"") 90
+            '-screen-height', '648', '-logFile', "`"$playerLog`"") $timeout
         if (!(Test-Path -LiteralPath $env:ENGLISH_FOUNDATION_RESULTS -PathType Leaf)) {
             throw "The $stage player exited with code $playerExit without a test report. See $playerLog"
         }
 
         [xml]$report = Get-Content -LiteralPath $env:ENGLISH_FOUNDATION_RESULTS -Raw
         $tests = $report.SelectNodes('//test-case')
-        if ($playerExit -ne 0 -or $tests.Count -ne 3 -or @($tests | Where-Object result -ne 'Passed').Count -ne 0) {
-            throw "Expected three passing tests in $($env:ENGLISH_FOUNDATION_RESULTS)."
+        $expected = if ($env:ENGLISH_STUDIO_QA_CONTENT) { 11 } else { 10 }
+        if ($checksSpeech) { $expected += 1 }
+        $passed = @($tests | Where-Object result -eq 'Passed')
+        $failed = @($tests | Where-Object result -eq 'Failed')
+        if ($playerExit -ne 0 -or $passed.Count -ne $expected -or $failed.Count -ne 0) {
+            throw "Expected $expected passing tests in $($env:ENGLISH_FOUNDATION_RESULTS)."
         }
-        Write-Output "$stage passed ($($tests.Count)/$($tests.Count))."
+        Write-Output "$stage passed ($($passed.Count)/$expected)."
     }
 } finally {
     foreach ($name in $environment.Keys) {

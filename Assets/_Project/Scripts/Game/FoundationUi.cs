@@ -103,7 +103,8 @@ namespace EnglishAdventure.Presentation
             int selected, Action<int> choose, Action back)
         {
             ShowPlacementPage(progress);
-            Label(placementPage, prompt, 30, Ink, Center, new Vector2(0, 70),
+            bool expanded = options.Length > 4;
+            Label(placementPage, prompt, 30, Ink, Center, new Vector2(0, expanded ? 117 : 76),
                 new Vector2(720, 93), TextAnchor.MiddleLeft, true);
 
             Button first = null;
@@ -111,8 +112,9 @@ namespace EnglishAdventure.Presentation
             {
                 int option = i;
                 bool isSelected = i == selected;
-                Button button = MakeButton(options[i], Center, new Vector2(i % 2 == 0 ? -183 : 183, -52 - (i / 2) * 70),
-                    new Vector2(344, 56), isSelected ? Amber : Teal, isSelected ? Ink : Paper,
+                float y = expanded ? 42 - (i / 2) * 57 : -52 - (i / 2) * 70;
+                Button button = MakeButton(options[i], Center, new Vector2(i % 2 == 0 ? -183 : 183, y),
+                    new Vector2(344, expanded ? 49 : 56), isSelected ? Amber : Teal, isSelected ? Ink : Paper,
                     () => choose(option), placementPage);
                 if (i == 0 || isSelected)
                     first = button;
@@ -122,22 +124,48 @@ namespace EnglishAdventure.Presentation
             first?.Select();
         }
 
-        internal void ShowPlacementResult(PlacementProfile profile, Action enter, Action back)
+        internal void ShowPlacementResult(PlacementProfile profile, Action enter, Action back, Action nextCheck, Action review = null)
         {
-            ShowPlacementPage("Lộ trình đề xuất");
-            Label(placementPage, profile.StartingPoint, 38, Ink, Center, new Vector2(0, 95), new Vector2(720, 58),
+            ShowPlacementPage("Bài nên học");
+            StudioPlan plan = StudioLearningContent.Load()?.PlanFor(profile);
+            Label(placementPage, profile.StartingPoint, 38, Ink, Center, new Vector2(0, 98), new Vector2(720, 58),
                 TextAnchor.MiddleLeft, true);
-            string summary = $"Đúng {profile.Total}/{PlacementAssessment.Questions.Length} câu";
-            Label(placementPage, summary, 22, Teal, Center, new Vector2(0, 47), new Vector2(720, 42),
-                TextAnchor.MiddleLeft);
-            string plan = $"{profile.Practice}\nMục tiêu luyện: {profile.GoalScenario}";
-            Label(placementPage, plan, 24, Ink, Center, new Vector2(0, -31), new Vector2(720, 100), TextAnchor.MiddleLeft);
+            string topic = profile.StartWithBasics ? "Bữa sáng cùng Mira" : plan?.title ?? LearningSituation.For(profile).Topic;
+            Label(placementPage, topic, 27, Ink, Center, new Vector2(0, 32), new Vector2(720, 52), TextAnchor.MiddleLeft);
+            string nextStep = profile.StartWithBasics ? "Gặp Mira ở quảng trường để học từ và câu ngắn." :
+                plan != null || profile.Level != EnglishLevel.A1
+                ? "Vào thư viện và chọn Bài của bạn."
+                : "Gặp Mira để làm quen. Bài của bạn ở thư viện.";
+            Label(placementPage, nextStep, 22, Teal, Center,
+                new Vector2(0, -13), new Vector2(720, 42), TextAnchor.MiddleLeft);
+            if (profile.Marks != null)
+            {
+                string[] skills = { "Nghe", "Nói", "Đọc", "Viết" };
+                for (int i = 0; i < skills.Length; i++)
+                {
+                    string mark = profile.Marks[i] switch
+                    {
+                        PlacementMark.MeetsTask => "Đạt yêu cầu",
+                        PlacementMark.NeedsPractice => "Cần luyện thêm",
+                        _ => "Chưa đánh giá",
+                    };
+                    Label(placementPage, $"{skills[i]} · {mark}", 20, Ink, Center,
+                        new Vector2(i % 2 == 0 ? -184 : 184, -92 - (i / 2) * 32), new Vector2(350, 28), TextAnchor.MiddleLeft);
+                }
+                Label(placementPage, $"Kết quả bài {profile.TestedBand}", 18, Teal, Center,
+                    new Vector2(0, -55), new Vector2(720, 28), TextAnchor.MiddleLeft, true);
+            }
+            if (nextCheck != null)
+                MakeButton("Thử cấp cao hơn", Center, new Vector2(0, -192), new Vector2(228, 54), Teal, Paper, nextCheck, placementPage);
+            if (review != null)
+                MakeButton("Xem nhận xét", Center, new Vector2(245, 177), new Vector2(224, 41), Teal, Paper, review, placementPage);
             MakeButton("Quay lại", Center, new Vector2(-285, -192), new Vector2(150, 48), Ink, Paper, back, placementPage);
             MakeButton("Tới menu chính", Center, new Vector2(248, -192), new Vector2(224, 54), Amber, Ink, enter, placementPage).Select();
         }
 
         private void ShowPlacementPage(string progress = null)
         {
+            if (practiceAudio != null) practiceAudio.Stop();
             if (placementPage != null)
             {
                 placementPage.gameObject.SetActive(false);
@@ -152,7 +180,7 @@ namespace EnglishAdventure.Presentation
                     new Vector2(720, 40), TextAnchor.MiddleLeft, true);
         }
 
-        internal void ShowMira(string overview, string lessonAction, Action start, Action vocabulary, Action back)
+        internal void ShowMira(string overview, string lessonAction, Action start, Action vocabulary, Action back, Action breakfast = null)
         {
             BeginPlacement();
             Vector2 center = new Vector2(.5f, .5f);
@@ -161,7 +189,10 @@ namespace EnglishAdventure.Presentation
             Panel(sheet, Paper, false);
             RectTransform portrait = Rect("Mira portrait", sheet);
             Place(portrait, center, new Vector2(-195, 27), new Vector2(290, 290));
-            AddArtwork(portrait, "MiraPortrait");
+            Panel(portrait, new Color32(217, 234, 219, 255), false);
+            RectTransform portraitImage = Rect("Mira artwork", portrait);
+            Place(portraitImage, center, Vector2.zero, new Vector2(270, 270));
+            AddArtwork(portraitImage, "Mira2D").uvRect = new Rect(.10f, .48f, .80f, .52f);
             Label(sheet, "Học cùng Mira", 40, Ink, center, new Vector2(155, 88), new Vector2(356, 62),
                 TextAnchor.MiddleLeft, true);
             Label(sheet, overview, 23, Ink, center,
@@ -169,13 +200,15 @@ namespace EnglishAdventure.Presentation
             MakeButton("Từ vựng", center, new Vector2(-195, -151), new Vector2(175, 52), Teal, Paper, vocabulary);
             MakeButton("Về làng", center, new Vector2(39, -113), new Vector2(128, 55), Teal, Paper, back);
             MakeButton(lessonAction, center, new Vector2(225, -113), new Vector2(206, 55), Amber, Ink, start).Select();
+            if (breakfast != null)
+                MakeButton("Bữa sáng cùng Mira", center, new Vector2(126, -177), new Vector2(301, 44), Teal, Paper, breakfast);
         }
 
         private void ShowBackdrop()
         {
             RectTransform art = Rect("Village illustration", transform);
             art.SetAsFirstSibling();
-            RawImage view = AddArtwork(art, "VillageWelcome");
+            RawImage view = AddArtwork(art, "VillageMap2D");
             if (view.texture == null)
                 return;
 
@@ -227,27 +260,50 @@ namespace EnglishAdventure.Presentation
             image.raycastTarget = false;
         }
 
-        internal Button ShowVillageControls(MiraLessonStatus status, Action back, Action talk)
+        internal void ShowVillageControls(MiraLessonStatus status, EnglishLevel level, Action back, bool garden)
         {
             MakeButton("Về menu", new Vector2(0, 1), new Vector2(82, -42), new Vector2(132, 54), Ink, Paper, back);
-            string objective = status switch
+            string objective = garden ? "Vườn học" : level != EnglishLevel.A1 ? "Đến thư viện để vào bài" : status switch
             {
                 MiraLessonStatus.InProgress => "Gặp Mira để luyện tiếp",
                 MiraLessonStatus.Finished => "Đã hoàn thành bài với Mira",
                 _ => "Đi tới chỗ Mira",
             };
             RectTransform hint = Rect("Village objective", safeArea);
-            Place(hint, new Vector2(.5f, 1), new Vector2(0, -42), new Vector2(340, 50));
+            Place(hint, new Vector2(garden ? 1 : .5f, 1), new Vector2(garden ? -105 : 0, -42),
+                new Vector2(garden ? 170 : 340, 50));
             Panel(hint, Teal, false);
-            Label(hint, objective, 24, Paper, Center, Vector2.zero, new Vector2(312, 50));
+            Label(hint, objective, 24, Paper, Center, Vector2.zero, new Vector2(garden ? 150 : 312, 50));
 
+            AddWorldPad();
+        }
+
+        private void AddWorldPad()
+        {
+            if (!Application.isMobilePlatform)
+                return;
             AddDirection(0, "▲", Vector2.up, new Vector2(110, 139));
             AddDirection(1, "◀", Vector2.left, new Vector2(48, 77));
             AddDirection(2, "▼", Vector2.down, new Vector2(110, 77));
             AddDirection(3, "▶", Vector2.right, new Vector2(172, 77));
+        }
+        internal Button VillageAction(string title, Action action) =>
+            MakeButton(title, new Vector2(1, 0), new Vector2(-132, 77), new Vector2(232, 60), Amber, Ink, action);
 
-            return MakeButton("Gặp Mira", new Vector2(1, 0), new Vector2(-111, 77), new Vector2(188, 60),
-                Amber, Ink, talk);
+        internal RectTransform CreateVillageMarker(string name, float width)
+        {
+            RectTransform marker = Rect(name + " marker", safeArea);
+            Place(marker, Center, Vector2.zero, new Vector2(width, 30));
+            Panel(marker, Teal, false);
+            Label(marker, name, 18, Paper, Center, Vector2.zero, new Vector2(width - 8, 28),
+                TextAnchor.MiddleCenter, true);
+            return marker;
+        }
+
+        internal void PositionVillageMarker(RectTransform marker, Vector2 screenPoint)
+        {
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(safeArea, screenPoint, null, out Vector2 position))
+                marker.anchoredPosition = position;
         }
 
         public Vector2 TouchMove
@@ -256,7 +312,7 @@ namespace EnglishAdventure.Presentation
             {
                 Vector2 input = Vector2.zero;
                 foreach (HoldDirection direction in directions)
-                    input += direction.Movement;
+                    if (direction != null) input += direction.Movement;
                 return input;
             }
         }

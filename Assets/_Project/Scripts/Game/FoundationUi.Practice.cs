@@ -9,7 +9,8 @@ namespace EnglishAdventure.Presentation
     {
         private AudioSource practiceAudio;
 
-        internal void ShowVocabulary(string topic, VocabularyEntry[] entries, int page, Action<int> changePage, Action back)
+        internal void ShowVocabulary(string topic, VocabularyEntry[] entries, int page, Action<int> changePage,
+            string backLabel, Action back)
         {
             const int perPage = 2;
             int pageCount = (entries.Length + perPage - 1) / perPage;
@@ -24,7 +25,7 @@ namespace EnglishAdventure.Presentation
             }
 
             bool lastPage = page + 1 == pageCount;
-            Button returnButton = PracticeButton("Về chỗ Mira", -257, -192, 206, back, lastPage);
+            Button returnButton = PracticeButton(backLabel, -257, -192, 206, back, lastPage);
             if (page > 0)
                 PracticeButton("Trang trước", 45, -192, 180, () => changePage(page - 1));
             Button primary = lastPage ? returnButton
@@ -49,7 +50,7 @@ namespace EnglishAdventure.Presentation
 
         internal void ShowPracticeQuestion(string skill, string question, string[] options,
             Action<int> answer, string audio, string transcript, bool showTranscript,
-            Action toggleTranscript, Action back)
+            Action toggleTranscript, Action back, Action readAloud = null)
         {
             ShowPlacementPage(skill);
             PracticeText(question, 78, 105, 30, true);
@@ -74,21 +75,25 @@ namespace EnglishAdventure.Presentation
                 if (first == null) first = button;
             }
             PracticeButton("Về làng", -280, -192, 152, back);
+            if (readAloud != null)
+                PracticeButton("Đọc thành tiếng", 238, -192, 245, readAloud);
             first?.Select();
         }
 
-        internal void ShowSpeaking(string prompt, string model, string audio, Action done, Action back)
+        internal void ShowSpeaking(string prompt, string model, string audio, Action microphone, Action done, Action back)
         {
             ShowPlacementPage("Nói");
             PracticeText("Trả lời thành tiếng.", 91, 52, 30, true);
             PracticeText(prompt, 26, 50, 27, true);
             PracticeText(model, -38, 47, 25);
             AddAudioButton("Nghe Mira hỏi", audio, -221, -110).Select();
-            PracticeButton("Đã luyện nói", 221, -110, 230, done, true);
+            PracticeButton("Nói qua micro", 221, -110, 230, microphone, true);
+            PracticeButton("Tự luyện", 244, -192, 220, done);
             PracticeButton("Về làng", -280, -192, 152, back);
         }
 
-        internal void ShowWriting(string prompt, string[] words, List<int> order, Action<int> add, Action clear, Action back)
+        internal void ShowWriting(string prompt, string[] words, List<int> order, Action<int> add, Action clear, Action back,
+            Action freeWriting = null)
         {
             ShowPlacementPage("Viết");
             PracticeText(prompt, 93, 80, 30, true);
@@ -105,6 +110,7 @@ namespace EnglishAdventure.Presentation
             }
             first?.Select();
             PracticeButton("Về làng", -280, -192, 152, back);
+            if (freeWriting != null) PracticeButton("Tự viết", 0, -192, 172, freeWriting);
             PracticeButton("Xóa câu", 280, -192, 152, clear).interactable = order.Count > 0;
         }
 
@@ -122,16 +128,24 @@ namespace EnglishAdventure.Presentation
         private Button AddAudioButton(string title, string audio, float x, float y)
         {
             AudioClip clip = Resources.Load<AudioClip>("LearningAudio/" + audio);
-            Button button = PracticeButton(clip == null ? "Thiếu âm thanh" : title, x, y, 200, () =>
-            {
-                if (practiceAudio == null) practiceAudio = gameObject.AddComponent<AudioSource>();
-                practiceAudio.playOnAwake = false;
-                practiceAudio.Stop();
-                practiceAudio.clip = clip;
-                practiceAudio.Play();
-            });
+            Button button = PracticeButton(clip == null ? "Thiếu âm thanh" : title, x, y, 200, () => PlayPracticeAudio(clip));
             button.interactable = clip != null;
             return button;
+        }
+
+        internal void PlayPracticeAudio(AudioClip clip)
+        {
+            if (practiceAudio == null) practiceAudio = gameObject.AddComponent<AudioSource>();
+            practiceAudio.playOnAwake = false;
+            practiceAudio.priority = 32;
+            practiceAudio.Stop();
+            practiceAudio.clip = clip;
+            practiceAudio.Play();
+        }
+
+        internal void StopPracticeAudio()
+        {
+            if (practiceAudio != null) practiceAudio.Stop();
         }
 
         private void PracticeText(string text, float y, float height, int size, bool bold = false)

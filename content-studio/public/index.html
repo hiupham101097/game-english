@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Soạn bài · English Adventure World</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/studio.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Tới nội dung</a>
+    <header class="top">
+      <div class="shell top-inner">
+        <a class="identity" href="/" aria-label="English Adventure World, soạn bài">
+          <span class="seal" aria-hidden="true">✦</span>
+          <span>English Adventure <b>World</b><small>Soạn bài</small></span>
+        </a>
+        <div class="release">
+          <a id="export" href="/api/export" download hidden>Tải JSON</a>
+          <button id="publish" class="primary" type="button" disabled>Xuất bản vào game</button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="shell" tabindex="-1">
+      <div class="work-heading">
+        <div>
+          <h1>Biên soạn nội dung</h1>
+          <p id="release-state">Đang đọc dữ liệu…</p>
+        </div>
+        <nav class="tabs" aria-label="Nội dung biên soạn">
+          <a data-view="questions" href="?view=questions">Câu hỏi</a>
+          <a data-view="plans" href="?view=plans">Lộ trình</a>
+        </nav>
+      </div>
+      <p id="error" class="notice error" role="alert" hidden></p>
+      <p id="status" class="notice success" role="status" hidden></p>
+      <div class="workspace">
+        <section class="catalog" aria-labelledby="catalog-title">
+          <div class="catalog-heading">
+            <h2 id="catalog-title">Câu hỏi đọc</h2>
+            <button id="new" class="outline" type="button" disabled>Thêm câu hỏi</button>
+          </div>
+          <div class="filters">
+            <label>Tìm theo tiêu đề<input id="search" type="search" maxlength="80" placeholder="Tên nội dung"></label>
+            <label>Cấp CEFR<select id="filter-level"><option value="">Tất cả</option></select></label>
+          </div>
+          <p id="count" class="count"></p>
+          <ul id="items" class="items" aria-label="Danh sách bản nháp"></ul>
+          <div id="empty" class="empty" hidden>
+            <strong></strong>
+            <p></p>
+          </div>
+        </section>
+        <section id="intro" class="intro" aria-labelledby="intro-title">
+          <img src="/forest.png" alt="" width="1600" height="900">
+          <div class="intro-body">
+            <h2 id="intro-title">Từ bản nháp vào game</h2>
+            <ol>
+              <li>Chọn cấp, nhóm tuổi và mục tiêu.</li>
+              <li>Soạn nội dung rồi lưu bản nháp.</li>
+              <li>Xuất bản, sau đó mở lại Thư viện trong game.</li>
+            </ol>
+            <p id="context-note">Câu hỏi mới nằm trong mục <strong>Câu hỏi bổ sung</strong> của Thư viện.</p>
+          </div>
+        </section>
+        <section id="editor" class="editor" aria-labelledby="editor-title" hidden>
+          <div class="editor-heading">
+            <h2 id="editor-title" tabindex="-1"></h2>
+            <button id="close" class="quiet" type="button">Đóng</button>
+          </div>
+          <form id="entry-form">
+            <label>Tiêu đề<input name="title" required></label>
+            <div class="audience">
+              <label>Cấp CEFR<select name="level"></select></label>
+              <label>Độ tuổi<select name="age"></select></label>
+              <label>Mục tiêu<select name="goal"></select></label>
+            </div>
+            <details class="assist">
+              <summary>Soạn nháp với AI</summary>
+              <p id="ai-unavailable" class="muted" hidden>Máy này chưa cấu hình khóa AI.</p>
+              <div id="ai-controls" hidden>
+                <label>Chủ đề cho AI<input id="topic" maxlength="150" aria-describedby="ai-help"></label>
+                <p id="ai-help" class="muted">AI dùng chủ đề và nhóm người học ở trên để đề xuất bản nháp.</p>
+                <button id="generate" class="outline" type="button">Tạo đề xuất</button>
+              </div>
+              <p id="ai-status" role="status" class="muted" hidden></p>
+            </details>
+            <div id="question-fields" class="fields" hidden>
+              <label>Đoạn đọc<textarea name="passage" rows="4" required></textarea></label>
+              <label>Câu hỏi<input name="prompt" required></label>
+              <fieldset class="answers">
+                <legend>Lựa chọn và đáp án</legend>
+                <p id="answer-help">Chọn nút tròn cạnh đáp án đúng.</p>
+                <div class="answer"><input type="radio" name="correct" value="0" aria-label="Đáp án A" required><label>A<input name="option0" required></label></div>
+                <div class="answer"><input type="radio" name="correct" value="1" aria-label="Đáp án B"><label>B<input name="option1" required></label></div>
+                <div class="answer"><input type="radio" name="correct" value="2" aria-label="Đáp án C"><label>C<input name="option2" required></label></div>
+              </fieldset>
+              <label>Gợi ý khi chọn sai<textarea name="hint" rows="2" required></textarea></label>
+              <label>Giải thích khi chọn đúng<textarea name="explanation" rows="2" required></textarea></label>
+            </div>
+            <div id="plan-fields" class="fields" hidden>
+              <h3>Các bước học</h3>
+              <div id="steps"></div>
+              <button id="add-step" class="outline" type="button">Thêm bước</button>
+            </div>
+            <p class="notice error" id="form-error" role="alert" hidden></p>
+            <div class="form-actions">
+              <button class="primary" type="submit">Lưu bản nháp</button>
+              <button id="remove" class="quiet danger" type="button" hidden>Xóa khỏi bản nháp</button>
+            </div>
+          </form>
+        </section>
+      </div>
+      <noscript><p class="notice error">Bật JavaScript để sử dụng trang soạn bài.</p></noscript>
+    </main>
+    <template id="step-template">
+      <fieldset class="step">
+        <legend></legend>
+        <label>Kỹ năng<select data-skill></select></label>
+        <label>Việc người chơi cần làm<textarea data-instruction rows="2" required></textarea></label>
+        <div class="step-actions">
+          <button class="quiet" type="button" data-action="up">Lên</button>
+          <button class="quiet" type="button" data-action="down">Xuống</button>
+          <button class="quiet danger" type="button" data-action="remove">Bỏ bước</button>
+        </div>
+      </fieldset>
+    </template>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-copy"></p>
+        <div class="form-actions">
+          <button class="outline" value="cancel" autofocus>Quay lại</button>
+          <button class="primary" value="yes" id="confirm-action"></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

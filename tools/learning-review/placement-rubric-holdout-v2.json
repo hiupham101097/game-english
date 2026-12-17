@@ -1,0 +1,10 @@
+[
+  {"id":"v2-teen-borrow-full","taskId":"teen-0-write","response":"Can I borrow your calculator for maths? I'll give it back after lunch.","expected":["met","met"]},
+  {"id":"v2-teen-borrow-no-return","taskId":"teen-0-write","response":"May I borrow your ruler for geometry tomorrow? I left mine at home.","expected":["met","missing"]},
+  {"id":"v2-adult-availability-positive","taskId":"adult-0-write","response":"Hey Sam, want to play cards? I can't do Tuesday, but Wednesday works for me.","expected":["met","met"]},
+  {"id":"v2-adult-availability-negative","taskId":"adult-0-write","response":"Hey Sam, want to play cards? I won't be free on Monday or Tuesday.","expected":["met","conflict"]},
+  {"id":"v2-adult-club-valid","taskId":"adult-2-write","response":"Dear Kim, I cannot join the club this week because I have a school trip. Could you tell me when the next meeting is? Thanks, Jo.","expected":["met","met","met"]},
+  {"id":"v2-adult-club-statement","taskId":"adult-2-write","response":"Dear Kim, I can't come this week because my train was cancelled. I wrote the next meeting date in my calendar. Best, Jo.","expected":["met","met","missing"]},
+  {"id":"v2-teen-showcase-full","taskId":"teen-4-write","response":"The showcase will start an hour later because of a lighting test. Check in at the main desk and bring your student card.","expected":["met","met","met"]},
+  {"id":"v2-adult-review-limited","taskId":"adult-5-write","response":"The museum has well-labelled exhibits and a bright reading room. I recommend it for families with young children.","expected":["met","missing","met"]}
+]

@@ -4,6 +4,11 @@ Bộ tài liệu khởi tạo dự án game học tiếng Anh. Tài liệu đư�
 
 Điểm vào hiện tại là [hồ sơ nghiệm thu Phase 0](docs/09_PHASE_0_DISCOVERY.md), gồm luồng, wireframe, mục tiêu A1 và backlog đã xếp thứ tự.
 
+## Nâng cấp theo Master Plan
+
+- [Bảng rà soát bản Windows và cổng bàn giao](docs/10_MASTER_AUDIT.md)
+- [Quy chuẩn học thuật và ma trận Pre-A1–C2](docs/11_ACADEMIC_STANDARD.md)
+
 ## Quyết định mặc định trong bộ tài liệu
 - Game engine: **Unity 3D**
 - Phong cách: **3D Cartoon Fantasy Adventure RPG**

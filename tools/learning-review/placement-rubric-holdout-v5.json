@@ -1,0 +1,5 @@
+﻿[
+  {"id":"v5-adult-access-explicit-rebuttal","taskId":"adult-10-speak","response":"Formal fairness means everyone may apply. Practical fairness depends on whether they have time and transport. Some argue extra sessions would be too expensive, but the same staff could rotate their shifts. I would compare completion rates for workers before and after the pilot.","expected":["met","met","met"]},
+  {"id":"v5-adult-access-proposal-only","taskId":"adult-10-speak","response":"An identical form gives everyone the same formal permission, yet parents without childcare can struggle to submit it. I would offer weekend sessions and compare the submission rates.","expected":["met","missing","met"]},
+  {"id":"v5-teen-comparison-objection-only","taskId":"teen-10-speak","response":"A single count is easy to publish. It misleads when clubs have different capacities. Some argue that separate figures make comparisons harder. I would report attendance as a share of available places.","expected":["met","met","missing","met"]}
+]

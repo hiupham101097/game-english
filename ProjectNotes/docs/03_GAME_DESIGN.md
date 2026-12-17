@@ -9,9 +9,17 @@ Lần đầu: Thiết lập lộ trình → Xem gợi ý → Menu chính → B�
 Trong làng: Explore → Talk to NPC → Accept Quest → Learn → Play Challenge → Get Feedback → Earn Reward → Unlock next activity. Bản thử Phase 2 dùng Mira và một bài mẫu để kiểm chứng phần khám phá, luyện tập, phản hồi và lưu tiến độ.
 
 ## 3. World
-MVP chỉ có một khu vực nhỏ: Starter Village.
+Bản Windows dùng bản đồ 2D nhìn từ trên xuống. Đường lát đá từ lối vào nối với quảng trường làng. Mira ở giữa, thư viện ở phía trái và sổ từ vựng ở phía phải. Người chơi đi đến mỗi điểm để mở nội dung tương ứng.
+
+Phía nam quảng trường có đường tới Vườn học. Vườn có lối quay lại ở phía bắc, một khoảng lát đá liền nhau, điểm luyện nói cạnh giàn hoa và điểm luyện viết phía hồ. Chân nhân vật được neo sát nền, trạng thái bước đổi theo quãng đường và dùng góc trước hoặc sau.
+
+Rừng ở phía nam Vườn học, nối tiếp qua Hầm ngục rồi Chiến trường. Rừng có hai lối đi quanh một cụm cây và suối. Người chơi bấm tên địa điểm tiếng Việt để đi theo lối mòn và tương tác, hoặc tự di chuyển và nhấn E khi đến gần. Biển tiếng Anh chỉ đường qua vòm đá hoặc cầu gỗ theo cấp người chơi và có bản dịch tùy chọn. Chọn nhầm hiện gợi ý ngay trên bản đồ. Lối đúng lưu dấu đường. Hoàn thành câu đọc với Quái Rêu nâng song sắt ở cổng bắc. Bản đồ Rừng được dựng bằng ImageGen theo phong cách minh họa 2D của dự án.
+
+Hầm ngục có ba hành lang đá bắc qua vực, nối sảnh dưới với sảnh trên. Mỗi hành lang có cửa song sắt và một mốc nhận diện gồm tinh thể xanh, đuốc hoặc cột đá đỏ. Người chơi nghe chỉ dẫn ở Đá vọng âm, đi đến cửa phù hợp và thử mở. Qua cửa, người chơi nghe mật lệnh tại Vệ Binh Đá và chọn hai biểu tượng đúng thứ tự để nâng song sắt cổng bắc. Hai đoạn nghe thay đổi theo cấp A1–C2, lưu sau mỗi khóa. Bản đồ ImageGen dựa theo phong cách minh họa 2D của dự án, dùng đá tím, vực nước, mộ đá và đuốc.
+
+Giáp Cổ tuần tra ở Chiến trường. Mỗi câu đọc đúng phá một lớp khiên và lưu tiến độ. Từ mỗi khu đều có thể quay về Vườn học bằng **Về vườn**.
 - Village Square: hub.
-- Learning Library: vocabulary/reading.
+- Learning Library: bài mẫu nghe, nói, đọc và viết theo sáu cấp A1–C2.
 - Grammar Workshop: grammar.
 - Sound Studio: listening/pronunciation.
 - Quest Board: nhiệm vụ hằng ngày.

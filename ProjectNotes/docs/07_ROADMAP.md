@@ -73,6 +73,10 @@ Kiểm thử Windows chạy ẩn ngày 15/12/2026 đạt 9/9 ca qua ba tiến tr
 
 Lượt chơi bằng bàn phím, chuột, đổi kích thước cửa sổ và nghe qua loa thực hiện theo checklist Windows ở trên.
 
+**Starter Village 2D.** Bản đồ vẽ theo góc nhìn từ trên xuống gồm lối vào, quảng trường, thư viện và Knowledge Crystal. Vùng di chuyển bám mép đường lát đá. Mira trong làng và trong lời chào dùng cùng ảnh `Mira2D.png`. Ba ảnh được tạo bằng ImageGen theo hướng minh họa sách truyện, với bản đồ làm nền, Mira toàn thân dựa trên chân dung cũ và người chơi có hai góc nhìn. Bài học cùng dữ liệu lưu tiếp tục dùng qua bản cập nhật này.
+
+Kiểm thử Windows chạy ẩn đạt 9/9 ca. Bài kiểm thử xác nhận nhân vật dừng ở mép lát đá, nút gặp Mira xuất hiện khi tới gần và hội thoại dùng cùng ảnh Mira với làng. Ảnh 1152 × 648, ảnh 960 × 540 và báo cáo nằm trong `Logs/phase-1-windows-acceptance-20261215-144017-068/`.
+
 ## Phase 3 — Learning MVP (3–5 tuần)
 - 3 unit A1.
 - Vocabulary, grammar, listening playback.
@@ -80,10 +84,24 @@ Lượt chơi bằng bàn phím, chuột, đổi kích thước cửa sổ và n
 - Review mistakes.
 **Gate:** nội dung và scoring được kiểm thử.
 
+**Bản thử thư viện Windows.** Một bài mẫu theo từng cấp A1, A2, B1, B2, C1 và C2. Mỗi bài có nghe với audio, nói theo tình huống, đọc hiểu và viết bằng ô nhập. Nghe và đọc có đáp án cùng phản hồi. Nói và viết dùng mẫu để tự đối chiếu, đánh dấu đã luyện và lưu trạng thái cục bộ. Bản đồ đặt Mira ở quảng trường, thư viện phía trái và sổ từ vựng phía phải. Gemini đối chiếu 12 câu nghe và đọc với đáp án gốc qua hai lượt thay thứ tự lựa chọn. Báo cáo ở `.learning-review/library-cefr-2026-12-15T07-52-07-697Z/review.json`. Phạm vi nhiều bài mỗi cấp và đánh giá đầu vào trên sáu cấp vẫn là việc tiếp theo.
+
+Windows chạy ẩn đạt 12/12 ca qua ba tiến trình. Bài kiểm thử mở các điểm học từ bản đồ, chạy đủ bốn phần của sáu cấp, kiểm tra tín hiệu của sáu đoạn nghe, mở lại bản nháp và đối chiếu tiến độ tách riêng. Ảnh ở 960 × 540 và báo cáo: `Logs/phase-1-windows-acceptance-20261215-145628-295/`.
+
+**Vườn học và bài theo hồ sơ.** Khu phía nam nối với quảng trường, có lối quay về và hai điểm mở thẳng bài nói, viết. Nhân vật dùng bốn khung bước cho mỗi góc trước và sau, đổi theo quãng đường đi và chuyển về tư thế đứng khi dừng. Hình vườn và bảng khung bước được tạo bằng ImageGen từ bản đồ và nhân vật 2D hiện có. Màn đầu vào cho chọn cấp đang học hoặc thử lần lượt từ A1 đến C2. Mục **Bài của bạn** dùng cấp đã lưu và áp dụng tuổi, nhu cầu vào đề nói và viết. Gemini đối chiếu mười câu bổ sung qua hai lượt đảo phương án, lưu báo cáo tại `.learning-review/placement-extension-2026-12-15T08-21-40-402Z/review.json`.
+
+Windows chạy ẩn đạt 18/18 ca qua ba tiến trình. Bộ kiểm thử xác nhận chuyển khu hai chiều, các khung bước và tư thế đứng, hai điểm luyện ở vườn, đổi bài theo hồ sơ và nối tiếp bản lưu cũ. Báo cáo và ảnh nằm trong `Logs/phase-1-windows-acceptance-20261215-152700-867/`. Bản giải nén từ ZIP đã khởi động.
+
 ## Phase 4 — Game progression (2–3 tuần)
 - Quest, XP, level, coins, cosmetics cơ bản.
 - Reward server-authoritative.
 **Gate:** không thể farm reward bằng replay request.
+
+**Tuyến phiêu lưu thử nghiệm trên Windows.** Từ Vườn học đi qua Rừng, Hầm ngục và Chiến trường. Ở Rừng, người chơi đọc biển A1–C2, tự đi tới vòm đá hoặc cầu gỗ, rồi gặp Quái Rêu. Hầm ngục có ba hành lang, hai khóa dựa trên bài nghe cùng cấp và cổng bắc nối sang Chiến trường. Chiến trường dùng hai câu đọc để phá khiên. Game lưu tiến độ riêng theo khu và cấp.
+
+Bản thử ngày 15/12 đạt 21/21 ca Windows qua ba tiến trình. Bản Rừng ngã rẽ ngày 16/12 đạt 24/24 ca, gồm chọn sai lối, quay lại sau khi đã lưu dấu đường và đi tiếp đến Chiến trường. Báo cáo và ảnh trong game nằm trong `Logs/phase-1-windows-acceptance-20261216-101202-680/`.
+
+Bản Hầm ngục nghe ngày 16/12 đạt 27/27 ca Windows qua ba tiến trình. Bộ kiểm thử phát hai đoạn nghe ở cả sáu cấp, đối chiếu cửa mở sau khi tải lại và kiểm tra cả thứ tự biểu tượng sai lẫn đúng. Báo cáo trong `Logs/phase-1-windows-acceptance-20261216-103414-866/`. Kết quả Gemini nghe độc lập từng clip nằm trong `Logs/dungeon-voice-isolated-review.json`.
 
 ## Phase 5 — Beta (2–4 tuần)
 - Test trên thiết bị thật.

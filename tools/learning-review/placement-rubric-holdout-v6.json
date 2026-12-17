@@ -1,0 +1,6 @@
+﻿[
+ {"id":"v6-fairness-full","taskId":"adult-10-speak","response":"Formal access lets everyone fill in the same form. Real access also depends on internet and time. Critics argue weekend support costs too much, but volunteers could staff one session. I would compare completion rates before and after the pilot.","expected":["met","met","met"]},
+ {"id":"v6-fairness-no-test","taskId":"adult-10-speak","response":"Everyone may sign up, but not everyone has a computer. Some argue paper copies slow the process down, yet staff can scan them after each session.","expected":["met","met","missing"]},
+ {"id":"v6-teen-no-objection","taskId":"teen-10-speak","response":"One attendance figure is easy to read. It hides the fact that some clubs have smaller rooms. I would divide attendance by the number of places offered.","expected":["met","met","missing","met"]},
+ {"id":"v6-child-full","taskId":"child-10-speak","response":"Equal time is easy to schedule, while giving more time to some classes can help larger groups. Some object that extra time rewards poor planning, but larger classes simply need longer to finish. I would try flexible bookings for two weeks and ask both classes whether the rule worked.","expected":["met","met","met"]}
+]

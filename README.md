@@ -15,16 +15,62 @@ Unity và NestJS nằm chung một repo Git để có thể cập nhật cùng t
 
 ### Chạy bản Windows
 
-Giải nén toàn bộ `Builds/EnglishAdventureWorld-Phase2-Windows-x64.zip` rồi mở `EnglishAdventureWorld.exe` trong thư mục vừa giải nén. Bản build trong workspace nằm ở `Builds/Windows/Phase2/`. [Tệp cần có trong bản Windows Unity](https://docs.unity.com/en-us/engine/6000.5/manual/platform-specific/windows/standalone-binaries)
+Mở `Builds/Windows/BanTong/EnglishAdventureWorld.exe`. Khi chép sang máy khác, giải nén toàn bộ `Builds/EnglishAdventureWorld-BanTong-Windows-x64.zip` rồi mở file game trong thư mục giải nén. [Tệp cần có trong bản Windows Unity](https://docs.unity.com/en-us/engine/6000.5/manual/platform-specific/windows/standalone-binaries)
 
 ### Chạy Unity
 
 1. Trong Unity Hub, cài Editor `6000.5.8f1` và kích hoạt license.
-2. Dùng **Add → Add project from disk** và chọn thư mục gốc của repo. Mở `Assets/_Project/Scenes/Bootstrap.unity` rồi nhấn Play. Menu có tranh Starter Village. Cảnh chơi 3D có nhà mái ngói, đường lát đá và Knowledge Crystal. Màn Learning có chân dung Mira.
-3. Lần đầu, game mở màn đánh giá để bạn chọn nhóm tuổi, mục tiêu và trả lời 6 câu. Chọn **Tới menu chính** để lưu lộ trình. Chỉ khi chọn **Bắt đầu chơi** từ menu thì game mới mở làng. Lần sau, game mở menu chính và có nút **Đánh giá lại**.
+2. Dùng **Add → Add project from disk** và chọn thư mục gốc của repo. Mở `Assets/_Project/Scenes/Bootstrap.unity` rồi nhấn Play. Starter Village là cảnh 2D nhìn từ trên xuống, có đường từ cổng vào quảng trường. Mira trong làng và trong hội thoại dùng cùng một hình.
+3. Lần đầu, chọn độ tuổi, mục tiêu và cấp đang học. Chọn **Làm bài đánh giá** để thử từ A1. Mỗi cấp có đề Nghe, Nói, Đọc và Viết riêng. Bạn có thể thử cấp kế tiếp khi cả bốn phần đạt yêu cầu. Chọn **Tới menu chính** để lưu. Hồ sơ cũ vẫn mở được. Dùng **Đánh giá lại** để đổi thông tin hoặc làm lại bài thử.
 4. Dùng **WASD**, phím mũi tên hoặc các nút trên màn hình. Đi tới Mira ở quảng trường, bấm **Gặp Mira** hoặc **E**. Từ màn Learning, chọn **Về làng**. Dùng **Về menu** để quay về menu hoặc **Esc** để quay lại.
 
-Mira có bài A1 mẫu gồm nghe rồi chọn giờ, trả lời lời mời giới thiệu tên, đọc thông báo thư viện và xếp từ thành câu. Phần nghe, đọc và xếp từ hiện gợi ý khi trả lời sai và giải thích sau khi trả lời đúng. Lượt đầu lưu số lần làm từng phần và phần đã hoàn thành trên thiết bị. Phần nói ghi nhận xác nhận tự luyện. Tiến độ từ bản trước tiếp tục dùng được. Hai mẫu giọng Anh Mỹ được tạo cục bộ bằng Piper, giọng LJSpeech Medium. Dự án lưu hai tệp WAV. [Nguồn giọng và thông tin giấy phép dữ liệu](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD)
+Thư viện ở bên trái quảng trường có sáu cấp **A1, A2, B1, B2, C1, C2**. Mục **Bài của bạn** mở cấp đã chọn hoặc được gợi ý. Bài nói và viết theo hồ sơ dùng tình huống phù hợp với độ tuổi và mục tiêu. Bài nghe và đọc dùng bộ câu cùng cấp. Bản nháp và tiến độ nói, viết lưu riêng theo chủ đề. Bài đầu vào có hai bộ luân phiên cho mỗi cấp và từng nhóm tuổi dưới 13, 13–17, từ 18 tuổi. Nếu bỏ qua độ tuổi, game dùng đề tình huống chung. Phần Nói dùng micro, phần Viết yêu cầu tự viết, và cả hai dùng bộ đánh giá AI cục bộ. Chọn **Xem nhận xét** ở cuối bài để đối chiếu đáp án Nghe và Đọc, xem lỗi Nói và Viết, cấu trúc, nghĩa ví dụ và cách dùng thì. Phần bỏ qua hoặc chưa chấm được hiện **Chưa đánh giá**. Kết quả gợi ý cấp bắt đầu trong game. [Khung CEFR của Hội đồng châu Âu](https://rm.coe.int/common-european-framework-reference-for-languages-learning-teaching/16809ea0d4)
+
+Trong bài Đọc, chọn **Đọc thành tiếng**. Trong bài Nói, chọn **Nói qua micro**. Bấm **Bắt đầu thu → Dừng thu** và có thể nghe lại trước khi bấm **Kiểm tra**. Bài đọc đối chiếu từng từ với đoạn mẫu. Bài nói nhận hai nhận xét riêng về ngữ pháp và việc đáp ứng đề. Nút **Lời nhận dạng** cho thấy phần game đã nghe được.
+
+Trong **Viết**, mỗi cấp có ba đề, gồm đề theo chủ đề và hai dạng văn bản phù hợp với cấp. Chọn dạng, xem các ý cần có, rồi viết câu trả lời. **Kiểm tra bài** dùng mô hình trên máy để xem ngữ pháp và mức độ đáp ứng đề. **Xem bài mẫu** cho phép tự đối chiếu. Bản nháp lưu theo đề, cấp và hồ sơ luyện tập.
+
+Windows dùng Whisper và Qwen chạy cục bộ, gồm các mô hình đi kèm bản tổng. Game giữ âm thanh trong bộ nhớ khi thu và xóa các tệp tạm sau lượt nhận dạng. Phản hồi ngữ pháp và ý nghĩa dựa trên bản nhận dạng tự động. Phần đọc thành tiếng đối chiếu từ và thứ tự, còn độ chính xác phát âm từng âm cần một phương pháp đánh giá riêng. [Whisper](https://github.com/ggml-org/whisper.cpp) · [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)
+
+Đi xuống cuối đường quảng trường và chọn **Ra vườn học**. Góc bên trái vào bài nói, góc bên phải vào bài viết. Đi lên đầu đường để trở về quảng trường. Bấm **E** hoặc nút tương ứng khi đến gần.
+
+Đi tiếp xuống phía nam của Vườn học để **Vào rừng**. Bấm **Biển chỉ đường**, **Vòm đá**, **Cầu gỗ** hoặc **Quái Rêu** trên bản đồ để nhân vật đi theo lối mòn tới đó và tương tác. Bạn cũng có thể tự di chuyển rồi nhấn **E** khi đứng gần. Đọc chỉ dẫn tiếng Anh, dùng **Bản dịch** khi cần và thử lối phù hợp. Lối đúng lưu dấu đường. Trả lời thử thách của Quái Rêu để mở cổng và đi tiếp tới **Hầm ngục**.
+
+Trên PC, dùng **WASD** hoặc các phím mũi tên để di chuyển. Cụm nút điều hướng trên màn hình dành cho thiết bị di động.
+
+Trong **Hầm ngục**, nghe **Đá vọng âm** rồi đi tới cửa được chỉ dẫn trong ba cửa **Crystal Door**, **Flame Door** và **Pillar Door**. Cửa đúng nâng song sắt để bạn bước qua. Tới Vệ Binh Đá, nghe mật lệnh rồi chạm hai biểu tượng theo thứ tự để mở cổng trên. Mỗi cấp A1–C2 có hai đoạn nghe riêng, có nút nghe lại và lời thoại tùy chọn. Mười hai clip tiếng Anh Mỹ đi kèm game được tạo bằng Piper LJSpeech Medium. [Model card của giọng đọc](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD)
+
+Ở **Chiến trường**, mỗi câu đọc đúng phá một lớp khiên. Tiến độ lưu riêng theo khu và cấp tiếng Anh. Có thể quay lại khỏi thử thách hoặc **Về vườn** từ mỗi khu.
+
+### Web soạn nội dung bổ sung
+
+Chạy từ thư mục gốc bằng Node.js 24 rồi mở [trang soạn bài](http://127.0.0.1:4173).
+
+```powershell
+node --env-file-if-exists=.env content-studio/server.mjs
+```
+
+- **Câu hỏi** nhận đoạn đọc, câu hỏi, ba lựa chọn, đáp án, gợi ý và lời giải. Trong game, vào **Thư viện → Câu hỏi bổ sung** bằng hồ sơ phù hợp.
+- **Lộ trình** nhận tối đa tám bước nghe, nói, đọc hoặc viết, mỗi bước mở bài luyện tương ứng. Trong game, lộ trình phù hợp hiện sau khi chọn điểm bắt đầu và trong **Thư viện → Bài của bạn**. Game ưu tiên lộ trình khớp cả tuổi lẫn mục tiêu, sau đó đến lộ trình khớp tuổi, khớp mục tiêu và lộ trình chung.
+- Hai loại nội dung đều chọn được cấp **A1–C2**, nhóm tuổi và mục tiêu. Bấm **Lưu bản nháp** rồi **Xuất bản vào game**. Sau khi xuất bản, vào lại Thư viện hoặc xem lại kết quả đánh giá trên bản tổng.
+- Mục **Soạn nháp với AI** gửi chủ đề, cấp, nhóm tuổi và mục tiêu biên soạn để tạo đề xuất. Dùng biến môi trường `GEMINI_API_KEY` hoặc `OPENAI_API_KEY` như phần AI bên dưới. Khi có cả hai khóa, Gemini được ưu tiên. Đề xuất AI ở trong biểu mẫu cho tới khi bạn lưu.
+
+Web chỉ lắng nghe trên `127.0.0.1`. Bản nháp nằm trong `content-studio/data/`. Bản xuất bản nằm ở `%USERPROFILE%\AppData\LocalLow\English Adventure\English Adventure World\StudioLearning.json`. Unity trên cùng máy đọc tệp này khi mở Thư viện hoặc màn hình gợi ý sau đánh giá. Khi không có tệp hợp lệ, game dùng nội dung đi kèm. [Thư mục persistentDataPath của Unity trên Windows](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/application/persistentdatapath)
+
+Kiểm thử web dùng Microsoft Edge chạy ẩn với dữ liệu tách riêng. Lệnh dưới in đường dẫn tệp xuất bản dùng cho bộ kiểm thử Windows. Có thể đặt biến `ENGLISH_STUDIO_QA_CONTENT` bằng đường dẫn đó trước khi chạy `tools/test-windows-foundation.ps1`.
+
+```powershell
+npm.cmd install --prefix Logs/content-studio-tools --no-audit --no-fund playwright-core
+node content-studio/verify.mjs
+```
+
+### Bài luyện của Mira
+
+Chọn **Pre-A1** lúc thiết lập hồ sơ để gặp Mira và bắt đầu với **Bữa sáng cùng Mira**. Nếu người chơi đã trả lời nhưng sai cả Nghe và Đọc ở vòng A1, kết quả sẽ gợi ý cùng bài nhập môn. Hồ sơ từ A1 trở lên có thể mở bài qua nút **Bữa sáng cùng Mira** khi gặp NPC. Bài dùng từ *eat*, đi từ nghe và nhận diện tới chia *eat/eats*, tập hỏi qua micro hoặc tự luyện, báo lại thông tin, làm hai câu kiểm tra và ôn bằng câu mới. Game lưu bước đã hoàn thành và điểm kiểm tra theo phiên bản của đơn vị. Chọn **Học tiếp A1** để mở bài Mira đã có.
+
+Đơn vị này dùng dữ liệu [MiraBreakfast.json](Assets/_Project/Resources/MiraBreakfast.json) và bốn clip tiếng Anh tổng hợp bằng giọng tiếng Anh Mỹ cài sẵn trên Windows. Mỗi hoạt động có mã, giai đoạn, cấp, mục tiêu, cách chấm và giải thích nếu áp dụng. Phần kiểm tra viết dùng câu có yêu cầu từ cụ thể và chấp nhận các trật tự đúng đã ghi trong dữ liệu. Luyện nói qua micro đối chiếu từ trong câu. Hai câu kiểm tra đo mục tiêu của đơn vị.
+
+Mira có bài A1 mẫu gồm nghe rồi chọn giờ, trả lời lời mời giới thiệu tên, đọc thông báo thư viện và xếp từ thành câu. Trắc nghiệm và xếp từ hiện gợi ý khi sai và giải thích khi đúng. Phần nói có kiểm tra qua micro và lựa chọn tự luyện. Phần đọc có bài đọc thành tiếng. Lượt đầu lưu tiến độ trên thiết bị. Hai mẫu giọng Anh Mỹ được tạo cục bộ bằng Piper, giọng LJSpeech Medium. [Nguồn giọng và thông tin giấy phép dữ liệu](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD)
 
 Trong lời chào của Mira, chọn **Từ vựng** để xem 10 từ và cụm từ A1 về sinh hoạt hằng ngày. Mỗi mục có nghĩa tiếng Việt, câu ví dụ tiếng Anh và bản dịch. Có thể xem lại sau khi hoàn thành hoặc quay về để luyện tiếp từ chỗ đang dở.
 
@@ -32,13 +78,13 @@ Sau bốn phần, người chơi ghép ba từ tiếng Anh với nghĩa tiếng 
 
 Hoàn thành buổi luyện đầu tiên với Mira được **20 XP**, kể cả khi đã dùng gợi ý hoặc trả lời lại. Game tính phần thưởng từ tiến độ đã lưu trên thiết bị, nên hồ sơ đã hoàn thành từ bản trước cũng hiện 20 XP. Mở lại game hay luyện thêm vẫn giữ mức thưởng này.
 
-Chỉ dẫn trong làng cập nhật theo tiến độ đã lưu. Khi đang học dở, chỉ dẫn nhắc gặp Mira để luyện tiếp. Khi đã làm xong bốn phần và Word Match, chỉ dẫn báo đã hoàn thành buổi học. Bản Phase 2 nằm ở `Builds/Windows/Phase2/EnglishAdventureWorld.exe`.
+Chỉ dẫn trong làng cập nhật theo tiến độ đã lưu. Khi đang học dở, chỉ dẫn nhắc gặp Mira để luyện tiếp. Khi đã làm xong bốn phần và Word Match, chỉ dẫn báo đã hoàn thành buổi học.
 
-Bài đánh giá mẫu chấm điểm từ vựng, ngữ pháp và đọc hiểu để gợi ý mức bắt đầu trong A1. Nhóm tuổi có lựa chọn bỏ qua và mục tiêu dùng để gợi ý tình huống luyện tập. Hồ sơ lưu bằng PlayerPrefs trên thiết bị. AI rà nội dung cho bản thử nội bộ. Các ngưỡng hiện tại phục vụ gợi ý bài luyện trong game.
+Có thể bỏ qua câu hỏi nhóm tuổi. Hồ sơ lưu trên thiết bị. AI rà nội dung trắc nghiệm cho bản thử nội bộ.
 
 Nội dung bài Mira nằm trong `Assets/_Project/Resources/MiraDailyLife.json`. Bản Windows nạp bộ dữ liệu đóng gói qua `IMiraLessonRepository` và dùng được khi mất mạng. Nguồn ngoại tuyến đối chiếu ID từ vựng và các đáp án trước khi mở bài. Bản lưu Word Match v1 dùng thứ tự thẻ `library`, `book`, `school`. Nếu đổi số lượng hoặc thứ tự các thẻ của bài này, cần phiên bản dữ liệu và cách chuyển đổi tiến độ tương ứng. [Unity 6.5 Resources.Load](https://docs.unity.com/en-us/engine/6000.5/script-reference/unityengine/resources/load)
 
-Tranh menu và chân dung Mira là minh họa tạo mới theo ảnh tham khảo, nằm trong `Assets/_Project/Resources/Visuals/`. Cả hai ảnh dùng màu sRGB và tắt mipmap cho uGUI. Chữ, nút và lời chào vẫn là phần tử Unity chỉnh sửa được.
+Hình trong bản 2D nằm tại `Assets/_Project/Resources/Visuals/`. `VillageMap2D.png` là quảng trường và nền menu. `VillageGarden2D.png` là vườn. `Mira2D.png` dùng cho Mira trong làng và hội thoại. `Explorer2D.png` chứa hai tư thế đứng, còn `ExplorerWalk.png` chứa các khung bước nhìn từ trước và sau. [Thiết lập điểm neo sprite trong Unity 6.5](https://docs.unity.com/en-us/engine/6000.5/script-reference/unityengine/sprite/create)
 
 ### Kiểm thử Unity
 
@@ -56,10 +102,11 @@ Trong Editor, mở **Test Runner → PlayMode** và chạy `FoundationFlowTests`
 ./tools/test-windows-foundation.ps1 -EditorPath 'C:/Program Files/Unity/Hub/Editor/6000.5.8f1/Editor/Unity.exe'
 ```
 
-Để tạo bản Windows x64 từ thư mục gốc, chạy lệnh sau. Bản build dùng bốn scene trong Build Settings, với Bootstrap đứng đầu.
+Để tạo bản tổng Windows x64 từ thư mục gốc, dùng Node.js 24 để tải bộ xử lý giọng nói và chạy PowerShell để đóng gói. Chương trình lưu các bản Windows trước đó bên dưới `Logs/windows-release-history/` sau khi kiểm tra bản mới.
 
 ```powershell
-unity build . --target StandaloneWindows64 --output-path Builds/Windows/Phase2/EnglishAdventureWorld.exe --allow-dirty-build --log-file Logs/phase-2-windows.log
+node tools/speech/setup-windows.mjs
+powershell.exe -NoProfile -File tools/build-windows-total.ps1 -EditorPath 'C:/Program Files/Unity/Hub/Editor/6000.5.8f1/Editor/Unity.exe'
 ```
 
 Khi tới đợt tích hợp Android, có thể tạo lại APK Development với Android Build Support, SDK, NDK và JDK.

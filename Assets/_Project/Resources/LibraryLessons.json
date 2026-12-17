@@ -1,0 +1,178 @@
+{
+  "lessons": [
+    {
+      "level": "A1",
+      "topic": "Gặp bạn mới",
+      "listening": {
+        "audio": "LibraryA1",
+        "transcript": "Hi! My name is Anna. I live near the park. I walk to school every day.",
+        "prompt": "How does Anna get to school?",
+        "options": ["By bike", "On foot", "By bus"],
+        "answer": "On foot",
+        "hint": "Listen for the verb before “to school”.",
+        "explanation": "She says “I walk to school”. Walking means going on foot."
+      },
+      "passage": "Hi Ben! The library opens at ten on Saturday. Meet me at the main door at half past ten. — Anna",
+      "reading": {
+        "prompt": "When do Anna and Ben meet?",
+        "options": ["At 10:30", "At 10:00", "At 11:30"],
+        "answer": "At 10:30",
+        "hint": "Find the time after “Meet me”.",
+        "explanation": "“Half past ten” means 10:30. Ten o’clock is the opening time."
+      },
+      "speaking": {
+        "prompt": "Introduce yourself to a new classmate. Say your name and one thing you like.",
+        "model": "Hi, I’m Sam. I like drawing. What do you like?"
+      },
+      "writing": {
+        "prompt": "Send a classmate two short sentences. Say where and when to meet.",
+        "model": "Let’s meet by the library. I can be there at ten."
+      }
+    },
+    {
+      "level": "A2",
+      "topic": "Đổi kế hoạch",
+      "listening": {
+        "audio": "LibraryA2",
+        "transcript": "Hello, this is a message for everyone on the walking tour. The weather is too wet for the park, so we’re meeting at the museum instead. Please arrive at a quarter past two. The tour still starts at half past two.",
+        "prompt": "What has changed?",
+        "options": ["The starting time", "The tour guide", "The meeting place"],
+        "answer": "The meeting place",
+        "hint": "Listen for what comes before “instead”.",
+        "explanation": "The group will meet at the museum instead of the park. The tour’s starting time stays the same."
+      },
+      "passage": "We’ve booked a table for four at Cafe Lane at 6:30. The bus is slow at that time, so I’ll take the train. Please call the cafe if you’ll arrive more than fifteen minutes late.",
+      "reading": {
+        "prompt": "What should you do if you’ll arrive at 7:00?",
+        "options": ["Take the bus", "Call the cafe", "Book another table"],
+        "answer": "Call the cafe",
+        "hint": "Compare your arrival time with the booking time.",
+        "explanation": "7:00 is 30 minutes after 6:30, so you should call the cafe."
+      },
+      "speaking": {
+        "prompt": "Tell a friend you cannot meet at six. Give a reason and suggest another time.",
+        "model": "I’m sorry, I can’t meet at six because I finish work late. Could we meet at seven instead?"
+      },
+      "writing": {
+        "prompt": "Write a short message changing a meeting place. Give the new place, time and a reason.",
+        "model": "It’s raining, so let’s meet at the library instead of the park. I’ll be there at half past two."
+      }
+    },
+    {
+      "level": "B1",
+      "topic": "Tổ chức một sự kiện",
+      "listening": {
+        "audio": "LibraryB1",
+        "transcript": "We had planned to run our book swap in the main hall, but the heating broke down yesterday. The small room upstairs is warm, although it only holds twenty people at a time. Rather than cancel, we’ll give visitors a time slot when they arrive. Volunteers should explain the new arrangement at the entrance.",
+        "prompt": "How will the organisers deal with the smaller room?",
+        "options": ["Move the event outside", "Admit visitors in timed groups", "Ask visitors to leave their books"],
+        "answer": "Admit visitors in timed groups",
+        "hint": "Listen to the decision after “Rather than cancel”.",
+        "explanation": "Giving each visitor a time slot lets organisers limit how many people enter together."
+      },
+      "passage": "The neighbourhood garden used to open only on Saturdays. Some volunteers wanted longer hours, while others worried about maintenance. They agreed to try Wednesday evenings for one month and record the number of visitors and the extra work involved.",
+      "reading": {
+        "prompt": "Why did the volunteers agree to a one-month trial?",
+        "options": ["To recruit a new manager", "To end Saturday opening", "To see whether extra opening is practical"],
+        "answer": "To see whether extra opening is practical",
+        "hint": "Look for the two things they plan to record.",
+        "explanation": "They will compare visitor numbers and extra work before deciding whether to keep the longer hours."
+      },
+      "speaking": {
+        "prompt": "Describe a change to an event. Explain the problem, your solution and how people reacted.",
+        "model": "Our hall was too cold, so we used a smaller room and divided visitors into groups. Some people waited longer, but they were glad the event went ahead."
+      },
+      "writing": {
+        "prompt": "Write a short email to volunteers. Explain the room change and say what they should do.",
+        "model": "Hi everyone, the main hall has no heating, so the swap will take place upstairs. Please welcome visitors at the entrance and give each group a time slot."
+      }
+    },
+    {
+      "level": "B2",
+      "topic": "So sánh phương án",
+      "listening": {
+        "audio": "LibraryB2",
+        "transcript": "At first glance, extending library opening hours seems more useful than building a website. A website, however, could let members reserve books instead of travelling to the library just to check whether a title is available. Neither option solves every problem. I would pilot online reservations first and use the visitor data to decide whether evening opening is still needed.",
+        "prompt": "What does the speaker recommend doing first?",
+        "options": ["Trial online reservations", "Open every evening", "Collect fees for reservations"],
+        "answer": "Trial online reservations",
+        "hint": "Separate the initial impression from the final recommendation.",
+        "explanation": "The speaker proposes piloting reservations, then using the results to decide about evening opening."
+      },
+      "passage": "The council’s survey suggests strong support for quieter streets. Yet the questionnaire was distributed mainly to households on two residential roads. Businesses that rely on deliveries were underrepresented. The survey therefore captures genuine concerns, though it should not determine the policy on its own.",
+      "reading": {
+        "prompt": "How does the writer regard the survey?",
+        "options": ["Its results were fabricated", "It should decide the policy", "It is useful but incomplete"],
+        "answer": "It is useful but incomplete",
+        "hint": "Notice how “though” qualifies the conclusion.",
+        "explanation": "The survey identifies real concerns, but the group surveyed is too narrow to decide the whole policy."
+      },
+      "speaking": {
+        "prompt": "Choose between online reservations and longer opening hours. Weigh the benefits of both and defend your choice.",
+        "model": "Longer hours would help people who work late, whereas reservations would reduce wasted trips. I’d pilot reservations first because the results could tell us where extra hours would be most useful."
+      },
+      "writing": {
+        "prompt": "Write a recommendation to the library board. Compare both options and address one objection.",
+        "model": "I recommend a three-month reservations pilot. Evening opening may reach people who work late, but changing the schedule immediately would be costly. We could keep telephone reservations for members without reliable internet."
+      }
+    },
+    {
+      "level": "C1",
+      "topic": "Đọc hàm ý và lập luận",
+      "listening": {
+        "audio": "LibraryC1",
+        "transcript": "The committee describes its pilot as a success, and on the narrow question of attendance that seems fair. What the figures don’t show is who stopped coming. The increase was concentrated among occasional visitors, while several regular users said the new timetable made it harder to attend. I wouldn’t call that a reason to abandon the pilot, but it is a reason to reconsider what we mean by success.",
+        "prompt": "What reservation does the speaker imply?",
+        "options": ["Higher attendance settles the issue", "The pilot should end immediately", "The success measure misses who lost access"],
+        "answer": "The success measure misses who lost access",
+        "hint": "Focus on “on the narrow question” and “who stopped coming”.",
+        "explanation": "The speaker accepts the attendance rise, but argues that the total conceals barriers for some regular users."
+      },
+      "passage": "The report calls the scheme temporary. However, its budget assumes continued use after the pilot, and its evaluation will be issued only once the renewal decision has been made. Whatever the authors intended, readers may reasonably suspect that the review has little scope to alter the outcome.",
+      "reading": {
+        "prompt": "What is the writer suggesting about the review?",
+        "options": ["The budget is inadequate", "The decision may be effectively settled", "The authors have withdrawn the report"],
+        "answer": "The decision may be effectively settled",
+        "hint": "Connect the budget assumption with the order of the review and decision.",
+        "explanation": "The budget assumes renewal and the review arrives too late to influence it, suggesting the practical decision may already be settled."
+      },
+      "speaking": {
+        "prompt": "Brief a committee on the pilot. Acknowledge the positive evidence, explain what it conceals and propose a better measure.",
+        "model": "Attendance has risen, which is encouraging. However, the aggregate figure masks the loss of regular users. I would track repeat visits and ask which groups find the new hours less accessible."
+      },
+      "writing": {
+        "prompt": "Write a short briefing that qualifies the claim that the pilot succeeded and proposes a decision rule.",
+        "model": "Although overall attendance improved, the result cannot establish that access improved for everyone. Renewal should depend on repeat attendance and reported barriers by group, alongside total visits."
+      }
+    },
+    {
+      "level": "C2",
+      "topic": "Tổng hợp và điều chỉnh giọng điệu",
+      "listening": {
+        "audio": "LibraryC2",
+        "transcript": "My colleague is right that the service is now cheaper per transaction. That is no small achievement. The apparent agreement between us, however, rests on what counts as a transaction: the calculation excludes the time that users now spend correcting their own submissions. I’m willing to endorse the new system as an administrative saving, provided we are precise about whose time has been saved.",
+        "prompt": "What distinction is essential to the speaker’s concession?",
+        "options": ["Transactions versus visits", "Administrative savings versus costs shifted to users", "Pilot costs versus future costs"],
+        "answer": "Administrative savings versus costs shifted to users",
+        "hint": "Listen to the qualification after “provided”.",
+        "explanation": "The speaker accepts lower administrative costs while challenging the suggestion that the change saves everyone time."
+      },
+      "passage": "One review praises the archive for admitting a broader range of voices. Another objects that the new catalogue applies a uniform vocabulary to sources produced in radically different contexts. These views need not be contradictory: a collection can widen access while narrowing the terms in which visitors encounter what it preserves.",
+      "reading": {
+        "prompt": "How does the writer reconcile the reviews?",
+        "options": ["Access and interpretation can change in different directions", "The reviews describe different archives", "Both reject a common catalogue"],
+        "answer": "Access and interpretation can change in different directions",
+        "hint": "Distinguish who can enter from how the material is presented.",
+        "explanation": "The wider range of voices improves access, while a uniform catalogue can still flatten distinctions among those voices."
+      },
+      "speaking": {
+        "prompt": "First brief a director, then address visitors. Explain why broader access and loss of interpretive detail can coexist. Change your register between the two audiences.",
+        "model": "To the director: broader access should not come at the expense of interpretive precision. To visitors: more voices are now easier to find, and we’re working to describe each in its own context."
+      },
+      "writing": {
+        "prompt": "Write a short editorial synthesising both archive reviews. Concede their strongest points and recommend a proportionate change.",
+        "model": "Both reviews identify real effects of the same reform. The catalogue makes more voices discoverable, yet its common labels risk obscuring the conditions in which those voices emerged. Retain shared search terms while adding source-specific descriptions."
+      }
+    }
+  ]
+}

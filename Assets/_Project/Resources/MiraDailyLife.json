@@ -88,6 +88,7 @@
     "feedback": "Thử giới thiệu lại với tên khác để luyện cách đặt câu."
   },
   "reading": {
+    "transcript": "The library is closed on Friday.",
     "prompt": "“The library is closed on Friday.”\nThư viện đóng cửa vào ngày nào?",
     "options": ["Thứ Hai", "Thứ Tư", "Thứ Sáu"],
     "answer": "Thứ Sáu",

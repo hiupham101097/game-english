@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace EnglishAdventure.Presentation
 {
@@ -12,6 +13,7 @@ namespace EnglishAdventure.Presentation
         private readonly FoundationUi ui;
         private readonly MiraLessonData lesson;
         private readonly Action returnToVillage;
+        private readonly Action breakfast;
         private readonly PracticeSkill[] route;
         private readonly List<int> wordOrder = new List<int>();
         private MiraPracticeProgress progress;
@@ -20,12 +22,15 @@ namespace EnglishAdventure.Presentation
         private WordMatchProgress wordMatch;
         private bool replaying;
         private bool viewingVocabulary;
+        private bool openedFromVillage;
 
-        public MiraLesson(FoundationUi ui, PlacementProfile profile, MiraLessonData lesson, Action returnToVillage)
+        public MiraLesson(FoundationUi ui, PlacementProfile profile, MiraLessonData lesson, Action returnToVillage,
+            Action breakfast = null)
         {
             this.ui = ui;
             this.lesson = lesson;
             this.returnToVillage = returnToVillage;
+            this.breakfast = breakfast;
             route = Route(profile);
             progress = MiraPracticeProgress.Load();
             wordMatch = WordMatchProgress.Load(lesson.WordMatchCards.Length);
@@ -38,7 +43,7 @@ namespace EnglishAdventure.Presentation
         public void Back()
         {
             if (viewingVocabulary)
-                ShowIntroduction();
+                CloseVocabulary();
             else
                 returnToVillage();
         }
@@ -66,20 +71,47 @@ namespace EnglishAdventure.Presentation
                     wordMatch = new WordMatchProgress(lesson.WordMatchCards.Length);
                 }
                 Next();
-            }, () =>
-            {
-                viewingVocabulary = true;
-                ui.BeginPlacement();
-                ShowVocabulary(0);
-            }, returnToVillage);
+            }, OpenVocabulary, returnToVillage, breakfast);
+        }
+
+        internal void OpenVocabulary()
+        {
+            viewingVocabulary = true;
+            ui.BeginPlacement();
+            ShowVocabulary(0);
+        }
+
+        internal void OpenVillageVocabulary()
+        {
+            openedFromVillage = true;
+            OpenVocabulary();
+        }
+
+        private void CloseVocabulary()
+        {
+            if (openedFromVillage)
+                returnToVillage();
+            else
+                ShowIntroduction();
         }
 
         private void ShowVocabulary(int page) =>
-            ui.ShowVocabulary(lesson.topic, lesson.vocabulary, page, ShowVocabulary, ShowIntroduction);
+            ui.ShowVocabulary(lesson.topic, lesson.vocabulary, page, ShowVocabulary,
+                openedFromVillage ? "Về làng" : "Về chỗ Mira", CloseVocabulary);
 
         private static PracticeSkill[] Route(PlacementProfile profile)
         {
-            if (profile.Total == PlacementAssessment.Questions.Length)
+            if (profile.Marks != null)
+            {
+                var ordered = new System.Collections.Generic.List<PracticeSkill>(4);
+                PracticeSkill[] skills = { PracticeSkill.Listening, PracticeSkill.Speaking, PracticeSkill.Reading, PracticeSkill.Writing };
+                for (int i = 0; i < skills.Length; i++)
+                    if (profile.Marks[i] != PlacementMark.MeetsTask) ordered.Add(skills[i]);
+                for (int i = 0; i < skills.Length; i++)
+                    if (profile.Marks[i] == PlacementMark.MeetsTask) ordered.Add(skills[i]);
+                return ordered.ToArray();
+            }
+            if (profile.Total == 6)
                 return new[] { PracticeSkill.Listening, PracticeSkill.Speaking, PracticeSkill.Reading, PracticeSkill.Writing };
             if (profile.Focus == PlacementSkill.Grammar)
                 return new[] { PracticeSkill.Writing, PracticeSkill.Reading, PracticeSkill.Listening, PracticeSkill.Speaking };
@@ -141,6 +173,7 @@ namespace EnglishAdventure.Presentation
                     break;
                 case PracticeSkill.Speaking:
                     ui.ShowSpeaking(lesson.speaking.prompt, lesson.speaking.model, lesson.speaking.audio,
+                        () => ui.ShowMicrophone("A1", lesson.speaking.prompt, false, Render, ConfirmSpeakingPractice),
                         ConfirmSpeakingPractice,
                         returnToVillage);
                     break;
@@ -149,15 +182,38 @@ namespace EnglishAdventure.Presentation
                     break;
                 case PracticeSkill.Writing:
                     ui.ShowWriting(lesson.writing.prompt, lesson.writing.words, wordOrder, AddWord,
-                        () => { wordOrder.Clear(); Render(); }, returnToVillage);
+                        () => { wordOrder.Clear(); Render(); }, returnToVillage, () => ShowFreeWriting(0));
                     break;
             }
+        }
+
+        private void ShowFreeWriting(int index)
+        {
+            var original = new LibraryProduction
+            {
+                prompt = "Write a short note to Mira. Say why you came to the village and one thing you want to learn.",
+                model = "Hi Mira! I came here to learn English. I want to read stories.",
+            };
+            WritingTask task = WritingTask.For(EnglishLevel.A1, index, original);
+            string key = $"EnglishAdventure.Mira.Writing.v1.{index}";
+            string draft = PlayerPrefs.GetString(key);
+            void Save()
+            {
+                PlayerPrefs.SetString(key, draft);
+                PlayerPrefs.Save();
+            }
+            ui.ShowLibraryWriting("A1", task, index, draft, value => draft = value,
+                next => { Save(); ShowFreeWriting(next); },
+                () => { Save(); ui.ShowWritingExample(task, () => ShowFreeWriting(index), Render); },
+                Save, () => { Save(); Render(); });
         }
 
         private void ShowQuestion(string label, PracticeQuestion question, Action toggleTranscript) =>
             ui.ShowPracticeQuestion(label, question.prompt, question.options,
                 choice => Answer(question.options[choice] == question.answer, question.explanation, question.hint),
-                question.audio, question.transcript, showTranscript, toggleTranscript, returnToVillage);
+                question.audio, question.transcript, showTranscript, toggleTranscript, returnToVillage,
+                label == "Đọc" && !string.IsNullOrWhiteSpace(question.transcript)
+                    ? () => ui.ShowMicrophone("A1", question.transcript, true, Render) : null);
 
         private void AddWord(int index)
         {

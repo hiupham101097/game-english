@@ -1,0 +1,10 @@
+﻿[
+  {"id":"video-consent","objection":"Requiring learners to record video may exclude people who are uncomfortable showing their face.","reply":"Let learners submit audio only and mark both formats against the same speaking criteria.","expected":"direct"},
+  {"id":"video-consent-same-format","objection":"Requiring learners to record video may exclude people who are uncomfortable showing their face.","reply":"We will require the same video resolution for every learner.","expected":"unrelated"},
+  {"id":"rain-event-access","objection":"Moving the event indoors will make it harder for wheelchair users to reach the stage.","reply":"The replacement venue has a step-free entrance and a ramp up to the stage.","expected":"direct"},
+  {"id":"rain-event-vague","objection":"Moving the event indoors will make it harder for wheelchair users to reach the stage.","reply":"We will ask someone to investigate whether the stage can be made more accessible.","expected":"partial"},
+  {"id":"translation-backlog","objection":"Checking every translation before release could leave important updates unavailable for weeks.","reply":"Review urgent updates first on the day they arrive and let routine updates wait in the queue.","expected":"direct"},
+  {"id":"translation-backlog-more-review","objection":"Checking every translation before release could leave important updates unavailable for weeks.","reply":"Require an additional signed review of all updates, including urgent ones.","expected":"unrelated"},
+  {"id":"lab-distance","objection":"Students who live far away cannot use the lab after the last bus leaves.","reply":"The school might arrange transport later, but it has no route or budget yet.","expected":"partial"},
+  {"id":"lab-distance-daylight","objection":"Students who live far away cannot use the lab after the last bus leaves.","reply":"Move one lab session to lunch so students can attend before their usual bus home.","expected":"direct"}
+]

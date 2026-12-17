@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using EnglishAdventure.Diagnostics;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,44 +8,101 @@ namespace EnglishAdventure.Presentation
 {
     public sealed class VillageScene : MonoBehaviour
     {
-        private const float TalkRadius = 2.6f;
-        private static readonly Vector3 MiraPosition = new Vector3(0f, 0f, 4f);
-        private readonly List<Material> materials = new List<Material>();
+        private const float GuideHeight = 1.72f;
+        private const float TalkRadius = 1.35f;
+        private static readonly Vector2[] PavingOutline =
+        {
+            new Vector2(.44f, .94f), new Vector2(.44f, .85f), new Vector2(.405f, .80f),
+            new Vector2(.27f, .76f), new Vector2(.17f, .68f), new Vector2(.12f, .57f),
+            new Vector2(.14f, .46f), new Vector2(.21f, .37f), new Vector2(.34f, .29f),
+            new Vector2(.49f, .26f), new Vector2(.62f, .29f), new Vector2(.76f, .35f),
+            new Vector2(.85f, .44f), new Vector2(.88f, .55f), new Vector2(.84f, .66f),
+            new Vector2(.76f, .73f), new Vector2(.61f, .80f), new Vector2(.56f, .85f), new Vector2(.56f, .94f),
+        };
+        private static readonly Vector2[] GardenOutline =
+        {
+            new Vector2(.453f, .026f), new Vector2(.547f, .026f), new Vector2(.555f, .365f),
+            new Vector2(.64f, .394f), new Vector2(.72f, .438f), new Vector2(.80f, .516f),
+            new Vector2(.833f, .60f), new Vector2(.823f, .68f), new Vector2(.779f, .758f),
+            new Vector2(.678f, .827f), new Vector2(.554f, .869f), new Vector2(.44f, .868f),
+            new Vector2(.321f, .828f), new Vector2(.22f, .761f), new Vector2(.163f, .685f),
+            new Vector2(.154f, .607f), new Vector2(.183f, .525f), new Vector2(.267f, .446f),
+            new Vector2(.362f, .397f), new Vector2(.442f, .368f),
+        };
+
+        private WorldArt art;
+        private PolygonCollider2D paving;
+        private Collider2D crystalBase;
+        private Camera villageCamera;
         private FoundationUi ui;
         private StandaloneInputModule inputModule;
         private PlayerMotor player;
-        private Button talkButton;
-        private Action talk;
-        private Shader surfaceShader;
+        private VillageStop[] stops;
+        private VillageStop activeStop;
+        private float mapWidth;
+        private bool gardenArea;
 #if UNITY_EDITOR
         private bool movementObserved;
 #endif
 
-        internal void Initialize(Shader shader, MiraLessonStatus lessonStatus, Action back, Action meetMira)
+        internal void Initialize(MiraLessonStatus lessonStatus, EnglishLevel level, bool garden, bool atGardenGate,
+            Action back, Action meetMira, Action openLibrary, Action openVocabulary, Action changeArea,
+            Action openSpeaking, Action openWriting, Action openForest)
         {
-            talk = meetMira;
-            surfaceShader = shader;
-            BuildVillage();
-
-            var explorer = new GameObject("Explorer");
-            explorer.transform.position = new Vector3(0f, 0.1f, -5f);
-            var controller = explorer.AddComponent<CharacterController>();
-            controller.center = new Vector3(0f, .9f, 0f);
-            controller.height = 1.8f;
-            controller.radius = .34f;
-            player = explorer.AddComponent<PlayerMotor>();
-            BuildCharacter(explorer.transform, new Color32(38, 102, 160, 255));
-
-            var cameraObject = new GameObject("Village Camera", typeof(Camera));
-            Camera camera = cameraObject.GetComponent<Camera>();
-            camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color32(159, 217, 247, 255);
-            cameraObject.AddComponent<FollowCamera>().Follow(explorer.transform);
-
+            gardenArea = garden;
             ui = FoundationUi.Create();
+            Texture2D map = WorldArt.Load(garden ? "VillageGarden2D" : "VillageMap2D");
+            Texture2D guide = WorldArt.Load("Mira2D");
+            Texture2D explorerSheet = WorldArt.Load("Explorer2D");
+            if (map == null || guide == null || explorerSheet == null)
+            {
+                ui.BeginPlacement();
+                ui.ShowPracticeFeedback("Chưa mở được làng", "Hãy thử mở lại làng.", "Về menu", back, null, null);
+                enabled = false;
+                return;
+            }
+
+            art = new WorldArt(transform);
+            mapWidth = WorldArt.MapHeight * map.width / map.height;
+            art.AddMap(map);
+            BuildPaving();
+
+            Vector2 miraPosition = MapPoint(new Vector2(.54f, .565f));
+            if (!garden)
+            {
+                Sprite mira = art.MakeSprite(guide, WorldArt.Full(guide), new Vector2(.49f, .012f), GuideHeight);
+                art.AddCharacter("Mira", miraPosition, mira);
+            }
+
+            var spawn = new Vector2(.5f, garden ? .21f : atGardenGate ? .82f : .855f);
+            player = art.AddExplorer(explorerSheet, MapPoint(spawn),
+                point => paving.OverlapPoint(point) && (crystalBase == null || !crystalBase.OverlapPoint(point)));
+
+            villageCamera = art.AddCamera();
+
             inputModule = EventSystem.current.GetComponent<StandaloneInputModule>();
-            talkButton = ui.ShowVillageControls(lessonStatus, back, TryTalk);
-            talkButton.gameObject.SetActive(false);
+            ui.ShowVillageControls(lessonStatus, level, back, garden);
+            stops = garden ? new[]
+            {
+                CreateStop("Quảng trường", "Về quảng trường", 150, MapPoint(new Vector2(.50f, .055f)),
+                    MapPoint(new Vector2(.50f, .12f)), changeArea, .85f),
+                CreateStop("Luyện nói", "Luyện nói", 132, MapPoint(new Vector2(.32f, .66f)),
+                    MapPoint(new Vector2(.32f, .615f)), openSpeaking),
+                CreateStop("Luyện viết", "Luyện viết", 132, MapPoint(new Vector2(.68f, .66f)),
+                    MapPoint(new Vector2(.68f, .615f)), openWriting),
+                CreateStop("Rừng", "Vào rừng", 94, MapPoint(new Vector2(.50f, .84f)),
+                    MapPoint(new Vector2(.50f, .88f)), openForest, .9f),
+            } : new[]
+            {
+                CreateStop("Mira", "Gặp Mira", 88, miraPosition, miraPosition + Vector2.up * (GuideHeight + .26f), meetMira),
+                CreateStop("Thư viện", "Vào thư viện", 126, MapPoint(new Vector2(.255f, .408f)),
+                    MapPoint(new Vector2(.215f, .336f)), openLibrary),
+                CreateStop("Sổ từ vựng", "Mở sổ từ vựng", 136, MapPoint(new Vector2(.754f, .432f)),
+                    MapPoint(new Vector2(.782f, .360f)), openVocabulary),
+                CreateStop("Vườn học", "Ra vườn học", 122, MapPoint(new Vector2(.50f, .975f)),
+                    MapPoint(new Vector2(.50f, .963f)), changeArea, .85f),
+            };
+            FrameVillage();
         }
 
         private void Update()
@@ -62,192 +118,100 @@ namespace EnglishAdventure.Presentation
             }
 #endif
             player.Move(movement, Time.deltaTime);
-
-            bool canTalk = IsNearMira();
-            if (talkButton.gameObject.activeSelf != canTalk)
+            VillageStop nearest = FindStop();
+            if (activeStop != nearest)
             {
-                talkButton.gameObject.SetActive(canTalk);
-                if (canTalk)
+                if (activeStop != null) activeStop.Button.gameObject.SetActive(false);
+                activeStop = nearest;
+                if (nearest != null) nearest.Button.gameObject.SetActive(true);
+                if (!gardenArea && nearest == stops[0])
                     PlaytestTrace.Mark(PlaytestEvent.MiraInRange);
             }
 
             if (input.GetButtonDown("Talk to Mira"))
-                TryTalk();
+                Interact();
         }
 
-        private void OnDestroy()
+        private void LateUpdate() => FrameVillage();
+
+        private void FrameVillage()
         {
-            foreach (Material material in materials)
-                Destroy(material);
+            villageCamera.orthographicSize = Mathf.Max(WorldArt.MapHeight, mapWidth / villageCamera.aspect) * .5f;
+            foreach (VillageStop stop in stops)
+                ui.PositionVillageMarker(stop.Marker, villageCamera.WorldToScreenPoint(stop.MarkerPosition));
         }
 
-        private void TryTalk()
+        private VillageStop CreateStop(string label, string action, float width, Vector2 approach, Vector2 marker,
+            Action open, float radius = TalkRadius)
         {
-            if (IsNearMira())
+            Button button = ui.VillageAction(action, Interact);
+            button.gameObject.SetActive(false);
+            return new VillageStop(approach, marker, ui.CreateVillageMarker(label, width), button, open, radius);
+        }
+
+        private VillageStop FindStop()
+        {
+            VillageStop found = null;
+            float best = float.PositiveInfinity;
+            foreach (VillageStop stop in stops)
             {
+                float distance = ((Vector2)player.transform.position - stop.Approach).sqrMagnitude;
+                if (distance > best || distance > stop.RadiusSquared)
+                    continue;
+                best = distance;
+                found = stop;
+            }
+            return found;
+        }
+
+        private void Interact()
+        {
+            VillageStop stop = FindStop();
+            if (stop == null)
+                return;
+            if (!gardenArea && stop == stops[0])
                 PlaytestTrace.Mark(PlaytestEvent.MiraInteracted);
-                talk();
-            }
+            stop.Open();
         }
 
-        private bool IsNearMira()
+        private void BuildPaving()
         {
-            Vector3 offset = player.transform.position - MiraPosition;
-            return new Vector2(offset.x, offset.z).sqrMagnitude <= TalkRadius * TalkRadius;
+            // Collision is traced just inside the painted curb so the feet stay on the paving.
+            paving = art.Place("Walkable paving", Vector2.zero).AddComponent<PolygonCollider2D>();
+            paving.points = Array.ConvertAll(gardenArea ? GardenOutline : PavingOutline, MapPoint);
+            paving.isTrigger = true;
+
+            if (gardenArea)
+                return;
+            var baseCollider = art.Place("Knowledge Crystal", MapPoint(new Vector2(.50f, .35f))).AddComponent<BoxCollider2D>();
+            baseCollider.size = new Vector2(mapWidth * .11f, WorldArt.MapHeight * .18f);
+            baseCollider.isTrigger = true;
+            crystalBase = baseCollider;
         }
 
-        private void BuildVillage()
+        private Vector2 MapPoint(Vector2 point) => new Vector2((point.x - .5f) * mapWidth, (.5f - point.y) * WorldArt.MapHeight);
+
+        private void OnDestroy() => art?.Dispose();
+
+        private sealed class VillageStop
         {
-            Material grass = MakeMaterial(new Color32(121, 166, 76, 255));
-            Material sand = MakeMaterial(new Color32(218, 177, 117, 255));
-            Material paving = MakeMaterial(new Color32(244, 212, 161, 255));
-            Material timber = MakeMaterial(new Color32(110, 70, 48, 255));
-            Material stone = MakeMaterial(new Color32(211, 188, 153, 255));
-            Material leaves = MakeMaterial(new Color32(56, 126, 78, 255));
-            Material lightLeaves = MakeMaterial(new Color32(141, 186, 75, 255));
-            Material plaster = MakeMaterial(new Color32(255, 224, 173, 255));
-            Material teal = MakeMaterial(new Color32(39, 133, 137, 255));
-            Material clay = MakeMaterial(new Color32(188, 90, 62, 255));
-            Material gold = MakeMaterial(new Color32(251, 179, 73, 255));
-            Material window = MakeMaterial(new Color32(71, 109, 141, 255));
-            Material crystal = MakeMaterial(new Color32(78, 219, 211, 255));
-            crystal.EnableKeyword("_EMISSION");
-            crystal.SetColor("_EmissionColor", new Color(.05f, .5f, .46f));
+            internal readonly Vector2 Approach;
+            internal readonly Vector2 MarkerPosition;
+            internal readonly RectTransform Marker;
+            internal readonly Button Button;
+            internal readonly Action Open;
+            internal readonly float RadiusSquared;
 
-            Shape("Meadow", PrimitiveType.Cube, new Vector3(0, -.2f, 0), new Vector3(32, .4f, 32), grass);
-            Shape("Footpath", PrimitiveType.Cube, new Vector3(0, .006f, -2), new Vector3(3.4f, .01f, 20), sand, false);
-            Shape("Square", PrimitiveType.Cylinder, new Vector3(0, .012f, 4), new Vector3(8, .01f, 8), sand, false);
-            for (int row = 0; row < 13; row++)
+            internal VillageStop(Vector2 approach, Vector2 markerPosition, RectTransform marker, Button button,
+                Action open, float radius)
             {
-                for (int lane = -1; lane <= 1; lane++)
-                {
-                    var position = new Vector3(lane * 1.02f + (row % 2) * .14f, .024f, -8.5f + row * .95f);
-                    GameObject paver = Shape("Path stone", PrimitiveType.Cube, position,
-                        new Vector3(.95f, .035f, .86f), (row + lane + 1) % 4 == 0 ? stone : paving, false);
-                    paver.transform.rotation = Quaternion.Euler(0, (row % 3 - 1) * 3, 0);
-                }
+                Approach = approach;
+                MarkerPosition = markerPosition;
+                Marker = marker;
+                Button = button;
+                Open = open;
+                RadiusSquared = radius * radius;
             }
-            for (int i = -1; i <= 1; i += 2)
-            {
-                Shape("Village Boundary", PrimitiveType.Cube, new Vector3(i * 15, .6f, 0), new Vector3(.45f, 1.2f, 30), timber);
-                Shape("Village Boundary", PrimitiveType.Cube, new Vector3(0, .6f, i * 15), new Vector3(30, 1.2f, .45f), timber);
-
-                Material roof = i < 0 ? teal : clay;
-                float houseX = i * 5.6f;
-                float houseZ = i < 0 ? 4.8f : 6.5f;
-                Shape("Cottage", PrimitiveType.Cube, new Vector3(houseX, 1.05f, houseZ), new Vector3(3.7f, 2.1f, 3.4f), plaster);
-                GameObject gable = Shape("Cottage gable", PrimitiveType.Cube, new Vector3(houseX, 1.95f, houseZ),
-                    new Vector3(2.05f, 2.05f, 3.39f), plaster, false);
-                gable.transform.rotation = Quaternion.Euler(0, 0, 45f);
-                for (int side = -1; side <= 1; side += 2)
-                {
-                    var slope = Shape("Glazed roof", PrimitiveType.Cube, new Vector3(houseX + side * 1.02f, 2.77f, houseZ),
-                        new Vector3(2.62f, .22f, 3.87f), roof, false);
-                    slope.transform.rotation = Quaternion.Euler(0, 0, -34f * side);
-                    var sill = new Vector3(houseX + side * 1.12f, 1.18f, houseZ - 1.72f);
-                    Shape("Window frame", PrimitiveType.Cube, sill, new Vector3(.79f, .82f, .13f), timber, false);
-                    Shape("Blue pane", PrimitiveType.Cube, sill + Vector3.back * .07f, new Vector3(.61f, .64f, .05f), window, false);
-                    Shape("Window crossbar", PrimitiveType.Cube, sill + Vector3.back * .11f, new Vector3(.62f, .07f, .035f), timber, false);
-                    Shape("Flower box", PrimitiveType.Cube, sill + new Vector3(0, -.43f, -.13f), new Vector3(.93f, .21f, .31f), clay, false);
-                    Shape("Window flowers", PrimitiveType.Sphere, sill + new Vector3(0, -.29f, -.17f), new Vector3(.68f, .23f, .24f), gold, false);
-                }
-                Shape("Painted door", PrimitiveType.Cube, new Vector3(houseX, .76f, houseZ - 1.75f),
-                    new Vector3(.83f, 1.52f, .13f), i < 0 ? clay : teal, false);
-                Shape("Cottage chimney", PrimitiveType.Cube, new Vector3(houseX + .88f, 3.02f, houseZ + .92f),
-                    new Vector3(.52f, 1.18f, .53f), stone, false);
-
-                for (int row = 0; row < 4; row++)
-                {
-                    float x = i * (5f + row * 1.45f);
-                    float z = -8f + row * 5.3f;
-                    Shape("Tree Trunk", PrimitiveType.Cylinder, new Vector3(x, .8f, z), new Vector3(.35f, .8f, .35f), timber);
-                    Shape("Tree crown", PrimitiveType.Sphere, new Vector3(x, 2.2f, z), new Vector3(2.4f, 2.45f, 2f), leaves, false);
-                    Shape("Sunlit leaves", PrimitiveType.Sphere, new Vector3(x - .51f, 2.65f, z - .19f),
-                        new Vector3(1.67f, 1.53f, 1.58f), lightLeaves, false);
-                    Shape("Wayside flowers", PrimitiveType.Sphere, new Vector3(i * (2.25f + row % 2 * .55f), .16f, z),
-                        new Vector3(.61f, .33f, .53f), row % 2 == 0 ? gold : clay, false);
-                }
-            }
-
-            Shape("Plaza rim", PrimitiveType.Cylinder, new Vector3(0, .025f, 7.3f), new Vector3(3.1f, .035f, 3.1f), paving, false);
-            Shape("Crystal Plinth", PrimitiveType.Cylinder, new Vector3(0, .25f, 7.3f), new Vector3(1.5f, .25f, 1.5f), stone);
-            var gem = new GameObject("Knowledge Crystal");
-            gem.transform.SetPositionAndRotation(new Vector3(0, .5f, 7.3f), Quaternion.Euler(0, 15, 0));
-            gem.AddComponent<KnowledgeCrystal>().Initialize(crystal);
-
-            var mira = new GameObject("Mira");
-            mira.transform.position = MiraPosition;
-            mira.transform.rotation = Quaternion.Euler(0, 180, 0);
-            var collider = mira.AddComponent<CapsuleCollider>();
-            collider.center = new Vector3(0, .85f, 0);
-            collider.height = 1.7f;
-            collider.radius = .36f;
-            BuildCharacter(mira.transform, new Color32(113, 69, 153, 255), true);
-
-            var sun = new GameObject("Sun", typeof(Light));
-            sun.transform.rotation = Quaternion.Euler(46, -32, 0);
-            Light light = sun.GetComponent<Light>();
-            light.type = LightType.Directional;
-            light.color = new Color(1f, .95f, .82f);
-            light.intensity = 1.38f;
-            light.shadows = LightShadows.Soft;
-            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(.57f, .68f, .77f);
-        }
-
-        private void BuildCharacter(Transform parent, Color coat, bool guide = false)
-        {
-            Material fabric = MakeMaterial(coat);
-            Material face = MakeMaterial(new Color32(237, 179, 125, 255));
-            Material leather = MakeMaterial(new Color32(85, 58, 49, 255));
-            Material hair = MakeMaterial(new Color32(65, 38, 31, 255));
-            Material trim = MakeMaterial(new Color32(245, 183, 73, 255));
-            Part("Coat", PrimitiveType.Capsule, new Vector3(0, .72f, 0), new Vector3(.58f, .49f, .48f), fabric);
-            Part("Head", PrimitiveType.Sphere, new Vector3(0, 1.37f, 0), new Vector3(.51f, .49f, .49f), face);
-            Part("Hair", PrimitiveType.Sphere, new Vector3(0, 1.47f, -.055f), new Vector3(.55f, .41f, .50f), hair);
-            Part("Coat clasp", PrimitiveType.Sphere, new Vector3(0, 1.02f, .23f), new Vector3(.16f, .15f, .075f), trim);
-            if (guide)
-            {
-                Part("Ponytail", PrimitiveType.Capsule, new Vector3(.19f, 1.22f, -.21f), new Vector3(.26f, .29f, .27f), hair);
-                Part("Field book", PrimitiveType.Cube, new Vector3(.15f, .80f, .24f), new Vector3(.31f, .33f, .12f), trim);
-            }
-            else
-            {
-                Part("Satchel", PrimitiveType.Cube, new Vector3(0, .82f, -.24f), new Vector3(.35f, .38f, .18f), leather);
-            }
-            Part("Left Boot", PrimitiveType.Cube, new Vector3(-.15f, .14f, .06f), new Vector3(.19f, .27f, .26f), leather);
-            Part("Right Boot", PrimitiveType.Cube, new Vector3(.15f, .14f, .06f), new Vector3(.19f, .27f, .26f), leather);
-
-            void Part(string name, PrimitiveType kind, Vector3 localPosition, Vector3 scale, Material material)
-            {
-                GameObject piece = Shape(name, kind, Vector3.zero, scale, material, false);
-                piece.transform.SetParent(parent, false);
-                piece.transform.localPosition = localPosition;
-            }
-        }
-
-        private Material MakeMaterial(Color color)
-        {
-            var material = new Material(surfaceShader) { color = color };
-            materials.Add(material);
-            return material;
-        }
-
-        private static GameObject Shape(string name, PrimitiveType kind, Vector3 position, Vector3 scale,
-            Material material, bool solid = true)
-        {
-            GameObject shape = GameObject.CreatePrimitive(kind);
-            shape.name = name;
-            shape.transform.position = position;
-            shape.transform.localScale = scale;
-            shape.GetComponent<Renderer>().sharedMaterial = material;
-            if (!solid)
-            {
-                Collider collider = shape.GetComponent<Collider>();
-                collider.enabled = false;
-                Destroy(collider);
-            }
-            return shape;
         }
     }
 }

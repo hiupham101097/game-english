@@ -1,0 +1,69 @@
+{
+  "id": "mira-breakfast",
+  "version": 1,
+  "title": "Bữa sáng cùng Mira",
+  "reviewStatus": "pilot",
+  "activities": [
+    {
+      "id": "breakfast-word", "stage": "learn", "mode": "card", "level": "Pre-A1",
+      "objectiveId": "recognise-eat", "objective": "Nhận ra từ eat qua âm và nghĩa.",
+      "prompt": "eat  /iːt/  ·  động từ\nNghĩa: ăn\nI eat bread. · Tôi ăn bánh mì.",
+      "audio": "MiraBreakfastWord", "transcript": "Eat. I eat bread."
+    },
+    {
+      "id": "breakfast-listen", "stage": "practice", "mode": "choice", "level": "Pre-A1",
+      "objectiveId": "recognise-eat", "objective": "Nhận ra hành động eat khi nghe một câu quen thuộc.",
+      "prompt": "Nghe câu mẫu. Người nói đang làm gì?",
+      "audio": "MiraBreakfastListen", "transcript": "I eat an apple.",
+      "options": ["Ăn", "Uống", "Ngủ"], "answers": ["Ăn"],
+      "hint": "Nghe lại động từ ngay sau I.",
+      "explanation": "I eat an apple. · Tôi ăn một quả táo. Eat nghĩa là ăn."
+    },
+    {
+      "id": "breakfast-agreement", "stage": "practice", "mode": "choice", "level": "A1",
+      "objectiveId": "eat-agreement", "objective": "Chọn eat hoặc eats theo chủ ngữ ở hiện tại đơn.",
+      "prompt": "She ___ rice for breakfast.",
+      "options": ["eat", "eating", "eats"], "answers": ["eats"],
+      "hint": "Chủ ngữ She cần dạng động từ có -s.",
+      "explanation": "She eats rice for breakfast. · Cô ấy ăn cơm vào bữa sáng.\nHiện tại đơn: I/you/we/they + eat; he/she/it + eats. Dùng để nói về thói quen."
+    },
+    {
+      "id": "breakfast-ask", "stage": "apply", "mode": "repeat", "level": "A1",
+      "objectiveId": "ask-breakfast", "objective": "Nói câu hỏi đơn giản để biết người khác ăn gì.",
+      "prompt": "Hỏi Mira ăn gì vào bữa sáng. Nghe và nói câu hỏi.",
+      "audio": "MiraBreakfastAsk", "transcript": "What do you eat for breakfast?",
+      "explanation": "What do you eat for breakfast? · Bạn ăn gì vào bữa sáng?\nWhat + do + you + động từ nguyên mẫu? Dùng để hỏi về thói quen."
+    },
+    {
+      "id": "breakfast-relay", "stage": "apply", "mode": "choice", "level": "A1",
+      "objectiveId": "relay-breakfast", "objective": "Thuật lại thông tin của Mira cho người khác.",
+      "prompt": "Mira: I eat bread for breakfast.\nChọn câu để kể lại Mira ăn gì cho một người bạn.",
+      "options": ["Mira eats rice.", "Mira eats bread.", "I eat bread."], "answers": ["Mira eats bread."],
+      "hint": "Giữ món Mira nói và đổi I thành Mira.",
+      "explanation": "Mira eats bread. · Mira ăn bánh mì. Đổi người nói thành Mira và giữ nguyên thông tin về món ăn."
+    },
+    {
+      "id": "breakfast-check-listen", "stage": "check", "mode": "choice", "level": "A1",
+      "objectiveId": "recognise-eat", "objective": "Lấy đúng thông tin về món ăn từ một câu mới.",
+      "prompt": "Leo ăn gì vào bữa sáng?",
+      "audio": "MiraBreakfastCheck", "transcript": "Leo eats eggs for breakfast.",
+      "options": ["Cơm", "Trứng", "Bánh mì"], "answers": ["Trứng"],
+      "explanation": "Leo eats eggs for breakfast. · Leo ăn trứng vào bữa sáng."
+    },
+    {
+      "id": "breakfast-check-write", "stage": "check", "mode": "text", "level": "A1",
+      "objectiveId": "eat-agreement", "objective": "Viết câu hiện tại đơn đúng chủ ngữ và đúng ý.",
+      "prompt": "Viết bằng từ eats: «Cô ấy ăn bánh mì vào bữa sáng.»",
+      "answers": ["She eats bread for breakfast.", "For breakfast, she eats bread."],
+      "explanation": "She eats bread for breakfast. · Cô ấy ăn bánh mì vào bữa sáng.\nChủ ngữ She dùng eats. For breakfast cho biết đây là bữa sáng."
+    },
+    {
+      "id": "breakfast-review", "stage": "review", "mode": "text", "level": "A1",
+      "objectiveId": "eat-agreement", "objective": "Tự nhớ cách chia eat khi chủ ngữ và món ăn thay đổi.",
+      "prompt": "Viết bằng từ eat: «Họ ăn trứng vào bữa sáng.»",
+      "answers": ["They eat eggs for breakfast.", "For breakfast, they eat eggs."],
+      "hint": "They đi với động từ nguyên mẫu eat.",
+      "explanation": "They eat eggs for breakfast. · Họ ăn trứng vào bữa sáng.\nThey + eat. Chỉ thêm -s ở dạng khẳng định với he, she, it."
+    }
+  ]
+}

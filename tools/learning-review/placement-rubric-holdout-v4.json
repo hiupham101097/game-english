@@ -1,0 +1,7 @@
+[
+  {"id":"v4-child-story-complete","taskId":"child-3-write","response":"My school bag got wet when I left it outside. I took the books out and dried them on a towel. The next morning I could use the books again.","expected":["met","met","met"]},
+  {"id":"v4-adult-policy-missing-benefit","taskId":"adult-6-write","response":"The centre would need another instructor to cope with extra registrations. I would start with one free class per week so the centre can stay within its budget.","expected":["missing","met","met"]},
+  {"id":"v4-teen-borrow-explicit-return","taskId":"teen-0-write","response":"Hi, could I use your history book for class? I'll return it before school on Friday.","expected":["met","met"]},
+  {"id":"v4-teen-borrow-no-deadline","taskId":"teen-0-write","response":"Could you lend me your science notes for class tomorrow? I promise I'll return them.","expected":["met","missing"]},
+  {"id":"v4-adult-fairness-empty-objection","taskId":"adult-10-speak","response":"An open application form gives everyone permission to apply, but some people have no time away from work. I'd compare completion rates before and after offering more flexible times.","expected":["met","missing","met"]}
+]
