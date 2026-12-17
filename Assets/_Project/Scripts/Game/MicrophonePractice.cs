@@ -25,6 +25,7 @@ namespace EnglishAdventure.Presentation
         private string target;
         private string[] criteria;
         private bool readAloud;
+        private bool transcriptOnly;
         private AudioClip capture;
         private AudioClip preview;
         private byte[] wav;
@@ -33,7 +34,7 @@ namespace EnglishAdventure.Presentation
         private CancellationTokenSource cancellation;
 
         internal void Setup(FoundationUi ui, Text status, Button start, Button stop, Button replay, Button submit,
-            string level, string target, bool readAloud, Action<SpokenResult> showResult, string[] criteria)
+            string level, string target, bool readAloud, Action<SpokenResult> showResult, string[] criteria, bool transcriptOnly)
         {
             this.ui = ui;
             this.status = status;
@@ -45,6 +46,7 @@ namespace EnglishAdventure.Presentation
             this.target = target;
             this.criteria = criteria;
             this.readAloud = readAloud;
+            this.transcriptOnly = transcriptOnly;
             this.showResult = showResult;
             review = new LocalSpeechReview();
             start.onClick.AddListener(Begin);
@@ -56,7 +58,7 @@ namespace EnglishAdventure.Presentation
 
         private void Begin()
         {
-            if (!review.Available(readAloud))
+            if (!review.Available(readAloud || transcriptOnly))
             {
                 status.text = "Bộ kiểm tra trên máy chưa sẵn sàng. Mở game từ thư mục bản tổng.";
                 return;
@@ -152,9 +154,9 @@ namespace EnglishAdventure.Presentation
             start.gameObject.SetActive(false);
             replay.gameObject.SetActive(false);
             submit.gameObject.SetActive(false);
-            UpdateStatus("Đang nhận dạng và đối chiếu…");
+            UpdateStatus(transcriptOnly ? "Đang nhận dạng lời nói…" : "Đang nhận dạng và đối chiếu…");
             cancellation = new CancellationTokenSource();
-            StartCoroutine(AwaitReview(criteria == null
+            StartCoroutine(AwaitReview(transcriptOnly ? review.Transcribe(wav, cancellation.Token) : criteria == null
                 ? review.Check(wav, level, target, readAloud, cancellation.Token)
                 : review.CheckWithRubric(wav, level, target, criteria, cancellation.Token)));
         }

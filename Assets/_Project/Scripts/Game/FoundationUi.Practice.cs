@@ -115,7 +115,7 @@ namespace EnglishAdventure.Presentation
         }
 
         internal void ShowPracticeFeedback(string title, string message, string action, Action next,
-            string secondary, Action secondaryAction)
+            string secondary, Action secondaryAction, Action details = null)
         {
             ShowPlacementPage();
             PracticeText(title, 122, 70, 35, true);
@@ -123,6 +123,8 @@ namespace EnglishAdventure.Presentation
             PracticeButton(action, 230, -192, 232, next, true).Select();
             if (secondaryAction != null)
                 PracticeButton(secondary, -280, -192, 152, secondaryAction);
+            if (details != null)
+                PracticeButton("Xem giải thích", -25, -192, 230, details);
         }
 
         private Button AddAudioButton(string title, string audio, float x, float y)

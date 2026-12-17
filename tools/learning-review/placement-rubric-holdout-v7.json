@@ -1,0 +1,10 @@
+[
+  {"id":"v7-speech-morning-full","taskId":"adult-0-speak","response":"My alarm goes off at seven, and I get straight out of bed. I walk the dog at ten.","expected":["met","met"]},
+  {"id":"v7-speech-morning-missing","taskId":"adult-0-speak","response":"I get up at eight. I make dinner at six in the evening.","expected":["met","missing"]},
+  {"id":"v7-speech-room-full","taskId":"adult-1-speak","response":"There is a desk and a lamp in my room. The lamp is on the desk.","expected":["met","met"]},
+  {"id":"v7-speech-room-missing","taskId":"adult-1-speak","response":"A lamp stands beside the window in my room. I like its warm light.","expected":["missing","met"]},
+  {"id":"v7-writing-invite-full","taskId":"adult-0-write","response":"Fancy a game of chess? I'm free on Thursday.","expected":["met","met"]},
+  {"id":"v7-writing-invite-missing","taskId":"adult-0-write","response":"I played chess on Thursday. I won twice.","expected":["missing","missing"]},
+  {"id":"v7-writing-club-full","taskId":"adult-2-write","response":"Hello, I won't be at the club this week because I have a dentist appointment. Could you tell me when the next meeting is? Best, Pat.","expected":["met","met","met"]},
+  {"id":"v7-writing-club-missing","taskId":"adult-2-write","response":"Hello, I can't join the meeting this week because I have a school concert. Thanks for understanding. Pat.","expected":["met","met","missing"]}
+]

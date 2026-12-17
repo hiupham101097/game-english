@@ -145,4 +145,43 @@ Với đề yêu cầu đề xuất một phép đo công bằng, bộ lọc ki�
 
 Chạy lại đầu ra bộ đề thứ sáu giúp chặn ca dùng mô tả thiếu máy tính để chấm đạt mục phép đo. Điểm tổng vẫn ở 9/13 ý, 1/4 bài khớp đầy đủ và 0 bài thiếu ý được chấm đạt. Bộ kiểm tra hẹp đạt 4/4, gồm mô tả lạc ý, đề xuất bị phủ định, so sánh hợp lệ và khảo sát hợp lệ. Báo cáo nằm ở `Logs/placement-rubric-v6-fairness.json` và `Logs/fairness-context-check.json`.
 Lượt hồi quy tiếp theo kiểm tra cả cách diễn đạt của câu đề xuất. Bộ lọc giữ đề xuất so sánh hoặc khảo sát có nội dung đo được, còn lời kể lại khuyến nghị cũ, câu hỏi dò ý và phương án bị gạt đi trả về **Chưa đủ căn cứ**. Sáu ca kiểm tra hẹp đạt 6/6. Chạy lại đầu ra bộ sáu cho kết quả 9/13 ý và 0 bài thiếu ý được chấm đạt. Xem `Logs/fairness-proposal-intent.json` và `Logs/placement-rubric-v6-proposal-intent.json`. Đây là kiểm tra cho tiêu chí phép đo công bằng, với phạm vi nhận dạng giới hạn ở một số cấu trúc đề xuất.
-Trong luồng đầu vào, nhận xét chưa xác minh được phép đo công bằng, chi phí hoặc thời điểm trả đồ có thêm gợi ý tương ứng. Người chơi có thể chọn **Sửa bài viết** ngay ở nhận xét phần Viết chưa đạt hoặc chưa chấm được. Bản nháp được giữ để sửa và nộp lại. Gợi ý chỉ hỗ trợ sửa bài.
+
+Trong luồng đầu vào, các mục phản hồi ý kiến phản đối, đề xuất cách đo công bằng, giải thích chi phí hoặc hạn chế và nêu thời điểm trả đồ có gợi ý riêng khi thiếu ý hoặc chưa đủ căn cứ. Người chơi có thể chọn **Sửa bài viết** ngay trong nhận xét phần Viết chưa đạt hoặc chưa chấm được. Bản nháp được giữ để sửa và nộp lại. Gợi ý chỉ hỗ trợ sửa bài.
+
+### Thư viện hai bài theo cấp A1–C2
+
+Mỗi cấp có một bài đầu và một bài vận dụng. Mỗi bài có mục tiêu, bốn hướng dẫn làm bài, hai mục từ hoặc cụm từ và ví dụ ngữ pháp. Audio của sáu bài vận dụng được kiểm tra bằng Whisper cục bộ. Cả sáu bản nhận dạng khớp lời thoại sau khi chuẩn hóa dấu câu và dạng số. Báo cáo nằm ở `Logs/library-practice-audio-review.json`. Việc đối chiếu này xác nhận lời thoại. Khả năng hiểu trên người học và độ khó tương đương giữa các bài cần được đo riêng. [Mô tả năng lực theo cấp của Hội đồng châu Âu](https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions)
+
+Windows chạy ẩn đạt 33/33 lượt kiểm thử qua ba tiến trình. Ca Thư viện mở cả 12 bài, đi qua bốn kỹ năng, phát sáu clip mới, kiểm tra mục từ đã phân trang và đối chiếu lời thoại, bản nháp, tiến độ sau khi quay lại. Báo cáo và ảnh 960 × 540 nằm trong `Logs/phase-1-windows-acceptance-20261217-105227-859/`.
+
+### Ôn nhanh theo độ tuổi
+
+Thư viện có 18 bộ ôn theo ba nhóm tuổi và sáu cấp. Mỗi bộ có năm dạng gồm chọn câu, xếp câu, điền từ, tự dịch và viết lại câu. Cả 24 câu Nghe và Đọc dựng sẵn có chú thích tiếng Việt cho từng lựa chọn. Câu mở ngoài mẫu được đưa vào đối chiếu với nghĩa, cấu trúc và ví dụ mẫu. Hàng câu ôn nằm trong lượt hiện tại.
+
+Lượt Windows `Logs/phase-1-windows-acceptance-20261217-111032-767/` đạt 33/33 lượt. Bài thử mở minh họa của ba nhóm tuổi, xem lý do chọn sai, dùng gợi ý mà vẫn giữ văn bản, sửa thứ tự bằng nút lùi, nộp bản dịch khác mẫu và quay lại ôn câu cần xem. Ảnh `library-child-drill-review-compact.png` là màn phản hồi thực tế tại 960 × 540.
+
+### Luyện theo chặng
+
+Ngân hàng có 18 bộ, mỗi bộ gồm tám dạng luyện được chia vào ba chặng ngắn và một chặng tổng hợp. Mỗi câu chọn có lời giải cho từng lựa chọn. Chặng Nghe và nói có clip nghe hiểu và clip luyện chính tả. Game dùng lại clip chính tả khi hướng dẫn nói lại. 36 clip Piper đều có tín hiệu và bản nhận dạng khớp lời thoại sau khi chuẩn hóa dấu câu, chữ hoa và dạng số. Kết quả trong `Logs/library-course-final-audio-qa.json` đo khớp lời thoại bằng Whisper cục bộ.
+
+Dạng chưa khớp đáp án hoặc lượt nói được bỏ qua đi vào **Ôn lỗi đã lưu**. Một lượt luyện sau khớp mẫu sẽ gỡ dạng đó khỏi danh sách. Game giữ kết quả trên thiết bị theo nhóm tuổi và cấp. Bản dịch Việt–Anh khác mẫu được đưa ra đối chiếu. Bài nói lại dùng dữ liệu nhận dạng từ và cần kiểm tra riêng bằng micro vật lý khi nghiệm thu thiết bị.
+
+Lượt Windows `Logs/phase-1-windows-acceptance-20261217-114100-550/` đạt 33/33 lượt. Ca Thư viện đi qua cả tám dạng, gồm ghép nhầm rồi sửa, phát clip, chép sai, chọn lời hội thoại, sửa câu, mở màn micro rồi bỏ qua và nhập một bản dịch khác được chấp nhận. Kiểm thử mở lại chặng để đối chiếu tiến độ và mở đúng ba dạng cần ôn còn lưu. Ảnh `library-course-compact.png` chụp ở 960 × 540.
+
+### Kiểm định rubric Nói và Viết trên bộ đề mới
+
+Tám bài v7 có nhãn xác định trước khi chạy Qwen. Bộ xử lý ban đầu đúng 14/18 ý và chấm đạt sai hai bài. Sau khi thêm kiểm tra ngữ cảnh cho hoạt động trước bữa trưa, số vật được nêu và lời mời, chạy lại cùng đầu ra vẫn đúng 14/18 ý nhưng chấm đạt sai 0/8 bài. Các căn cứ không đủ sức chứng minh trả về **Chưa đủ căn cứ**. Báo cáo `Logs/placement-rubric-v7-guard.json` và `Logs/placement-rubric-v7-replay.json` giữ đối chiếu trước và sau.
+
+Sáu bài v8 được soạn sau khi sửa và chạy mới bằng Qwen cục bộ. Kết quả sau xử lý đúng 8/12 ý, 3/6 bài khớp toàn bộ nhãn và 0/6 bài bị chấm đạt sai. Vẫn còn trường hợp mô hình lấy ngày của một việc đã qua làm ngày hẹn. Bộ đề này đo rubric trên văn bản và lời nói đã chép sẵn. Cần kiểm định riêng nhận dạng micro và ngữ pháp trước khi chốt chất lượng AI. Báo cáo nằm ở `Logs/placement-rubric-v8-guard.json`.
+
+### Ôn hôm nay A1–A2
+
+Sáu mục tiêu được nối từ lỗi Điền từ trong Ôn nhanh, với 12 câu thay phiên và sáu câu vận dụng ở Rừng. Kiểm tra dữ liệu đối chiếu ba lựa chọn mỗi câu, đáp án với câu mẫu và mốc rừng với đường dẫn. Lịch dùng ngày cục bộ, hẹn sau 1 ngày khi phát hiện lỗi và sau 3 hoặc 7 ngày khi trả lời ôn đúng. Kiểm thử ngày đến hạn bằng dữ liệu giả lập. Cần dữ liệu người học qua nhiều ngày để đo khả năng ghi nhớ thực tế.
+
+Windows đạt 33/33 lượt qua các giai đoạn lưu, mở lại và hoàn thành. Ca Thư viện xác nhận chọn được câu ôn đến hạn, lưu biến thể tiếp theo và hẹn ba ngày. Ca phiêu lưu đi tới biển, đọc chỉ dẫn, tới cầu gỗ, lưu hoàn thành rồi tiếp tục luồng Rừng–Hầm ngục–Chiến trường. Báo cáo nằm trong `Logs/phase-1-windows-acceptance-20261217-115327-530/`.
+
+### Buổi học bốn kỹ năng
+
+18 buổi dùng bài nghe hiểu và đoạn đọc đã có cùng bối cảnh. Mỗi buổi thêm một cụm từ có ví dụ song ngữ và đối chiếu cách dùng, một nhiệm vụ Nói mở và một nhiệm vụ Viết mở. Phần Nói dùng nhận dạng để trả lại lời đã nghe. Cả hai phần mở đều cho tự đối chiếu ý cần có với câu mẫu. Sau tổng kết, người học chọn kỹ năng muốn luyện tiếp. Nút luyện lại đúng kỹ năng đọc lựa chọn đã lưu theo nhóm tuổi và cấp. Trạng thái trong tổng kết mô tả hoạt động đã làm hoặc đã bỏ qua trong lượt, chưa đo mức thông thạo.
+
+Windows đạt 33/33 lượt với báo cáo trong `Logs/phase-1-windows-acceptance-20261217-122049-012/`. Ca Thư viện kiểm tra bố cục mở đầu ở A1 và C2, phát bài nghe, trả lời bài đọc, mở rồi bỏ qua micro, đối chiếu bài viết, chọn mục tiêu và mở lại đúng phần luyện. Ảnh `library-guided-compact.png` chụp ở 960 × 540. Ca Windows này chưa thu âm trực tiếp.

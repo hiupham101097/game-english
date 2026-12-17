@@ -1,0 +1,2596 @@
+{
+  "sets": [
+    {
+      "level": "A1",
+      "age": "Child",
+      "scene": "Vườn học",
+      "image": "VillageGarden2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "basket",
+          "meaning": "cái giỏ",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "basket"
+          ],
+          "tiles": [
+            "basket",
+            "seed",
+            "by the gate"
+          ],
+          "matches": [
+            "cái giỏ",
+            "hạt giống",
+            "cạnh cổng"
+          ]
+        },
+        {
+          "prompt": "Where are the seeds?",
+          "hint": "Tìm câu có “the seeds”.",
+          "model": "In the basket",
+          "meaning": "Trong giỏ.",
+          "note": "Câu thứ hai chỉ chính xác chỗ để hạt giống.",
+          "accepted": [
+            "In the basket"
+          ],
+          "choices": [
+            "By the pond",
+            "Under the bench",
+            "In the basket"
+          ],
+          "choiceNotes": [
+            "Cạnh ao. Dùng khi vật nằm cạnh ao.",
+            "Dưới ghế. Dùng khi vật ở phía dưới ghế.",
+            "Câu thứ hai chỉ chính xác chỗ để hạt giống."
+          ],
+          "passage": "A red basket is by the gate. The seeds are in the basket."
+        },
+        {
+          "prompt": "Mira hỏi “Can I use your basket?” Em đồng ý.",
+          "hint": "Em đang trả lời một lời xin phép.",
+          "model": "Yes, of course.",
+          "meaning": "Được chứ.",
+          "note": "Cách trả lời ngắn để đồng ý.",
+          "accepted": [
+            "Yes, of course."
+          ],
+          "choices": [
+            "It is red.",
+            "I’m in the garden.",
+            "Yes, of course."
+          ],
+          "choiceNotes": [
+            "Nó màu đỏ. Dùng khi mô tả cái giỏ.",
+            "Em đang ở trong vườn. Dùng khi nói vị trí của em.",
+            "Cách trả lời ngắn để đồng ý."
+          ]
+        },
+        {
+          "prompt": "Sửa câu “The seeds is in the basket.”",
+          "hint": "Seeds là số nhiều.",
+          "model": "The seeds are in the basket.",
+          "meaning": "Hạt giống ở trong giỏ.",
+          "note": "Dùng are với chủ ngữ số nhiều.",
+          "accepted": [
+            "The seeds are in the basket."
+          ],
+          "choices": [
+            "The seeds is in the basket.",
+            "The seeds are in the basket.",
+            "The seed is in the basket."
+          ],
+          "choiceNotes": [
+            "Seeds số nhiều nên không đi với is.",
+            "Dùng are với chủ ngữ số nhiều.",
+            "Đúng khi chỉ có một hạt giống. Câu gốc đang nói nhiều hạt."
+          ]
+        },
+        {
+          "prompt": "Where should the bag go?",
+          "hint": "Nghe từ chỉ vị trí ngay sau “the yellow bag”.",
+          "model": "On the bench",
+          "meaning": "Trên ghế.",
+          "note": "On the bench là chỗ để túi.",
+          "accepted": [
+            "On the bench"
+          ],
+          "choices": [
+            "On the bench",
+            "By the gate",
+            "In the basket"
+          ],
+          "choiceNotes": [
+            "On the bench là chỗ để túi.",
+            "Cạnh cổng. Đây là vị trí của giỏ.",
+            "Trong giỏ. Dùng khi đặt túi vào trong giỏ."
+          ],
+          "audio": "CourseChildA1Listen",
+          "passage": "Put the yellow bag on the bench. Leave the basket by the gate."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "There is a basket on the bench."
+          ],
+          "model": "There is a basket on the bench.",
+          "meaning": "Có một cái giỏ trên ghế.",
+          "note": "There is dùng để giới thiệu một vật. On the bench chỉ vị trí.",
+          "audio": "CourseChildA1Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nEm có hai hạt giống.",
+          "hint": "Bắt đầu bằng I have hoặc I’ve got.",
+          "accepted": [
+            "I have two seeds.",
+            "I’ve got two seeds."
+          ],
+          "model": "I have two seeds.",
+          "meaning": "Em có hai hạt giống.",
+          "note": "Sau two dùng seeds số nhiều.\nCách viết khác: I’ve got two seeds."
+        },
+        {
+          "prompt": "There is a basket on the bench.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "There is a basket on the bench."
+          ],
+          "model": "There is a basket on the bench.",
+          "meaning": "Có một cái giỏ trên ghế.",
+          "note": "There is dùng để giới thiệu một vật. On the bench chỉ vị trí.",
+          "audio": "CourseChildA1Echo"
+        }
+      ]
+    },
+    {
+      "level": "A2",
+      "age": "Child",
+      "scene": "Vườn học",
+      "image": "VillageGarden2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "gloves",
+          "meaning": "găng tay",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "gloves"
+          ],
+          "tiles": [
+            "gloves",
+            "indoors",
+            "pick up"
+          ],
+          "matches": [
+            "găng tay",
+            "ở trong nhà",
+            "nhặt lên"
+          ]
+        },
+        {
+          "prompt": "Why will they plant indoors?",
+          "hint": "Đọc câu đầu rồi nối với kế hoạch ở câu sau.",
+          "model": "The path is wet.",
+          "meaning": "Lối đi ướt.",
+          "note": "Điều kiện bên ngoài khiến nhóm chuyển vào trong nhà.",
+          "accepted": [
+            "The path is wet."
+          ],
+          "choices": [
+            "The window is closed.",
+            "They have no seeds.",
+            "The path is wet."
+          ],
+          "choiceNotes": [
+            "Cửa sổ đóng. Dùng nếu việc đóng cửa làm đổi kế hoạch.",
+            "Họ hết hạt giống. Nhóm vẫn sẽ gieo hạt.",
+            "Điều kiện bên ngoài khiến nhóm chuyển vào trong nhà."
+          ],
+          "passage": "The path is wet. The group will plant seeds indoors near the window."
+        },
+        {
+          "prompt": "“It’s starting to rain.” Em rủ bạn mang chậu cây vào nhà.",
+          "hint": "Đề xuất việc cả hai cùng làm.",
+          "model": "Let’s take the pots inside.",
+          "meaning": "Mình mang chậu vào trong nhé.",
+          "note": "Let’s + động từ nguyên mẫu đưa lời rủ.",
+          "accepted": [
+            "Let’s take the pots inside."
+          ],
+          "choices": [
+            "I left the pots outside.",
+            "Let’s take the pots inside.",
+            "Do you like these pots?"
+          ],
+          "choiceNotes": [
+            "Em đã để chậu bên ngoài. Dùng để kể việc đã làm.",
+            "Let’s + động từ nguyên mẫu đưa lời rủ.",
+            "Bạn thích những chậu này không? Dùng để hỏi sở thích."
+          ]
+        },
+        {
+          "prompt": "Sửa câu “We didn’t moved the pots.”",
+          "hint": "Didn’t đã mang dấu hiệu quá khứ.",
+          "model": "We didn’t move the pots.",
+          "meaning": "Chúng em đã không chuyển các chậu.",
+          "note": "Sau didn’t dùng move nguyên mẫu.",
+          "accepted": [
+            "We didn’t move the pots."
+          ],
+          "choices": [
+            "We didn’t move the pots.",
+            "We didn’t moved the pots.",
+            "We moved the pots."
+          ],
+          "choiceNotes": [
+            "Sau didn’t dùng move nguyên mẫu.",
+            "Không dùng moved sau didn’t.",
+            "Đúng nếu nói rằng nhóm đã chuyển chậu. Nghĩa ở đây cần phủ định."
+          ]
+        },
+        {
+          "prompt": "What should you do if the gate is locked?",
+          "hint": "Nghe hành động theo sau điều kiện “if”.",
+          "model": "Wait by the bench",
+          "meaning": "Đợi cạnh ghế.",
+          "note": "Đây là lời dặn khi cổng khóa.",
+          "accepted": [
+            "Wait by the bench"
+          ],
+          "choices": [
+            "Wait by the bench",
+            "Bring another key",
+            "Take your gloves home"
+          ],
+          "choiceNotes": [
+            "Đây là lời dặn khi cổng khóa.",
+            "Mang chìa khóa khác. Dùng nếu cần trực tiếp mở cổng.",
+            "Mang găng tay về nhà. Ngược với chỉ dẫn mang đến vườn."
+          ],
+          "audio": "CourseChildA2Listen",
+          "passage": "Bring your gloves to the garden. If the gate is locked, wait by the bench."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "Please pick up the leaves before lunch."
+          ],
+          "model": "Please pick up the leaves before lunch.",
+          "meaning": "Hãy nhặt lá trước bữa trưa.",
+          "note": "Before lunch chỉ hạn hoàn thành là trước khi ăn trưa.",
+          "audio": "CourseChildA2Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nChúng em ở trong nhà vì lối đi bị ướt.",
+          "hint": "Dùng because để đưa lý do.",
+          "accepted": [
+            "We stayed indoors because the path was wet.",
+            "We stayed inside because the path was wet."
+          ],
+          "model": "We stayed indoors because the path was wet.",
+          "meaning": "Chúng em ở trong nhà vì lối đi bị ướt.",
+          "note": "Stayed kể việc đã làm. Was wet mô tả lối đi lúc đó.\nCách viết khác: We stayed inside because the path was wet."
+        },
+        {
+          "prompt": "Please pick up the leaves before lunch.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "Please pick up the leaves before lunch."
+          ],
+          "model": "Please pick up the leaves before lunch.",
+          "meaning": "Hãy nhặt lá trước bữa trưa.",
+          "note": "Before lunch chỉ hạn hoàn thành là trước khi ăn trưa.",
+          "audio": "CourseChildA2Echo"
+        }
+      ]
+    },
+    {
+      "level": "B1",
+      "age": "Child",
+      "scene": "Vườn học",
+      "image": "VillageGarden2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "share",
+          "meaning": "dùng chung",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "share"
+          ],
+          "tiles": [
+            "share",
+            "ahead of time",
+            "take turns"
+          ],
+          "matches": [
+            "dùng chung",
+            "từ trước",
+            "thay phiên nhau"
+          ]
+        },
+        {
+          "prompt": "What was the teams’ solution?",
+          "hint": "Tách vấn đề thiếu bình khỏi cách nhóm giải quyết.",
+          "model": "Water in shifts",
+          "meaning": "Tưới theo lượt.",
+          "note": "Different times nghĩa là từng nhóm tưới vào khung giờ khác nhau.",
+          "accepted": [
+            "Water in shifts"
+          ],
+          "choices": [
+            "Buy more tools",
+            "Water in shifts",
+            "Stop watering altogether"
+          ],
+          "choiceNotes": [
+            "Mua dụng cụ. Hợp nếu nhóm chọn bổ sung bình.",
+            "Different times nghĩa là từng nhóm tưới vào khung giờ khác nhau.",
+            "Ngừng tưới hẳn. Nhóm vẫn phân công tưới."
+          ],
+          "passage": "There were only two watering cans. The teams agreed to water different parts of the garden at different times."
+        },
+        {
+          "prompt": "Một bạn chưa có lượt tưới cây. Em mời bạn dùng bình trước.",
+          "hint": "Nói trực tiếp ai có lượt kế tiếp.",
+          "model": "You can go first this time.",
+          "meaning": "Lượt này bạn làm trước nhé.",
+          "note": "Go first nhường thứ tự cho người kia.",
+          "accepted": [
+            "You can go first this time."
+          ],
+          "choices": [
+            "You can go first this time.",
+            "I went first yesterday.",
+            "Could we get another can?"
+          ],
+          "choiceNotes": [
+            "Go first nhường thứ tự cho người kia.",
+            "Hôm qua em làm trước. Dùng khi kể lượt trước đây.",
+            "Mình kiếm thêm bình được không? Dùng khi cần thêm dụng cụ."
+          ]
+        },
+        {
+          "prompt": "Sửa câu “We took turns to watering the plants.”",
+          "hint": "Trong mẫu này, dùng take turns + V-ing.",
+          "model": "We took turns watering the plants.",
+          "meaning": "Chúng em thay phiên tưới cây.",
+          "note": "Watering đi trực tiếp sau took turns.",
+          "accepted": [
+            "We took turns watering the plants."
+          ],
+          "choices": [
+            "We took turns to watering the plants.",
+            "We took turns watering the plants.",
+            "We turned the plants."
+          ],
+          "choiceNotes": [
+            "To không đứng trước watering trong cấu trúc này.",
+            "Watering đi trực tiếp sau took turns.",
+            "Câu này nói nhóm đã xoay các chậu cây hay cây, không nói thay phiên tưới."
+          ]
+        },
+        {
+          "prompt": "How should the group divide the work?",
+          "hint": "Nghe phần giải thích sau “split into two groups”.",
+          "model": "Each group waters a different row",
+          "meaning": "Mỗi nhóm phụ trách một luống khác nhau.",
+          "note": "A different row chỉ cách chia công việc.",
+          "accepted": [
+            "Each group waters a different row"
+          ],
+          "choices": [
+            "Each group waters a different row",
+            "Each child plants another seed",
+            "Everyone waters the same row"
+          ],
+          "choiceNotes": [
+            "A different row chỉ cách chia công việc.",
+            "Mỗi bạn gieo thêm một hạt. Bài nói về tưới cây.",
+            "Mọi người cùng tưới một luống. Phù hợp nếu chỉ có một luống cần tưới."
+          ],
+          "audio": "CourseChildB1Listen",
+          "passage": "The seedlings need water in the morning. Split into two groups, and let each group look after a different row."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "We shared the tools so everyone could help."
+          ],
+          "model": "We shared the tools so everyone could help.",
+          "meaning": "Chúng em dùng chung dụng cụ để mọi người đều có thể giúp.",
+          "note": "So ở đây nêu mục đích hoặc kết quả mong muốn.",
+          "audio": "CourseChildB1Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nChúng em đã chuẩn bị dụng cụ từ trước.",
+          "hint": "Dùng ahead of time hoặc in advance cho “từ trước”.",
+          "accepted": [
+            "We prepared the tools ahead of time.",
+            "We got the tools ready in advance."
+          ],
+          "model": "We prepared the tools ahead of time.",
+          "meaning": "Chúng em đã chuẩn bị dụng cụ từ trước.",
+          "note": "Prepared và got … ready đều diễn tả việc chuẩn bị.\nCách viết khác: We got the tools ready in advance."
+        },
+        {
+          "prompt": "We shared the tools so everyone could help.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "We shared the tools so everyone could help."
+          ],
+          "model": "We shared the tools so everyone could help.",
+          "meaning": "Chúng em dùng chung dụng cụ để mọi người đều có thể giúp.",
+          "note": "So ở đây nêu mục đích hoặc kết quả mong muốn.",
+          "audio": "CourseChildB1Echo"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "age": "Child",
+      "scene": "Vườn học",
+      "image": "VillageGarden2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "limited",
+          "meaning": "có hạn",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "limited"
+          ],
+          "tiles": [
+            "limited",
+            "trade-off",
+            "leave room"
+          ],
+          "matches": [
+            "có hạn",
+            "sự đánh đổi",
+            "chừa chỗ"
+          ]
+        },
+        {
+          "prompt": "What does the second plan prioritise?",
+          "hint": "Tìm lợi ích trực tiếp của lối đi rộng hơn.",
+          "model": "Easier movement around the garden",
+          "meaning": "Đi lại trong vườn dễ hơn.",
+          "note": "Đoạn đọc nhấn mạnh việc sử dụng các lối đi.",
+          "accepted": [
+            "Easier movement around the garden"
+          ],
+          "choices": [
+            "A larger plot for every group",
+            "Easier movement around the garden",
+            "More crops this season"
+          ],
+          "choiceNotes": [
+            "Mảnh vườn lớn hơn cho mỗi nhóm. Đây là lợi ích của phương án đầu.",
+            "Đoạn đọc nhấn mạnh việc sử dụng các lối đi.",
+            "Thu hoạch nhiều hơn mùa này. Chưa có căn cứ trong đoạn."
+          ],
+          "passage": "One plan gives each group a larger plot. The other leaves more room between plots, so the paths are easier to use."
+        },
+        {
+          "prompt": "Một bạn nói phải chọn luống lớn nhất. Em nêu một lý do để cân nhắc lối rộng.",
+          "hint": "Nêu lợi ích cho người cùng sử dụng vườn.",
+          "model": "A wider path would make it easier for everyone to get around.",
+          "meaning": "Lối rộng hơn giúp mọi người đi lại dễ hơn.",
+          "note": "Would diễn tả lợi ích dự kiến của lựa chọn.",
+          "accepted": [
+            "A wider path would make it easier for everyone to get around."
+          ],
+          "choices": [
+            "The biggest plot is by the gate.",
+            "A wider path would make it easier for everyone to get around.",
+            "We planted beans here yesterday."
+          ],
+          "choiceNotes": [
+            "Luống lớn nhất ở cạnh cổng. Chỉ mô tả vị trí.",
+            "Would diễn tả lợi ích dự kiến của lựa chọn.",
+            "Hôm qua chúng em gieo đậu ở đây. Dùng khi kể việc đã làm."
+          ]
+        },
+        {
+          "prompt": "Sửa câu “Although the plot is small, but it gets plenty of sun.”",
+          "hint": "Although đã nối hai ý tương phản.",
+          "model": "Although the plot is small, it gets plenty of sun.",
+          "meaning": "Dù luống nhỏ, nó nhận nhiều nắng.",
+          "note": "Dùng although cho mệnh đề phụ và không thêm but vào mệnh đề chính.",
+          "accepted": [
+            "Although the plot is small, it gets plenty of sun."
+          ],
+          "choices": [
+            "Although the plot is small, but it gets plenty of sun.",
+            "Although the plot is small, it gets plenty of sun.",
+            "The plot gets little sun because it is small."
+          ],
+          "choiceNotes": [
+            "Although và but đang làm trùng nhiệm vụ nối hai mệnh đề trong câu này.",
+            "Dùng although cho mệnh đề phụ và không thêm but vào mệnh đề chính.",
+            "Câu này đổi ý nhiều nắng thành ít nắng và thêm quan hệ nguyên nhân."
+          ]
+        },
+        {
+          "prompt": "What does the speaker propose?",
+          "hint": "Nghe đề xuất ở câu cuối.",
+          "model": "Leave the middle path clear",
+          "meaning": "Chừa lối đi giữa.",
+          "note": "Tránh trồng chắn lối để xe cút kít qua được.",
+          "accepted": [
+            "Leave the middle path clear"
+          ],
+          "choices": [
+            "Leave the middle path clear",
+            "Use the middle path for extra plants",
+            "Remove all the plots"
+          ],
+          "choiceNotes": [
+            "Tránh trồng chắn lối để xe cút kít qua được.",
+            "Dùng lối giữa để trồng thêm. Trái với yêu cầu để lối trống.",
+            "Dỡ hết các luống. Không có đề xuất này."
+          ],
+          "audio": "CourseChildB2Listen",
+          "passage": "I like the extra space for planting, but we still need a path wide enough for a wheelbarrow. Let us leave the middle path clear."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "A wider path gives everyone more room to move."
+          ],
+          "model": "A wider path gives everyone more room to move.",
+          "meaning": "Lối rộng hơn cho mọi người nhiều chỗ đi lại hơn.",
+          "note": "Gives ở số ít vì chủ ngữ a wider path.",
+          "audio": "CourseChildB2Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nMột luống lớn hơn sẽ để lại ít chỗ hơn cho lối đi.",
+          "hint": "Dùng would để nêu hệ quả dự kiến.",
+          "accepted": [
+            "A larger plot would leave less room for the path.",
+            "A bigger plot would leave less space for the path."
+          ],
+          "model": "A larger plot would leave less room for the path.",
+          "meaning": "Một luống lớn hơn sẽ để lại ít chỗ hơn cho lối đi.",
+          "note": "Less room và less space đều diễn tả ít khoảng trống hơn.\nCách viết khác: A bigger plot would leave less space for the path."
+        },
+        {
+          "prompt": "A wider path gives everyone more room to move.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "A wider path gives everyone more room to move."
+          ],
+          "model": "A wider path gives everyone more room to move.",
+          "meaning": "Lối rộng hơn cho mọi người nhiều chỗ đi lại hơn.",
+          "note": "Gives ở số ít vì chủ ngữ a wider path.",
+          "audio": "CourseChildB2Echo"
+        }
+      ]
+    },
+    {
+      "level": "C1",
+      "age": "Child",
+      "scene": "Vườn học",
+      "image": "VillageGarden2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "attendance",
+          "meaning": "mức tham dự",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "attendance"
+          ],
+          "tiles": [
+            "attendance",
+            "count twice",
+            "draw a conclusion"
+          ],
+          "matches": [
+            "mức tham dự",
+            "đếm hai lần",
+            "rút ra kết luận"
+          ]
+        },
+        {
+          "prompt": "What can the tally show directly?",
+          "hint": "Đọc kỹ đơn vị được đếm.",
+          "model": "How often the garden was visited",
+          "meaning": "Số lượt ghé vườn.",
+          "note": "Mỗi lượt được ghi nhưng số người khác nhau chưa được xác định.",
+          "accepted": [
+            "How often the garden was visited"
+          ],
+          "choices": [
+            "How many different children attended",
+            "How often the garden was visited",
+            "Why children returned"
+          ],
+          "choiceNotes": [
+            "Số bạn khác nhau đã đến. Một bạn có thể được đếm nhiều lần.",
+            "Mỗi lượt được ghi nhưng số người khác nhau chưa được xác định.",
+            "Lý do các bạn quay lại. Số lượt không nói động cơ."
+          ],
+          "passage": "Visits rose after the garden opened on Fridays. The tally counts every visit, including several visits by the same child."
+        },
+        {
+          "prompt": "Một bạn nói “More visits proves more children joined.” Em chỉ ra giới hạn của số liệu.",
+          "hint": "Dùng lời thận trọng khi chưa biết số người khác nhau.",
+          "model": "Some children may have come more than once.",
+          "meaning": "Có thể một số bạn đã đến nhiều hơn một lần.",
+          "note": "May have + quá khứ phân từ cho biết một khả năng trong quá khứ.",
+          "accepted": [
+            "Some children may have come more than once."
+          ],
+          "choices": [
+            "Some children may have come more than once.",
+            "Every child came only once.",
+            "The garden opens on Friday."
+          ],
+          "choiceNotes": [
+            "May have + quá khứ phân từ cho biết một khả năng trong quá khứ.",
+            "Mỗi bạn chỉ đến một lần. Chỉ nói khi việc đó đã được kiểm chứng.",
+            "Vườn mở vào thứ Sáu. Không giải thích cách đếm lượt."
+          ]
+        },
+        {
+          "prompt": "Sửa “The number of visits have increased.”",
+          "hint": "Chủ ngữ trung tâm là the number.",
+          "model": "The number of visits has increased.",
+          "meaning": "Số lượt ghé đã tăng.",
+          "note": "The number là chủ ngữ số ít nên đi với has.",
+          "accepted": [
+            "The number of visits has increased."
+          ],
+          "choices": [
+            "The number of visits have increased.",
+            "The number of visits has increased.",
+            "Visitors have increased their attendance."
+          ],
+          "choiceNotes": [
+            "Have phù hợp với chủ ngữ số nhiều, không phù hợp với the number.",
+            "The number là chủ ngữ số ít nên đi với has.",
+            "Câu này quy thay đổi cho người đến, còn câu gốc chỉ nêu tổng số lượt."
+          ]
+        },
+        {
+          "prompt": "What information is missing?",
+          "hint": "Nghe nhóm người không được hỏi.",
+          "model": "Why some children stopped coming",
+          "meaning": "Vì sao một số bạn ngừng đến.",
+          "note": "Ghi nhận cải thiện cổng chưa giải thích trải nghiệm của nhóm đã ngừng đến.",
+          "accepted": [
+            "Why some children stopped coming"
+          ],
+          "choices": [
+            "Which entrance was painted",
+            "When the gate opens",
+            "Why some children stopped coming"
+          ],
+          "choiceNotes": [
+            "Cổng nào được sơn. Thông tin này không được bàn đến.",
+            "Cổng mở lúc nào. Phù hợp với một thông báo giờ mở, không phải vấn đề nêu ở đây.",
+            "Ghi nhận cải thiện cổng chưa giải thích trải nghiệm của nhóm đã ngừng đến."
+          ],
+          "audio": "CourseChildC1Listen",
+          "passage": "The new gate made the garden easier to enter, but no one asked the children who stopped coming what had changed for them."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "A higher total does not tell us who was left out."
+          ],
+          "model": "A higher total does not tell us who was left out.",
+          "meaning": "Tổng số cao hơn không cho ta biết ai bị bỏ sót.",
+          "note": "Who was left out nêu điều mà tổng số không giải thích được.",
+          "audio": "CourseChildC1Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nKết quả có thể khác nếu đếm mỗi bạn một lần.",
+          "hint": "Dùng might để nêu một khả năng.",
+          "accepted": [
+            "The result might differ if we counted each child once.",
+            "The result might be different if we counted each child only once."
+          ],
+          "model": "The result might differ if we counted each child once.",
+          "meaning": "Kết quả có thể khác nếu đếm mỗi bạn một lần.",
+          "note": "If we counted diễn tả phương án đếm giả định.\nCách viết khác: The result might be different if we counted each child only once."
+        },
+        {
+          "prompt": "A higher total does not tell us who was left out.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "A higher total does not tell us who was left out."
+          ],
+          "model": "A higher total does not tell us who was left out.",
+          "meaning": "Tổng số cao hơn không cho ta biết ai bị bỏ sót.",
+          "note": "Who was left out nêu điều mà tổng số không giải thích được.",
+          "audio": "CourseChildC1Echo"
+        }
+      ]
+    },
+    {
+      "level": "C2",
+      "age": "Child",
+      "scene": "Vườn học",
+      "image": "VillageGarden2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "equal access",
+          "meaning": "cơ hội tiếp cận ngang nhau",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "equal access"
+          ],
+          "tiles": [
+            "equal access",
+            "on paper",
+            "take into account"
+          ],
+          "matches": [
+            "cơ hội tiếp cận ngang nhau",
+            "trên giấy tờ",
+            "tính đến"
+          ]
+        },
+        {
+          "prompt": "Why might equal slots still be insufficient?",
+          "hint": "Tách quy tắc chia thời lượng với khả năng có mặt.",
+          "model": "Not everyone can use the slot offered.",
+          "meaning": "Không phải bạn nào cũng dùng được lượt đã cấp.",
+          "note": "Thời lượng bằng nhau chưa xử lý trở ngại về lịch.",
+          "accepted": [
+            "Not everyone can use the slot offered."
+          ],
+          "choices": [
+            "Some slots must be longer.",
+            "Not everyone can use the slot offered.",
+            "The rota has no fixed times."
+          ],
+          "choiceNotes": [
+            "Một số lượt phải dài hơn. Đoạn đọc không đặt vấn đề độ dài.",
+            "Thời lượng bằng nhau chưa xử lý trở ngại về lịch.",
+            "Lịch không có giờ cố định. Trái với giới hạn chỉ trong một giờ nghỉ."
+          ],
+          "passage": "Every child was offered a five-minute slot. Slots ran only during one break, when some children had other duties."
+        },
+        {
+          "prompt": "Bạn nói “Mỗi người có một lượt, vậy là công bằng.” Em thừa nhận điểm tốt rồi nêu hạn chế.",
+          "hint": "Dùng lời đáp có nhượng bộ và lý do cụ thể.",
+          "model": "That helps, but some children cannot come at those times.",
+          "meaning": "Điều đó có ích, nhưng một số bạn không đến được vào những giờ đó.",
+          "note": "That helps công nhận giá trị. But chỉ giới hạn thực tế.",
+          "accepted": [
+            "That helps, but some children cannot come at those times."
+          ],
+          "choices": [
+            "That is exactly what I meant.",
+            "That helps, but some children cannot come at those times.",
+            "We should get rid of every rule."
+          ],
+          "choiceNotes": [
+            "Đúng đó là ý mình. Dùng để đồng ý hoàn toàn.",
+            "That helps công nhận giá trị. But chỉ giới hạn thực tế.",
+            "Nên bỏ hết mọi quy tắc. Không cân nhắc điểm tốt của cách chia lượt."
+          ]
+        },
+        {
+          "prompt": "Sửa câu “The rule takes into account of the time children have.”",
+          "hint": "Cụm take into account nhận tân ngữ trực tiếp.",
+          "model": "The rule takes into account the time children have.",
+          "meaning": "Quy tắc tính đến thời gian các bạn có.",
+          "note": "Sau account trong cụm này không thêm of.",
+          "accepted": [
+            "The rule takes into account the time children have."
+          ],
+          "choices": [
+            "The rule takes into account the time children have.",
+            "The rule takes into account of the time children have.",
+            "The rule sets the time children have."
+          ],
+          "choiceNotes": [
+            "Sau account trong cụm này không thêm of.",
+            "Of không thuộc cấu trúc take into account.",
+            "Đúng về ngữ pháp, nhưng nói quy tắc ấn định thời gian thay vì tính đến thời gian sẵn có."
+          ]
+        },
+        {
+          "prompt": "What makes the proposal fairer?",
+          "hint": "Nghe điều kiện sau “provided that”.",
+          "model": "An alternative for children unable to swap",
+          "meaning": "Có lựa chọn khác cho các bạn không tìm được người đổi lượt.",
+          "note": "Người không đổi được vẫn có thể xin lượt khác.",
+          "accepted": [
+            "An alternative for children unable to swap"
+          ],
+          "choices": [
+            "An alternative for children unable to swap",
+            "The need to find a partner first",
+            "The removal of individual turns"
+          ],
+          "choiceNotes": [
+            "Người không đổi được vẫn có thể xin lượt khác.",
+            "Phải tìm người đổi trước. Đây là trở ngại cần tháo gỡ.",
+            "Bỏ lượt riêng. Câu nghe vẫn giữ quyền được một lượt."
+          ],
+          "audio": "CourseChildC2Listen",
+          "passage": "Allowing swaps seems fairer, provided that children who cannot find a partner can ask for another slot without losing their turn."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "Equal time is useful only if the times are usable."
+          ],
+          "model": "Equal time is useful only if the times are usable.",
+          "meaning": "Thời lượng bằng nhau chỉ hữu ích nếu giờ được chia có thể sử dụng được.",
+          "note": "Only if nêu điều kiện cần. Time thứ nhất là lượng thời gian, times là các khung giờ.",
+          "audio": "CourseChildC2Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nViệc đổi lượt chỉ công bằng nếu ai cũng có thể đề nghị giờ khác.",
+          "hint": "Giữ điều kiện “chỉ nếu” bằng only if.",
+          "accepted": [
+            "Swapping turns is fair only if everyone can ask for a different time.",
+            "Exchanging slots is fair only if everyone can request another time."
+          ],
+          "model": "Swapping turns is fair only if everyone can ask for a different time.",
+          "meaning": "Việc đổi lượt chỉ công bằng nếu ai cũng có thể đề nghị giờ khác.",
+          "note": "Swapping turns và exchanging slots phù hợp với việc đổi lượt đã phân.\nCách viết khác: Exchanging slots is fair only if everyone can request another time."
+        },
+        {
+          "prompt": "Equal time is useful only if the times are usable.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "Equal time is useful only if the times are usable."
+          ],
+          "model": "Equal time is useful only if the times are usable.",
+          "meaning": "Thời lượng bằng nhau chỉ hữu ích nếu giờ được chia có thể sử dụng được.",
+          "note": "Only if nêu điều kiện cần. Time thứ nhất là lượng thời gian, times là các khung giờ.",
+          "audio": "CourseChildC2Echo"
+        }
+      ]
+    },
+    {
+      "level": "A1",
+      "age": "Teen",
+      "scene": "Đường mòn trong rừng",
+      "image": "AdventureForestFork",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "trail",
+          "meaning": "đường mòn",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "trail"
+          ],
+          "tiles": [
+            "trail",
+            "sign",
+            "turn left"
+          ],
+          "matches": [
+            "đường mòn",
+            "biển chỉ dẫn",
+            "rẽ trái"
+          ]
+        },
+        {
+          "prompt": "Where does the trail start?",
+          "hint": "Tìm cụm đứng sau “starts at”.",
+          "model": "At the stone arch",
+          "meaning": "Ở vòm đá.",
+          "note": "Đoạn đọc nêu đây là điểm bắt đầu.",
+          "accepted": [
+            "At the stone arch"
+          ],
+          "choices": [
+            "At the stone arch",
+            "At the bridge",
+            "At the cafe"
+          ],
+          "choiceNotes": [
+            "Đoạn đọc nêu đây là điểm bắt đầu.",
+            "Ở cây cầu. Cầu nằm sau vòm đá.",
+            "Ở quán cafe. Không xuất hiện trong đoạn."
+          ],
+          "passage": "The trail starts at the stone arch. The bridge is past the arch."
+        },
+        {
+          "prompt": "“Where is the bridge?” Bạn chỉ hướng đi thẳng.",
+          "hint": "Dùng động từ chỉ hướng đi.",
+          "model": "Go straight ahead.",
+          "meaning": "Hãy đi thẳng về phía trước.",
+          "note": "Câu mệnh lệnh ngắn để chỉ đường.",
+          "accepted": [
+            "Go straight ahead."
+          ],
+          "choices": [
+            "It is my map.",
+            "Go straight ahead.",
+            "It closes at five."
+          ],
+          "choiceNotes": [
+            "Đó là bản đồ của mình. Dùng khi nói sở hữu.",
+            "Câu mệnh lệnh ngắn để chỉ đường.",
+            "Nó đóng lúc năm giờ. Dùng khi nói giờ đóng cửa."
+          ]
+        },
+        {
+          "prompt": "Sửa câu “The bridge are near the gate.”",
+          "hint": "The bridge chỉ một cây cầu.",
+          "model": "The bridge is near the gate.",
+          "meaning": "Cầu ở gần cổng.",
+          "note": "Chủ ngữ số ít đi với is.",
+          "accepted": [
+            "The bridge is near the gate."
+          ],
+          "choices": [
+            "The bridge is near the gate.",
+            "The bridge are near the gate.",
+            "The bridges are near the gate."
+          ],
+          "choiceNotes": [
+            "Chủ ngữ số ít đi với is.",
+            "Are cần chủ ngữ số nhiều hoặc you.",
+            "Đúng nếu nói có nhiều cầu. Đề nêu một cầu."
+          ]
+        },
+        {
+          "prompt": "What should you bring?",
+          "hint": "Tìm thứ cần mang theo sau bring.",
+          "model": "Some water",
+          "meaning": "Một ít nước.",
+          "note": "Bring some water là lời dặn mang theo nước.",
+          "accepted": [
+            "Some water"
+          ],
+          "choices": [
+            "The backpack",
+            "Some water",
+            "The sign"
+          ],
+          "choiceNotes": [
+            "Ba lô. Câu dặn để ba lô ở nhà.",
+            "Bring some water là lời dặn mang theo nước.",
+            "Biển chỉ dẫn. Phù hợp khi có chỉ dẫn đem biển theo."
+          ],
+          "audio": "CourseTeenA1Listen",
+          "passage": "We will wait by the bridge. Please bring some water. Leave your backpack at home."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "Turn left at the blue sign."
+          ],
+          "model": "Turn left at the blue sign.",
+          "meaning": "Rẽ trái ở biển chỉ dẫn màu xanh dương.",
+          "note": "At the blue sign cho biết mốc cần rẽ.",
+          "audio": "CourseTeenA1Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nĐường mòn ở cạnh con suối.",
+          "hint": "Dùng by hoặc next to cho “ở cạnh”.",
+          "accepted": [
+            "The trail is by the stream.",
+            "The trail is next to the stream."
+          ],
+          "model": "The trail is by the stream.",
+          "meaning": "Đường mòn ở cạnh con suối.",
+          "note": "The stream là con suối đã được xác định trong tình huống.\nCách viết khác: The trail is next to the stream."
+        },
+        {
+          "prompt": "Turn left at the blue sign.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "Turn left at the blue sign."
+          ],
+          "model": "Turn left at the blue sign.",
+          "meaning": "Rẽ trái ở biển chỉ dẫn màu xanh dương.",
+          "note": "At the blue sign cho biết mốc cần rẽ.",
+          "audio": "CourseTeenA1Echo"
+        }
+      ]
+    },
+    {
+      "level": "A2",
+      "age": "Teen",
+      "scene": "Đường mòn trong rừng",
+      "image": "AdventureForestFork",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "route",
+          "meaning": "tuyến đường",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "route"
+          ],
+          "tiles": [
+            "route",
+            "closed",
+            "take a break"
+          ],
+          "matches": [
+            "tuyến đường",
+            "đóng, không cho đi qua",
+            "nghỉ một lát"
+          ]
+        },
+        {
+          "prompt": "Which way is open?",
+          "hint": "Tìm tuyến được chỉ định trong câu thứ hai.",
+          "model": "The lower trail",
+          "meaning": "Lối mòn phía dưới.",
+          "note": "Thông báo hướng khách theo tuyến này.",
+          "accepted": [
+            "The lower trail"
+          ],
+          "choices": [
+            "The bridge",
+            "The lower trail",
+            "The road to town"
+          ],
+          "choiceNotes": [
+            "Cây cầu. Cầu đang đóng.",
+            "Thông báo hướng khách theo tuyến này.",
+            "Đường về thị trấn. Không được nhắc đến."
+          ],
+          "passage": "The bridge is closed today. Follow the lower trail to the picnic area."
+        },
+        {
+          "prompt": "Bạn đi cùng nói “I’m tired.” Em đề nghị nghỉ một lát.",
+          "hint": "Chọn lời đề nghị nhẹ nhàng.",
+          "model": "Shall we take a break?",
+          "meaning": "Mình nghỉ một lát nhé?",
+          "note": "Shall we + động từ dùng để đề nghị cùng làm gì.",
+          "accepted": [
+            "Shall we take a break?"
+          ],
+          "choices": [
+            "Shall we take a break?",
+            "Did you sleep well?",
+            "I take this route every week."
+          ],
+          "choiceNotes": [
+            "Shall we + động từ dùng để đề nghị cùng làm gì.",
+            "Bạn ngủ có ngon không? Hỏi về giấc ngủ trước đó.",
+            "Mình đi lối này mỗi tuần. Dùng để nói thói quen."
+          ]
+        },
+        {
+          "prompt": "Sửa “We should to bring a map.”",
+          "hint": "Sau should dùng động từ nguyên mẫu.",
+          "model": "We should bring a map.",
+          "meaning": "Mình nên mang bản đồ.",
+          "note": "Should + bring là lời khuyên.",
+          "accepted": [
+            "We should bring a map."
+          ],
+          "choices": [
+            "We should to bring a map.",
+            "We brought a map.",
+            "We should bring a map."
+          ],
+          "choiceNotes": [
+            "Không dùng to ngay sau should.",
+            "Mình đã mang bản đồ. Đây là thông tin quá khứ, không phải lời khuyên.",
+            "Should + bring là lời khuyên."
+          ]
+        },
+        {
+          "prompt": "Which route is suggested for getting back before lunch?",
+          "hint": "Nghe tuyến đường ngay sau điều kiện về giờ về.",
+          "model": "The lower route",
+          "meaning": "Tuyến phía dưới.",
+          "note": "Lời dặn cuối trực tiếp nêu tuyến này.",
+          "accepted": [
+            "The lower route"
+          ],
+          "choices": [
+            "The upper route",
+            "The route across the lake",
+            "The lower route"
+          ],
+          "choiceNotes": [
+            "Tuyến phía trên. Tuy khô nhưng mất nhiều thời gian hơn.",
+            "Đường qua hồ. Bài không đề cập.",
+            "Lời dặn cuối trực tiếp nêu tuyến này."
+          ],
+          "audio": "CourseTeenA2Listen",
+          "passage": "The upper trail is dry, but it takes longer. If you need to get back before lunch, take the lower trail."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "Wait at the gate if you get there first."
+          ],
+          "model": "Wait at the gate if you get there first.",
+          "meaning": "Đợi ở cổng nếu bạn đến trước.",
+          "note": "If đưa điều kiện để thực hiện lời dặn.",
+          "audio": "CourseTeenA2Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nCây cầu đóng nên mình sẽ đi lối dưới.",
+          "hint": "Nêu nguyên nhân trước rồi dùng so để dẫn kết quả.",
+          "accepted": [
+            "The bridge is closed, so we’ll take the lower trail.",
+            "The bridge is closed, so we will take the lower route."
+          ],
+          "model": "The bridge is closed, so we’ll take the lower trail.",
+          "meaning": "Cây cầu đóng nên mình sẽ đi lối dưới.",
+          "note": "We’ll là cách viết gọn của we will.\nCách viết khác: The bridge is closed, so we will take the lower route."
+        },
+        {
+          "prompt": "Wait at the gate if you get there first.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "Wait at the gate if you get there first."
+          ],
+          "model": "Wait at the gate if you get there first.",
+          "meaning": "Đợi ở cổng nếu bạn đến trước.",
+          "note": "If đưa điều kiện để thực hiện lời dặn.",
+          "audio": "CourseTeenA2Echo"
+        }
+      ]
+    },
+    {
+      "level": "B1",
+      "age": "Teen",
+      "scene": "Đường mòn trong rừng",
+      "image": "AdventureForestFork",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "visibility",
+          "meaning": "tầm nhìn",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "visibility"
+          ],
+          "tiles": [
+            "visibility",
+            "turn back",
+            "reach the shelter"
+          ],
+          "matches": [
+            "tầm nhìn",
+            "quay lại",
+            "đến chỗ trú"
+          ]
+        },
+        {
+          "prompt": "What were they waiting for?",
+          "hint": "Tìm sự việc sau until.",
+          "model": "A clearer view of the next marker",
+          "meaning": "Thấy dấu đường kế tiếp rõ hơn.",
+          "note": "Họ đợi tới khi hướng dẫn viên nhìn thấy dấu đường.",
+          "accepted": [
+            "A clearer view of the next marker"
+          ],
+          "choices": [
+            "A new group to arrive",
+            "A replacement shelter",
+            "A clearer view of the next marker"
+          ],
+          "choiceNotes": [
+            "Một nhóm mới tới. Đoạn không nhắc nhóm khác.",
+            "Chỗ trú khác. Họ đang dùng chỗ trú hiện tại để đợi.",
+            "Họ đợi tới khi hướng dẫn viên nhìn thấy dấu đường."
+          ],
+          "passage": "Fog covered the ridge. The group waited at the shelter until the guide could see the next trail marker."
+        },
+        {
+          "prompt": "“We can’t see the next sign.” Bạn đề xuất quay lại điểm an toàn.",
+          "hint": "Đề nghị một hành động cụ thể cho cả nhóm.",
+          "model": "Let’s turn back to the shelter.",
+          "meaning": "Mình quay về chỗ trú nhé.",
+          "note": "Turn back diễn tả quay về hướng đã đi.",
+          "accepted": [
+            "Let’s turn back to the shelter."
+          ],
+          "choices": [
+            "Let’s turn back to the shelter.",
+            "The sign used to be here.",
+            "The shelter closes at night."
+          ],
+          "choiceNotes": [
+            "Turn back diễn tả quay về hướng đã đi.",
+            "Biển từng ở đây. Chỉ kể vị trí trước đây.",
+            "Chỗ trú đóng ban đêm. Thông tin này không đề xuất đường đi ngay."
+          ]
+        },
+        {
+          "prompt": "Sửa “We were walk along the trail when it started to rain.”",
+          "hint": "Việc đang diễn ra dùng was/were + V-ing.",
+          "model": "We were walking along the trail when it started to rain.",
+          "meaning": "Nhóm đang đi dọc lối mòn thì trời bắt đầu mưa.",
+          "note": "Were walking tạo bối cảnh cho sự kiện bắt đầu mưa.",
+          "accepted": [
+            "We were walking along the trail when it started to rain."
+          ],
+          "choices": [
+            "We were walk along the trail when it started to rain.",
+            "We were walking along the trail when it started to rain.",
+            "We walked after the rain stopped."
+          ],
+          "choiceNotes": [
+            "Sau were trong thì tiếp diễn dùng walking.",
+            "Were walking tạo bối cảnh cho sự kiện bắt đầu mưa.",
+            "Đúng khi nói nhóm đi sau lúc mưa tạnh. Câu gốc nói lúc bắt đầu mưa."
+          ]
+        },
+        {
+          "prompt": "When should you take the photo?",
+          "hint": "Nghe mốc thời gian sau “once”.",
+          "model": "After crossing the bridge",
+          "meaning": "Sau khi qua cầu.",
+          "note": "On the other side nghĩa là đã sang bên kia.",
+          "accepted": [
+            "After crossing the bridge"
+          ],
+          "choices": [
+            "After crossing the bridge",
+            "While crossing the bridge",
+            "Before entering the forest"
+          ],
+          "choiceNotes": [
+            "On the other side nghĩa là đã sang bên kia.",
+            "Trong lúc qua cầu. Trái với dặn cất điện thoại.",
+            "Trước khi vào rừng. Không phải mốc trong bài nói."
+          ],
+          "audio": "CourseTeenB1Listen",
+          "passage": "Keep your phones in your bags while crossing the bridge. Once you are on the other side, take a photo of the route board."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "The group went back to the shelter."
+          ],
+          "model": "The group went back to the shelter.",
+          "meaning": "Nhóm quay về chỗ trú.",
+          "note": "Went back là quá khứ của go back. To the shelter cho biết nơi nhóm quay về.",
+          "audio": "CourseTeenB1Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nTụi mình chờ cho đến khi thấy được biển tiếp theo.",
+          "hint": "Dùng until để nói đợi đến lúc nào.",
+          "accepted": [
+            "We waited until we could see the next sign.",
+            "We waited until we could see the next marker."
+          ],
+          "model": "We waited until we could see the next sign.",
+          "meaning": "Tụi mình chờ cho đến khi thấy được biển tiếp theo.",
+          "note": "Could see chỉ khả năng nhìn thấy ở thời điểm đó.\nCách viết khác: We waited until we could see the next marker."
+        },
+        {
+          "prompt": "The group went back to the shelter.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "The group went back to the shelter."
+          ],
+          "model": "The group went back to the shelter.",
+          "meaning": "Nhóm quay về chỗ trú.",
+          "note": "Went back là quá khứ của go back. To the shelter cho biết nơi nhóm quay về.",
+          "audio": "CourseTeenB1Echo"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "age": "Teen",
+      "scene": "Đường mòn trong rừng",
+      "image": "AdventureForestFork",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "shortcut",
+          "meaning": "lối tắt",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "shortcut"
+          ],
+          "tiles": [
+            "shortcut",
+            "slippery",
+            "on balance"
+          ],
+          "matches": [
+            "lối tắt",
+            "trơn trượt",
+            "sau khi cân nhắc các mặt"
+          ]
+        },
+        {
+          "prompt": "Which point supports taking the longer path after rain?",
+          "hint": "Tìm chi tiết về mức an toàn, không chỉ về thời gian.",
+          "model": "The longer path has railings.",
+          "meaning": "Đường dài hơn có tay vịn.",
+          "note": "Chi tiết này hỗ trợ lựa chọn an toàn hơn khi đường trơn.",
+          "accepted": [
+            "The longer path has railings."
+          ],
+          "choices": [
+            "It saves ten minutes.",
+            "The longer path has railings.",
+            "No rain is forecast."
+          ],
+          "choiceNotes": [
+            "Nó tiết kiệm mười phút. Dữ kiện nói về lối tắt khi khô.",
+            "Chi tiết này hỗ trợ lựa chọn an toàn hơn khi đường trơn.",
+            "Dự báo không mưa. Đoạn đặt tình huống sau mưa."
+          ],
+          "passage": "The shortcut saves ten minutes on dry days. After rain it has no grip, while the longer path has railings throughout."
+        },
+        {
+          "prompt": "Một bạn muốn đi lối tắt để về sớm. Bạn công nhận lợi ích rồi đề xuất đường dài hơn.",
+          "hint": "Nhắc lợi ích về thời gian và rủi ro hiện tại.",
+          "model": "It would save time, but the longer path is safer today.",
+          "meaning": "Lối đó tiết kiệm thời gian, nhưng hôm nay đường dài an toàn hơn.",
+          "note": "But nối lợi ích và giới hạn.",
+          "accepted": [
+            "It would save time, but the longer path is safer today."
+          ],
+          "choices": [
+            "The longer path is marked in green.",
+            "Yes, we should hurry.",
+            "It would save time, but the longer path is safer today."
+          ],
+          "choiceNotes": [
+            "Đường dài được đánh dấu màu xanh. Chỉ mô tả bản đồ.",
+            "Ừ, mình nên nhanh lên. Không đưa ra phương án an toàn hơn.",
+            "But nối lợi ích và giới hạn."
+          ]
+        },
+        {
+          "prompt": "Sửa câu “Despite the path is wet, we can cross at the bridge.”",
+          "hint": "Dùng although trước mệnh đề có chủ ngữ và động từ.",
+          "model": "Although the path is wet, we can cross at the bridge.",
+          "meaning": "Dù lối đi ướt, mình có thể qua ở chỗ cây cầu.",
+          "note": "Although + mệnh đề. Một lựa chọn khác là despite the wet path.",
+          "accepted": [
+            "Although the path is wet, we can cross at the bridge."
+          ],
+          "choices": [
+            "Despite the path is wet, we can cross at the bridge.",
+            "Because the path is wet, we cannot cross at the bridge.",
+            "Although the path is wet, we can cross at the bridge."
+          ],
+          "choiceNotes": [
+            "Despite không nối trực tiếp với mệnh đề đầy đủ theo mẫu này.",
+            "Câu này nêu nguyên nhân và đổi “có thể” thành “không thể”.",
+            "Although + mệnh đề. Một lựa chọn khác là despite the wet path."
+          ]
+        },
+        {
+          "prompt": "What does the speaker distinguish?",
+          "hint": "Hai việc dễ tìm đường và an toàn không giống nhau.",
+          "model": "Finding a route versus using it safely",
+          "meaning": "Tìm được lối so với đi lối đó an toàn.",
+          "note": "Biển chỉ dẫn chỉ hỗ trợ tìm đường.",
+          "accepted": [
+            "Finding a route versus using it safely"
+          ],
+          "choices": [
+            "Buying signs versus repairing a bridge",
+            "Finding a route versus using it safely",
+            "Walking uphill versus walking downhill"
+          ],
+          "choiceNotes": [
+            "Mua biển so với sửa cầu. Câu nghe không so sánh hai khoản việc.",
+            "Biển chỉ dẫn chỉ hỗ trợ tìm đường.",
+            "Đi lên và đi xuống. Hai hướng không phải trọng tâm."
+          ],
+          "audio": "CourseTeenB2Listen",
+          "passage": "The new signs make the path easier to find. However, they do not make the steep section any safer after rain."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "The shorter route is slippery when the ground is wet."
+          ],
+          "model": "The shorter route is slippery when the ground is wet.",
+          "meaning": "Đường ngắn hơn trơn khi mặt đất ướt.",
+          "note": "When đưa tình huống mà đặc điểm này đúng.",
+          "audio": "CourseTeenB2Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nTôi chọn đường dài hơn dù mất thêm thời gian.",
+          "hint": "Dùng even though để nhượng bộ điểm bất lợi.",
+          "accepted": [
+            "I’d take the longer route even though it takes more time.",
+            "I would take the longer path even though it takes longer."
+          ],
+          "model": "I’d take the longer route even though it takes more time.",
+          "meaning": "Tôi chọn đường dài hơn dù mất thêm thời gian.",
+          "note": "Take the route nghĩa là đi theo tuyến đó.\nCách viết khác: I would take the longer path even though it takes longer."
+        },
+        {
+          "prompt": "The shorter route is slippery when the ground is wet.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "The shorter route is slippery when the ground is wet."
+          ],
+          "model": "The shorter route is slippery when the ground is wet.",
+          "meaning": "Đường ngắn hơn trơn khi mặt đất ướt.",
+          "note": "When đưa tình huống mà đặc điểm này đúng.",
+          "audio": "CourseTeenB2Echo"
+        }
+      ]
+    },
+    {
+      "level": "C1",
+      "age": "Teen",
+      "scene": "Đường mòn trong rừng",
+      "image": "AdventureForestFork",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "turnout",
+          "meaning": "số người thực sự tham gia",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "turnout"
+          ],
+          "tiles": [
+            "turnout",
+            "underlying cause",
+            "point to"
+          ],
+          "matches": [
+            "số người thực sự tham gia",
+            "nguyên nhân sâu xa",
+            "cho thấy khả năng"
+          ]
+        },
+        {
+          "prompt": "What can the club infer directly?",
+          "hint": "Tách sự thay đổi theo thời gian khỏi nguyên nhân.",
+          "model": "Turnout rose after both changes.",
+          "meaning": "Số người tham gia tăng sau cả hai thay đổi.",
+          "note": "Từ dữ kiện này chưa thể chọn riêng nguyên nhân.",
+          "accepted": [
+            "Turnout rose after both changes."
+          ],
+          "choices": [
+            "The easier route caused all the increase.",
+            "Turnout rose after both changes.",
+            "Friday had no effect."
+          ],
+          "choiceNotes": [
+            "Lối dễ hơn tạo ra toàn bộ mức tăng. Chưa tách được ảnh hưởng của lịch.",
+            "Từ dữ kiện này chưa thể chọn riêng nguyên nhân.",
+            "Thứ Sáu không ảnh hưởng. Không thể loại trừ tác động của lịch."
+          ],
+          "passage": "The club moved its walk to Friday and replaced the steep route at the same time. Turnout rose, but both changes preceded the increase."
+        },
+        {
+          "prompt": "Một bạn khẳng định lối mới là lý do duy nhất số người đến tăng. Hãy đáp dè dặt.",
+          "hint": "Nhắc cả thay đổi về lịch.",
+          "model": "It may have helped, but the timing changed too.",
+          "meaning": "Nó có thể giúp, nhưng lịch cũng đã đổi.",
+          "note": "May have giúp thừa nhận khả năng mà chưa xác nhận nguyên nhân.",
+          "accepted": [
+            "It may have helped, but the timing changed too."
+          ],
+          "choices": [
+            "The timing was definitely irrelevant.",
+            "The trail is shorter by two miles.",
+            "It may have helped, but the timing changed too."
+          ],
+          "choiceNotes": [
+            "Thời gian chắc chắn không liên quan. Chỉ nói khi có bằng chứng loại trừ.",
+            "Lối ngắn hơn hai dặm. Dữ kiện về độ dài riêng không giải quyết vấn đề nhân quả.",
+            "May have giúp thừa nhận khả năng mà chưa xác nhận nguyên nhân."
+          ]
+        },
+        {
+          "prompt": "Sửa câu “The results suggest that changing the schedule were helpful.”",
+          "hint": "Chủ ngữ của vế sau là một hoạt động.",
+          "model": "The results suggest that changing the schedule was helpful.",
+          "meaning": "Kết quả gợi ý rằng đổi lịch có ích.",
+          "note": "Cụm V-ing làm chủ ngữ số ít nên dùng was.",
+          "accepted": [
+            "The results suggest that changing the schedule was helpful."
+          ],
+          "choices": [
+            "The results suggest that changing the schedule were helpful.",
+            "The results prove that changing the schedule was helpful.",
+            "The results suggest that changing the schedule was helpful."
+          ],
+          "choiceNotes": [
+            "Were không hòa hợp với cụm chủ ngữ số ít changing the schedule.",
+            "Cấu trúc đúng, nhưng prove mạnh hơn suggest và không giữ mức chắc chắn của câu.",
+            "Cụm V-ing làm chủ ngữ số ít nên dùng was."
+          ]
+        },
+        {
+          "prompt": "Which group does the speaker want to hear from?",
+          "hint": "Nghe nhóm đối lập với regular walkers.",
+          "model": "People who never signed up",
+          "meaning": "Những người chưa từng đăng ký.",
+          "note": "Đây là góc nhìn còn thiếu.",
+          "accepted": [
+            "People who never signed up"
+          ],
+          "choices": [
+            "People who never signed up",
+            "Regular walkers",
+            "The organisers"
+          ],
+          "choiceNotes": [
+            "Đây là góc nhìn còn thiếu.",
+            "Người thường đi bộ. Nhóm này đã được hỏi.",
+            "Ban tổ chức. Họ là bên thu thập ý kiến."
+          ],
+          "audio": "CourseTeenC1Listen",
+          "passage": "The organisers asked regular walkers what they thought. Their answers are useful, but we still know little about those who never signed up."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "Better turnout does not establish why more people came."
+          ],
+          "model": "Better turnout does not establish why more people came.",
+          "meaning": "Số người tham gia tăng không xác lập được vì sao nhiều người đến hơn.",
+          "note": "Establish ở đây là chứng minh có căn cứ.",
+          "audio": "CourseTeenC1Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nKhó biết lối dễ hơn có tạo ra mức tăng đó hay không.",
+          "hint": "Dùng whether hoặc if để mở ý chưa chắc.",
+          "accepted": [
+            "It is hard to tell whether the easier route caused the increase.",
+            "It is difficult to know if the easier route led to the increase."
+          ],
+          "model": "It is hard to tell whether the easier route caused the increase.",
+          "meaning": "Khó biết lối dễ hơn có tạo ra mức tăng đó hay không.",
+          "note": "Cause và lead to đều nêu nguyên nhân trong ngữ cảnh này.\nCách viết khác: It is difficult to know if the easier route led to the increase."
+        },
+        {
+          "prompt": "Better turnout does not establish why more people came.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "Better turnout does not establish why more people came."
+          ],
+          "model": "Better turnout does not establish why more people came.",
+          "meaning": "Số người tham gia tăng không xác lập được vì sao nhiều người đến hơn.",
+          "note": "Establish ở đây là chứng minh có căn cứ.",
+          "audio": "CourseTeenC1Echo"
+        }
+      ]
+    },
+    {
+      "level": "C2",
+      "age": "Teen",
+      "scene": "Đường mòn trong rừng",
+      "image": "AdventureForestFork",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "steep gradient",
+          "meaning": "độ dốc lớn",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "steep gradient"
+          ],
+          "tiles": [
+            "steep gradient",
+            "scope",
+            "qualify a claim"
+          ],
+          "matches": [
+            "độ dốc lớn",
+            "phạm vi",
+            "giới hạn phạm vi một nhận định"
+          ]
+        },
+        {
+          "prompt": "How should the rating be interpreted?",
+          "hint": "Xác định tiêu chí được tính và bị bỏ.",
+          "model": "It reflects length rather than overall accessibility.",
+          "meaning": "Nó phản ánh độ dài hơn là mức dễ tiếp cận tổng thể.",
+          "note": "Xếp hạng bỏ qua bề mặt và dốc nên chỉ có phạm vi hẹp.",
+          "accepted": [
+            "It reflects length rather than overall accessibility."
+          ],
+          "choices": [
+            "It reflects length rather than overall accessibility.",
+            "It reflects every difficulty on the route.",
+            "It is useless for judging distance."
+          ],
+          "choiceNotes": [
+            "Xếp hạng bỏ qua bề mặt và dốc nên chỉ có phạm vi hẹp.",
+            "Nó phản ánh mọi khó khăn. Mâu thuẫn với các yếu tố bị loại.",
+            "Nó vô ích khi xét quãng đường. Đoạn nói độ dài chính là căn cứ xếp hạng."
+          ],
+          "passage": "The guide calls the walk easy because it is short. Its rating excludes uneven surfaces and the steep descent at the end."
+        },
+        {
+          "prompt": "Bạn viết chú thích cho du khách. Tránh nói “easy” chung chung.",
+          "hint": "Nêu lợi ích của tuyến ngắn đồng thời cảnh báo đặc điểm địa hình.",
+          "model": "The walk is short, but expect a steep descent near the end.",
+          "meaning": "Đường ngắn, nhưng hãy chuẩn bị xuống dốc lớn gần cuối.",
+          "note": "Trình bày cụ thể thay cho một nhãn rộng.",
+          "accepted": [
+            "The walk is short, but expect a steep descent near the end."
+          ],
+          "choices": [
+            "Everyone will find it easy.",
+            "The walk is short, but expect a steep descent near the end.",
+            "The park always closes at dusk."
+          ],
+          "choiceNotes": [
+            "Ai cũng sẽ thấy dễ. Đây là bảo đảm vượt quá dữ kiện.",
+            "Trình bày cụ thể thay cho một nhãn rộng.",
+            "Công viên luôn đóng lúc chạng vạng. Chỉ phù hợp với chú thích giờ mở cửa."
+          ]
+        },
+        {
+          "prompt": "Sửa “The route is only accessible only if the descent is repaired.”",
+          "hint": "Giữ một only để nêu đúng điều kiện cần.",
+          "model": "The route is accessible only if the descent is repaired.",
+          "meaning": "Chỉ khi sửa đoạn dốc xuống thì tuyến mới dễ tiếp cận.",
+          "note": "Only if đứng trước mệnh đề điều kiện, không cần lặp only ở trước accessible.",
+          "accepted": [
+            "The route is accessible only if the descent is repaired."
+          ],
+          "choices": [
+            "The route is accessible only if the descent is repaired.",
+            "The route is only accessible only if the descent is repaired.",
+            "The route is accessible even if the descent is not repaired."
+          ],
+          "choiceNotes": [
+            "Only if đứng trước mệnh đề điều kiện, không cần lặp only ở trước accessible.",
+            "Lặp only làm câu nặng và dễ gây mơ hồ.",
+            "Câu này nói ngược lại: việc sửa dốc không phải điều kiện cần."
+          ]
+        },
+        {
+          "prompt": "What is the proposed balance?",
+          "hint": "Tìm lợi ích của nhãn và vai trò của ghi chú.",
+          "model": "Keep the label and add terrain details",
+          "meaning": "Giữ nhãn và bổ sung chi tiết địa hình.",
+          "note": "Cách này vẫn dễ so sánh mà không mất thông tin về mặt đường.",
+          "accepted": [
+            "Keep the label and add terrain details"
+          ],
+          "choices": [
+            "Drop every route label",
+            "Keep the label and add terrain details",
+            "Reduce every walk to its distance"
+          ],
+          "choiceNotes": [
+            "Bỏ tất cả nhãn tuyến. Câu nghe vẫn công nhận lợi ích nhãn chuẩn.",
+            "Cách này vẫn dễ so sánh mà không mất thông tin về mặt đường.",
+            "Chỉ giữ quãng đường. Điều này lại bỏ chi tiết địa hình."
+          ],
+          "audio": "CourseTeenC2Listen",
+          "passage": "With standard labels, visitors can compare different trails at a glance. A short note about the terrain preserves details that a single rating would otherwise hide."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "A short walk is not necessarily an easy one."
+          ],
+          "model": "A short walk is not necessarily an easy one.",
+          "meaning": "Đi bộ quãng ngắn chưa chắc là một chuyến đi dễ.",
+          "note": "Not necessarily phủ định tính tất yếu, không khẳng định quãng ngắn luôn khó.",
+          "audio": "CourseTeenC2Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nNhãn này hữu ích chừng nào người đọc hiểu phạm vi của nó.",
+          "hint": "Giữ điều kiện bằng as long as hoặc provided that.",
+          "accepted": [
+            "The label is useful as long as readers understand its scope.",
+            "The label is useful provided that readers understand its scope."
+          ],
+          "model": "The label is useful as long as readers understand its scope.",
+          "meaning": "Nhãn này hữu ích chừng nào người đọc hiểu phạm vi của nó.",
+          "note": "Scope là phạm vi điều mà nhãn mô tả.\nCách viết khác: The label is useful provided that readers understand its scope."
+        },
+        {
+          "prompt": "A short walk is not necessarily an easy one.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "A short walk is not necessarily an easy one."
+          ],
+          "model": "A short walk is not necessarily an easy one.",
+          "meaning": "Đi bộ quãng ngắn chưa chắc là một chuyến đi dễ.",
+          "note": "Not necessarily phủ định tính tất yếu, không khẳng định quãng ngắn luôn khó.",
+          "audio": "CourseTeenC2Echo"
+        }
+      ]
+    },
+    {
+      "level": "A1",
+      "age": "Adult",
+      "scene": "Quảng trường của làng",
+      "image": "VillageMap2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "counter",
+          "meaning": "quầy",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "counter"
+          ],
+          "tiles": [
+            "counter",
+            "receipt",
+            "across from"
+          ],
+          "matches": [
+            "quầy",
+            "biên lai",
+            "đối diện"
+          ]
+        },
+        {
+          "prompt": "Which place opens first?",
+          "hint": "So sánh giờ mở của hai nơi.",
+          "model": "The market",
+          "meaning": "Chợ.",
+          "note": "Chợ mở lúc tám giờ, sớm hơn quán cafe.",
+          "accepted": [
+            "The market"
+          ],
+          "choices": [
+            "The market",
+            "The cafe",
+            "The library"
+          ],
+          "choiceNotes": [
+            "Chợ mở lúc tám giờ, sớm hơn quán cafe.",
+            "Quán cafe. Nơi này mở lúc chín giờ.",
+            "Thư viện. Đoạn không nêu giờ mở của thư viện."
+          ],
+          "passage": "The cafe opens at nine. The market opens at eight."
+        },
+        {
+          "prompt": "Nhân viên nói “Can I help you?” Bạn muốn mua một vé.",
+          "hint": "Dùng I’d like… để gọi món hoặc hỏi mua.",
+          "model": "I’d like a ticket, please.",
+          "meaning": "Vui lòng cho tôi một vé.",
+          "note": "I’d like + danh từ để nói món cần mua.",
+          "accepted": [
+            "I’d like a ticket, please."
+          ],
+          "choices": [
+            "I already have a ticket.",
+            "I’d like a ticket, please.",
+            "The counter is closed."
+          ],
+          "choiceNotes": [
+            "Tôi đã có vé rồi. Dùng khi không cần mua vé nữa.",
+            "I’d like + danh từ để nói món cần mua.",
+            "Quầy đã đóng. Dùng khi thông báo tình trạng quầy."
+          ]
+        },
+        {
+          "prompt": "Sửa “She work at the market.”",
+          "hint": "Hiện tại đơn với she cần dạng ngôi thứ ba.",
+          "model": "She works at the market.",
+          "meaning": "Cô ấy làm việc ở chợ.",
+          "note": "Dùng works với she ở câu khẳng định hiện tại đơn.",
+          "accepted": [
+            "She works at the market."
+          ],
+          "choices": [
+            "She work at the market.",
+            "She worked at the market.",
+            "She works at the market."
+          ],
+          "choiceNotes": [
+            "Work không chia phù hợp với she.",
+            "Đúng nếu nói việc làm ở chợ thuộc quá khứ.",
+            "Dùng works với she ở câu khẳng định hiện tại đơn."
+          ]
+        },
+        {
+          "prompt": "Where should you pay?",
+          "hint": "Nghe địa điểm ngay sau pay.",
+          "model": "At the counter by the door",
+          "meaning": "Tại quầy cạnh cửa.",
+          "note": "Đây là chỗ thanh toán được dặn.",
+          "accepted": [
+            "At the counter by the door"
+          ],
+          "choices": [
+            "At the counter by the door",
+            "In the cafe",
+            "At the market gate"
+          ],
+          "choiceNotes": [
+            "Đây là chỗ thanh toán được dặn.",
+            "Trong quán cafe. Không phải chỗ được nêu.",
+            "Tại cổng chợ. Khác với quầy cạnh cửa."
+          ],
+          "audio": "CourseAdultA1Listen",
+          "passage": "You can pay at the counter by the door. Please keep your receipt in your bag."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "The market is across from the cafe."
+          ],
+          "model": "The market is across from the cafe.",
+          "meaning": "Chợ ở đối diện quán cafe.",
+          "note": "Across from chỉ vị trí đối diện.",
+          "audio": "CourseAdultA1Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nTôi cần giữ biên lai.",
+          "hint": "Dùng need to + động từ nguyên mẫu.",
+          "accepted": [
+            "I need to keep the receipt.",
+            "I need to hold on to the receipt."
+          ],
+          "model": "I need to keep the receipt.",
+          "meaning": "Tôi cần giữ biên lai.",
+          "note": "Keep hoặc hold on to đều dùng khi cần giữ lại một vật.\nCách viết khác: I need to hold on to the receipt."
+        },
+        {
+          "prompt": "The market is across from the cafe.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "The market is across from the cafe."
+          ],
+          "model": "The market is across from the cafe.",
+          "meaning": "Chợ ở đối diện quán cafe.",
+          "note": "Across from chỉ vị trí đối diện.",
+          "audio": "CourseAdultA1Echo"
+        }
+      ]
+    },
+    {
+      "level": "A2",
+      "age": "Adult",
+      "scene": "Quảng trường của làng",
+      "image": "VillageMap2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "appointment",
+          "meaning": "cuộc hẹn",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "appointment"
+          ],
+          "tiles": [
+            "appointment",
+            "reschedule",
+            "available"
+          ],
+          "matches": [
+            "cuộc hẹn",
+            "dời lịch",
+            "còn trống, có thể tham gia"
+          ]
+        },
+        {
+          "prompt": "When should you arrive?",
+          "hint": "Đến trước giờ hẹn mười phút.",
+          "model": "At 1:50 on Thursday",
+          "meaning": "Lúc 1 giờ 50 chiều thứ Năm.",
+          "note": "Mười phút trước hai giờ chiều là 1 giờ 50.",
+          "accepted": [
+            "At 1:50 on Thursday"
+          ],
+          "choices": [
+            "At 1:50 on Thursday",
+            "At 2:10 on Thursday",
+            "At two on Friday"
+          ],
+          "choiceNotes": [
+            "Mười phút trước hai giờ chiều là 1 giờ 50.",
+            "Lúc 2 giờ 10 thứ Năm. Đây là trễ mười phút.",
+            "Hai giờ thứ Sáu. Lịch mới là thứ Năm."
+          ],
+          "passage": "Your appointment is now at two in the afternoon on Thursday. Come ten minutes early and bring your ID."
+        },
+        {
+          "prompt": "Nhân viên hỏi “Does Monday work for you?” Bạn bận thứ Hai và rảnh thứ Ba.",
+          "hint": "Nói giờ hoặc ngày thay thế.",
+          "model": "I’m not free on Monday. Could we meet on Tuesday?",
+          "meaning": "Tôi bận thứ Hai. Mình gặp vào thứ Ba được không?",
+          "note": "Câu đầu báo không rảnh, câu sau đề nghị ngày khác.",
+          "accepted": [
+            "I’m not free on Monday. Could we meet on Tuesday?"
+          ],
+          "choices": [
+            "Yes, Monday is fine.",
+            "We met on Tuesday.",
+            "I’m not free on Monday. Could we meet on Tuesday?"
+          ],
+          "choiceNotes": [
+            "Vâng, thứ Hai được. Dùng nếu đồng ý thứ Hai.",
+            "Chúng tôi đã gặp thứ Ba. Dùng khi kể việc đã xảy ra.",
+            "Câu đầu báo không rảnh, câu sau đề nghị ngày khác."
+          ]
+        },
+        {
+          "prompt": "Sửa “Can we meet at Friday?”",
+          "hint": "Dùng on trước ngày trong tuần.",
+          "model": "Can we meet on Friday?",
+          "meaning": "Mình gặp vào thứ Sáu được không?",
+          "note": "On đi trước Friday. At thường đi trước giờ cụ thể.",
+          "accepted": [
+            "Can we meet on Friday?"
+          ],
+          "choices": [
+            "Can we meet at Friday?",
+            "Can we meet at five?",
+            "Can we meet on Friday?"
+          ],
+          "choiceNotes": [
+            "At không đứng trước Friday trong cách nói này.",
+            "Câu đúng để hỏi gặp lúc năm giờ, chưa nói ngày thứ Sáu.",
+            "On đi trước Friday. At thường đi trước giờ cụ thể."
+          ]
+        },
+        {
+          "prompt": "What should you bring?",
+          "hint": "Xác định giấy tờ hoặc nội dung được nhắc tới.",
+          "model": "The confirmation email",
+          "meaning": "Email xác nhận.",
+          "note": "Có thể mở email trên điện thoại khi đến quầy.",
+          "accepted": [
+            "The confirmation email"
+          ],
+          "choices": [
+            "A new appointment form",
+            "A paper receipt",
+            "The confirmation email"
+          ],
+          "choiceNotes": [
+            "Mẫu hẹn mới. Người nói không yêu cầu nộp mẫu khác.",
+            "Biên lai giấy. Không phải nội dung được yêu cầu.",
+            "Có thể mở email trên điện thoại khi đến quầy."
+          ],
+          "audio": "CourseAdultA2Listen",
+          "passage": "The desk is busy this morning. Please come after lunch, and bring the confirmation email on your phone."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "Could we move the appointment to next week?"
+          ],
+          "model": "Could we move the appointment to next week?",
+          "meaning": "Mình có thể dời cuộc hẹn sang tuần sau không?",
+          "note": "Could we…? là cách đề nghị lịch sự.",
+          "audio": "CourseAdultA2Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nVui lòng đến sớm mười phút.",
+          "hint": "Dùng early để nói sớm hơn giờ đã hẹn.",
+          "accepted": [
+            "Please arrive ten minutes early.",
+            "Please come ten minutes early."
+          ],
+          "model": "Please arrive ten minutes early.",
+          "meaning": "Vui lòng đến sớm mười phút.",
+          "note": "Arrive và come đều dùng được trong lời dặn này.\nCách viết khác: Please come ten minutes early."
+        },
+        {
+          "prompt": "Could we move the appointment to next week?",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "Could we move the appointment to next week?"
+          ],
+          "model": "Could we move the appointment to next week?",
+          "meaning": "Mình có thể dời cuộc hẹn sang tuần sau không?",
+          "note": "Could we…? là cách đề nghị lịch sự.",
+          "audio": "CourseAdultA2Echo"
+        }
+      ]
+    },
+    {
+      "level": "B1",
+      "age": "Adult",
+      "scene": "Quảng trường của làng",
+      "image": "VillageMap2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "collection point",
+          "meaning": "điểm nhận hàng",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "collection point"
+          ],
+          "tiles": [
+            "collection point",
+            "delivery note",
+            "sort out"
+          ],
+          "matches": [
+            "điểm nhận hàng",
+            "phiếu giao hàng",
+            "giải quyết"
+          ]
+        },
+        {
+          "prompt": "Where can the customer collect the order now?",
+          "hint": "Tìm địa điểm chuyển hàng đến sau sự cố.",
+          "model": "At the collection point near the square",
+          "meaning": "Ở điểm nhận hàng gần quảng trường.",
+          "note": "Đây là nơi nhân viên đã chuyển đơn tới.",
+          "accepted": [
+            "At the collection point near the square"
+          ],
+          "choices": [
+            "At the usual shop",
+            "From the driver at home",
+            "At the collection point near the square"
+          ],
+          "choiceNotes": [
+            "Ở cửa hàng quen. Cửa hàng đang đóng hôm nay.",
+            "Nhận từ tài xế tại nhà. Không có thông báo giao tận nhà.",
+            "Đây là nơi nhân viên đã chuyển đơn tới."
+          ],
+          "passage": "The order was sent to the usual shop. The shop is closed today, so staff moved the order to the collection point near the square."
+        },
+        {
+          "prompt": "“The order isn’t ready yet.” Bạn hỏi khi nào có thể quay lại.",
+          "hint": "Dùng câu hỏi về mốc nhận hàng.",
+          "model": "When will it be ready for collection?",
+          "meaning": "Khi nào tôi có thể đến nhận?",
+          "note": "Ready for collection nghĩa là sẵn sàng để tới lấy.",
+          "accepted": [
+            "When will it be ready for collection?"
+          ],
+          "choices": [
+            "When will it be ready for collection?",
+            "Did I pay yesterday?",
+            "Where are your shops?"
+          ],
+          "choiceNotes": [
+            "Ready for collection nghĩa là sẵn sàng để tới lấy.",
+            "Hôm qua tôi đã thanh toán chưa? Hỏi chuyện trả tiền, không hỏi giờ nhận.",
+            "Các cửa hàng của bạn ở đâu? Dùng để hỏi địa chỉ."
+          ]
+        },
+        {
+          "prompt": "Sửa “The order hasn’t arrived yesterday.”",
+          "hint": "Yesterday nêu thời điểm quá khứ đã kết thúc.",
+          "model": "The order didn’t arrive yesterday.",
+          "meaning": "Đơn hàng đã không đến hôm qua.",
+          "note": "Dùng quá khứ đơn với yesterday.",
+          "accepted": [
+            "The order didn’t arrive yesterday."
+          ],
+          "choices": [
+            "The order hasn’t arrived yesterday.",
+            "The order didn’t arrive yesterday.",
+            "The order hasn’t arrived yet."
+          ],
+          "choiceNotes": [
+            "Hiện tại hoàn thành không đi với mốc yesterday kết thúc trong ngữ cảnh này.",
+            "Dùng quá khứ đơn với yesterday.",
+            "Đúng khi nghĩa là đến hiện tại vẫn chưa tới, không chỉ nói riêng hôm qua."
+          ]
+        },
+        {
+          "prompt": "Why will the staff member speak to the driver?",
+          "hint": "So sánh số kiện ghi trên giấy và số thực nhận.",
+          "model": "One box may be missing.",
+          "meaning": "Có thể thiếu một kiện.",
+          "note": "Giấy ghi ba nhưng đếm chỉ có hai.",
+          "accepted": [
+            "One box may be missing."
+          ],
+          "choices": [
+            "One box may be missing.",
+            "The order contains extra boxes.",
+            "The driver needs directions to the shop."
+          ],
+          "choiceNotes": [
+            "Giấy ghi ba nhưng đếm chỉ có hai.",
+            "Đơn có thừa kiện. Số kiện thực tế ít hơn, không nhiều hơn.",
+            "Tài xế cần chỉ đường đến cửa hàng. Không phải lý do nêu trong cuộc nói."
+          ],
+          "audio": "CourseAdultB1Listen",
+          "passage": "The delivery note lists three boxes, but we counted only two. I will speak to the driver before we sign anything."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "Please check the delivery note before you sign."
+          ],
+          "model": "Please check the delivery note before you sign.",
+          "meaning": "Vui lòng kiểm tra phiếu giao hàng trước khi ký.",
+          "note": "Before nêu hành động xảy ra sau việc kiểm tra.",
+          "audio": "CourseAdultB1Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nTôi sẽ hỏi tài xế trước khi ký.",
+          "hint": "Dùng before + mệnh đề hoặc before + V-ing khi cùng chủ ngữ.",
+          "accepted": [
+            "I’ll ask the driver before I sign.",
+            "I will speak to the driver before signing."
+          ],
+          "model": "I’ll ask the driver before I sign.",
+          "meaning": "Tôi sẽ hỏi tài xế trước khi ký.",
+          "note": "Cả hai cách đều giữ đúng thứ tự hỏi trước và ký sau.\nCách viết khác: I will speak to the driver before signing."
+        },
+        {
+          "prompt": "Please check the delivery note before you sign.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "Please check the delivery note before you sign."
+          ],
+          "model": "Please check the delivery note before you sign.",
+          "meaning": "Vui lòng kiểm tra phiếu giao hàng trước khi ký.",
+          "note": "Before nêu hành động xảy ra sau việc kiểm tra.",
+          "audio": "CourseAdultB1Echo"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "age": "Adult",
+      "scene": "Quảng trường của làng",
+      "image": "VillageMap2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "trial period",
+          "meaning": "giai đoạn thử nghiệm",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "trial period"
+          ],
+          "tiles": [
+            "trial period",
+            "workload",
+            "keep an option open"
+          ],
+          "matches": [
+            "giai đoạn thử nghiệm",
+            "khối lượng công việc",
+            "duy trì một lựa chọn"
+          ]
+        },
+        {
+          "prompt": "Why will phone booking remain available?",
+          "hint": "Tìm nhóm người dễ gặp khó với biểu mẫu.",
+          "model": "Some users may need assistance.",
+          "meaning": "Một số người có thể cần hỗ trợ.",
+          "note": "Giữ điện thoại giúp người khó tự đặt qua biểu mẫu.",
+          "accepted": [
+            "Some users may need assistance."
+          ],
+          "choices": [
+            "The online tool has no bookings.",
+            "Some users may need assistance.",
+            "The trial lasts for a year."
+          ],
+          "choiceNotes": [
+            "Công cụ chưa có lượt đặt. Đoạn không cho số lượng.",
+            "Giữ điện thoại giúp người khó tự đặt qua biểu mẫu.",
+            "Thử nghiệm kéo dài một năm. Đoạn nêu một tháng."
+          ],
+          "passage": "Online booking would reduce calls, but some users need help completing the form. The team plans to keep phone booking during a month-long trial."
+        },
+        {
+          "prompt": "Đồng nghiệp muốn bỏ ngay điện thoại khi thử đặt lịch online. Bạn đề xuất phương án dung hòa.",
+          "hint": "Giữ một phương án song song trong thời gian thử.",
+          "model": "Why not keep both options during the trial?",
+          "meaning": "Sao mình không giữ cả hai cách trong lúc thử nghiệm?",
+          "note": "Why not + động từ đề nghị một cách xử lý.",
+          "accepted": [
+            "Why not keep both options during the trial?"
+          ],
+          "choices": [
+            "We have already closed the phone line.",
+            "Phone booking is always faster.",
+            "Why not keep both options during the trial?"
+          ],
+          "choiceNotes": [
+            "Chúng tôi đã đóng đường dây. Dùng để thông báo việc đã xảy ra.",
+            "Đặt qua điện thoại luôn nhanh hơn. Khẳng định tuyệt đối khi chưa đo.",
+            "Why not + động từ đề nghị một cách xử lý."
+          ]
+        },
+        {
+          "prompt": "Sửa “If the trial will succeed, we can extend it.”",
+          "hint": "Trong câu điều kiện này, vế if dùng hiện tại đơn.",
+          "model": "If the trial succeeds, we can extend it.",
+          "meaning": "Nếu đợt thử thành công, ta có thể kéo dài.",
+          "note": "If + hiện tại đơn nêu điều kiện thực tế cho một quyết định về sau.",
+          "accepted": [
+            "If the trial succeeds, we can extend it."
+          ],
+          "choices": [
+            "If the trial will succeed, we can extend it.",
+            "We can extend the trial even if it fails.",
+            "If the trial succeeds, we can extend it."
+          ],
+          "choiceNotes": [
+            "Trong điều kiện đơn giản này, dùng succeeds.",
+            "Câu này cho phép kéo dài ngay cả khi thử nghiệm thất bại. Nghĩa khác.",
+            "If + hiện tại đơn nêu điều kiện thực tế cho một quyết định về sau."
+          ]
+        },
+        {
+          "prompt": "Which measure does the speaker recommend?",
+          "hint": "Nghe chỉ số tổng cộng ở câu cuối.",
+          "model": "The total work staff do",
+          "meaning": "Tổng khối lượng việc của nhân viên.",
+          "note": "Cần tính cả cuộc gọi lẫn thời gian sửa biểu mẫu.",
+          "accepted": [
+            "The total work staff do"
+          ],
+          "choices": [
+            "The number of calls only",
+            "The cost of printing leaflets",
+            "The total work staff do"
+          ],
+          "choiceNotes": [
+            "Chỉ số cuộc gọi thôi. Bỏ sót phần việc chuyển sang sửa biểu mẫu.",
+            "Chi phí in tờ rơi. Không phải chỉ số đang được đề xuất.",
+            "Cần tính cả cuộc gọi lẫn thời gian sửa biểu mẫu."
+          ],
+          "audio": "CourseAdultB2Listen",
+          "passage": "The pilot reduced telephone calls, but staff spent more time correcting incomplete forms. We should compare the total workload before expanding."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "Keep both options open during the trial period."
+          ],
+          "model": "Keep both options open during the trial period.",
+          "meaning": "Hãy giữ cả hai lựa chọn trong giai đoạn thử nghiệm.",
+          "note": "Keep something open nghĩa là duy trì lựa chọn sẵn có.",
+          "audio": "CourseAdultB2Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nHãy so sánh tổng khối lượng công việc trước khi mở rộng.",
+          "hint": "Dùng before + V-ing để chỉ thứ tự.",
+          "accepted": [
+            "Compare the total workload before expanding.",
+            "Compare the overall workload before expanding the scheme."
+          ],
+          "model": "Compare the total workload before expanding.",
+          "meaning": "Hãy so sánh tổng khối lượng công việc trước khi mở rộng.",
+          "note": "Total hoặc overall workload đều bao quát các phần công việc.\nCách viết khác: Compare the overall workload before expanding the scheme."
+        },
+        {
+          "prompt": "Keep both options open during the trial period.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "Keep both options open during the trial period."
+          ],
+          "model": "Keep both options open during the trial period.",
+          "meaning": "Hãy giữ cả hai lựa chọn trong giai đoạn thử nghiệm.",
+          "note": "Keep something open nghĩa là duy trì lựa chọn sẵn có.",
+          "audio": "CourseAdultB2Echo"
+        }
+      ]
+    },
+    {
+      "level": "C1",
+      "age": "Adult",
+      "scene": "Quảng trường của làng",
+      "image": "VillageMap2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "review findings",
+          "meaning": "kết quả rà soát",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "review findings"
+          ],
+          "tiles": [
+            "review findings",
+            "self-selection",
+            "draw a causal inference"
+          ],
+          "matches": [
+            "kết quả rà soát",
+            "việc người tham gia tự chọn tham gia",
+            "suy ra quan hệ nhân quả"
+          ]
+        },
+        {
+          "prompt": "Who is missing from the findings?",
+          "hint": "Tách những người hoàn thành khỏi những người bỏ dở.",
+          "model": "People who abandoned the form",
+          "meaning": "Những người bỏ dở biểu mẫu.",
+          "note": "Cuộc khảo sát chỉ mở cho người hoàn thành.",
+          "accepted": [
+            "People who abandoned the form"
+          ],
+          "choices": [
+            "Customers who completed the form",
+            "People who abandoned the form",
+            "Staff who introduced the form"
+          ],
+          "choiceNotes": [
+            "Khách đã hoàn thành. Họ chính là người được hỏi.",
+            "Cuộc khảo sát chỉ mở cho người hoàn thành.",
+            "Nhân viên triển khai biểu mẫu. Họ không phải nhóm khách còn thiếu được nêu."
+          ],
+          "passage": "The survey was open only to customers who completed the online form. Satisfaction was high, but responses were not collected from people who gave up."
+        },
+        {
+          "prompt": "“The new form is easier for everyone.” Bạn thừa nhận kết quả khảo sát và chỉ ra giới hạn.",
+          "hint": "Đề cập những người chưa đi tới khảo sát.",
+          "model": "The feedback is positive, but it excludes people who gave up.",
+          "meaning": "Phản hồi tích cực, nhưng không tính người bỏ dở.",
+          "note": "But đưa ra giới hạn của một kết luận tích cực.",
+          "accepted": [
+            "The feedback is positive, but it excludes people who gave up."
+          ],
+          "choices": [
+            "The feedback is positive, but it excludes people who gave up.",
+            "The feedback must be false.",
+            "We can cancel the survey indefinitely."
+          ],
+          "choiceNotes": [
+            "But đưa ra giới hạn của một kết luận tích cực.",
+            "Phản hồi chắc chắn sai. Mẫu thiếu nhóm không chứng minh phản hồi thu được là giả.",
+            "Ta có thể hủy khảo sát vô thời hạn. Không giải thích giới hạn dữ liệu."
+          ]
+        },
+        {
+          "prompt": "Sửa “Neither of these measures fully capture the problem.” Dùng hòa hợp trang trọng.",
+          "hint": "Chủ ngữ neither đi với dạng số ít trong mẫu này.",
+          "model": "Neither of these measures fully captures the problem.",
+          "meaning": "Không chỉ số nào trong hai chỉ số phản ánh đầy đủ vấn đề.",
+          "note": "Ở văn phong trang trọng, dùng captures với neither.",
+          "accepted": [
+            "Neither of these measures fully captures the problem."
+          ],
+          "choices": [
+            "Neither of these measures fully capture the problem.",
+            "Neither of these measures fully captures the problem.",
+            "Both of these measures fully capture the problem."
+          ],
+          "choiceNotes": [
+            "Dạng số nhiều có thể gặp trong lời nói. Bài yêu cầu dạng số ít trang trọng.",
+            "Ở văn phong trang trọng, dùng captures với neither.",
+            "Câu đúng ngữ pháp nhưng nói ngược: cả hai đều phản ánh đầy đủ."
+          ]
+        },
+        {
+          "prompt": "What is the main caution?",
+          "hint": "Nghe một thay đổi khác cùng thời điểm.",
+          "model": "The fee change could also explain the result.",
+          "meaning": "Việc đổi phí cũng có thể giải thích kết quả.",
+          "note": "Hai thay đổi cùng lúc nên chưa tách được tác động của nền tảng.",
+          "accepted": [
+            "The fee change could also explain the result."
+          ],
+          "choices": [
+            "Online services always cost less.",
+            "The provider has stopped online service.",
+            "The fee change could also explain the result."
+          ],
+          "choiceNotes": [
+            "Dịch vụ online luôn ít tốn hơn. Câu nghe tránh kết luận như vậy.",
+            "Nhà cung cấp đã ngừng dịch vụ online. Không có trong đoạn.",
+            "Hai thay đổi cùng lúc nên chưa tách được tác động của nền tảng."
+          ],
+          "audio": "CourseAdultC1Listen",
+          "passage": "Prices fell after the switch to an online service. The provider also changed its fees that month, so it is too early to credit the platform alone."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "We should distinguish a clear pattern from a proven cause."
+          ],
+          "model": "We should distinguish a clear pattern from a proven cause.",
+          "meaning": "Ta nên phân biệt một xu hướng rõ ràng với một nguyên nhân đã được chứng minh.",
+          "note": "Distinguish A from B chỉ rõ hai khái niệm cần tách.",
+          "audio": "CourseAdultC1Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nDữ liệu chưa cho biết vì sao khách đã bỏ dở.",
+          "hint": "Giữ “chưa” bằng not yet.",
+          "accepted": [
+            "The data do not yet show why customers gave up.",
+            "The data don’t yet explain why customers abandoned the process."
+          ],
+          "model": "The data do not yet show why customers gave up.",
+          "meaning": "Dữ liệu chưa cho biết vì sao khách đã bỏ dở.",
+          "note": "Gave up và abandoned the process đều nói về việc bỏ dở.\nCách viết khác: The data don’t yet explain why customers abandoned the process."
+        },
+        {
+          "prompt": "We should distinguish a clear pattern from a proven cause.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "We should distinguish a clear pattern from a proven cause."
+          ],
+          "model": "We should distinguish a clear pattern from a proven cause.",
+          "meaning": "Ta nên phân biệt một xu hướng rõ ràng với một nguyên nhân đã được chứng minh.",
+          "note": "Distinguish A from B chỉ rõ hai khái niệm cần tách.",
+          "audio": "CourseAdultC1Echo"
+        }
+      ]
+    },
+    {
+      "level": "C2",
+      "age": "Adult",
+      "scene": "Quảng trường của làng",
+      "image": "VillageMap2D",
+      "items": [
+        {
+          "prompt": "Chọn một cụm tiếng Anh, rồi ghép với nghĩa tiếng Việt.",
+          "hint": "Đọc xong cụm tiếng Anh rồi mới chọn nghĩa ở bên phải.",
+          "model": "hidden cost",
+          "meaning": "chi phí ẩn",
+          "note": "Đọc lại từng cặp, rồi che cột tiếng Việt và tự nhắc nghĩa.",
+          "accepted": [
+            "hidden cost"
+          ],
+          "tiles": [
+            "hidden cost",
+            "administrative burden",
+            "transfer responsibility"
+          ],
+          "matches": [
+            "chi phí ẩn",
+            "gánh nặng thủ tục",
+            "chuyển trách nhiệm"
+          ]
+        },
+        {
+          "prompt": "What is omitted from the comparison?",
+          "hint": "Ai đang làm việc mà phép tính không tính?",
+          "model": "The additional time spent by residents",
+          "meaning": "Thời gian phát sinh mà người dân phải bỏ ra.",
+          "note": "So sánh ghi giờ nhân viên nhưng bỏ giờ người dân tự kiểm tra và sửa biểu mẫu.",
+          "accepted": [
+            "The additional time spent by residents"
+          ],
+          "choices": [
+            "The time spent by staff",
+            "The number of forms printed",
+            "The additional time spent by residents"
+          ],
+          "choiceNotes": [
+            "Thời gian của nhân viên. Báo cáo đã tính.",
+            "Số biểu mẫu được in. Chỉ thích hợp nếu so chi phí in ấn.",
+            "So sánh ghi giờ nhân viên nhưng bỏ giờ người dân tự kiểm tra và sửa biểu mẫu."
+          ],
+          "passage": "Staff now process applications faster because residents check and correct the forms themselves. The report counts staff time but excludes residents’ time."
+        },
+        {
+          "prompt": "Hội đồng gọi cải cách là “an overall saving”. Bạn điều chỉnh kết luận cho đúng phạm vi.",
+          "hint": "Phân biệt lợi ích nội bộ với tổng chi phí của mọi bên.",
+          "model": "It saves staff time, but the overall cost is still unclear.",
+          "meaning": "Nó tiết kiệm giờ nhân viên, nhưng tổng chi phí vẫn chưa rõ.",
+          "note": "Câu công nhận lợi ích đã đo và giới hạn kết luận rộng hơn.",
+          "accepted": [
+            "It saves staff time, but the overall cost is still unclear."
+          ],
+          "choices": [
+            "It has saved nobody any time.",
+            "It is cheap because it is online.",
+            "It saves staff time, but the overall cost is still unclear."
+          ],
+          "choiceNotes": [
+            "Nó không tiết kiệm thời gian cho ai. Trái với kết quả về nhân viên.",
+            "Nó rẻ vì lên mạng. Đưa kết luận nhân quả thiếu căn cứ.",
+            "Câu công nhận lợi ích đã đo và giới hạn kết luận rộng hơn."
+          ]
+        },
+        {
+          "prompt": "Sửa “The estimate accounts the staff time but excludes user time.”",
+          "hint": "Account for mang nghĩa tính đến.",
+          "model": "The estimate accounts for staff time but excludes user time.",
+          "meaning": "Ước tính có tính giờ nhân viên nhưng bỏ giờ người dùng.",
+          "note": "Account for + danh từ là tính đến hoặc giải thích, tùy ngữ cảnh.",
+          "accepted": [
+            "The estimate accounts for staff time but excludes user time."
+          ],
+          "choices": [
+            "The estimate accounts the staff time but excludes user time.",
+            "The estimate includes user time but excludes staff time.",
+            "The estimate accounts for staff time but excludes user time."
+          ],
+          "choiceNotes": [
+            "Thiếu for sau accounts trong nghĩa tính đến.",
+            "Đúng về cấu trúc, nhưng đảo nhóm được tính và nhóm bị loại.",
+            "Account for + danh từ là tính đến hoặc giải thích, tùy ngữ cảnh."
+          ]
+        },
+        {
+          "prompt": "What distinction matters most?",
+          "hint": "Phân biệt bỏ hẳn việc với chuyển nơi làm việc.",
+          "model": "Removing work versus moving it elsewhere",
+          "meaning": "Loại bỏ công việc so với chuyển việc sang nơi khác.",
+          "note": "Chỉ giảm gánh nặng thật khi thông tin không còn cần cung cấp.",
+          "accepted": [
+            "Removing work versus moving it elsewhere"
+          ],
+          "choices": [
+            "Changing the form’s colour",
+            "Printing one copy versus two",
+            "Removing work versus moving it elsewhere"
+          ],
+          "choiceNotes": [
+            "Đổi màu biểu mẫu. Không làm thay đổi yêu cầu cung cấp thông tin.",
+            "In một bản so với hai bản. Không phải tiêu chí được nêu.",
+            "Chỉ giảm gánh nặng thật khi thông tin không còn cần cung cấp."
+          ],
+          "audio": "CourseAdultC2Listen",
+          "passage": "Removing a form is a genuine simplification only if the information is no longer needed. If users must supply it elsewhere, the burden has merely moved."
+        },
+        {
+          "prompt": "Nghe và gõ lại cả câu tiếng Anh.",
+          "hint": "Nghe lại theo từng cụm rồi kiểm tra những từ ngắn.",
+          "accepted": [
+            "A lower figure can conceal costs shifted to other people."
+          ],
+          "model": "A lower figure can conceal costs shifted to other people.",
+          "meaning": "Con số thấp hơn có thể che đi phần chi phí bị chuyển sang người khác.",
+          "note": "Shifted to other people xác định ai đang chịu phần chi phí bị chuyển.",
+          "audio": "CourseAdultC2Echo"
+        },
+        {
+          "prompt": "Dịch sang tiếng Anh.\nChỉ nên mở rộng thử nghiệm nếu báo cáo tính đến thời gian của người dùng.",
+          "hint": "Giữ điều kiện cần bằng only if.",
+          "accepted": [
+            "We should expand the trial only if the report accounts for user time.",
+            "We should extend the pilot only if the report takes user time into account."
+          ],
+          "model": "We should expand the trial only if the report accounts for user time.",
+          "meaning": "Chỉ nên mở rộng thử nghiệm nếu báo cáo tính đến thời gian của người dùng.",
+          "note": "Account for và take into account đều có nghĩa tính đến trong câu này.\nCách viết khác: We should extend the pilot only if the report takes user time into account."
+        },
+        {
+          "prompt": "A lower figure can conceal costs shifted to other people.",
+          "hint": "Nghe câu mẫu, ngắt theo cụm nghĩa rồi nói lại qua micro.",
+          "accepted": [
+            "A lower figure can conceal costs shifted to other people."
+          ],
+          "model": "A lower figure can conceal costs shifted to other people.",
+          "meaning": "Con số thấp hơn có thể che đi phần chi phí bị chuyển sang người khác.",
+          "note": "Shifted to other people xác định ai đang chịu phần chi phí bị chuyển.",
+          "audio": "CourseAdultC2Echo"
+        }
+      ]
+    }
+  ]
+}

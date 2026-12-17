@@ -165,6 +165,8 @@ ws ::= "" ""?";
                         if (start >= 0) quote = response.Substring(start, quote.Length);
                     }
                     if (start < 0) return Unclear();
+                    if (item.status == "met" && RejectsBeginnerEvidence(requirement, ContainingSentence(response, start)))
+                        return Unclear();
                     if (item.status == "met" && requirement == "Propose a test for fairness")
                     {
                         if (SupportsCounterargument(quote))
@@ -212,6 +214,23 @@ ws ::= "" ""?";
                 default:
                     return Unclear();
             }
+        }
+
+        private static bool RejectsBeginnerEvidence(string requirement, string sentence)
+        {
+            const RegexOptions options = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
+            return requirement switch
+            {
+                "Name an activity before lunch" => Regex.IsMatch(sentence,
+                    @"\b(?:after lunch|in the evening|at night)\b", options) &&
+                    !Regex.IsMatch(sentence, @"\b(?:before lunch|in the morning|a\.?m\.?)\b", options),
+                "Name two distinct items in one room" => Regex.IsMatch(sentence,
+                    @"^(?:there (?:is|was)\s+)?(?:a|an|one|the|my)\s+(?:\w+\s+){0,3}\w+\s+(?:is|stands|sits|lies|was)\s+(?:on|under|by|beside|near|next to|in)\b", options) &&
+                    !Regex.IsMatch(sentence, @"[,;]|\b(?:and|also|another|two)\b", options),
+                "Invite the friend to play a game" => Regex.IsMatch(sentence,
+                    @"^(?:i|we)\s+(?:played|used to play|had played|won|lost)\b", options) && !ContainsQuestion(sentence),
+                _ => false,
+            };
         }
 
         private static bool ContainsQuestion(string text) => Regex.IsMatch(text,

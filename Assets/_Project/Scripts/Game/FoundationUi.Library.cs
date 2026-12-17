@@ -9,28 +9,45 @@ namespace EnglishAdventure.Presentation
 {
     public sealed partial class FoundationUi
     {
-        internal void ShowLibraryLevels(LibraryLesson[] lessons, Action<int> select, Action openPlan, Action back,
-            Action extraReading)
+        internal void ShowLibraryLevels(LibraryLesson[] lessons, LibraryLesson[] continuations, Action<int> select,
+            Action openPlan, Action back, Action extraReading)
         {
             ShowPlacementPage("Thư viện");
-            PracticeButton("Bài của bạn", -184, 129, 350, openPlan, true).Select();
-            if (extraReading != null)
-                PracticeButton("Câu hỏi bổ sung", 184, 129, 350, extraReading);
+            PracticeButton("Bài của bạn", 234, 112, 252, openPlan, true).Select();
+            Label(placementPage, "Chọn trình độ", 28, Ink, Center, new Vector2(-143, 112),
+                new Vector2(434, 56), TextAnchor.MiddleLeft, true);
             for (int i = 0; i < lessons.Length; i++)
             {
                 int index = i;
                 LibraryLesson lesson = lessons[i];
-                float x = (i % 2 == 0) ? -184 : 184;
-                float y = 60 - i / 2 * 72;
-                string heading = lesson.level + " · " + lesson.topic;
-                if (lesson.Complete) heading += " ✓";
-                Button button = PracticeButton(heading, x, y, 350, () => select(index), lesson.Complete);
+                float x = i % 2 == 0 ? -185 : 185;
+                float y = 36 - i / 2 * 75;
+                bool complete = lesson.Complete && continuations[i].Complete;
+                Button button = MakeButton(lesson.topic + (complete ? " ✓" : ""), Center, new Vector2(x, y),
+                    new Vector2(350, 60), Teal, Paper, () => select(index), placementPage);
                 button.name = lesson.level;
+                var topic = button.GetComponentInChildren<Text>();
+                topic.alignment = TextAnchor.MiddleLeft;
+                topic.fontSize = 18;
+                Place(topic.rectTransform, Center, new Vector2(33, 0), new Vector2(260, 54));
+                // Balance wrapped titles instead of leaving a single word on line two.
+                if (topic.preferredWidth > topic.rectTransform.rect.width)
+                {
+                    int split = topic.text.IndexOf(' ', topic.text.Length / 2);
+                    if (split > 0 && split < topic.text.Length - 3)
+                        topic.text = topic.text.Substring(0, split) + "\n" + topic.text.Substring(split + 1);
+                }
+                Label(button.transform, lesson.level, 22, Jade, Center, new Vector2(-141, 0),
+                    new Vector2(60, 42), TextAnchor.MiddleCenter, true);
+                Rule(button.transform, Center, -112, 0, 1, 30, new Color32(119, 158, 144, 160));
             }
-            PracticeButton("Về làng", -280, -192, 152, back);
+            PracticeButton("Về làng", -280, -196, 160, back);
+            if (extraReading != null)
+                PracticeButton("Câu hỏi bổ sung", 238, -196, 244, extraReading);
         }
 
-        internal void ShowLibrarySkills(LibraryLesson lesson, LearningSituation situation, Action<PracticeSkill> select, Action back)
+        internal void ShowLibrarySkills(LibraryLesson lesson, LearningSituation situation, Action<PracticeSkill> select,
+            Action back, Action guide, string otherLabel, Action otherLesson, Action drills, Action course, Action daily)
         {
             ShowPlacementPage(lesson.level + " · " + (situation?.Topic ?? lesson.topic));
             string[] names = { "Nghe", "Nói", "Đọc", "Viết" };
@@ -44,10 +61,46 @@ namespace EnglishAdventure.Presentation
                 if (i == 0) button.Select();
             }
             PracticeButton("Chọn cấp", -280, -192, 152, back);
+            PracticeButton("Tra cứu", 0, -192, 176, guide);
+            PracticeButton(otherLabel, 241, -192, 228, otherLesson);
+            if (drills != null) PracticeButton("Ôn nhanh", daily != null ? -244 : course == null ? 0 : -183,
+                -111, daily != null ? 220 : 296, drills);
+            if (course != null) PracticeButton("Luyện theo chặng", daily != null ? 0 : drills == null ? 0 : 183,
+                -111, daily != null ? 230 : 296, course, true);
+            if (daily != null) PracticeButton("Ôn hôm nay", 244, -111, 220, daily);
+        }
+
+        internal void ShowLibraryGuide(string level, LibraryGuide guide, Action back, int tab = 0, int termIndex = 0)
+        {
+            string[] tabs = { "Hướng dẫn", "Từ vựng", "Ngữ pháp" };
+            ShowPlacementPage(level + " · Tra cứu");
+            for (int i = 0; i < tabs.Length; i++)
+            {
+                int index = i;
+                Button button = PracticeButton(tabs[i], (i - 1) * 240, 124, 216,
+                    () => ShowLibraryGuide(level, guide, back, index), tab == i);
+                if (tab == i) button.Select();
+            }
+
+            LibraryTerm term = guide.terms[termIndex];
+            string body = tab switch
+            {
+                1 => $"{term.term}  {term.pronunciation}  ·  {term.category}\n\n{term.meaning}\n\n{term.usage}\n\n{term.example}\n{term.translation}",
+                2 => guide.grammar,
+                _ => guide.objective + "\n\nNghe • " + guide.steps[0] + "\n\nNói • " + guide.steps[1] +
+                    "\n\nĐọc • " + guide.steps[2] + "\n\nViết • " + guide.steps[3],
+            };
+            AddSpokenText(body, -28, 242, 19);
+            PracticeButton("Về bài đang luyện", -236, -192, 242, back);
+            if (tab == 1 && termIndex > 0)
+                PracticeButton("Từ trước", 30, -192, 164, () => ShowLibraryGuide(level, guide, back, tab, termIndex - 1));
+            if (tab == 1 && termIndex + 1 < guide.terms.Length)
+                PracticeButton("Từ tiếp", 251, -192, 164, () => ShowLibraryGuide(level, guide, back, tab, termIndex + 1));
         }
 
         internal void ShowLibraryQuestion(string level, PracticeQuestion question, string passage, bool transcript,
-            Action toggle, Action<int> choose, Action back, string backLabel = "Về bài học", Action readAloud = null)
+            Action toggle, Action<int> choose, Action back, string backLabel = "Về bài học", Action readAloud = null,
+            Action guide = null, Action played = null)
         {
             bool listening = passage == null;
             ShowPlacementPage(level + (listening ? " · Nghe" : " · Đọc"));
@@ -55,27 +108,37 @@ namespace EnglishAdventure.Presentation
             if (listening)
             {
                 focus = AddAudioButton("Nghe bài", question.audio, -250, 137);
+                if (played != null) focus.onClick.AddListener(() => played());
                 if (focus.interactable)
                     PracticeButton(transcript ? "Ẩn lời thoại" : "Xem lời thoại", 250, 137, 205, toggle);
                 if (transcript || !focus.interactable)
-                    PracticeText(question.transcript, 52, 112, 17);
-                PracticeText(question.prompt, -24, 40, 22, true);
+                    PracticeText(question.transcript, 58, 100, 17);
+                PracticeText(question.prompt, -10, 36, 20, true);
             }
             else
             {
-                PracticeText(passage, 101, 120, 20);
-                PracticeText(question.prompt, 11, 50, 23, true);
+                PracticeText(passage, 102, 118, 20);
+                PracticeText(question.prompt, 14, 54, 22, true);
             }
 
             for (int i = 0; i < question.options.Length; i++)
             {
                 int index = i;
                 string option = question.options[i];
-                Button answer = MakeButton(option, Center, new Vector2(0, -61 - 41 * i), new Vector2(720, 36),
+                Button answer = MakeButton(option, Center, new Vector2(0, (listening ? -46 : -38) - 45 * i), new Vector2(720, 38),
                     Teal, Paper, () => choose(index), placementPage);
+                var caption = answer.GetComponentInChildren<Text>();
+                Place(caption.rectTransform, Center, new Vector2(22, 0), new Vector2(644, 38));
+                caption.alignment = TextAnchor.MiddleLeft;
+                caption.fontSize = 19;
+                Label(answer.transform, ((char)('A' + i)).ToString(), 16, Teal, Center, new Vector2(-334, 0),
+                    new Vector2(40, 34), TextAnchor.MiddleCenter, true);
+                Rule(answer.transform, Center, -311, 0, 1, 20, new Color32(119, 158, 144, 155));
                 if (focus == null || !focus.interactable) focus = answer;
             }
             PracticeButton(backLabel, -260, -192, 192, back);
+            if (guide != null)
+                PracticeButton("Tra cứu", 0, -192, 176, guide);
             if (readAloud != null)
                 PracticeButton("Đọc thành tiếng", 238, -192, 245, readAloud);
             focus.Select();
@@ -95,21 +158,25 @@ namespace EnglishAdventure.Presentation
                 PracticeButton("Bước tiếp", 246, -192, 224, next);
         }
 
-        internal void ShowLibrarySpeaking(string level, string prompt, Action microphone, Action showModel, Action back)
+        internal void ShowLibrarySpeaking(string level, string prompt, Action microphone, Action showModel, Action back,
+            Action guide)
         {
             ShowPlacementPage(level + " · Nói");
             PracticeText(prompt, 65, 155, 26, true);
             PracticeButton("Về bài học", -260, -192, 192, back);
+            PracticeButton("Tra cứu", 0, -192, 176, guide);
             PracticeButton("Nói qua micro", 225, -113, 260, microphone, true).Select();
             PracticeButton("Xem bài mẫu", 246, -192, 224, showModel);
         }
 
         internal void ShowLibraryWriting(string level, WritingTask task, int index, string draft, Action<string> change,
-            Action<int> choose, Action showModel, Action save, Action back)
+            Action<int> choose, Action showModel, Action save, Action back, Action guide = null, bool showOtherGenres = true)
         {
             ShowPlacementPage(level + " · Viết");
+            if (guide != null)
+                MakeButton("Tra cứu", Center, new Vector2(280, 207), new Vector2(160, 34), Teal, Paper, guide, placementPage);
             var difficulty = Enum.Parse<EnglishLevel>(level);
-            for (int i = 0; i < 3; ++i)
+            for (int i = 0; showOtherGenres && i < 3; ++i)
             {
                 int slot = i;
                 string genre = i == 0 ? "Theo chủ đề" : WritingTask.For(difficulty, i, null).Genre;
@@ -172,7 +239,8 @@ namespace EnglishAdventure.Presentation
             input.Select();
         }
 
-        private InputField AddWritingInput(string draft, float y, float height)
+        private InputField AddWritingInput(string draft, float y, float height,
+            string placeholder = "Nhập bài viết bằng tiếng Anh", int limit = 1600)
         {
             RectTransform box = Rect("Bài viết", placementPage);
             Place(box, Center, new Vector2(0, y), new Vector2(720, height));
@@ -181,10 +249,10 @@ namespace EnglishAdventure.Presentation
             input.targetGraphic = plate;
             input.textComponent = Label(box, "Draft", 19, Ink, Center, Vector2.zero, new Vector2(687, height - 19),
                 TextAnchor.UpperLeft).GetComponent<Text>();
-            input.placeholder = Label(box, "Nhập bài viết bằng tiếng Anh", 19, Teal, Center, Vector2.zero, new Vector2(687, height - 19),
+            input.placeholder = Label(box, placeholder, 19, Teal, Center, Vector2.zero, new Vector2(687, height - 19),
                 TextAnchor.UpperLeft).GetComponent<Text>();
             input.lineType = InputField.LineType.MultiLineNewline;
-            input.characterLimit = 1600;
+            input.characterLimit = limit;
             input.text = draft;
             return input;
         }

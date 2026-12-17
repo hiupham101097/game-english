@@ -1,0 +1,268 @@
+{
+  "lessons": [
+    {
+      "age": "Child",
+      "level": "A1",
+      "topic": "Vị trí bên trong, bên trên và bên dưới",
+      "cards": [
+        {
+          "prompt": "The crayons are ___ the pencil case. (trong hộp bút)",
+          "options": [
+            "on",
+            "in",
+            "under"
+          ],
+          "correct": 1,
+          "model": "The crayons are in the pencil case.",
+          "meaning": "Bút sáp ở trong hộp bút.",
+          "note": "In chỉ bên trong. On chỉ trên bề mặt. Under chỉ bên dưới."
+        },
+        {
+          "prompt": "The apples are ___ the basket. (trong giỏ)",
+          "options": [
+            "under",
+            "on",
+            "in"
+          ],
+          "correct": 2,
+          "model": "The apples are in the basket.",
+          "meaning": "Táo ở trong giỏ.",
+          "note": "In the basket đặt quả táo trong lòng giỏ."
+        }
+      ],
+      "bridge": false,
+      "forest": {
+        "prompt": "Mira để thư trong túi cạnh vòm đá. Chọn chỉ dẫn đúng.",
+        "options": [
+          "The note is on the bag by the stone arch.",
+          "The note is in the bag by the stone arch.",
+          "The note is under the bag by the stone arch."
+        ],
+        "correct": 1,
+        "model": "The note is in the bag by the stone arch.",
+        "meaning": "Thư ở trong túi cạnh vòm đá.",
+        "note": "In the bag là trong túi. By the stone arch là cạnh vòm đá."
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "A1",
+      "topic": "Dùng at trước giờ cụ thể",
+      "cards": [
+        {
+          "prompt": "The bus leaves ___ six. (lúc sáu giờ)",
+          "options": [
+            "in",
+            "on",
+            "at"
+          ],
+          "correct": 2,
+          "model": "The bus leaves at six.",
+          "meaning": "Xe buýt khởi hành lúc sáu giờ.",
+          "note": "Dùng at trước giờ. On đứng trước ngày, in có thể chỉ buổi."
+        },
+        {
+          "prompt": "The club starts ___ four thirty. (lúc bốn giờ rưỡi)",
+          "options": [
+            "at",
+            "in",
+            "on"
+          ],
+          "correct": 0,
+          "model": "The club starts at four thirty.",
+          "meaning": "Câu lạc bộ bắt đầu lúc bốn giờ rưỡi.",
+          "note": "At four thirty chỉ giờ bắt đầu."
+        }
+      ],
+      "bridge": true,
+      "forest": {
+        "prompt": "Nhóm hẹn ở cầu gỗ lúc ba giờ. Chọn chỉ dẫn đúng.",
+        "options": [
+          "Meet by the wooden bridge in three.",
+          "Meet by the wooden bridge on three.",
+          "Meet by the wooden bridge at three."
+        ],
+        "correct": 2,
+        "model": "Meet by the wooden bridge at three.",
+        "meaning": "Gặp tại cầu gỗ lúc ba giờ.",
+        "note": "At three chỉ giờ hẹn. By the wooden bridge chỉ điểm hẹn."
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "A1",
+      "topic": "Dùng by để nói ở ngay cạnh",
+      "cards": [
+        {
+          "prompt": "The ticket machine is ___ the entrance. (ở ngay cạnh cửa vào)",
+          "options": [
+            "in",
+            "by",
+            "across from"
+          ],
+          "correct": 1,
+          "model": "The ticket machine is by the entrance.",
+          "meaning": "Máy bán vé ở ngay cạnh cửa vào.",
+          "note": "By nghĩa là ở cạnh. Across from nghĩa là đối diện."
+        },
+        {
+          "prompt": "The notice is ___ the exit. (ngay cạnh lối ra)",
+          "options": [
+            "by",
+            "under",
+            "inside"
+          ],
+          "correct": 0,
+          "model": "The notice is by the exit.",
+          "meaning": "Thông báo ở ngay cạnh lối ra.",
+          "note": "By chỉ một vị trí gần sát mốc."
+        }
+      ],
+      "bridge": false,
+      "forest": {
+        "prompt": "Điểm hẹn ngay cạnh vòm đá. Chọn chỉ dẫn đúng.",
+        "options": [
+          "Wait under the stone arch.",
+          "Wait by the stone arch.",
+          "Wait inside the stone arch."
+        ],
+        "correct": 1,
+        "model": "Wait by the stone arch.",
+        "meaning": "Hãy đợi cạnh vòm đá.",
+        "note": "By the stone arch chỉ cạnh vòm. Under chỉ bên dưới."
+      }
+    },
+    {
+      "age": "Child",
+      "level": "A2",
+      "topic": "Dùng động từ nguyên mẫu sau did not",
+      "cards": [
+        {
+          "prompt": "She did not ___ her lunch yesterday. (mang)",
+          "options": [
+            "brought",
+            "bringing",
+            "bring"
+          ],
+          "correct": 2,
+          "model": "She did not bring her lunch yesterday.",
+          "meaning": "Hôm qua bạn ấy không mang bữa trưa.",
+          "note": "Did đã đánh dấu quá khứ. Sau did not giữ bring ở dạng nguyên mẫu."
+        },
+        {
+          "prompt": "We did not ___ the window last night. (mở)",
+          "options": [
+            "open",
+            "opened",
+            "opening"
+          ],
+          "correct": 0,
+          "model": "We did not open the window last night.",
+          "meaning": "Tối qua chúng em không mở cửa sổ.",
+          "note": "Sau did not dùng open, không thêm -ed."
+        }
+      ],
+      "bridge": true,
+      "forest": {
+        "prompt": "Hôm qua Mira không đi qua cầu gỗ. Chọn câu báo lại đúng.",
+        "options": [
+          "Mira did not crossed the wooden bridge.",
+          "Mira did not cross the wooden bridge.",
+          "Mira did not crossing the wooden bridge."
+        ],
+        "correct": 1,
+        "model": "Mira did not cross the wooden bridge.",
+        "meaning": "Mira đã không qua cầu gỗ.",
+        "note": "Did not + cross diễn tả điều không xảy ra. Đi tới cầu gỗ để kiểm tra mốc trên bản đồ."
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "A2",
+      "topic": "Dùng should để đưa lời khuyên",
+      "cards": [
+        {
+          "prompt": "You ___ check the timetable before you leave. (lời khuyên)",
+          "options": [
+            "must",
+            "should",
+            "might"
+          ],
+          "correct": 1,
+          "model": "You should check the timetable before you leave.",
+          "meaning": "Bạn nên kiểm tra lịch trước khi đi.",
+          "note": "Should đưa lời khuyên. Must là bắt buộc. Might nêu khả năng."
+        },
+        {
+          "prompt": "You ___ charge your phone before the trip. (lời khuyên)",
+          "options": [
+            "should",
+            "might",
+            "must"
+          ],
+          "correct": 0,
+          "model": "You should charge your phone before the trip.",
+          "meaning": "Bạn nên sạc điện thoại trước chuyến đi.",
+          "note": "Should đứng trước charge nguyên mẫu."
+        }
+      ],
+      "bridge": false,
+      "forest": {
+        "prompt": "Mira khuyên bạn ghé vòm đá trước, không bắt buộc. Chọn câu đúng sắc thái.",
+        "options": [
+          "You must visit the stone arch first.",
+          "You might visit the stone arch first.",
+          "You should visit the stone arch first."
+        ],
+        "correct": 2,
+        "model": "You should visit the stone arch first.",
+        "meaning": "Bạn nên ghé vòm đá trước.",
+        "note": "Should vừa đủ cho lời khuyên. Must sẽ biến lời khuyên thành yêu cầu bắt buộc."
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "A2",
+      "topic": "Dùng when để nêu thời điểm thực hiện chỉ dẫn",
+      "cards": [
+        {
+          "prompt": "Please sign the form ___ you receive it. (khi nhận được)",
+          "options": [
+            "because",
+            "when",
+            "before"
+          ],
+          "correct": 1,
+          "model": "Please sign the form when you receive it.",
+          "meaning": "Vui lòng ký biểu mẫu khi nhận được.",
+          "note": "When nêu mốc ký. Because chỉ lý do, before là trước khi."
+        },
+        {
+          "prompt": "Send me a message ___ you reach the station. (khi tới nơi)",
+          "options": [
+            "before",
+            "because",
+            "when"
+          ],
+          "correct": 2,
+          "model": "Send me a message when you reach the station.",
+          "meaning": "Nhắn cho tôi khi bạn đến nhà ga.",
+          "note": "Sau when dùng hiện tại đơn để nêu mốc tương lai trong lời dặn."
+        }
+      ],
+      "bridge": true,
+      "forest": {
+        "prompt": "Mira dặn đọc biển khi tới cầu gỗ. Chọn câu tương ứng.",
+        "options": [
+          "Read the sign when you reach the wooden bridge.",
+          "Read the sign before you reach the wooden bridge.",
+          "Read the sign because you reached the wooden bridge."
+        ],
+        "correct": 0,
+        "model": "Read the sign when you reach the wooden bridge.",
+        "meaning": "Đọc biển khi tới cầu gỗ.",
+        "note": "When nêu thời điểm cần đọc. Before sẽ đổi thành đọc trước lúc tới."
+      }
+    }
+  ]
+}

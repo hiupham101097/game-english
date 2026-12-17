@@ -49,10 +49,12 @@ namespace EnglishAdventure.Presentation
         private float lastWalkProgress;
         private Vector2 lastStepPosition;
         private DungeonListening dungeon;
+        private Button reviewMission;
 
-        internal void Initialize(AdventureRegion region, EnglishLevel level, Action retreat, Action advance)
+        internal void Initialize(AdventureRegion region, PlacementProfile profile, Action retreat, Action advance)
         {
             int index = (int)region;
+            EnglishLevel level = profile.Level;
             ui = FoundationUi.Create();
             Texture2D map = WorldArt.Load(Maps[index]);
             Texture2D explorer = WorldArt.Load("Explorer2D");
@@ -121,6 +123,10 @@ namespace EnglishAdventure.Presentation
                 if (trial.Cleared) forestGate.Open(true);
                 forestNavigation = new ForestNavigation(MapPoint, CanStand);
                 trail = new ForestTrailInteraction(ui, trial, MapPoint, SeekForest);
+                var review = DailyReview.For(level.ToString(), profile.Age);
+                if (review?.ForestReady == true)
+                    reviewMission = ui.CreateForestReviewButton(() =>
+                        SeekForest(AdventurePaths.ForestSignApproach, () => OpenReviewMission(review)));
             }
             if (inDungeon)
                 dungeon = new DungeonListening(ui, art, listening, trial, MapPoint);
@@ -141,6 +147,36 @@ namespace EnglishAdventure.Presentation
             monster.gameObject.SetActive(!trial.Cleared);
             monsterMarker.gameObject.SetActive(!trial.Cleared && !trial.NeedsForestTrail);
             FrameMap();
+        }
+
+        private void OpenReviewMission(DailyReview review)
+        {
+            openEncounter = true;
+            ui.BeginEncounter();
+            ShowCard();
+
+            void ShowCard() => ui.ShowDailyReviewCard("Rừng · Chỉ dẫn của Mira", review.Forest, CloseEncounter, choice =>
+            {
+                bool correct = choice == review.Forest.correct;
+                ui.ShowLibraryExplanation(correct ? "Đúng · Đã đọc được chỉ dẫn" : "Thử lại chỉ dẫn",
+                    review.Forest.Feedback(choice), correct ? "Đi theo chỉ dẫn" : "Thử lại",
+                    correct ? Follow : ShowCard, null, null, CloseEncounter, "Về rừng");
+            });
+
+            void Follow()
+            {
+                CloseEncounter();
+                Vector2 destination = review.Destination == ForestTrailSide.WoodenBridge ? AdventurePaths.ForestBridge : AdventurePaths.ForestArch;
+                SeekForest(destination, () =>
+                {
+                    review.CompleteForest();
+                    reviewMission.gameObject.SetActive(false);
+                    openEncounter = true;
+                    ui.BeginEncounter();
+                    ui.ShowPracticeFeedback("Đã đến đúng điểm hẹn", "Bạn đã dùng chỉ dẫn tiếng Anh để tìm đường.",
+                        "Tiếp tục đi", CloseEncounter, null, null);
+                });
+            }
         }
 
         private void Update()

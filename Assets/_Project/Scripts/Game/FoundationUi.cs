@@ -7,16 +7,20 @@ namespace EnglishAdventure.Presentation
 {
     public sealed partial class FoundationUi : MonoBehaviour
     {
-        private static readonly Color Ink = new Color32(20, 49, 57, 255);
-        private static readonly Color Paper = new Color32(255, 246, 224, 255);
-        private static readonly Color Amber = new Color32(255, 208, 102, 255);
-        private static readonly Color Teal = new Color32(33, 92, 91, 255);
+        private static readonly Color Ink = new Color32(20, 48, 49, 255);
+        private static readonly Color Paper = new Color32(252, 249, 240, 255);
+        private static readonly Color Amber = new Color32(245, 201, 115, 255);
+        private static readonly Color Teal = new Color32(22, 85, 78, 255);
 
         private readonly HoldDirection[] directions = new HoldDirection[4];
         private RectTransform safeArea;
         private Rect lastSafeArea;
         private Vector2Int screenSize;
         private Font font;
+        private Font titleFont;
+        private static readonly Color Jade = new Color32(12, 63, 59, 255);
+        private static readonly Color Mist = new Color32(229, 240, 233, 255);
+        private static readonly Color Brass = new Color32(207, 168, 95, 255);
         private Sprite panelSprite;
         private Texture2D panelTexture;
         private Texture2D backdropShade;
@@ -78,12 +82,21 @@ namespace EnglishAdventure.Presentation
             ShowBackdrop();
             AddWelcomeShade();
             Vector2 left = new Vector2(0, .5f);
-            Label(safeArea, "English", 82, Amber, left, new Vector2(247, 87), new Vector2(424, 104),
-                TextAnchor.MiddleLeft, true, true);
-            Label(safeArea, "Adventure World", 48, Paper, left, new Vector2(257, 20), new Vector2(444, 65),
-                TextAnchor.MiddleLeft, true, true);
-            MakeButton("Bắt đầu chơi", left, new Vector2(144, -106), new Vector2(220, 60), Amber, Ink, primary).Select();
-            MakeButton("Đánh giá lại", left, new Vector2(144, -178), new Vector2(220, 54), Teal, Paper, retake);
+            if (titleFont == null && (Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor))
+                titleFont = Font.CreateDynamicFontFromOSFont("Georgia", 78);
+            var title = Label(safeArea, "English", 78, Paper, left, new Vector2(265, 89), new Vector2(410, 112),
+                TextAnchor.MiddleLeft, true);
+            var subtitle = Label(safeArea, "Adventure World", 38, Amber, left, new Vector2(272, 19), new Vector2(420, 65),
+                TextAnchor.MiddleLeft);
+            if (titleFont != null)
+            {
+                title.GetComponent<Text>().font = titleFont;
+                subtitle.GetComponent<Text>().font = titleFont;
+            }
+            Ornament(safeArea, left, 72, 165);
+            Rule(safeArea, left, 175, 165, 164, 1, Brass);
+            MakeButton("Bắt đầu chơi", left, new Vector2(180, -88), new Vector2(240, 56), Amber, Ink, primary).Select();
+            MakeButton("Đánh giá lại", left, new Vector2(180, -155), new Vector2(240, 48), Teal, Paper, retake);
         }
 
         internal void BeginPlacement()
@@ -96,7 +109,7 @@ namespace EnglishAdventure.Presentation
             if (transform.Find("Village illustration") == null)
                 ShowBackdrop();
             if (transform.Find("Placement shade") == null)
-                Backplate(transform, "Placement shade", new Color32(16, 47, 55, 144));
+                Backplate(transform, "Placement shade", new Color32(7, 31, 33, 190));
         }
 
         internal void ShowPlacementChoices(string progress, string prompt, string[] options,
@@ -104,7 +117,7 @@ namespace EnglishAdventure.Presentation
         {
             ShowPlacementPage(progress);
             bool expanded = options.Length > 4;
-            Label(placementPage, prompt, 30, Ink, Center, new Vector2(0, expanded ? 117 : 76),
+            Label(placementPage, prompt, 30, Ink, Center, new Vector2(0, expanded ? 111 : 90),
                 new Vector2(720, 93), TextAnchor.MiddleLeft, true);
 
             Button first = null;
@@ -112,9 +125,9 @@ namespace EnglishAdventure.Presentation
             {
                 int option = i;
                 bool isSelected = i == selected;
-                float y = expanded ? 42 - (i / 2) * 57 : -52 - (i / 2) * 70;
+                float y = expanded ? 42 - (i / 2) * 61 : -10 - (i / 2) * 80;
                 Button button = MakeButton(options[i], Center, new Vector2(i % 2 == 0 ? -183 : 183, y),
-                    new Vector2(344, expanded ? 49 : 56), isSelected ? Amber : Teal, isSelected ? Ink : Paper,
+                    new Vector2(344, expanded ? 49 : 62), isSelected ? Amber : Teal, isSelected ? Ink : Paper,
                     () => choose(option), placementPage);
                 if (i == 0 || isSelected)
                     first = button;
@@ -158,7 +171,7 @@ namespace EnglishAdventure.Presentation
             if (nextCheck != null)
                 MakeButton("Thử cấp cao hơn", Center, new Vector2(0, -192), new Vector2(228, 54), Teal, Paper, nextCheck, placementPage);
             if (review != null)
-                MakeButton("Xem nhận xét", Center, new Vector2(245, 177), new Vector2(224, 41), Teal, Paper, review, placementPage);
+                MakeButton("Xem nhận xét", Center, new Vector2(245, 206), new Vector2(224, 41), Teal, Paper, review, placementPage);
             MakeButton("Quay lại", Center, new Vector2(-285, -192), new Vector2(150, 48), Ink, Paper, back, placementPage);
             MakeButton("Tới menu chính", Center, new Vector2(248, -192), new Vector2(224, 54), Amber, Ink, enter, placementPage).Select();
         }
@@ -173,11 +186,40 @@ namespace EnglishAdventure.Presentation
             }
 
             placementPage = Rect("Placement", safeArea);
-            Place(placementPage, Center, Vector2.zero, new Vector2(790, 462));
-            Panel(placementPage, Paper, false);
-            if (progress != null)
-                Label(placementPage, progress, 21, Teal, Center, new Vector2(0, 176),
-                    new Vector2(720, 40), TextAnchor.MiddleLeft, true);
+            Place(placementPage, Center, Vector2.zero, new Vector2(822, 488));
+            var surface = Panel(placementPage, Paper, false);
+            var depth = surface.gameObject.AddComponent<Shadow>();
+            depth.effectDistance = new Vector2(0, -5);
+            depth.effectColor = new Color32(6, 27, 26, 80);
+            if (progress == null) return;
+
+            var header = Rect("Page header", placementPage);
+            Place(header, Center, new Vector2(0, 212), new Vector2(822, 64));
+            Panel(header, Jade, false);
+            Rule(placementPage, Center, 0, 184, 822, 18, Jade);
+            Rule(placementPage, Center, 0, 175, 822, 2, Brass);
+            Ornament(placementPage, Center, -350, 208);
+            Label(placementPage, progress, 22, Paper, Center, new Vector2(16, 208),
+                new Vector2(688, 60), TextAnchor.MiddleLeft, true);
+        }
+
+        private static RectTransform Rule(Transform parent, Vector2 anchor, float x, float y,
+            float width, float height, Color color)
+        {
+            var rect = Rect("Detail", parent);
+            Place(rect, anchor, new Vector2(x, y), new Vector2(width, height));
+            var image = rect.gameObject.AddComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+            return rect;
+        }
+
+        private static void Ornament(Transform parent, Vector2 anchor, float x, float y)
+        {
+            var diamond = Rule(parent, anchor, x, y, 15, 15, Brass);
+            diamond.localRotation = Quaternion.Euler(0, 0, 45);
+            Rule(diamond, Center, 0, 0, 11, 11, Jade);
+            Rule(diamond, Center, 0, 0, 6, 6, Amber);
         }
 
         internal void ShowMira(string overview, string lessonAction, Action start, Action vocabulary, Action back, Action breakfast = null)
@@ -231,15 +273,15 @@ namespace EnglishAdventure.Presentation
             RectTransform plate = Rect("Title contrast", transform);
             plate.SetSiblingIndex(1);
             plate.anchorMin = Vector2.zero;
-            plate.anchorMax = new Vector2(.61f, 1f);
+            plate.anchorMax = new Vector2(.79f, 1f);
             plate.offsetMin = plate.offsetMax = Vector2.zero;
             const int width = 64;
             backdropShade = new Texture2D(width, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
             var pixels = new Color32[width];
             for (int x = 0; x < width; x++)
             {
-                float alpha = 1f - Mathf.SmoothStep(0f, 1f, (float)x / (width - 1));
-                pixels[x] = new Color32(14, 43, 49, (byte)(168f * alpha));
+                float alpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.28f, 1f, (float)x / (width - 1)));
+                pixels[x] = new Color32(6, 37, 36, (byte)(252f * Mathf.Sqrt(alpha)));
             }
             backdropShade.SetPixels32(pixels);
             backdropShade.Apply(false, true);
@@ -330,18 +372,29 @@ namespace EnglishAdventure.Presentation
         {
             RectTransform rect = Rect(title, parent != null ? parent : safeArea);
             Place(rect, anchor, position, size);
+            bool lesson = parent != null && parent == placementPage;
+            bool secondary = lesson && background == Teal && position.y < 175;
+            if (secondary)
+            {
+                background = Mist;
+                foreground = Jade;
+            }
             Image image = Panel(rect, background, true);
             var shadow = rect.gameObject.AddComponent<Shadow>();
-            shadow.effectColor = new Color32(17, 43, 48, 160);
-            shadow.effectDistance = new Vector2(0, -4);
+            shadow.effectColor = secondary ? new Color32(28, 86, 75, 64) : new Color32(16, 39, 37, 97);
+            shadow.effectDistance = new Vector2(0, secondary ? -1 : -2);
             Button button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
+            if (lesson || titleFont != null)
+                rect.gameObject.AddComponent<FocusEdge>().Bind(shadow, secondary ? Teal : Brass);
             ColorBlock colors = button.colors;
-            colors.highlightedColor = new Color(.9f, .96f, 1f);
+            colors.highlightedColor = new Color(.86f, .96f, .94f);
             colors.pressedColor = new Color(.76f, .83f, .86f);
-            colors.selectedColor = new Color(1f, .93f, .76f);
+            colors.selectedColor = secondary ? new Color(.77f, .93f, .9f) : new Color(1f, .96f, .86f);
+            colors.fadeDuration = .09f;
             button.colors = colors;
-            Label(rect, title, 23, foreground, new Vector2(.5f, .5f), Vector2.zero, size, TextAnchor.MiddleCenter, true);
+            Label(rect, title, lesson ? (size.y <= 43 ? 18 : 20) : 21, foreground, Center, Vector2.zero,
+                size, TextAnchor.MiddleCenter, true);
             if (onClick != null)
                 button.onClick.AddListener(() => onClick());
             return button;
@@ -401,6 +454,7 @@ namespace EnglishAdventure.Presentation
 
         private void OnDestroy()
         {
+            if (titleFont != null) Destroy(titleFont);
             if (panelSprite != null) Destroy(panelSprite);
             if (panelTexture != null) Destroy(panelTexture);
             if (backdropShade != null) Destroy(backdropShade);

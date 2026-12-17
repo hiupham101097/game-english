@@ -1,0 +1,634 @@
+{
+  "lessons": [
+    {
+      "age": "Child",
+      "level": "A1",
+      "passage": "Sam has a green kite. Mia has a red kite. They fly their kites in the park.",
+      "listening": {
+        "prompt": "Where is the ball?",
+        "options": [
+          "On the chair",
+          "Under the chair",
+          "Behind the chair"
+        ],
+        "answer": "Under the chair",
+        "optionNotes": [
+          "Trên ghế là chiếc mũ.",
+          "“Under” nghĩa là ở dưới ghế.",
+          "Sau ghế phải dùng “behind”."
+        ],
+        "audio": "ReviewChildA1",
+        "transcript": "My ball is under the chair. My hat is on the chair."
+      },
+      "reading": {
+        "prompt": "What colour is Mia's kite?",
+        "options": [
+          "Green",
+          "Blue",
+          "Red"
+        ],
+        "answer": "Red",
+        "optionNotes": [
+          "Xanh lá là màu diều của Sam.",
+          "“Blue” là xanh dương, bài không nhắc màu này.",
+          "“Mia has a red kite” nghĩa là Mia có một chiếc diều đỏ."
+        ]
+      }
+    },
+    {
+      "age": "Child",
+      "level": "A2",
+      "passage": "Bring a cup for water and a spoon for the fruit salad. We have plates for everyone.",
+      "listening": {
+        "prompt": "What should you do first?",
+        "options": [
+          "Give them carrots",
+          "Open the gate",
+          "Close the gate"
+        ],
+        "answer": "Close the gate",
+        "optionNotes": [
+          "“Then” báo hiệu bước tiếp theo.",
+          "“Open” là mở, trái nghĩa với “close”.",
+          "“Before” cho biết em phải đóng cổng trước khi cho thỏ ăn."
+        ],
+        "audio": "ReviewChildA2",
+        "transcript": "Before you feed the rabbits, close the gate. Then give them some carrots."
+      },
+      "reading": {
+        "prompt": "What can you leave at home?",
+        "options": [
+          "A plate",
+          "A cup",
+          "A spoon"
+        ],
+        "answer": "A plate",
+        "optionNotes": [
+          "“We have plates for everyone” nghĩa là đã có đĩa cho mọi người.",
+          "Cần mang cốc để uống nước.",
+          "Cần mang thìa để ăn món trái cây trộn."
+        ]
+      }
+    },
+    {
+      "age": "Child",
+      "level": "B1",
+      "passage": "Our class tried growing beans in two places. The ones by the window grew faster, but we also gave them more water.",
+      "listening": {
+        "prompt": "Why did the children move inside?",
+        "options": [
+          "The wind moved their paper",
+          "It started raining",
+          "They needed more paint"
+        ],
+        "answer": "The wind moved their paper",
+        "optionNotes": [
+          "“Kept blowing” cho biết gió liên tục thổi bay giấy.",
+          "“Sunny” cho biết trời vẫn nắng.",
+          "Đoạn nghe không nói các bạn thiếu màu."
+        ],
+        "audio": "ReviewChildB1",
+        "transcript": "It was sunny outside. The wind kept blowing our paper away, so we took our paints into the hall."
+      },
+      "reading": {
+        "prompt": "Why is it hard to explain the difference?",
+        "options": [
+          "Both groups grew equally fast",
+          "Both light and watering may have mattered",
+          "The beans received no water"
+        ],
+        "answer": "Both light and watering may have mattered",
+        "optionNotes": [
+          "“Grew faster” cho thấy một nhóm lớn nhanh hơn.",
+          "Vị trí và lượng nước đều khác nhau nên chưa tách được tác động của từng yếu tố.",
+          "“More water” nghĩa là nhiều nước hơn."
+        ]
+      }
+    },
+    {
+      "age": "Child",
+      "level": "B2",
+      "passage": "Our class can borrow a bigger tent for free. It takes four people to put it up, though, and only two of us will arrive before dark.",
+      "listening": {
+        "prompt": "What mattered most in the final choice?",
+        "options": [
+          "Fitting in more books",
+          "Saving money on shelves",
+          "Children could reach the books"
+        ],
+        "answer": "Children could reach the books",
+        "optionNotes": [
+          "Đây là ưu điểm của những chiếc hộp đã bị loại.",
+          "Không có thông tin về giá.",
+          "“Could not reach” nêu trở ngại mà kệ thấp giải quyết."
+        ],
+        "audio": "ReviewChildB2",
+        "transcript": "The tall boxes would hold more books, but younger children could not reach the top. We decided to use lower shelves instead."
+      },
+      "reading": {
+        "prompt": "What is the drawback of the bigger tent?",
+        "options": [
+          "There may be too few helpers before dark",
+          "It costs too much to borrow",
+          "It has too little space"
+        ],
+        "answer": "There may be too few helpers before dark",
+        "optionNotes": [
+          "Cần bốn người dựng lều, nhưng chỉ hai người đến trước khi trời tối.",
+          "“For free” nghĩa là không mất tiền.",
+          "Bài không nói lều thiếu chỗ."
+        ]
+      }
+    },
+    {
+      "age": "Child",
+      "level": "C1",
+      "passage": "The club praised its new reading corner after loans rose. That same week, the library began counting each comic in a bundle as a separate loan.",
+      "listening": {
+        "prompt": "Why is the speaker cautious?",
+        "options": [
+          "The observation time changed",
+          "Some birds were counted twice",
+          "The team stopped counting birds"
+        ],
+        "answer": "The observation time changed",
+        "optionNotes": [
+          "“Sunrise” và “noon” là hai thời điểm quan sát khác nhau.",
+          "“Twice as many” là số lượng gấp đôi, chưa chứng minh đếm trùng.",
+          "Nhóm đổi giờ quan sát, vẫn tiếp tục đếm."
+        ],
+        "audio": "ReviewChildC1",
+        "transcript": "We counted twice as many birds when we started watching at sunrise. Before we celebrate, remember that we used to look only at noon."
+      },
+      "reading": {
+        "prompt": "What weakens the club's claim?",
+        "options": [
+          "A fall in the number of loans",
+          "A change in how loans were counted",
+          "The removal of comics"
+        ],
+        "answer": "A change in how loans were counted",
+        "optionNotes": [
+          "“Loans rose” cho biết số lượt tăng.",
+          "Mỗi truyện trong một bộ được tính riêng nên số lượt có thể tăng dù lượng mượn không đổi.",
+          "Truyện được đếm riêng, vẫn có trong thư viện."
+        ]
+      }
+    },
+    {
+      "age": "Child",
+      "level": "C2",
+      "passage": "A story contest promised anonymous judging. Names were removed, but each story was introduced by a recording of its author speaking to the judges, who taught the entrants.",
+      "listening": {
+        "prompt": "What limits the younger children's influence?",
+        "options": [
+          "Their votes count for less",
+          "They cannot shape the shortlist",
+          "They cannot cast a vote"
+        ],
+        "answer": "They cannot shape the shortlist",
+        "optionNotes": [
+          "Không có chi tiết nào về trọng số phiếu.",
+          "“Only the older children” cho biết ai được chọn phương án đưa ra bỏ phiếu.",
+          "“Everyone” bao gồm cả các bạn nhỏ."
+        ],
+        "audio": "ReviewChildC2",
+        "transcript": "We could let everyone vote on the final design. But if only the older children decide which designs make the shortlist, the vote gives the others less say than it seems."
+      },
+      "reading": {
+        "prompt": "Why might anonymity be illusory?",
+        "options": [
+          "Names appeared in the recordings",
+          "The entrants selected the judges",
+          "Teachers could recognise familiar voices"
+        ],
+        "answer": "Teachers could recognise familiar voices",
+        "optionNotes": [
+          "Không có thông tin cho thấy tác giả đọc tên.",
+          "Bài chỉ nói giám khảo là giáo viên của thí sinh.",
+          "Giáo viên có thể nhận ra học sinh qua giọng nói dù tên đã bị xóa."
+        ]
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "A1",
+      "passage": "Band practice is on Monday. We play football on Wednesday. Friday is for chess.",
+      "listening": {
+        "prompt": "When should you meet?",
+        "options": [
+          "At five",
+          "At six",
+          "At four"
+        ],
+        "answer": "At five",
+        "optionNotes": [
+          "“At five” đi cùng lời hẹn “meet me”.",
+          "Sáu giờ là giờ chiếu phim.",
+          "Người nói không nhắc đến bốn giờ."
+        ],
+        "audio": "ReviewTeenA1",
+        "transcript": "Meet me at the bus stop at five. The film starts at six."
+      },
+      "reading": {
+        "prompt": "When is football practice?",
+        "options": [
+          "On Monday",
+          "On Wednesday",
+          "On Friday"
+        ],
+        "answer": "On Wednesday",
+        "optionNotes": [
+          "Thứ Hai là ngày tập nhạc.",
+          "“We play football on Wednesday” nghĩa là chơi bóng đá vào thứ Tư.",
+          "Thứ Sáu dành cho cờ vua."
+        ]
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "A2",
+      "passage": "You can enter the photo contest alone or with a friend. Send one photo per entry by Friday. Winners will hear from us on Monday.",
+      "listening": {
+        "prompt": "Where will the group practise today?",
+        "options": [
+          "In the music room",
+          "In the library",
+          "In the gym"
+        ],
+        "answer": "In the library",
+        "optionNotes": [
+          "Phòng nhạc đang có người dùng.",
+          "“Instead” báo hiệu thư viện là địa điểm thay thế.",
+          "Nhà thể chất không được nhắc tới."
+        ],
+        "audio": "ReviewTeenA2",
+        "transcript": "The music room is busy today. Bring your guitar to the library instead. We can practice there until four."
+      },
+      "reading": {
+        "prompt": "What is the deadline for photos?",
+        "options": [
+          "Monday",
+          "Sunday",
+          "Friday"
+        ],
+        "answer": "Friday",
+        "optionNotes": [
+          "Thứ Hai là ngày thông báo kết quả.",
+          "Không có hạn nào vào Chủ nhật.",
+          "“By Friday” nghĩa là chậm nhất vào thứ Sáu."
+        ]
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "B1",
+      "passage": "I lent Max my notes because he missed class. He sent me a voice message explaining the last problem, which I had got wrong.",
+      "listening": {
+        "prompt": "What helped the speaker join the trip?",
+        "options": [
+          "Getting a free ticket",
+          "Buying a cheaper tent",
+          "Borrowing a tent"
+        ],
+        "answer": "Borrowing a tent",
+        "optionNotes": [
+          "Mượn lều giúp giảm chi phí, chưa chắc vé miễn phí.",
+          "“Lend” là cho mượn, không phải bán.",
+          "“Lend me a tent” nghĩa là câu lạc bộ cho người nói mượn lều."
+        ],
+        "audio": "ReviewTeenB1",
+        "transcript": "I almost skipped the school trip because of the cost. Then I found out the club could lend me a tent, so I signed up."
+      },
+      "reading": {
+        "prompt": "How did Max help the writer?",
+        "options": [
+          "He explained a problem",
+          "He lent the writer his notes",
+          "He attended class for the writer"
+        ],
+        "answer": "He explained a problem",
+        "optionNotes": [
+          "“He” chỉ Max. Max gửi lời giải thích qua tin nhắn thoại.",
+          "Người viết mới là người cho Max mượn vở.",
+          "“He missed class” nghĩa là Max đã vắng buổi học."
+        ]
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "B2",
+      "passage": "Entry to the festival is free. A refundable deposit is required for headphones, and anyone returning a damaged pair will lose it.",
+      "listening": {
+        "prompt": "What does the speaker propose?",
+        "options": [
+          "Buy the borrowed microphone",
+          "Test the old microphone in the new room",
+          "Record only in the old room"
+        ],
+        "answer": "Test the old microphone in the new room",
+        "optionNotes": [
+          "“Before buying anything” cho thấy chưa quyết định mua.",
+          "“The old one here” là micro cũ trong phòng mới, giúp tách ảnh hưởng của căn phòng.",
+          "“Here” chỉ căn phòng mới."
+        ],
+        "audio": "ReviewTeenB2",
+        "transcript": "The podcast sounded clearer after we changed rooms. We had also borrowed a better microphone, so I would try the old one here before buying anything."
+      },
+      "reading": {
+        "prompt": "Who gets their deposit back?",
+        "options": [
+          "Anyone who attends the festival",
+          "Someone who returns a broken pair",
+          "Someone who returns the headphones undamaged"
+        ],
+        "answer": "Someone who returns the headphones undamaged",
+        "optionNotes": [
+          "Vé vào cửa miễn phí, tiền đặt cọc có điều kiện riêng.",
+          "“Will lose it” chỉ việc mất tiền cọc.",
+          "“Refundable” là có thể hoàn lại, với điều kiện tai nghe trả lại không bị hỏng."
+        ]
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "C1",
+      "passage": "The school reported fewer late arrivals after moving registration back ten minutes. The buses, however, reached the school at precisely the same times as before.",
+      "listening": {
+        "prompt": "What may have skewed the results?",
+        "options": [
+          "A ban on longer rehearsals",
+          "A compulsory rehearsal",
+          "Who was still there to respond"
+        ],
+        "answer": "Who was still there to respond",
+        "optionNotes": [
+          "Đoạn nghe không nhắc lệnh cấm.",
+          "“Optional” nghĩa là tự nguyện.",
+          "Người ở lại cuối buổi tự nguyện có thể sẵn lòng tập lâu hơn."
+        ],
+        "audio": "ReviewTeenC1",
+        "transcript": "Our survey suggests most students want longer rehearsals. Mind you, we handed it out at the end of an optional rehearsal that had already run late."
+      },
+      "reading": {
+        "prompt": "What may account for the apparent improvement?",
+        "options": [
+          "A later cut-off for being marked late",
+          "An earlier bus service",
+          "A shorter journey for everyone"
+        ],
+        "answer": "A later cut-off for being marked late",
+        "optionNotes": [
+          "Giờ điểm danh lùi lại nên cùng giờ đến vẫn có thể được tính là đúng giờ.",
+          "Xe buýt vẫn đến trường vào giờ cũ.",
+          "Bài không cung cấp thời gian di chuyển của từng người."
+        ]
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "C2",
+      "passage": "The debate rules grant each side equal speaking time. Only the proposing team may introduce new evidence in the closing round, after which no replies are permitted.",
+      "listening": {
+        "prompt": "What would make the role meaningful?",
+        "options": [
+          "A say in how the story is framed",
+          "Choosing the headline alone",
+          "Removing all staff involvement"
+        ],
+        "answer": "A say in how the story is framed",
+        "optionNotes": [
+          "“Extends beyond” hàm ý cần tham gia định hướng bài viết.",
+          "Đây chính là giới hạn người nói muốn vượt qua.",
+          "Người nói muốn có tiếng nói, chưa yêu cầu loại nhân viên."
+        ],
+        "audio": "ReviewTeenC2",
+        "transcript": "I would welcome a student editor, provided the role extends beyond choosing a headline for a story whose angle the staff have already settled."
+      },
+      "reading": {
+        "prompt": "What asymmetry remains despite equal time?",
+        "options": [
+          "Only one side may make a closing speech",
+          "One side can present evidence beyond rebuttal",
+          "Both sides may extend their time"
+        ],
+        "answer": "One side can present evidence beyond rebuttal",
+        "optionNotes": [
+          "Giới hạn áp dụng cho bằng chứng mới, không phải quyền phát biểu.",
+          "Chỉ bên đề xuất được thêm bằng chứng khi bên kia đã hết cơ hội phản bác.",
+          "Hai bên được chia thời gian đều. Bài không nói được gia hạn."
+        ]
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "A1",
+      "passage": "Milk is on the top shelf. Bread is on the bottom shelf. The eggs are by the door.",
+      "listening": {
+        "prompt": "Where are the keys?",
+        "options": [
+          "On the desk",
+          "In the car",
+          "In the kitchen"
+        ],
+        "answer": "In the kitchen",
+        "optionNotes": [
+          "Trên bàn là điện thoại.",
+          "Xe hơi không được nhắc đến.",
+          "“Keys” đi với “in the kitchen”, nghĩa là trong bếp."
+        ],
+        "audio": "ReviewAdultA1",
+        "transcript": "Your keys are in the kitchen. Your phone is on the desk."
+      },
+      "reading": {
+        "prompt": "Where is the bread?",
+        "options": [
+          "On the bottom shelf",
+          "On the top shelf",
+          "By the door"
+        ],
+        "answer": "On the bottom shelf",
+        "optionNotes": [
+          "“Bottom shelf” là kệ dưới cùng.",
+          "Kệ trên cùng để sữa.",
+          "Gần cửa là vị trí của trứng."
+        ]
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "A2",
+      "passage": "Your room is ready from three. If you arrive early, leave your bags at reception. Breakfast is served upstairs.",
+      "listening": {
+        "prompt": "When is the last collection?",
+        "options": [
+          "At five thirty",
+          "At six",
+          "At five fifteen"
+        ],
+        "answer": "At five thirty",
+        "optionNotes": [
+          "“Half past five” là năm giờ rưỡi.",
+          "Sáu giờ là giờ đóng cửa.",
+          "Năm giờ mười lăm là “a quarter past five”."
+        ],
+        "audio": "ReviewAdultA2",
+        "transcript": "The shop closes at six, but the last collection is at half past five. Please bring your receipt."
+      },
+      "reading": {
+        "prompt": "Where can early arrivals leave their bags?",
+        "options": [
+          "Upstairs",
+          "At reception",
+          "In the car park"
+        ],
+        "answer": "At reception",
+        "optionNotes": [
+          "Tầng trên là nơi phục vụ bữa sáng.",
+          "“Leave your bags at reception” nghĩa là gửi hành lý ở quầy lễ tân.",
+          "Bài không nhắc đến bãi xe."
+        ]
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "B1",
+      "passage": "The plumber can visit on Tuesday morning or Thursday afternoon. I work every morning and have a meeting on Wednesday afternoon.",
+      "listening": {
+        "prompt": "What should passengers do?",
+        "options": [
+          "Buy another ticket",
+          "Go to platform five",
+          "Stay on platform two"
+        ],
+        "answer": "Go to platform five",
+        "optionNotes": [
+          "“Still valid” nghĩa là vé vẫn có hiệu lực.",
+          "“From two to five” cho biết sân ga mới là số năm.",
+          "Số hai là sân ga cũ."
+        ],
+        "audio": "ReviewAdultB1",
+        "transcript": "Your train ticket is still valid. The platform has changed from two to five, so please use the footbridge to get there."
+      },
+      "reading": {
+        "prompt": "Which visit fits the writer's schedule?",
+        "options": [
+          "Tuesday morning",
+          "Wednesday afternoon",
+          "Thursday afternoon"
+        ],
+        "answer": "Thursday afternoon",
+        "optionNotes": [
+          "Người viết làm việc vào mọi buổi sáng.",
+          "Đó là giờ họp, cũng không phải lịch thợ đề nghị.",
+          "Chiều thứ Năm là khung giờ được đề nghị và không trùng lịch."
+        ]
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "B2",
+      "passage": "The cheaper plan includes five deliveries a month. Each extra delivery costs more than the difference between the two plans. The other plan has no delivery limit.",
+      "listening": {
+        "prompt": "Why favour the midday flight?",
+        "options": [
+          "The total travel cost is lower",
+          "The plane ticket alone costs less",
+          "The early flight was cancelled"
+        ],
+        "answer": "The total travel cost is lower",
+        "optionNotes": [
+          "“When we add the taxi costs” tính cả chi phí đi taxi.",
+          "Vé chuyến sớm mới rẻ hơn khi xét riêng.",
+          "Chuyến sớm vẫn là một lựa chọn."
+        ],
+        "audio": "ReviewAdultB2",
+        "transcript": "Tickets for the morning flight are cheaper, but we would need a taxi to the airport. When we add the taxi costs, the midday flight is cheaper overall."
+      },
+      "reading": {
+        "prompt": "When does the unlimited plan become cheaper?",
+        "options": [
+          "From the fifth delivery",
+          "From the sixth delivery",
+          "Only after ten deliveries"
+        ],
+        "answer": "From the sixth delivery",
+        "optionNotes": [
+          "Lượt thứ năm vẫn nằm trong gói rẻ hơn.",
+          "Năm lượt đầu đã bao gồm trong gói. Phí lượt thứ sáu vượt phần chênh lệch giá.",
+          "Chỉ một lượt phát sinh đã vượt chênh lệch giá."
+        ]
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "C1",
+      "passage": "The company reports a shorter average wait for callers who reach an adviser. Its figures exclude callers who hang up, a group that has grown substantially.",
+      "listening": {
+        "prompt": "What could explain the fall in complaints?",
+        "options": [
+          "Every issue was resolved",
+          "Some people can no longer submit them",
+          "Account numbers became optional"
+        ],
+        "answer": "Some people can no longer submit them",
+        "optionNotes": [
+          "Ít khiếu nại chưa chứng minh mọi vấn đề đã được xử lý.",
+          "“Rejects submissions” chỉ rào cản với người thiếu số tài khoản.",
+          "Biểu mẫu bắt buộc nhập số tài khoản."
+        ],
+        "audio": "ReviewAdultC1",
+        "transcript": "We received fewer complaints after introducing an online form. However, the form rejects submissions without an account number."
+      },
+      "reading": {
+        "prompt": "What is missing from the reported average?",
+        "options": [
+          "All calls answered by advisers",
+          "The duration of each consultation",
+          "The waits of people who abandoned the call"
+        ],
+        "answer": "The waits of people who abandoned the call",
+        "optionNotes": [
+          "Những cuộc gọi này chính là nhóm được tính.",
+          "Thời lượng tư vấn khác với thời gian chờ được đo.",
+          "“Exclude callers who hang up” nghĩa là bỏ qua người đã ngắt máy khi chờ."
+        ]
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "C2",
+      "passage": "The contract allows tenants to object to a rent increase within ten days of dispatch. Notices travel by post, and the landlord need not establish when they arrive.",
+      "listening": {
+        "prompt": "What distinction is the speaker drawing?",
+        "options": [
+          "Building costs versus maintenance costs",
+          "Public ownership versus private ownership",
+          "Influencing details versus choosing the site"
+        ],
+        "answer": "Influencing details versus choosing the site",
+        "optionNotes": [
+          "Người nói không so sánh chi phí.",
+          "Quyền sở hữu không phải nội dung đang bàn.",
+          "“Layout” được phép góp ý, còn địa điểm đã được quyết định."
+        ],
+        "audio": "ReviewAdultC2",
+        "transcript": "I would hesitate to call the consultation open. Residents could propose changes to the layout, certainly, but the decision to build on that site was never up for discussion."
+      },
+      "reading": {
+        "prompt": "What makes the right to object less secure?",
+        "options": [
+          "Delivery delays can erode the response window",
+          "The period starts on receipt",
+          "Objections require the landlord's consent"
+        ],
+        "answer": "Delivery delays can erode the response window",
+        "optionNotes": [
+          "Mốc tính từ lúc gửi, nên thư đến muộn làm giảm thời gian thực tế để phản đối.",
+          "“Dispatch” là gửi đi, còn “receipt” là nhận được.",
+          "Hợp đồng không nêu điều kiện phải xin phép trước khi phản đối."
+        ]
+      }
+    }
+  ]
+}

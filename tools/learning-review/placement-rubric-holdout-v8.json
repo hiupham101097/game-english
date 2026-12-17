@@ -1,0 +1,8 @@
+[
+  {"id":"v8-speech-lunch-time","taskId":"adult-0-speak","response":"I get out of bed at six thirty. I wash my bike before lunch.","expected":["met","met"]},
+  {"id":"v8-speech-after-lunch","taskId":"adult-0-speak","response":"I get up at seven. I water the garden after lunch.","expected":["met","missing"]},
+  {"id":"v8-speech-room-list","taskId":"adult-1-speak","response":"Our study has a stool, a bookshelf and a clock. The clock hangs over the door.","expected":["met","met"]},
+  {"id":"v8-speech-room-one","taskId":"adult-1-speak","response":"A rug lies under the window in my room. It is green.","expected":["missing","met"]},
+  {"id":"v8-writing-invite-polite","taskId":"adult-0-write","response":"Would you like to play cards with me on Saturday?", "expected":["met","met"]},
+  {"id":"v8-writing-invite-past","taskId":"adult-0-write","response":"We played cards last Monday. I hope your week is going well.","expected":["missing","missing"]}
+]

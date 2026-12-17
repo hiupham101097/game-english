@@ -7,10 +7,11 @@ namespace EnglishAdventure.Presentation
     public sealed partial class FoundationUi
     {
         internal void ShowMicrophone(string level, string target, bool readAloud, Action back, Action accept = null,
-            Action<SpokenResult> assessment = null, Action skipAssessment = null, string[] criteria = null)
+            Action<SpokenResult> assessment = null, Action skipAssessment = null, string[] criteria = null, string heading = null,
+            Action<SpokenResult> recorded = null)
         {
-            ShowPlacementPage(level + (assessment != null ? " · Nói (2/4)" :
-                readAloud ? " · Đọc thành tiếng" : " · Nói qua micro"));
+            ShowPlacementPage(heading ?? (level + (assessment != null ? " · Nói (2/4)" :
+                readAloud ? " · Đọc thành tiếng" : " · Nói qua micro")));
             AddSpokenText(target, 65, 160, 24);
             Text status = Label(placementPage, readAloud ? "Đọc đoạn văn thành tiếng." : "Trả lời thành tiếng.",
                 20, Teal, Center, new Vector2(0, -57), new Vector2(720, 52), TextAnchor.MiddleLeft, true).GetComponent<Text>();
@@ -21,22 +22,31 @@ namespace EnglishAdventure.Presentation
             PracticeButton("Quay lại", -282, -192, 152, back);
             if (skipAssessment != null)
                 PracticeButton("Chưa thu âm", 246, -192, 222, skipAssessment);
-            Action retry = () => ShowMicrophone(level, target, readAloud, back, accept);
+            Action retry = () => ShowMicrophone(level, target, readAloud, back, accept, heading: heading);
             placementPage.gameObject.AddComponent<MicrophonePractice>().Setup(this, status, start, stop, replay, submit,
                 level, target, readAloud, result =>
                 {
-                    if (assessment != null)
+                    if (recorded != null && !string.IsNullOrWhiteSpace(result.Transcript))
+                    {
+                        recorded(result);
+                    }
+                    else if (recorded != null)
+                    {
+                        ShowSpokenResult(result, false, () => ShowMicrophone(level, target, readAloud, back, accept,
+                            assessment, skipAssessment, criteria, heading, recorded), back, null, skipAssessment);
+                    }
+                    else if (assessment != null)
                     {
                         if (result.Assessed)
                             assessment(result);
                         else
                             ShowSpokenResult(result, false,
-                                () => ShowMicrophone(level, target, readAloud, back, accept, assessment, skipAssessment, criteria),
+                                () => ShowMicrophone(level, target, readAloud, back, accept, assessment, skipAssessment, criteria, heading),
                                 back, null, criteria == null || string.IsNullOrEmpty(result.Transcript)
                                     ? skipAssessment : () => assessment(result));
                     }
                     else ShowSpokenResult(result, false, retry, back, accept);
-                }, criteria);
+                }, criteria, transcriptOnly: recorded != null);
             start.Select();
         }
 
@@ -63,7 +73,7 @@ namespace EnglishAdventure.Presentation
         {
             RectTransform area = Rect("Speech text", placementPage);
             Place(area, Center, new Vector2(0, y), new Vector2(720, height));
-            Panel(area, new Color32(241, 235, 215, 255), false).raycastTarget = true;
+            Panel(area, new Color32(245, 241, 226, 255), false).raycastTarget = true;
             area.gameObject.AddComponent<RectMask2D>();
             RectTransform content = Rect("Speech scroll content", area);
             content.anchorMin = new Vector2(0, 1);
@@ -77,6 +87,7 @@ namespace EnglishAdventure.Presentation
             label.pivot = new Vector2(.5f, 1);
             Text text = label.GetComponent<Text>();
             text.supportRichText = false;
+            text.lineSpacing = 1.10f;
             float textHeight = Mathf.Max(height - 24, text.preferredHeight + 2f);
             label.sizeDelta = new Vector2(680, textHeight);
             content.sizeDelta = new Vector2(0, textHeight + 24);
@@ -87,7 +98,23 @@ namespace EnglishAdventure.Presentation
             scroll.horizontal = false;
             scroll.vertical = textHeight + 24 > height;
             scroll.movementType = ScrollRect.MovementType.Clamped;
-            scroll.scrollSensitivity = 26f;
+            scroll.scrollSensitivity = 36f;
+            if (!scroll.vertical) return;
+
+            var rail = Rect("Scroll track", area);
+            Place(rail, Center, new Vector2(350, 0), new Vector2(12, height - 20));
+            Panel(rail, new Color32(221, 224, 208, 255), true);
+            var handle = Rect("Scroll thumb", rail);
+            handle.anchorMin = Vector2.zero;
+            handle.anchorMax = Vector2.one;
+            handle.offsetMin = handle.offsetMax = Vector2.zero;
+            var bar = rail.gameObject.AddComponent<Scrollbar>();
+            bar.navigation = new Navigation { mode = Navigation.Mode.None };
+            bar.targetGraphic = Panel(handle, Teal, true);
+            bar.direction = Scrollbar.Direction.BottomToTop;
+            bar.handleRect = handle;
+            bar.value = 1;
+            scroll.verticalScrollbar = bar;
         }
     }
 }

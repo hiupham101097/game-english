@@ -115,7 +115,7 @@ namespace EnglishAdventure.Bootstrap
             AdventureRegion region = nextAdventure.Value;
             nextAdventure = null;
             adventure = gameObject.AddComponent<AdventureScene>();
-            adventure.Initialize(region, PlacementSave.Load().Level, () => OpenVillage(VillageArrival.Garden),
+            adventure.Initialize(region, PlacementSave.Load(), () => OpenVillage(VillageArrival.Garden),
                 () => OpenAdventure((AdventureRegion)((int)region + 1)));
         }
 

@@ -70,7 +70,11 @@ ws ::= [ \t\n\r]*";
         internal Task<SpokenResult> CheckWithRubric(byte[] recording, string level, string target, string[] criteria, CancellationToken cancellation) =>
             Task.Run(() => Review(recording, level, target, false, criteria, cancellation), cancellation);
 
-        private SpokenResult Review(byte[] recording, string level, string target, bool readAloud, string[] criteria, CancellationToken cancellation)
+        internal Task<SpokenResult> Transcribe(byte[] recording, CancellationToken cancellation) =>
+            Task.Run(() => Review(recording, null, null, false, null, cancellation, transcriptOnly: true), cancellation);
+
+        private SpokenResult Review(byte[] recording, string level, string target, bool readAloud, string[] criteria,
+            CancellationToken cancellation, bool transcriptOnly = false)
         {
             if (criteria?.Length == 0) return MissingRubric();
             string folder = Path.Combine(Path.GetTempPath(), "EnglishAdventureSpeech-" + Guid.NewGuid().ToString("N"));
@@ -87,7 +91,9 @@ ws ::= [ \t\n\r]*";
                 var result = JsonUtility.FromJson<Recognition>(recognitionJson);
                 string transcript = ReadTranscript(result);
                 if (transcript.Length < 2 || !Reliable(result))
-                    return SpokenResult.Unclear(transcript);
+                    return SpokenResult.Unclear(transcriptOnly ? "" : transcript);
+                if (transcriptOnly)
+                    return new SpokenResult("Lời nhận dạng", "Đối chiếu lời game nghe được với mục tiêu bài nói.", transcript);
                 if (readAloud)
                     return SpokenAssessment.CompareReading(target, transcript);
 

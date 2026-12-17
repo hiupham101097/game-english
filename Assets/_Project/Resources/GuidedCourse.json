@@ -1,0 +1,400 @@
+{
+  "lessons": [
+    {
+      "age": "Child",
+      "level": "A1",
+      "objective": "Hỏi mượn và chỉ chỗ để đồ trong vườn.",
+      "phrase": "Can I borrow…?",
+      "usage": "Xin mượn một món đồ.",
+      "example": "Can I borrow your basket?",
+      "translation": "Em mượn giỏ của bạn được không?",
+      "contrast": "Borrow là mượn. Lend là cho mượn.",
+      "speaking": {
+        "prompt": "Em muốn mượn cái giỏ. Hỏi bạn bằng tiếng Anh.",
+        "checklist": "Nêu món đồ và dùng câu hỏi xin phép.",
+        "model": "Can I borrow your basket, please?",
+        "translation": "Em mượn giỏ của bạn được không?"
+      },
+      "writing": {
+        "prompt": "Nhắn bạn vị trí chiếc giỏ và cái túi.",
+        "checklist": "Nêu rõ hai món đồ và vị trí của mỗi món.",
+        "model": "The basket is by the gate. The bag is on the bench.",
+        "translation": "Giỏ ở cạnh cổng. Túi ở trên ghế."
+      }
+    },
+    {
+      "age": "Child",
+      "level": "A2",
+      "objective": "Đổi kế hoạch khi trời mưa.",
+      "phrase": "Let’s take … inside.",
+      "usage": "Rủ bạn cùng mang một vật vào trong nhà.",
+      "example": "Let’s take the pots inside.",
+      "translation": "Mình mang chậu vào nhà nhé.",
+      "contrast": "Let’s để rủ cùng làm. Bring the pots inside là lời bảo mang chậu vào.",
+      "speaking": {
+        "prompt": "Trời sắp mưa. Rủ bạn mang chậu vào và nói lý do.",
+        "checklist": "Nêu hành động mới và lý do.",
+        "model": "Let’s take the pots inside because it’s going to rain.",
+        "translation": "Mình mang chậu vào nhà nhé vì trời sắp mưa."
+      },
+      "writing": {
+        "prompt": "Nhắn bạn phải đợi ở đâu nếu cổng bị khóa.",
+        "checklist": "Dùng if để nêu điều kiện và nói chỗ đợi.",
+        "model": "If the gate is locked, wait by the bench.",
+        "translation": "Nếu cổng bị khóa, hãy đợi cạnh ghế."
+      }
+    },
+    {
+      "age": "Child",
+      "level": "B1",
+      "objective": "Chia việc khi nhóm thiếu dụng cụ.",
+      "phrase": "take turns + V-ing",
+      "usage": "Thay phiên thực hiện một việc.",
+      "example": "We take turns watering the plants.",
+      "translation": "Chúng em thay phiên tưới cây.",
+      "contrast": "Take turns là làm lần lượt. Work together có thể là làm đồng thời.",
+      "speaking": {
+        "prompt": "Giải thích nhóm chia lượt tưới thế nào khi chỉ có hai bình.",
+        "checklist": "Nêu vấn đề, cách chia và một lợi ích.",
+        "model": "We only have two cans, so we take turns. That way everyone can help.",
+        "translation": "Chúng em chỉ có hai bình, nên thay phiên nhau. Như vậy ai cũng có thể giúp."
+      },
+      "writing": {
+        "prompt": "Viết lời phân công tưới hai luống cho hai nhóm.",
+        "checklist": "Ghi rõ mỗi nhóm làm gì và làm khi nào.",
+        "model": "Group one can water the first row before lunch. Group two can water the other row afterwards.",
+        "translation": "Nhóm một tưới luống đầu trước bữa trưa. Sau đó nhóm hai tưới luống còn lại."
+      }
+    },
+    {
+      "age": "Child",
+      "level": "B2",
+      "objective": "Chọn cách chia luống và lối đi.",
+      "phrase": "leave room for",
+      "usage": "Chừa chỗ cho một mục đích.",
+      "example": "Leave room for the wheelbarrow.",
+      "translation": "Chừa chỗ cho xe cút kít.",
+      "contrast": "Make room for thường nhấn mạnh phải dọn hoặc sắp lại để có chỗ.",
+      "speaking": {
+        "prompt": "Một bạn muốn trồng thêm. Nêu lợi ích và điều cần giữ.",
+        "checklist": "Thừa nhận một lợi ích, nêu một hạn chế và đề xuất.",
+        "model": "A larger plot gives us more space to plant, but we need to leave room for the wheelbarrow.",
+        "translation": "Luống lớn cho thêm chỗ trồng, nhưng chúng em cần chừa chỗ cho xe cút kít."
+      },
+      "writing": {
+        "prompt": "Viết đề xuất thử lối đi rộng hơn và cách kiểm tra.",
+        "checklist": "Nêu thay đổi, thời gian thử và điều có thể quan sát.",
+        "model": "Let’s try a wider path for one week and check whether the wheelbarrow can reach every plot.",
+        "translation": "Hãy thử lối đi rộng hơn trong một tuần và xem xe cút kít có tới được mọi luống không."
+      }
+    },
+    {
+      "age": "Child",
+      "level": "C1",
+      "objective": "Giải thích số lượt đến vườn đang cho biết điều gì.",
+      "phrase": "draw a conclusion",
+      "usage": "Rút ra kết luận từ dữ kiện.",
+      "example": "We cannot draw that conclusion from visit counts alone.",
+      "translation": "Chỉ từ số lượt ghé thì chưa thể rút ra kết luận đó.",
+      "contrast": "Count visits là đếm lượt. Count individual visitors là đếm từng người.",
+      "speaking": {
+        "prompt": "Số lượt vào vườn tăng. Trình bày một lý do chưa thể khẳng định số bạn tham gia tăng.",
+        "checklist": "Phân biệt số lượt và số người. Nêu khả năng quay lại.",
+        "model": "Visits rose, but some children may have come more than once. The figures do not yet show how many children took part.",
+        "translation": "Lượt đến tăng, nhưng một số bạn có thể đã tới nhiều lần. Số liệu chưa cho biết bao nhiêu bạn đã tham gia."
+      },
+      "writing": {
+        "prompt": "Viết một cách đếm bổ sung để kiểm tra vườn có tiếp cận được nhiều bạn hơn không.",
+        "checklist": "Nêu cách đếm và điều kết quả có thể cho biết.",
+        "model": "Count each child once per week and compare the totals. This would show whether the garden reached more children.",
+        "translation": "Đếm mỗi bạn một lần mỗi tuần rồi so sánh tổng. Cách này cho thấy vườn có tiếp cận nhiều bạn hơn không."
+      }
+    },
+    {
+      "age": "Child",
+      "level": "C2",
+      "objective": "So sánh chia đều thời lượng và cơ hội tham gia.",
+      "phrase": "take … into account",
+      "usage": "Tính đến một yếu tố khi quyết định.",
+      "example": "Take children’s other duties into account.",
+      "translation": "Hãy tính đến những việc khác các bạn phải làm.",
+      "contrast": "Take into account có nghĩa cân nhắc. Take over nghĩa là tiếp quản.",
+      "speaking": {
+        "prompt": "Thừa nhận giá trị của lượt bằng nhau rồi giải thích một trở ngại về lịch.",
+        "checklist": "Nêu lợi ích, giới hạn và ai chịu ảnh hưởng.",
+        "model": "Equal slots make the rules clear, but children with duties at that time still cannot use theirs.",
+        "translation": "Lượt bằng nhau giúp quy tắc rõ ràng, nhưng các bạn bận việc giờ đó vẫn không dùng được lượt."
+      },
+      "writing": {
+        "prompt": "Viết quy tắc đổi lượt bảo vệ cả người không tìm được bạn đổi.",
+        "checklist": "Nêu quyền đổi và phương án nếu không ghép được.",
+        "model": "Children may swap slots. Anyone unable to find a partner can ask for a later slot without giving up their turn.",
+        "translation": "Các bạn được đổi lượt. Ai không tìm được người đổi có thể xin lượt muộn hơn mà vẫn giữ lượt của mình."
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "A1",
+      "objective": "Nghe và chỉ đường đến cầu.",
+      "phrase": "go straight ahead",
+      "usage": "Đi thẳng theo hướng đang nhìn.",
+      "example": "Go straight ahead to the bridge.",
+      "translation": "Đi thẳng tới cây cầu.",
+      "contrast": "Straight ahead là đi thẳng. Turn left là đổi hướng sang trái.",
+      "speaking": {
+        "prompt": "Một bạn hỏi đường đến cầu. Chỉ bạn đi thẳng từ cổng.",
+        "checklist": "Nêu hướng đi và đích đến.",
+        "model": "Go straight ahead from the gate to the bridge.",
+        "translation": "Đi thẳng từ cổng đến cầu."
+      },
+      "writing": {
+        "prompt": "Nhắn bạn điểm hẹn và đồ cần mang.",
+        "checklist": "Ghi nơi gặp và một vật cần đem.",
+        "model": "Meet me at the bridge. Please bring some water.",
+        "translation": "Gặp mình ở cầu. Nhớ mang theo nước."
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "A2",
+      "objective": "Đổi đường khi cầu đóng.",
+      "phrase": "take the lower trail",
+      "usage": "Đi theo lối mòn phía dưới.",
+      "example": "Take the lower trail to the picnic area.",
+      "translation": "Đi lối mòn phía dưới tới khu dã ngoại.",
+      "contrast": "Take a trail là đi theo lối. Take a break là nghỉ một lát.",
+      "speaking": {
+        "prompt": "Báo cho bạn cầu đang đóng và đề nghị đi lối khác.",
+        "checklist": "Nêu lý do và lối thay thế.",
+        "model": "The bridge is closed today. Let’s take the lower trail instead.",
+        "translation": "Hôm nay cầu đóng. Mình đi lối mòn phía dưới thay nhé."
+      },
+      "writing": {
+        "prompt": "Nhắn bạn chỗ đợi nếu bạn ấy đến trước.",
+        "checklist": "Dùng if, nêu điều kiện và vị trí.",
+        "model": "If you arrive first, wait for me at the gate.",
+        "translation": "Nếu tới trước, hãy đợi mình ở cổng."
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "B1",
+      "objective": "Tổ chức lại chuyến đi khi tầm nhìn kém.",
+      "phrase": "turn back",
+      "usage": "Quay lại theo hướng vừa đi.",
+      "example": "We had to turn back.",
+      "translation": "Nhóm phải quay lại.",
+      "contrast": "Turn back là quay lại. Turn around có thể chỉ xoay người hoặc xe.",
+      "speaking": {
+        "prompt": "Kể ngắn vì sao nhóm dừng và đã làm gì sau đó.",
+        "checklist": "Nêu sự cố và thứ tự xử lý.",
+        "model": "We could not see the next marker, so we turned back and waited at the shelter.",
+        "translation": "Nhóm không thấy dấu đường kế tiếp, nên quay lại và đợi ở chỗ trú."
+      },
+      "writing": {
+        "prompt": "Viết lời dặn chụp ảnh bản đồ sau khi đã qua cầu.",
+        "checklist": "Dặn cất điện thoại khi qua cầu và thời điểm được chụp.",
+        "model": "Keep your phone in your bag while crossing. Once you reach the other side, take a photo of the board.",
+        "translation": "Cất điện thoại trong túi khi qua cầu. Sang bên kia rồi hãy chụp bảng chỉ đường."
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "B2",
+      "objective": "Bảo vệ lựa chọn đường an toàn hơn.",
+      "phrase": "on balance",
+      "usage": "Nêu kết luận sau khi cân nhắc hai mặt.",
+      "example": "On balance, the longer route is safer today.",
+      "translation": "Cân nhắc các mặt, hôm nay đường dài an toàn hơn.",
+      "contrast": "At first glance là nhận xét ban đầu. On balance là kết luận đã cân nhắc.",
+      "speaking": {
+        "prompt": "Bạn muốn đi lối tắt. Hãy phản hồi bằng một lợi ích và một rủi ro.",
+        "checklist": "Nhắc thời gian tiết kiệm, rủi ro sau mưa và lựa chọn.",
+        "model": "The shortcut saves time, but it gets slippery after rain. I would take the longer path today.",
+        "translation": "Lối tắt tiết kiệm thời gian, nhưng trơn sau mưa. Hôm nay mình sẽ chọn đường dài."
+      },
+      "writing": {
+        "prompt": "Viết thông báo hai câu giúp người mới chọn lối sau cơn mưa.",
+        "checklist": "Nêu điều kiện, lựa chọn và căn cứ.",
+        "model": "After rain, use the longer path. It has railings along the steep section.",
+        "translation": "Sau mưa, đi lối dài hơn. Lối đó có tay vịn suốt đoạn dốc."
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "C1",
+      "objective": "Phân biệt số người tham gia tăng và nguyên nhân.",
+      "phrase": "may have helped",
+      "usage": "Nêu một khả năng về tác động đã xảy ra.",
+      "example": "The new route may have helped.",
+      "translation": "Lối mới có thể đã có tác động tích cực.",
+      "contrast": "May have helped giữ mức dè dặt. Caused the increase khẳng định quan hệ nhân quả.",
+      "speaking": {
+        "prompt": "Giải thích vì sao chưa thể kết luận lối dễ hơn làm số người tham gia tăng.",
+        "checklist": "Nêu hai thay đổi và giới hạn của dữ kiện.",
+        "model": "The easier route may have helped, but the schedule changed at the same time. We cannot separate their effects yet.",
+        "translation": "Lối dễ hơn có thể giúp, nhưng lịch cũng đổi cùng lúc. Chưa thể tách tác động của hai việc."
+      },
+      "writing": {
+        "prompt": "Viết một câu hỏi cho người chưa đăng ký và nói vì sao nên hỏi họ.",
+        "checklist": "Hỏi về một rào cản và nêu góc nhìn còn thiếu.",
+        "model": "Would a different time make it easier for you to join? Our poll only reached people who already take part.",
+        "translation": "Giờ khác có giúp bạn dễ tham gia hơn không? Khảo sát chỉ tới được người vốn đã tham gia."
+      }
+    },
+    {
+      "age": "Teen",
+      "level": "C2",
+      "objective": "Viết mô tả tuyến đường chính xác cho khách mới.",
+      "phrase": "reflect … rather than …",
+      "usage": "Nêu tiêu chí thực sự được phản ánh.",
+      "example": "The label reflects length rather than overall difficulty.",
+      "translation": "Nhãn phản ánh độ dài hơn là độ khó tổng thể.",
+      "contrast": "Reflects liên hệ với tiêu chí được tính. Overlooks chỉ điều bị bỏ qua.",
+      "speaking": {
+        "prompt": "Giải thích cho khách vì sao tuyến ngắn vẫn có thể khó đi.",
+        "checklist": "Giữ thông tin tuyến ngắn và nêu trở ngại cụ thể.",
+        "model": "It is a short walk, but the last section is a steep descent over uneven ground.",
+        "translation": "Đường ngắn, nhưng đoạn cuối xuống dốc lớn trên mặt đường gồ ghề."
+      },
+      "writing": {
+        "prompt": "Viết chú giải giữ nhãn so sánh và bổ sung thông tin tiếp cận.",
+        "checklist": "Nêu nhãn đo gì, hạn chế gì và chi tiết cần thêm.",
+        "model": "The rating compares distance only. Add a terrain note about the steep descent so visitors can judge the route for themselves.",
+        "translation": "Xếp hạng chỉ so quãng đường. Thêm ghi chú về đoạn xuống dốc để khách tự đánh giá tuyến."
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "A1",
+      "objective": "Mua vé và tìm đúng chỗ thanh toán.",
+      "phrase": "I’d like …, please.",
+      "usage": "Nói lịch sự mình muốn mua hoặc gọi món gì.",
+      "example": "I’d like a ticket, please.",
+      "translation": "Vui lòng cho tôi một vé.",
+      "contrast": "I have a ticket là đã có vé. I’d like a ticket là muốn mua hoặc xin vé.",
+      "speaking": {
+        "prompt": "Bạn đến quầy mua hai vé. Nói với nhân viên.",
+        "checklist": "Dùng lời đề nghị lịch sự và nói số lượng.",
+        "model": "I’d like two tickets, please.",
+        "translation": "Vui lòng cho tôi hai vé."
+      },
+      "writing": {
+        "prompt": "Nhắn bạn vị trí quầy và nhắc giữ biên lai.",
+        "checklist": "Nêu nơi thanh toán và điều cần giữ.",
+        "model": "Pay at the counter by the door. Keep your receipt.",
+        "translation": "Trả tiền tại quầy cạnh cửa. Hãy giữ biên lai."
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "A2",
+      "objective": "Dời cuộc hẹn và xác nhận giờ mới.",
+      "phrase": "Could we move … to …?",
+      "usage": "Đề nghị đổi ngày hay giờ một cách lịch sự.",
+      "example": "Could we move the appointment to Friday?",
+      "translation": "Mình dời cuộc hẹn sang thứ Sáu được không?",
+      "contrast": "Move to nêu mốc mới. Cancel là hủy và chưa có mốc thay thế.",
+      "speaking": {
+        "prompt": "Bạn không rảnh thứ Hai. Đề nghị đổi cuộc hẹn sang thứ Ba.",
+        "checklist": "Nêu ngày bận và ngày thay thế.",
+        "model": "I’m not free on Monday. Could we move the appointment to Tuesday?",
+        "translation": "Tôi bận thứ Hai. Có thể dời cuộc hẹn sang thứ Ba không?"
+      },
+      "writing": {
+        "prompt": "Viết tin xác nhận cuộc hẹn thứ Năm lúc hai giờ chiều, đến sớm mười phút.",
+        "checklist": "Ghi đúng ngày, giờ hẹn và giờ đến.",
+        "model": "The appointment is at two on Thursday afternoon. I’ll arrive at ten to two.",
+        "translation": "Cuộc hẹn lúc hai giờ chiều thứ Năm. Tôi sẽ đến lúc một giờ năm mươi."
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "B1",
+      "objective": "Xử lý đơn hàng thiếu kiện.",
+      "phrase": "sort out the problem",
+      "usage": "Tìm cách giải quyết vấn đề.",
+      "example": "I’ll speak to the driver to sort out the problem.",
+      "translation": "Tôi sẽ hỏi tài xế để giải quyết vấn đề.",
+      "contrast": "Sort out the problem là xử lý. Point out the problem chỉ mới nêu vấn đề.",
+      "speaking": {
+        "prompt": "Giấy ghi ba kiện nhưng bạn chỉ nhận hai. Hãy báo và đề nghị kiểm tra.",
+        "checklist": "Nêu số trên phiếu, số thực nhận và bước kế tiếp.",
+        "model": "The note says three boxes, but we received two. Could you check with the driver before we sign?",
+        "translation": "Phiếu ghi ba kiện nhưng chúng tôi nhận hai. Bạn kiểm tra với tài xế trước khi chúng tôi ký được không?"
+      },
+      "writing": {
+        "prompt": "Nhắn khách nơi nhận đơn mới và giấy tờ cần đem.",
+        "checklist": "Nêu vị trí và một giấy tờ cần xuất trình.",
+        "model": "Please collect your order near the square. Bring your confirmation email so we can find the order.",
+        "translation": "Vui lòng nhận đơn gần quảng trường. Hãy đem email xác nhận để chúng tôi tìm đơn."
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "B2",
+      "objective": "So sánh hai cách đặt chỗ bằng dữ liệu thực tế.",
+      "phrase": "keep an option open",
+      "usage": "Duy trì một lựa chọn trong khi quyết định.",
+      "example": "Keep phone booking open during the trial.",
+      "translation": "Duy trì đặt qua điện thoại trong đợt thử.",
+      "contrast": "Keep open là vẫn mở. Reopen là mở lại sau khi đã đóng.",
+      "speaking": {
+        "prompt": "Đồng nghiệp muốn bỏ đặt chỗ bằng điện thoại. Đề xuất thử song song.",
+        "checklist": "Nêu lợi ích của trực tuyến và lý do giữ điện thoại.",
+        "model": "Online booking could reduce calls, but some users need help with the form. I would keep both options during the trial.",
+        "translation": "Đặt trực tuyến có thể giảm cuộc gọi, nhưng một số người cần hỗ trợ điền mẫu. Tôi sẽ giữ cả hai cách trong lúc thử."
+      },
+      "writing": {
+        "prompt": "Viết cách đo khối lượng công việc của nhân viên sau khi thử.",
+        "checklist": "Tính hai phần công việc và nêu mục đích so sánh.",
+        "model": "Compare time spent taking calls with time spent correcting forms, and track total staff time before and after the pilot.",
+        "translation": "So thời gian nhận cuộc gọi với thời gian sửa biểu mẫu, đồng thời theo dõi tổng giờ làm trước và sau thử nghiệm."
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "C1",
+      "objective": "Xác định giới hạn của báo cáo khảo sát.",
+      "phrase": "exclude people who …",
+      "usage": "Nêu nhóm người vắng mặt trong dữ liệu.",
+      "example": "The survey excludes people who gave up.",
+      "translation": "Khảo sát bỏ qua những người đã bỏ dở.",
+      "contrast": "Exclude nêu ai không có trong mẫu. Misrepresent nói dữ liệu hoặc cách trình bày gây hiểu sai.",
+      "speaking": {
+        "prompt": "Báo cáo điểm hài lòng cao. Nêu giới hạn và cách khảo sát bổ sung.",
+        "checklist": "Công nhận kết quả, nêu nhóm bị bỏ sót và cách hỏi họ.",
+        "model": "The feedback is encouraging, but it excludes users who abandoned the form. Ask those users which step caused them to stop.",
+        "translation": "Phản hồi đáng khích lệ nhưng bỏ sót người bỏ dở. Hãy hỏi họ bước nào khiến họ dừng lại."
+      },
+      "writing": {
+        "prompt": "Viết câu giải thích vì sao giá giảm chưa chứng minh nền tảng online tiết kiệm.",
+        "checklist": "Nêu cả thay đổi phí và mức chắc chắn.",
+        "model": "Prices fell after the move online, but fees changed in the same month. The available figures do not isolate the effect of the platform.",
+        "translation": "Giá giảm sau khi chuyển online, nhưng phí đổi cùng tháng. Số liệu hiện có chưa tách được tác động của nền tảng."
+      }
+    },
+    {
+      "age": "Adult",
+      "level": "C2",
+      "objective": "Trình bày chi phí chuyển từ đơn vị sang người dùng.",
+      "phrase": "account for user time",
+      "usage": "Tính thời gian người dùng vào phép đo.",
+      "example": "The estimate should account for user time.",
+      "translation": "Ước tính cần tính cả giờ của người dùng.",
+      "contrast": "Account for có thể là tính đến hoặc giải thích. Ở đây nghĩa là đưa vào phép tính.",
+      "speaking": {
+        "prompt": "Tóm tắt cho hội đồng lợi ích đã đo và điều còn bỏ sót.",
+        "checklist": "Phân biệt thời gian nhân viên và thời gian người dân.",
+        "model": "The reform saves staff time, but the estimate excludes the time residents spend correcting forms. We cannot yet call it a net saving.",
+        "translation": "Cải cách tiết kiệm giờ nhân viên nhưng ước tính bỏ giờ người dân sửa biểu mẫu. Chưa thể gọi đó là khoản tiết kiệm ròng."
+      },
+      "writing": {
+        "prompt": "Viết điều kiện để mở rộng cải cách kèm cách tính.",
+        "checklist": "Đặt điều kiện cần và nêu hai nhóm thời gian phải đo.",
+        "model": "Expand only if the pilot reduces the combined time spent by staff and residents. Report both figures separately before combining them.",
+        "translation": "Chỉ mở rộng nếu thử nghiệm giảm tổng thời gian của nhân viên và người dân. Báo cáo riêng từng số trước khi cộng."
+      }
+    }
+  ]
+}

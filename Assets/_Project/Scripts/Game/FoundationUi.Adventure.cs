@@ -20,6 +20,9 @@ namespace EnglishAdventure.Presentation
             AddWorldPad();
         }
 
+        internal Button CreateForestReviewButton(Action open) => MakeButton("Chỉ dẫn của Mira", new Vector2(0, 1),
+            new Vector2(135, -105), new Vector2(236, 49), Teal, Paper, open);
+
         internal void BeginEncounter()
         {
             foreach (Transform item in safeArea)

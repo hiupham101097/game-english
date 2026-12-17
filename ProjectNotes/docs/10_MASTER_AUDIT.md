@@ -9,9 +9,9 @@ Các trạng thái được dùng trong bảng gồm **Chưa rà soát**, **Chư
 | Mã | Hạng mục | Ưu tiên | Trạng thái | Bằng chứng và việc cần làm |
 | --- | --- | --- | --- | --- |
 | 01 | Tiêu chuẩn đào tạo | P0 | Có nhưng chưa chuẩn | Game dùng nhãn A1–C2. [Quy chuẩn nâng cấp](11_ACADEMIC_STANDARD.md) đã có mục tiêu đo được và ma trận đề xuất. Cần gắn mục tiêu vào từng bài và kiểm tra độ phù hợp của đề. |
-| 02 | Chương trình và lộ trình | P0 | Có nhưng chưa chuẩn | Mira có buổi A1, Thư viện có bài mẫu A1–C2 và Studio xuất lộ trình ngắn. Đã thêm đơn vị thử Pre-A1 → A1 **Bữa sáng cùng Mira**. Vẫn cần chuỗi nhiều bài, bài vận dụng và ôn riêng theo cấp. |
+| 02 | Chương trình và lộ trình | P0 | Có nhưng chưa chuẩn | Mira có đơn vị thử Pre-A1 → A1 **Bữa sáng cùng Mira**. Thư viện có hai bài liền nhau cho mỗi cấp A1–C2, mỗi bài có bốn kỹ năng. Studio xuất lộ trình ngắn. Còn cần mở rộng ngân hàng và xây lịch ôn theo lỗi. |
 | 03 | Dữ liệu tiếng Anh | P0 | Có nhưng chưa chuẩn | Mira, Thư viện, Hầm ngục, bộ đề theo tuổi và Studio có định dạng riêng. Cần mã hoạt động ổn định, mục tiêu học, đáp án hoặc rubric, phiên bản và bằng chứng duyệt trên từng mục. |
-| 04 | Từ vựng và ngữ nghĩa | P0 | Có nhưng chưa chuẩn | Sổ từ Mira có nghĩa và câu song ngữ, Word Match ghép nghĩa. Bổ sung dạng từ, nghĩa theo ngữ cảnh, phiên âm có nguồn và cụm từ thông dụng. |
+| 04 | Từ vựng và ngữ nghĩa | P0 | Có nhưng chưa chuẩn | Sổ từ Mira có nghĩa và câu song ngữ. Thư viện có 24 mục tra cứu theo bài, gồm phiên âm Anh Mỹ, từ loại, nghĩa trong tình huống, cách kết hợp và ví dụ có dịch. Còn cần mở rộng theo mục tiêu học và nối với ôn từ. |
 | 05 | Ngữ pháp và cấu trúc câu | P0 | Có nhưng chưa chuẩn | GrammarCoaching nhận diện một số lỗi về thì, hòa hợp và mạo từ. Chưa có chuỗi bài theo mục tiêu, bài củng cố và kiểm tra kiến thức sau phản hồi. |
 | 06 | Cú pháp và cấu tạo từ | P0 | Có nhưng chưa chuẩn | Mira có xếp từ thành câu. Chưa có bài có hệ thống về biến đổi câu, cấu tạo từ và ghép cụm từ. |
 | 07 | Nghe | P0 | Có nhưng chưa chuẩn | Bài đầu vào, Thư viện và khóa Hầm ngục dùng âm thanh. Đã kiểm tra tín hiệu và luồng trả lời trên Windows. Thiếu ma trận nhiều dạng bài, kiểm soát độ khó và rà khớp audio–lời thoại cho toàn bộ ngân hàng. |
@@ -34,29 +34,29 @@ Các trạng thái được dùng trong bảng gồm **Chưa rà soát**, **Chư
 | Mã | Phạm vi hiện có | Khoảng trống |
 | --- | --- | --- |
 | G01 | Bản đồ và hình minh họa | Bài nhận diện hình theo từ hoặc âm thanh. |
-| G02 | Word Match với Mira | Mở rộng theo nghĩa, chủ đề và cấp. |
+| G02 | Word Match với Mira và ghép ba cặp Anh–Việt theo cấp, nhóm tuổi trong Thư viện | Mở rộng ngân hàng theo chủ đề. |
 | G03 | Sổ từ có thể mở lại | Thẻ truy hồi và lịch ôn. |
-| G04 | Có gõ bài tự viết | Bài chính tả với đáp án và biến thể cho phép. |
+| G04 | Bài tự viết, nghe chép và dịch Việt–Anh có ô gõ | Kiểm định biến thể được chấp nhận trong bài mở. |
 | G05 | Một số giải thích dạng động từ | Bài word family và biến đổi từ. |
 | G06 | Các cụm từ trong sổ từ | Bài ghép collocation. |
 | G07 | Mira, Thư viện, bài đầu vào và Hầm ngục | Lập ma trận loại nhiệm vụ nghe. |
-| G08 | Chưa có bài nghe chép độc lập | Kiểm tra cách chuẩn hóa đáp án và chính tả. |
+| G08 | Có nghe chép độc lập theo cấp và tuổi trong chặng Nghe và nói | Mở rộng số đoạn mỗi bộ và thử mức độ dễ nghe với người học. |
 | G09 | Chưa có bộ minimal pairs | Chọn cặp âm, nguồn mẫu và tiêu chí nghe. |
-| G10 | Đọc thành tiếng và nghe câu mẫu ở một số bài | Luồng nghe, nhắc lại, tự so với bản ghi. |
+| G10 | Nghe mẫu, thu qua micro, nghe lại bản ghi và đối chiếu lời nhận dạng | Kiểm định độ rõ phát âm với mẫu người học. |
 | G11 | Nhận dạng và đối chiếu từ | Rubric độ rõ đã kiểm định trước khi cho điểm phát âm. |
 | G12 | Xếp từ thành câu ở Mira | Nhiều cấu trúc và nhiều trật tự câu được chấp nhận. |
 | G13 | Góp ý ngữ pháp Nói/Viết | Chuỗi bài thách thức theo mục tiêu. |
 | G14 | Công cụ tạo bộ câu ngữ pháp ngoài game | Bài điền từ liên kết vào tiến độ trong game. |
-| G15 | AI chỉ lỗi sau khi nộp bài | Người chơi chủ động tìm, phân loại và sửa lỗi. |
+| G15 | AI góp ý bài viết và chặng có câu chọn cách sửa lỗi với lời giải từng lựa chọn | Mở rộng sang tự nhập bản sửa và phân loại lỗi. |
 | G16 | Chưa có bài biến đổi câu | Đề viết lại với các phương án giữ nghĩa. |
 | G17 | Thư viện, bài đầu vào, Rừng và Chiến trường | Bao phủ rõ loại mục tiêu đọc. |
 | G18 | Có đồ họa thế giới để dùng làm ngữ cảnh | Bài nói và viết dựa trên một hình với rubric. |
 | G19 | Có đề kể chuyện tự viết | Chuỗi xây dựng, sửa và hoàn thiện câu chuyện. |
 | G20 | AI góp ý câu trả lời đơn | Hội thoại nhiều lượt với mục tiêu và kiểm soát nội dung. |
-| G21 | Mira và tình huống nói | Vai, mục đích giao tiếp, phản hồi theo lựa chọn. |
+| G21 | Mira, tình huống nói và bài chọn lời đáp theo vai với phản hồi cho từng lựa chọn | Luyện hội thoại nhiều lượt theo mục tiêu. |
 | G22 | Có đề trình bày quan điểm | Trao đổi lập luận với AI nhiều lượt. |
 | G23 | Gợi ý theo ngữ cảnh trong Thư viện và Rừng | Bài so sánh cách diễn đạt theo vai và văn phong. |
-| G24 | Chơi lại và thử thách phá khiên | Chọn câu ôn theo lỗi và lịch đến hạn. |
+| G24 | Chặng Thư viện giữ danh sách các dạng cần ôn theo cấp và nhóm tuổi sau khi đóng game | Thêm lịch đến hạn và mức độ nắm vững từng mục tiêu. |
 | G25 | Quái Rêu, Vệ Binh Đá và thử thách phá khiên | Nhiệm vụ cuối chương có tiêu chí tổng hợp nhiều kỹ năng. |
 
 Mười lăm nhóm chức năng trong kế hoạch có thể dùng chung hệ Unity, Studio và backend hiện có. Unity đang giữ gameplay, bài tập, kiểm tra và tiến độ cục bộ. Studio giữ biên soạn và phát hành nội dung bổ sung. Các phần cần xây tiếp là chương trình, kho kiến thức, rubric, ôn tập và phân tích theo mục tiêu. Định danh và phiên bản nội dung cần ổn định trước khi lưu phân tích năng lực dài hạn.
@@ -77,7 +77,8 @@ Mười lăm nhóm chức năng trong kế hoạch có thể dùng chung hệ Un
 ## Bằng chứng và tiêu chí còn mở
 
 - **Giai đoạn 5 (AI).** Rubric đã nối vào bài đầu vào Nói và Viết. Trường hợp phản biện yêu cầu đoạn trích có cả ý kiến phản đối lẫn phần trả lời. Các cách diễn đạt gián tiếp mà bộ lọc chưa kiểm chứng được sẽ hiện **Chưa đủ căn cứ**. Cần tiếp tục kiểm tra bài nhiều ý bằng mẫu mới trước khi dùng kết quả để nâng cấp hoặc phát hành gói rubric.
-- **Giai đoạn 6 (Học thích ứng).** Bài Mira có ôn theo một vòng cố định. Hàng đợi ôn theo lỗi lặp lại, cập nhật mức nắm vững theo mục tiêu và lời giải thích lý do đề xuất bài vẫn chưa có.
+- **Giai đoạn 6 (Học thích ứng).** Nghe và Đọc có lịch riêng từ A1 đến C2, lưu theo tuổi và cấp. Mục tiêu cuối buổi học giúp chọn kỹ năng khi có nhiều bài đến hạn và mở bài luyện trong ngày trống. Mỗi kỹ năng luân phiên một bài theo tuổi và hai bài chung theo cấp. Kiểm tra cấu trúc và tín hiệu bằng `node tools/learning-review/check-age-review.mjs`. Điền từ A1–A2 vẫn mở nhiệm vụ ở Rừng. Còn cần tăng số ngữ cảnh theo tuổi, đo mức ghi nhớ trên dữ liệu người học và kiểm chứng cách chấm trước khi tự hẹn bài Nói và Viết theo lỗi.
+
 
 - **Windows.** Đã đọc lại ba báo cáo XML của lượt `phase-1-windows-acceptance-20261216-150237-158` trong `Logs/`. Ca đánh giá kiểm tra đề theo tuổi, phát clip và phản hồi. Ca mô hình giọng nói nâng cao tùy chọn chưa được chạy trong lượt 30 ca này.
 - **Đơn vị Bữa sáng cùng Mira.** Ba lượt Windows liên tiếp đạt 33/33 ca. Bài kiểm thử mới đi từ chọn Pre-A1 tới bài Mira, phát bốn clip, quay lại bài đang dở, chấm biến thể đúng của câu viết, ôn bằng câu mới và chuyển sang bài A1. Báo cáo nằm trong `Logs/phase-1-windows-acceptance-20261216-160910-002/verified-replay/`.

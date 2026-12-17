@@ -112,6 +112,7 @@ namespace EnglishAdventure.Presentation
         public string answer;
         public string hint;
         public string explanation;
+        public string[] optionNotes;
         public string audio;
         public string transcript;
 

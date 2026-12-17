@@ -7,18 +7,36 @@
         "audio": "LibraryA1",
         "transcript": "Hi! My name is Anna. I live near the park. I walk to school every day.",
         "prompt": "How does Anna get to school?",
-        "options": ["By bike", "On foot", "By bus"],
+        "options": [
+          "By bike",
+          "On foot",
+          "By bus"
+        ],
         "answer": "On foot",
         "hint": "Listen for the verb before “to school”.",
-        "explanation": "She says “I walk to school”. Walking means going on foot."
+        "explanation": "She says “I walk to school”. Walking means going on foot.",
+        "optionNotes": [
+          "Đi bằng xe đạp. Chọn khi nghe “I ride my bike” hoặc “I cycle”.",
+          "Đi bộ. Anna nói “I walk to school”.",
+          "Đi xe buýt. Chọn khi nghe “I take the bus”."
+        ]
       },
       "passage": "Hi Ben! The library opens at ten on Saturday. Meet me at the main door at half past ten. — Anna",
       "reading": {
         "prompt": "When do Anna and Ben meet?",
-        "options": ["At 10:30", "At 10:00", "At 11:30"],
+        "options": [
+          "At 10:30",
+          "At 10:00",
+          "At 11:30"
+        ],
         "answer": "At 10:30",
         "hint": "Find the time after “Meet me”.",
-        "explanation": "“Half past ten” means 10:30. Ten o’clock is the opening time."
+        "explanation": "“Half past ten” means 10:30. Ten o’clock is the opening time.",
+        "optionNotes": [
+          "Lúc 10 giờ 30. “Meet me at half past ten” cho biết giờ hẹn.",
+          "Lúc 10 giờ. Đây là giờ thư viện mở cửa.",
+          "Lúc 11 giờ 30. “Half past eleven” mới có nghĩa này."
+        ]
       },
       "speaking": {
         "prompt": "Introduce yourself to a new classmate. Say your name and one thing you like.",
@@ -27,6 +45,36 @@
       "writing": {
         "prompt": "Send a classmate two short sentences. Say where and when to meet.",
         "model": "Let’s meet by the library. I can be there at ten."
+      },
+      "guide": {
+        "objective": "Giới thiệu tên, sở thích và hẹn gặp bằng câu ngắn.",
+        "steps": [
+          "Nghe động từ chỉ cách Anna đến trường.",
+          "Nói tên rồi nêu một sở thích bằng I like…",
+          "Phân biệt giờ mở cửa và giờ hẹn.",
+          "Nêu địa điểm và giờ trong hai câu ngắn."
+        ],
+        "grammar": "I live near the park. → I + động từ nguyên mẫu + nơi chốn.\nDùng hiện tại đơn để nói nơi ở hoặc thói quen. Với she/he, dùng lives hoặc walks.\n\nLet’s meet at ten. → Let’s + động từ nguyên mẫu để rủ ai làm gì. Dùng at trước giờ, on trước ngày.\nVí dụ: Let’s meet at ten on Saturday. (Gặp nhau lúc mười giờ thứ Bảy nhé.)",
+        "terms": [
+          {
+            "term": "on foot",
+            "pronunciation": "/ɑn fʊt/",
+            "category": "cụm trạng ngữ",
+            "meaning": "đi bộ",
+            "usage": "go on foot; cũng có thể dùng động từ walk.",
+            "example": "I go to school on foot.",
+            "translation": "Tôi đi bộ đến trường."
+          },
+          {
+            "term": "half past",
+            "pronunciation": "/hæf pæst/",
+            "category": "cụm chỉ giờ",
+            "meaning": "giờ rưỡi",
+            "usage": "half past + giờ; half past ten là 10:30.",
+            "example": "It’s half past ten.",
+            "translation": "Bây giờ là mười giờ rưỡi."
+          }
+        ]
       }
     },
     {
@@ -36,18 +84,36 @@
         "audio": "LibraryA2",
         "transcript": "Hello, this is a message for everyone on the walking tour. The weather is too wet for the park, so we’re meeting at the museum instead. Please arrive at a quarter past two. The tour still starts at half past two.",
         "prompt": "What has changed?",
-        "options": ["The starting time", "The tour guide", "The meeting place"],
+        "options": [
+          "The starting time",
+          "The tour guide",
+          "The meeting place"
+        ],
         "answer": "The meeting place",
         "hint": "Listen for what comes before “instead”.",
-        "explanation": "The group will meet at the museum instead of the park. The tour’s starting time stays the same."
+        "explanation": "The group will meet at the museum instead of the park. The tour’s starting time stays the same.",
+        "optionNotes": [
+          "Giờ bắt đầu. Chuyến tham quan vẫn bắt đầu ở giờ cũ, 2 giờ 30.",
+          "Hướng dẫn viên. Dùng nếu thông báo nói có người dẫn mới.",
+          "Địa điểm tập trung. Nhóm tập trung ở bảo tàng thay cho công viên."
+        ]
       },
       "passage": "We’ve booked a table for four at Cafe Lane at 6:30. The bus is slow at that time, so I’ll take the train. Please call the cafe if you’ll arrive more than fifteen minutes late.",
       "reading": {
         "prompt": "What should you do if you’ll arrive at 7:00?",
-        "options": ["Take the bus", "Call the cafe", "Book another table"],
+        "options": [
+          "Take the bus",
+          "Call the cafe",
+          "Book another table"
+        ],
         "answer": "Call the cafe",
         "hint": "Compare your arrival time with the booking time.",
-        "explanation": "7:00 is 30 minutes after 6:30, so you should call the cafe."
+        "explanation": "7:00 is 30 minutes after 6:30, so you should call the cafe.",
+        "optionNotes": [
+          "Đi xe buýt. Dùng nếu câu hỏi hỏi cách đi và lời dặn yêu cầu đi xe buýt.",
+          "Gọi cho quán cafe. Tới 7 giờ là trễ 30 phút, quá mức 15 phút nêu trong lời dặn.",
+          "Đặt bàn khác. Dùng nếu bàn cũ bị hủy hoặc bạn cần một bàn mới."
+        ]
       },
       "speaking": {
         "prompt": "Tell a friend you cannot meet at six. Give a reason and suggest another time.",
@@ -56,6 +122,36 @@
       "writing": {
         "prompt": "Write a short message changing a meeting place. Give the new place, time and a reason.",
         "model": "It’s raining, so let’s meet at the library instead of the park. I’ll be there at half past two."
+      },
+      "guide": {
+        "objective": "Thông báo thay đổi và đề xuất thời gian hoặc địa điểm mới.",
+        "steps": [
+          "Nghe instead để xác định điều được thay thế.",
+          "Nói thời gian cũ, lý do và đề xuất giờ mới.",
+          "So sánh giờ đến với giờ đặt bàn.",
+          "Ghi nơi mới, giờ và lý do theo thứ tự rõ ràng."
+        ],
+        "grammar": "Dùng because để nêu nguyên nhân và so để nêu kết quả.\nWe’re meeting indoors because it’s raining. (Chúng ta gặp trong nhà vì trời đang mưa.)\nIt’s raining, so we’re meeting indoors. (Trời đang mưa nên chúng ta gặp trong nhà.)\n\nDùng Could we + động từ nguyên mẫu? để đề xuất lịch khác một cách lịch sự.",
+        "terms": [
+          {
+            "term": "instead",
+            "pronunciation": "/ɪnˈstɛd/",
+            "category": "trạng từ",
+            "meaning": "thay vào đó",
+            "usage": "Dùng cuối câu; instead of + danh từ hoặc V-ing.",
+            "example": "Let’s walk instead.",
+            "translation": "Thay vào đó, mình đi bộ nhé."
+          },
+          {
+            "term": "book",
+            "pronunciation": "/bʊk/",
+            "category": "động từ",
+            "meaning": "đặt trước chỗ hoặc dịch vụ",
+            "usage": "book a table, book a room; quá khứ là booked.",
+            "example": "We booked a table for four.",
+            "translation": "Chúng tôi đã đặt bàn cho bốn người."
+          }
+        ]
       }
     },
     {
@@ -65,18 +161,36 @@
         "audio": "LibraryB1",
         "transcript": "We had planned to run our book swap in the main hall, but the heating broke down yesterday. The small room upstairs is warm, although it only holds twenty people at a time. Rather than cancel, we’ll give visitors a time slot when they arrive. Volunteers should explain the new arrangement at the entrance.",
         "prompt": "How will the organisers deal with the smaller room?",
-        "options": ["Move the event outside", "Admit visitors in timed groups", "Ask visitors to leave their books"],
+        "options": [
+          "Move the event outside",
+          "Admit visitors in timed groups",
+          "Ask visitors to leave their books"
+        ],
         "answer": "Admit visitors in timed groups",
         "hint": "Listen to the decision after “Rather than cancel”.",
-        "explanation": "Giving each visitor a time slot lets organisers limit how many people enter together."
+        "explanation": "Giving each visitor a time slot lets organisers limit how many people enter together.",
+        "optionNotes": [
+          "Chuyển sự kiện ra ngoài. Dùng nếu thông báo chọn một địa điểm ngoài trời. Bài nghe chọn phòng nhỏ ở tầng trên.",
+          "Đón khách theo nhóm với khung giờ riêng. Mỗi lượt chỉ có thể vào tối đa 20 người.",
+          "Yêu cầu khách để sách lại. Dùng nếu có hướng dẫn cụ thể về nơi bỏ sách. Bài nghe hướng dẫn chia khung giờ."
+        ]
       },
       "passage": "The neighbourhood garden used to open only on Saturdays. Some volunteers wanted longer hours, while others worried about maintenance. They agreed to try Wednesday evenings for one month and record the number of visitors and the extra work involved.",
       "reading": {
         "prompt": "Why did the volunteers agree to a one-month trial?",
-        "options": ["To recruit a new manager", "To end Saturday opening", "To see whether extra opening is practical"],
+        "options": [
+          "To recruit a new manager",
+          "To end Saturday opening",
+          "To see whether extra opening is practical"
+        ],
         "answer": "To see whether extra opening is practical",
         "hint": "Look for the two things they plan to record.",
-        "explanation": "They will compare visitor numbers and extra work before deciding whether to keep the longer hours."
+        "explanation": "They will compare visitor numbers and extra work before deciding whether to keep the longer hours.",
+        "optionNotes": [
+          "Tuyển người quản lý mới. Dùng nếu thử nghiệm nhằm kiểm tra nhu cầu nhân sự mới.",
+          "Ngừng mở cửa thứ Bảy. Dùng nếu thử nghiệm là thay ngày thứ Bảy bằng ngày khác. Họ thêm thứ Tư.",
+          "Xem mở thêm có khả thi hay không. Họ ghi cả số lượt đến lẫn khối lượng việc tăng thêm."
+        ]
       },
       "speaking": {
         "prompt": "Describe a change to an event. Explain the problem, your solution and how people reacted.",
@@ -85,6 +199,36 @@
       "writing": {
         "prompt": "Write a short email to volunteers. Explain the room change and say what they should do.",
         "model": "Hi everyone, the main hall has no heating, so the swap will take place upstairs. Please welcome visitors at the entrance and give each group a time slot."
+      },
+      "guide": {
+        "objective": "Giải thích sự cố, phương án xử lý và cách thử một thay đổi.",
+        "steps": [
+          "Ghi nhanh địa điểm cũ, vấn đề và phương án.",
+          "Kể sự việc theo thứ tự: vấn đề, giải pháp, phản ứng.",
+          "Tìm thời hạn thử và thông tin nhóm muốn ghi lại.",
+          "Nêu việc đã thay đổi và hành động người nhận cần làm."
+        ],
+        "grammar": "Dùng quá khứ đơn cho sự kiện đã xảy ra: The heating broke down yesterday. (Hệ thống sưởi hỏng hôm qua.)\nDùng although + mệnh đề để đưa thông tin tương phản: The room is warm, although it is small. (Căn phòng ấm, dù hơi nhỏ.)",
+        "terms": [
+          {
+            "term": "time slot",
+            "pronunciation": "/taɪm slɑt/",
+            "category": "cụm danh từ",
+            "meaning": "khung giờ được phân cho một lượt",
+            "usage": "book a time slot, assign a time slot.",
+            "example": "Each group gets a time slot.",
+            "translation": "Mỗi nhóm được phân một khung giờ."
+          },
+          {
+            "term": "maintenance",
+            "pronunciation": "/ˈmeɪntənəns/",
+            "category": "danh từ không đếm được",
+            "meaning": "công việc bảo trì",
+            "usage": "require maintenance, maintenance costs.",
+            "example": "The garden requires regular maintenance.",
+            "translation": "Khu vườn cần được bảo trì thường xuyên."
+          }
+        ]
       }
     },
     {
@@ -94,18 +238,36 @@
         "audio": "LibraryB2",
         "transcript": "At first glance, extending library opening hours seems more useful than building a website. A website, however, could let members reserve books instead of travelling to the library just to check whether a title is available. Neither option solves every problem. I would pilot online reservations first and use the visitor data to decide whether evening opening is still needed.",
         "prompt": "What does the speaker recommend doing first?",
-        "options": ["Trial online reservations", "Open every evening", "Collect fees for reservations"],
+        "options": [
+          "Trial online reservations",
+          "Open every evening",
+          "Collect fees for reservations"
+        ],
         "answer": "Trial online reservations",
         "hint": "Separate the initial impression from the final recommendation.",
-        "explanation": "The speaker proposes piloting reservations, then using the results to decide about evening opening."
+        "explanation": "The speaker proposes piloting reservations, then using the results to decide about evening opening.",
+        "optionNotes": [
+          "Thử hệ thống đặt chỗ trực tuyến. “I would pilot online reservations first” cho biết bước làm trước.",
+          "Mở mỗi buổi tối. Đây có thể là bước sau nếu số liệu cho thấy vẫn cần mở tối.",
+          "Thu phí đặt chỗ. Dùng nếu người nói đề xuất thu phí. Bài nghe chỉ nói thử đặt trực tuyến."
+        ]
       },
       "passage": "The council’s survey suggests strong support for quieter streets. Yet the questionnaire was distributed mainly to households on two residential roads. Businesses that rely on deliveries were underrepresented. The survey therefore captures genuine concerns, though it should not determine the policy on its own.",
       "reading": {
         "prompt": "How does the writer regard the survey?",
-        "options": ["Its results were fabricated", "It should decide the policy", "It is useful but incomplete"],
+        "options": [
+          "Its results were fabricated",
+          "It should decide the policy",
+          "It is useful but incomplete"
+        ],
         "answer": "It is useful but incomplete",
         "hint": "Notice how “though” qualifies the conclusion.",
-        "explanation": "The survey identifies real concerns, but the group surveyed is too narrow to decide the whole policy."
+        "explanation": "The survey identifies real concerns, but the group surveyed is too narrow to decide the whole policy.",
+        "optionNotes": [
+          "Kết quả bị bịa đặt. Chỉ dùng nếu có căn cứ rằng số liệu bị làm giả. Mẫu lệch chưa chứng minh việc đó.",
+          "Dùng khảo sát làm căn cứ quyết định. Phù hợp khi người viết muốn dựa hẳn vào khảo sát, trái với “should not determine … on its own”.",
+          "Có ích nhưng chưa đầy đủ. Khảo sát phản ánh mối lo thật, nhưng thiếu ý kiến của doanh nghiệp."
+        ]
       },
       "speaking": {
         "prompt": "Choose between online reservations and longer opening hours. Weigh the benefits of both and defend your choice.",
@@ -114,6 +276,36 @@
       "writing": {
         "prompt": "Write a recommendation to the library board. Compare both options and address one objection.",
         "model": "I recommend a three-month reservations pilot. Evening opening may reach people who work late, but changing the schedule immediately would be costly. We could keep telephone reservations for members without reliable internet."
+      },
+      "guide": {
+        "objective": "So sánh hai phương án và bảo vệ đề xuất có giới hạn.",
+        "steps": [
+          "Ghi lợi ích từng phương án và phương án được thử trước.",
+          "Nhắc đến lợi ích cả hai rồi dùng một tiêu chí để chọn.",
+          "Phân biệt khảo sát cho thấy gì và nhóm nào ít được hỏi.",
+          "Nêu ý phản đối cụ thể rồi giải thích cách xử lý."
+        ],
+        "grammar": "Dùng although để nhượng bộ một điểm trước khi đưa luận điểm chính.\nAlthough the survey is useful, it should not decide policy on its own. (Dù hữu ích, khảo sát không nên là căn cứ duy nhất để quyết định chính sách.)\n\nDùng would + động từ nguyên mẫu khi đánh giá hệ quả của một phương án được đề xuất.",
+        "terms": [
+          {
+            "term": "at first glance",
+            "pronunciation": "/æt fɝst ɡlæns/",
+            "category": "cụm trạng ngữ",
+            "meaning": "thoạt nhìn",
+            "usage": "Đặt đầu câu khi nhận định ban đầu sẽ được xem xét lại.",
+            "example": "At first glance, both plans look cheap.",
+            "translation": "Thoạt nhìn, cả hai kế hoạch có vẻ ít tốn kém."
+          },
+          {
+            "term": "underrepresented",
+            "pronunciation": "/ˌʌndɚˌrɛprɪˈzɛntɪd/",
+            "category": "tính từ",
+            "meaning": "có ít đại diện hơn mức phù hợp",
+            "usage": "be underrepresented in a survey/sample.",
+            "example": "Small businesses were underrepresented in the survey.",
+            "translation": "Doanh nghiệp nhỏ có ít đại diện trong khảo sát."
+          }
+        ]
       }
     },
     {
@@ -123,18 +315,36 @@
         "audio": "LibraryC1",
         "transcript": "The committee describes its pilot as a success, and on the narrow question of attendance that seems fair. What the figures don’t show is who stopped coming. The increase was concentrated among occasional visitors, while several regular users said the new timetable made it harder to attend. I wouldn’t call that a reason to abandon the pilot, but it is a reason to reconsider what we mean by success.",
         "prompt": "What reservation does the speaker imply?",
-        "options": ["Higher attendance settles the issue", "The pilot should end immediately", "The success measure misses who lost access"],
+        "options": [
+          "Higher attendance settles the issue",
+          "The pilot should end immediately",
+          "The success measure misses who lost access"
+        ],
         "answer": "The success measure misses who lost access",
         "hint": "Focus on “on the narrow question” and “who stopped coming”.",
-        "explanation": "The speaker accepts the attendance rise, but argues that the total conceals barriers for some regular users."
+        "explanation": "The speaker accepts the attendance rise, but argues that the total conceals barriers for some regular users.",
+        "optionNotes": [
+          "Lượng tham dự tăng là đủ để kết luận. Chỉ phù hợp nếu mô hình đánh giá coi đây là chỉ số duy nhất.",
+          "Nên chấm dứt thử nghiệm ngay. Người nói nói rõ chưa đến mức phải dừng.",
+          "Cách đo thành công bỏ sót người mất khả năng tham dự. Số lượt tăng không cho thấy ai đã ngừng tới."
+        ]
       },
       "passage": "The report calls the scheme temporary. However, its budget assumes continued use after the pilot, and its evaluation will be issued only once the renewal decision has been made. Whatever the authors intended, readers may reasonably suspect that the review has little scope to alter the outcome.",
       "reading": {
         "prompt": "What is the writer suggesting about the review?",
-        "options": ["The budget is inadequate", "The decision may be effectively settled", "The authors have withdrawn the report"],
+        "options": [
+          "The budget is inadequate",
+          "The decision may be effectively settled",
+          "The authors have withdrawn the report"
+        ],
         "answer": "The decision may be effectively settled",
         "hint": "Connect the budget assumption with the order of the review and decision.",
-        "explanation": "The budget assumes renewal and the review arrives too late to influence it, suggesting the practical decision may already be settled."
+        "explanation": "The budget assumes renewal and the review arrives too late to influence it, suggesting the practical decision may already be settled.",
+        "optionNotes": [
+          "Ngân sách không đủ. Chỉ phù hợp nếu đoạn văn nêu thiếu kinh phí. Đoạn này nói ngân sách đã tính đến việc tiếp tục.",
+          "Quyết định có thể đã gần như ngã ngũ. Báo cáo sẽ ra sau thời điểm quyết định gia hạn.",
+          "Tác giả đã rút báo cáo. Dùng khi báo cáo bị thu hồi. Ở đây báo cáo vẫn dự kiến công bố."
+        ]
       },
       "speaking": {
         "prompt": "Brief a committee on the pilot. Acknowledge the positive evidence, explain what it conceals and propose a better measure.",
@@ -143,6 +353,36 @@
       "writing": {
         "prompt": "Write a short briefing that qualifies the claim that the pilot succeeded and proposes a decision rule.",
         "model": "Although overall attendance improved, the result cannot establish that access improved for everyone. Renewal should depend on repeat attendance and reported barriers by group, alongside total visits."
+      },
+      "guide": {
+        "objective": "Nhận ra hàm ý của báo cáo và giới hạn của chỉ số.",
+        "steps": [
+          "Phân biệt số lượt tăng với những người ngừng đến.",
+          "Nêu phần dữ kiện có ích, điều bị bỏ sót và chỉ số thay thế.",
+          "Đối chiếu thời điểm công bố đánh giá với thời điểm gia hạn.",
+          "Đề xuất một quy tắc có thể áp dụng khi có kết quả mới."
+        ],
+        "grammar": "Dùng may + động từ nguyên mẫu để đưa suy luận dè dặt.\nThe timetable may have affected regular users. (Lịch mới có thể đã ảnh hưởng người dùng thường xuyên.)\nMay have + quá khứ phân từ nói về một khả năng trong quá khứ.",
+        "terms": [
+          {
+            "term": "attendance",
+            "pronunciation": "/əˈtɛndəns/",
+            "category": "danh từ không đếm được",
+            "meaning": "mức tham dự hoặc số người đến",
+            "usage": "track attendance, attendance figures.",
+            "example": "Attendance rose during the pilot.",
+            "translation": "Mức tham dự tăng trong thời gian thử nghiệm."
+          },
+          {
+            "term": "renewal",
+            "pronunciation": "/rɪˈnuəl/",
+            "category": "danh từ",
+            "meaning": "việc gia hạn",
+            "usage": "renewal decision, contract renewal; động từ là renew.",
+            "example": "The renewal decision comes in June.",
+            "translation": "Quyết định gia hạn sẽ được đưa ra vào tháng Sáu."
+          }
+        ]
       }
     },
     {
@@ -152,18 +392,36 @@
         "audio": "LibraryC2",
         "transcript": "My colleague is right that the service is now cheaper per transaction. That is no small achievement. The apparent agreement between us, however, rests on what counts as a transaction: the calculation excludes the time that users now spend correcting their own submissions. I’m willing to endorse the new system as an administrative saving, provided we are precise about whose time has been saved.",
         "prompt": "What distinction is essential to the speaker’s concession?",
-        "options": ["Transactions versus visits", "Administrative savings versus costs shifted to users", "Pilot costs versus future costs"],
+        "options": [
+          "Transactions versus visits",
+          "Administrative savings versus costs shifted to users",
+          "Pilot costs versus future costs"
+        ],
         "answer": "Administrative savings versus costs shifted to users",
         "hint": "Listen to the qualification after “provided”.",
-        "explanation": "The speaker accepts lower administrative costs while challenging the suggestion that the change saves everyone time."
+        "explanation": "The speaker accepts lower administrative costs while challenging the suggestion that the change saves everyone time.",
+        "optionNotes": [
+          "Giao dịch so với lượt ghé thăm. Phù hợp nếu người nói so sánh hai đơn vị đếm đó.",
+          "Khoản tiết kiệm của bộ phận hành chính so với chi phí bị chuyển sang người dùng. Thời gian người dùng tự sửa hồ sơ chưa được tính.",
+          "Chi phí thử nghiệm so với chi phí về sau. Phù hợp khi lập luận tách hai giai đoạn theo thời gian."
+        ]
       },
       "passage": "One review praises the archive for admitting a broader range of voices. Another objects that the new catalogue applies a uniform vocabulary to sources produced in radically different contexts. These views need not be contradictory: a collection can widen access while narrowing the terms in which visitors encounter what it preserves.",
       "reading": {
         "prompt": "How does the writer reconcile the reviews?",
-        "options": ["Access and interpretation can change in different directions", "The reviews describe different archives", "Both reject a common catalogue"],
+        "options": [
+          "Access and interpretation can change in different directions",
+          "The reviews describe different archives",
+          "Both reject a common catalogue"
+        ],
         "answer": "Access and interpretation can change in different directions",
         "hint": "Distinguish who can enter from how the material is presented.",
-        "explanation": "The wider range of voices improves access, while a uniform catalogue can still flatten distinctions among those voices."
+        "explanation": "The wider range of voices improves access, while a uniform catalogue can still flatten distinctions among those voices.",
+        "optionNotes": [
+          "Khả năng tiếp cận và cách diễn giải có thể đổi theo hai hướng khác nhau. Kho lưu trữ có thể mở rộng tiếp cận trong khi cách mô tả làm mất sắc thái.",
+          "Hai bài đánh giá nói về hai kho khác nhau. Chỉ dùng nếu nguồn nêu hai đối tượng khác biệt.",
+          "Cả hai phản đối danh mục chung. Chỉ dùng nếu cả hai cùng phản đối. Một đánh giá ghi nhận lợi ích tiếp cận."
+        ]
       },
       "speaking": {
         "prompt": "First brief a director, then address visitors. Explain why broader access and loss of interpretive detail can coexist. Change your register between the two audiences.",
@@ -172,6 +430,506 @@
       "writing": {
         "prompt": "Write a short editorial synthesising both archive reviews. Concede their strongest points and recommend a proportionate change.",
         "model": "Both reviews identify real effects of the same reform. The catalogue makes more voices discoverable, yet its common labels risk obscuring the conditions in which those voices emerged. Retain shared search terms while adding source-specific descriptions."
+      },
+      "guide": {
+        "objective": "Tổng hợp các góc nhìn và đổi giọng điệu theo người nghe.",
+        "steps": [
+          "Ghi rõ chi phí nào giảm và chi phí nào bị loại khỏi phép tính.",
+          "Trình bày cùng một lập luận cho giám đốc rồi cho khách tham quan.",
+          "Tách khả năng tiếp cận khỏi cách tài liệu được diễn giải.",
+          "Nhượng bộ ý mạnh nhất của mỗi bên và đề xuất sửa đổi vừa sức."
+        ],
+        "grammar": "Dùng provided (that) + mệnh đề để nêu điều kiện cho việc đồng ý.\nI can endorse the change provided that we report user time separately. (Tôi có thể ủng hộ thay đổi với điều kiện thời gian của người dùng được báo cáo riêng.)\nTrong thông báo thân mật, if thường dễ đọc hơn.",
+        "terms": [
+          {
+            "term": "transaction",
+            "pronunciation": "/trænˈzækʃən/",
+            "category": "danh từ đếm được",
+            "meaning": "một lượt giao dịch hoặc xử lý",
+            "usage": "cost per transaction, process a transaction.",
+            "example": "The cost per transaction excludes user time.",
+            "translation": "Chi phí mỗi giao dịch chưa tính thời gian của người dùng."
+          },
+          {
+            "term": "endorse",
+            "pronunciation": "/ɪnˈdɔrs/",
+            "category": "động từ",
+            "meaning": "công khai hoặc chính thức ủng hộ",
+            "usage": "endorse a proposal, endorse a recommendation.",
+            "example": "The board endorsed the proposal.",
+            "translation": "Hội đồng đã chính thức ủng hộ đề xuất."
+          }
+        ]
+      }
+    }
+  ],
+  "continuations": [
+    {
+      "level": "A1",
+      "id": "practice",
+      "topic": "Mượn sách",
+      "passage": "Book club: We meet in Room 3 on Friday. Please bring one book and a pencil.",
+      "listening": {
+        "audio": "LibraryPracticeA1",
+        "transcript": "Hello. Your book is on the blue desk. Please bring it back on Friday.",
+        "prompt": "Where is the book?",
+        "options": [
+          "In a bag",
+          "On the blue desk",
+          "By the door"
+        ],
+        "answer": "On the blue desk",
+        "hint": "Nghe cụm đứng sau “is”.",
+        "explanation": "Người nói nói “on the blue desk”, nghĩa là trên chiếc bàn màu xanh dương.",
+        "optionNotes": [
+          "Trong túi. Phù hợp nếu người nói nói “in a bag”.",
+          "Trên bàn màu xanh dương. Câu “on the blue desk” cho đúng vị trí.",
+          "Cạnh cửa. Phù hợp nếu nghe “by the door”."
+        ]
+      },
+      "reading": {
+        "prompt": "What should you bring?",
+        "options": [
+          "One book and a pencil",
+          "Two books",
+          "Just a pencil"
+        ],
+        "answer": "One book and a pencil",
+        "hint": "Tìm danh sách sau “bring”.",
+        "explanation": "“Bring one book and a pencil” yêu cầu mang cả một cuốn sách lẫn một chiếc bút chì.",
+        "optionNotes": [
+          "Một cuốn sách và một bút chì. “And” cho biết phải mang cả hai.",
+          "Hai cuốn sách. Thông báo phải nói “two books”.",
+          "Chỉ một bút chì. Phù hợp nếu thông báo chỉ nhắc bút. Ở đây còn có sách."
+        ]
+      },
+      "speaking": {
+        "prompt": "Ask a friend to lend you a book. Say when you can bring it back.",
+        "model": "Can I borrow your book? I can bring it back on Friday."
+      },
+      "writing": {
+        "prompt": "Write a note to a friend. Ask to borrow a book and say when you can bring it back.",
+        "model": "Can I borrow your book? I can bring it back on Friday."
+      },
+      "guide": {
+        "objective": "Hỏi mượn một món đồ và hẹn ngày trả.",
+        "steps": [
+          "Nghe vị trí của cuốn sách.",
+          "Dùng Can I…? để xin mượn rồi nói ngày trả.",
+          "Tìm các đồ vật được nối bằng and.",
+          "Viết câu hỏi mượn và một câu nêu ngày trả."
+        ],
+        "grammar": "Can I + động từ nguyên mẫu? dùng để xin phép.\nCan I borrow your book? (Tôi mượn sách của bạn được không?)\n\nDùng on trước ngày: on Friday. Dùng at trước giờ: at three.",
+        "terms": [
+          {
+            "term": "borrow",
+            "pronunciation": "/ˈbɑroʊ/",
+            "category": "động từ",
+            "meaning": "mượn đồ của ai",
+            "usage": "borrow something from someone; người cho mượn dùng lend.",
+            "example": "Can I borrow a pencil from you?",
+            "translation": "Tôi mượn bạn một chiếc bút chì được không?"
+          },
+          {
+            "term": "bring back",
+            "pronunciation": "/brɪŋ bæk/",
+            "category": "cụm động từ",
+            "meaning": "mang trả lại",
+            "usage": "Đặt it giữa hai từ: bring it back.",
+            "example": "Bring it back on Friday.",
+            "translation": "Hãy mang trả vào thứ Sáu."
+          }
+        ]
+      }
+    },
+    {
+      "level": "A2",
+      "id": "practice",
+      "topic": "Lịch xe buýt thay đổi",
+      "passage": "The last bus leaves at 7:10. If you miss it, you can take the 7:40 train. Buy a separate train ticket before you get on.",
+      "listening": {
+        "audio": "LibraryPracticeA2",
+        "transcript": "The road by the market is closed today. Take bus number seven from the station instead. You can use the same ticket. Please get there ten minutes early.",
+        "prompt": "Where should passengers catch bus seven?",
+        "options": [
+          "By the market",
+          "Outside the school",
+          "At the station"
+        ],
+        "answer": "At the station",
+        "hint": "Nghe địa điểm sau “from”.",
+        "explanation": "Xe số bảy rời bến ở nhà ga. Chợ là địa điểm trên tuyến cũ.",
+        "optionNotes": [
+          "Cạnh chợ. Chợ nằm gần con đường đóng, không phải nơi đón xe thay thế.",
+          "Bên ngoài trường. Chọn nếu thông báo nói “outside the school”.",
+          "Ở nhà ga. “From the station instead” xác định địa điểm mới."
+        ]
+      },
+      "reading": {
+        "prompt": "What should you do before taking the train?",
+        "options": [
+          "Use your bus ticket",
+          "Buy a train ticket",
+          "Wait by the market"
+        ],
+        "answer": "Buy a train ticket",
+        "hint": "Đọc lời dặn sau câu nói về chuyến tàu.",
+        "explanation": "Cần mua vé tàu riêng trước khi lên tàu.",
+        "optionNotes": [
+          "Dùng vé xe buýt. Chỉ phù hợp nếu tàu chấp nhận vé xe buýt. Thông báo yêu cầu vé riêng.",
+          "Mua vé tàu. “Buy a separate train ticket before you get on” nêu đúng việc cần làm.",
+          "Đợi cạnh chợ. Dùng nếu chợ là điểm đón đã được chỉ định. Bài đọc yêu cầu mua vé trước khi lên."
+        ]
+      },
+      "speaking": {
+        "prompt": "Tell a friend where you will catch the bus today and why. Say when you will go there.",
+        "model": "The road is closed, so I’ll catch the bus at the station. I’ll get there ten minutes early."
+      },
+      "writing": {
+        "prompt": "Write a message explaining why you need to change the meeting place. Give the new place and time.",
+        "model": "The bus stop is closed today, so let’s meet outside the station instead. Can you get there by ten?"
+      },
+      "guide": {
+        "objective": "Đổi điểm hẹn khi phương tiện thay đổi và nhắc người khác chuẩn bị.",
+        "steps": [
+          "So sánh điểm đón cũ và mới.",
+          "Nêu nguyên nhân rồi nói mình sẽ làm gì.",
+          "Tìm điều kiện if và việc cần làm trước khi lên tàu.",
+          "Ghi lý do, địa điểm và giờ trong tin nhắn."
+        ],
+        "grammar": "If + hiện tại đơn có thể đi với can để nói một phương án khả thi.\nIf you miss the bus, you can take the train. (Nếu lỡ xe buýt, bạn có thể đi tàu.)\n\nBefore + mệnh đề nêu việc xảy ra sau: Buy a ticket before you get on.",
+        "terms": [
+          {
+            "term": "valid",
+            "pronunciation": "/ˈvælɪd/",
+            "category": "tính từ",
+            "meaning": "còn hiệu lực, dùng được",
+            "usage": "a valid ticket, remain valid.",
+            "example": "Your ticket is still valid today.",
+            "translation": "Vé của bạn vẫn dùng được hôm nay."
+          },
+          {
+            "term": "separate",
+            "pronunciation": "/ˈsɛpərət/",
+            "category": "tính từ",
+            "meaning": "riêng, tách biệt",
+            "usage": "a separate ticket; động từ separate có cách phát âm phần cuối khác.",
+            "example": "You need a separate ticket for the train.",
+            "translation": "Bạn cần vé riêng để đi tàu."
+          }
+        ]
+      }
+    },
+    {
+      "level": "B1",
+      "id": "practice",
+      "topic": "Gian hàng gây quỹ",
+      "passage": "The music club offered to play at the fair for free. They can bring their own instruments but need thirty minutes to set up. The organisers moved their performance to noon because the hall is busy earlier.",
+      "listening": {
+        "audio": "LibraryPracticeB1",
+        "transcript": "We sold more cakes than we expected at last year’s school fair, but the line of people blocked the main entrance. This time, one volunteer will take orders while another hands out the cakes. If it rains, the stall will move to the school gym.",
+        "prompt": "How will the team keep the queue moving?",
+        "options": [
+          "Open the stall later",
+          "Give two volunteers different jobs",
+          "Sell fewer cakes"
+        ],
+        "answer": "Give two volunteers different jobs",
+        "hint": "Tìm việc của từng tình nguyện viên sau “This time”.",
+        "explanation": "Một người nhận đơn, người kia phát bánh để hai việc diễn ra cùng lúc.",
+        "optionNotes": [
+          "Mở quầy muộn hơn. Phù hợp nếu kế hoạch thay giờ mở cửa.",
+          "Giao hai việc khác nhau cho hai tình nguyện viên. Một người nhận đơn và một người phát bánh.",
+          "Bán ít bánh hơn. Phù hợp nếu để giảm dòng khách, nhóm quyết định giảm lượng bánh."
+        ]
+      },
+      "reading": {
+        "prompt": "Why will the club play at noon?",
+        "options": [
+          "The hall is busy earlier",
+          "They have no instruments",
+          "They charge less at noon"
+        ],
+        "answer": "The hall is busy earlier",
+        "hint": "Đọc lý do ngay sau “because”.",
+        "explanation": "Hội trường bận trước buổi trưa. Nhạc cụ và chi phí không phải lý do đổi giờ.",
+        "optionNotes": [
+          "Hội trường bận trước đó. “Because the hall is busy earlier” nêu lý do trực tiếp.",
+          "Họ không có nhạc cụ. Đoạn văn nói họ có thể mang nhạc cụ riêng.",
+          "Họ tính phí thấp hơn vào buổi trưa. Chỉ phù hợp nếu nhóm có báo giá theo giờ. Họ chơi miễn phí."
+        ]
+      },
+      "speaking": {
+        "prompt": "Explain a problem at a school fair, one change you made, and the result.",
+        "model": "Last year the queue blocked the entrance. We put up arrows and asked someone to greet visitors. After that, people found the stall without blocking the door."
+      },
+      "writing": {
+        "prompt": "Email a new volunteer. Explain last year’s problem, assign one task, and tell them where to go if it rains.",
+        "model": "Hi Alex, last year the queue blocked the entrance. This time, please take orders beside the stall so people can use the main door. If it rains, come to the school gym instead. Thanks for helping!"
+      },
+      "guide": {
+        "objective": "Kể lại một sự cố và viết hướng dẫn để lần sau xử lý tốt hơn.",
+        "steps": [
+          "Ghép từng người với phần việc của họ.",
+          "Kể vấn đề, việc đã đổi và kết quả.",
+          "Xác định lý do đổi giờ giữa các chi tiết gây nhiễu.",
+          "Giao một việc rõ ràng và nêu phương án khi trời mưa."
+        ],
+        "grammar": "Dùng while để nối hai hành động đồng thời: One person takes orders while another hands out cakes.\nDùng quá khứ đơn cho điều đã xảy ra và will cho kế hoạch tương lai: The queue blocked the door last year. We will use signs this year.",
+        "terms": [
+          {
+            "term": "queue",
+            "pronunciation": "/kju/",
+            "category": "danh từ đếm được",
+            "meaning": "hàng người chờ",
+            "usage": "join a queue, a long queue; line thường dùng trong tiếng Anh Mỹ.",
+            "example": "The queue reached the entrance.",
+            "translation": "Hàng người chờ kéo dài tới cửa vào."
+          },
+          {
+            "term": "set up",
+            "pronunciation": "/sɛt ʌp/",
+            "category": "cụm động từ",
+            "meaning": "chuẩn bị hoặc lắp đặt để sử dụng",
+            "usage": "set up the equipment, set it up.",
+            "example": "It takes thirty minutes to set up.",
+            "translation": "Cần ba mươi phút để chuẩn bị."
+          }
+        ]
+      }
+    },
+    {
+      "level": "B2",
+      "id": "practice",
+      "topic": "Giảm rác ở căng tin",
+      "passage": "A school replaced disposable cups with reusable ones. Waste fell sharply in the first week. However, more than half of the cups had to be replaced by the end of the month because students took them home. The school has not yet calculated the cost of these replacements.",
+      "listening": {
+        "audio": "LibraryPracticeB2",
+        "transcript": "Selling drinks in reusable cups would cut waste, but it would also make service slower at lunchtime. A deposit could encourage students to return their cups. I suggest testing deposits at just one counter for a month and comparing return rates and waiting times with the other counter.",
+        "prompt": "Why does the speaker want to keep another counter unchanged?",
+        "options": [
+          "To charge a higher deposit there",
+          "To stop students buying drinks",
+          "To compare cup returns and waiting times"
+        ],
+        "answer": "To compare cup returns and waiting times",
+        "hint": "Nghe hai chỉ số được nhắc sau “comparing”.",
+        "explanation": "Quầy còn lại tạo mốc so sánh cho tỷ lệ trả cốc và thời gian chờ.",
+        "optionNotes": [
+          "Thu tiền cọc cao hơn tại quầy kia. Dùng khi so sánh hai mức tiền cọc. Bài nói quầy kia không thay đổi.",
+          "Ngăn học sinh mua đồ uống. Dùng khi mục tiêu là hạn chế bán nước. Ở đây mục tiêu là thử cốc tái sử dụng.",
+          "So sánh tỷ lệ trả cốc và thời gian chờ. Quầy giữ nguyên là mốc để đối chiếu hai chỉ số."
+        ]
+      },
+      "reading": {
+        "prompt": "Which claim does the report support?",
+        "options": [
+          "The school saved money over the full month",
+          "Short-term waste fell, but total cost is unknown",
+          "Most students kept using disposable cups"
+        ],
+        "answer": "Short-term waste fell, but total cost is unknown",
+        "hint": "Tách kết quả đo được khỏi chi phí chưa được tính.",
+        "explanation": "Báo cáo ghi nhận rác giảm tuần đầu. Chi phí thay cốc chưa được tính nên chưa thể kết luận tiết kiệm.",
+        "optionNotes": [
+          "Trường tiết kiệm được tiền cả tháng. Chỉ kết luận khi đã tính đầy đủ chi phí, gồm chi phí thay cốc.",
+          "Rác giảm ngắn hạn nhưng chưa rõ tổng chi phí. Số liệu tuần đầu giảm còn chi phí thay cốc chưa tính.",
+          "Đa số học sinh tiếp tục dùng cốc dùng một lần. Cần dữ liệu loại cốc học sinh dùng. Bài nói đa số cốc tái sử dụng bị mang về."
+        ]
+      },
+      "speaking": {
+        "prompt": "Recommend reusable cups or disposable cups. Give one benefit, acknowledge a cost, and propose a trial measure.",
+        "model": "I would trial reusable cups because they could reduce waste. Washing them takes staff time, so I would compare waste and average waiting times at two counters before expanding the scheme."
+      },
+      "writing": {
+        "prompt": "Write to the canteen manager. Recommend one option, acknowledge a drawback and propose a measure for a trial.",
+        "model": "I recommend a one-month trial of reusable cups. They could reduce rubbish, although washing and collecting them may slow service. Keep one counter unchanged and compare both waiting times and the number of disposable cups thrown away before deciding whether to expand the trial."
+      },
+      "guide": {
+        "objective": "Cân nhắc lợi ích, chi phí và chỉ số để thử một phương án.",
+        "steps": [
+          "Ghi phương án, điều bất lợi và hai chỉ số.",
+          "Nêu ý kiến rồi giải thích cách đo tác động.",
+          "Tách dữ kiện đã có và kết luận còn thiếu bằng chứng.",
+          "Viết đề xuất có hạn chế và cách đo cụ thể."
+        ],
+        "grammar": "Dùng would khi dự đoán hệ quả theo giả định: Reusable cups would reduce waste if students returned them.\nDùng however để chuyển sang ý đối lập trong câu mới: Waste fell. However, replacement costs are unknown.",
+        "terms": [
+          {
+            "term": "deposit",
+            "pronunciation": "/dɪˈpɑzɪt/",
+            "category": "danh từ đếm được",
+            "meaning": "tiền đặt cọc có thể nhận lại",
+            "usage": "pay a deposit, get your deposit back.",
+            "example": "You get your deposit back when you return the cup.",
+            "translation": "Bạn nhận lại tiền cọc khi trả cốc."
+          },
+          {
+            "term": "disposable",
+            "pronunciation": "/dɪˈspoʊzəbəl/",
+            "category": "tính từ",
+            "meaning": "thiết kế để dùng rồi bỏ",
+            "usage": "disposable cups; trái nghĩa trong bài là reusable.",
+            "example": "We stopped buying disposable cups.",
+            "translation": "Chúng tôi ngừng mua cốc dùng một lần."
+          }
+        ]
+      }
+    },
+    {
+      "level": "C1",
+      "id": "practice",
+      "topic": "Đánh giá chương trình học trực tuyến",
+      "passage": "The provider plans to retain the platform unless fewer than half of active learners finish the course. This rule was agreed before the survey of people who never logged in. Their responses will be summarised in an appendix after the contract decision.",
+      "listening": {
+        "audio": "LibraryPracticeC1",
+        "transcript": "The report presents the rise in completion rates as evidence that the new course is more accessible. That reading is plausible, but the figures exclude people who registered and never logged in. The platform may have improved the experience of active learners without removing the barrier that prevented others from starting.",
+        "prompt": "Which distinction does the speaker emphasise?",
+        "options": [
+          "Registering online versus paying online",
+          "Starting the course versus completing it",
+          "Using a phone versus using a laptop"
+        ],
+        "answer": "Starting the course versus completing it",
+        "hint": "Xác định nhóm được tính và nhóm vắng mặt trong số liệu.",
+        "explanation": "Tỷ lệ hoàn thành chỉ xét người đã vào học. Nó chưa cho thấy người đăng ký có thể bắt đầu dễ hơn.",
+        "optionNotes": [
+          "Đăng ký online so với trả tiền online. Phù hợp nếu lập luận phân biệt hai thao tác đó. Không có thông tin thanh toán.",
+          "Bắt đầu khóa học so với hoàn thành khóa học. Số liệu hoàn thành bỏ những người đăng ký nhưng chưa đăng nhập.",
+          "Dùng điện thoại so với dùng máy tính. Phù hợp nếu báo cáo so sánh thiết bị."
+        ]
+      },
+      "reading": {
+        "prompt": "What can be inferred about the survey?",
+        "options": [
+          "It will replace completion rates in the decision",
+          "It found most learners used the platform",
+          "It may have little influence on the contract decision"
+        ],
+        "answer": "It may have little influence on the contract decision",
+        "hint": "Đối chiếu thứ tự khảo sát, quyết định và việc công bố phản hồi.",
+        "explanation": "Phản hồi xuất hiện sau quyết định và quy tắc ra quyết định đã được đặt trước.",
+        "optionNotes": [
+          "Thay tỷ lệ hoàn thành trong quyết định. Cần bằng chứng quy tắc quyết định sẽ đổi theo khảo sát.",
+          "Khảo sát thấy đa số người học đã dùng nền tảng. Chỉ dùng nếu khảo sát đo được tỷ lệ sử dụng. Đối tượng ở đây chưa từng đăng nhập.",
+          "Khảo sát có thể ít ảnh hưởng tới hợp đồng. Quy tắc đã đặt trước và phụ lục ra sau quyết định."
+        ]
+      },
+      "speaking": {
+        "prompt": "Brief a course director. State what completion rates show, who is missing, and one way to measure access.",
+        "model": "Completion improved among active learners. That is encouraging, but it tells us little about those who could not start. We should report the proportion of registrants who log in during the first week and ask non-starters about the barriers they faced."
+      },
+      "writing": {
+        "prompt": "Write a briefing that qualifies the provider’s success claim and defines a rule for the next contract decision.",
+        "model": "The course appears to serve active learners better, but the reported completion rate omits everyone who never started. Before renewing, track first-week logins for all registrants and review responses from those who could not start. Renew only if access improves without a decline in completion among active learners."
+      },
+      "guide": {
+        "objective": "Chỉ ra giới hạn của một kết luận và đề xuất quy tắc quyết định khác.",
+        "steps": [
+          "Xác định mẫu số trước khi đọc ý nghĩa của số liệu.",
+          "Thừa nhận kết quả, nêu nhóm bị bỏ và đề xuất chỉ số.",
+          "Suy ra vai trò thực tế của dữ liệu từ trình tự công bố.",
+          "Viết quy tắc gia hạn có thể đối chiếu bằng dữ liệu."
+        ],
+        "grammar": "Unless + mệnh đề nêu điều kiện ngoại lệ.\nThe provider will renew unless access declines. (Đơn vị sẽ gia hạn trừ khi khả năng tiếp cận giảm.)\n\nDùng appears to khi kết luận có căn cứ nhưng cần dè dặt: The course appears to help active learners.",
+        "terms": [
+          {
+            "term": "plausible",
+            "pronunciation": "/ˈplɔzəbəl/",
+            "category": "tính từ",
+            "meaning": "có vẻ hợp lý",
+            "usage": "a plausible explanation; plausibility là danh từ.",
+            "example": "That explanation is plausible, but we need more evidence.",
+            "translation": "Cách giải thích đó có vẻ hợp lý, nhưng chúng ta cần thêm bằng chứng."
+          },
+          {
+            "term": "appendix",
+            "pronunciation": "/əˈpɛndɪks/",
+            "category": "danh từ đếm được",
+            "meaning": "phụ lục cuối văn bản",
+            "usage": "publish in an appendix; số nhiều: appendices hoặc appendixes.",
+            "example": "The survey appears in an appendix.",
+            "translation": "Khảo sát nằm trong phụ lục."
+          }
+        ]
+      }
+    },
+    {
+      "level": "C2",
+      "id": "practice",
+      "topic": "Phụ đề và tiếng nói địa phương",
+      "passage": "One reviewer wants a single, readable subtitle track for first-time visitors. Another asks for local expressions to be retained in an annotated version. The festival has time to proofread both versions for only three films. Viewers who use subtitles for accessibility say that accurate timing matters before any optional notes are added.",
+      "listening": {
+        "audio": "LibraryPracticeC2",
+        "transcript": "The festival’s new subtitles have made the films easier to follow. Calling them more faithful, however, depends on what fidelity means. The translation conveys the events accurately, yet it leaves out jokes told in local dialect that show viewers who is speaking and why the words matter.",
+        "prompt": "Why does the speaker qualify the claim of fidelity?",
+        "options": [
+          "Accurate events can coexist with lost social meaning",
+          "Subtitles mistranslate the main events",
+          "Local viewers refuse to use subtitles"
+        ],
+        "answer": "Accurate events can coexist with lost social meaning",
+        "hint": "Phân biệt độ đúng của sự kiện với ý nghĩa xã hội của lời nói.",
+        "explanation": "Bản dịch giữ diễn biến nhưng bỏ những câu đùa dùng tiếng địa phương, vốn gợi ra vai trò và quan hệ của nhân vật.",
+        "optionNotes": [
+          "Diễn biến đúng nhưng sắc thái xã hội có thể mất. Bản dịch kể đúng chuyện nhưng bỏ câu đùa tiếng địa phương cho biết vai trò người nói.",
+          "Phụ đề dịch sai diễn biến chính. Chỉ phù hợp nếu bản dịch sai sự kiện. Đoạn nghe nói sự kiện được chuyển tải chính xác.",
+          "Khán giả địa phương từ chối phụ đề. Cần lời nói về hành vi từ chối. Đoạn nghe chỉ đánh giá phần sắc thái bị mất."
+        ]
+      },
+      "reading": {
+        "prompt": "Which plan meets both goals within the time limit?",
+        "options": [
+          "Add detailed notes before checking subtitle timing",
+          "Keep well-timed subtitles for all and pilot notes on three films",
+          "Offer two full versions for every film immediately"
+        ],
+        "answer": "Keep well-timed subtitles for all and pilot notes on three films",
+        "hint": "Gộp giới hạn nguồn lực với ưu tiên tiếp cận và mục tiêu giữ sắc thái.",
+        "explanation": "Giữ bản dễ tiếp cận cho mọi phim và thử bản chú giải trong phạm vi ba phim có thể rà.",
+        "optionNotes": [
+          "Thêm chú giải trước khi kiểm tra thời gian phụ đề. Chỉ phù hợp nếu ưu tiên chú giải hơn độ đồng bộ. Người xem yêu cầu điều ngược lại.",
+          "Giữ phụ đề đồng bộ cho mọi phim và thử chú giải trên ba phim. Cách này đáp ứng yêu cầu tiếp cận và giới hạn soát bản.",
+          "Làm ngay hai phiên bản đầy đủ cho mọi phim. Chỉ khả thi khi đủ nguồn lực kiểm tra cả hai bản cho mọi phim."
+        ]
+      },
+      "speaking": {
+        "prompt": "Explain the subtitle trade-off to the festival board, then to a visitor. Keep the meaning and change the register.",
+        "model": "Board: I recommend retaining a well-timed default track and piloting annotations on three films. Visitor: Keep the usual subtitles on for the story. On three films, you can also turn on notes that explain local jokes."
+      },
+      "writing": {
+        "prompt": "Write an editorial that reconciles the two reviews. Recommend a limited change and state when it should expand.",
+        "model": "Readable subtitles bring films to new audiences, while regional expressions show relationships that a plain translation can erase. Preserve a well-timed default track and pilot an annotated version for three films. Expand only if viewers use the notes successfully and the additional work leaves enough time to keep the default subtitles accurate and accessible."
+      },
+      "guide": {
+        "objective": "Tổng hợp các ưu tiên cạnh tranh và đưa đề xuất có điều kiện mở rộng.",
+        "steps": [
+          "Ghi hai cách hiểu fidelity và bằng chứng cho mỗi cách.",
+          "Giữ cùng một ý khi đổi từ giọng báo cáo sang lời giải thích cho khách.",
+          "Xếp ưu tiên tiếp cận, giữ ngữ cảnh và nguồn lực.",
+          "Đề xuất thử có phạm vi và tiêu chí rõ để mở rộng."
+        ],
+        "grammar": "Dùng while để đặt hai tác động song song: Plain subtitles aid access, while local phrasing conveys social meaning.\nDùng only if để nêu điều kiện cần: Expand only if the default track stays accessible. (Chỉ mở rộng nếu bản mặc định vẫn dễ tiếp cận.)",
+        "terms": [
+          {
+            "term": "fidelity",
+            "pronunciation": "/fɪˈdɛləti/",
+            "category": "danh từ không đếm được",
+            "meaning": "độ trung thành với bản gốc",
+            "usage": "fidelity to the original; trong bài còn bao gồm sắc thái xã hội.",
+            "example": "Fidelity to the plot does not guarantee fidelity to the setting.",
+            "translation": "Trung thành với cốt truyện chưa đảm bảo giữ được sắc thái bối cảnh."
+          },
+          {
+            "term": "annotated",
+            "pronunciation": "/ˈænəˌteɪtɪd/",
+            "category": "tính từ",
+            "meaning": "có chú giải đi kèm",
+            "usage": "an annotated edition, annotated subtitles; động từ là annotate.",
+            "example": "An annotated version explains the regional jokes.",
+            "translation": "Bản có chú giải giải thích các câu đùa vùng miền."
+          }
+        ]
       }
     }
   ]
