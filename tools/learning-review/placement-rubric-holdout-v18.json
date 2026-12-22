@@ -1,0 +1,130 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "adult-1-write",
+    "prompt": "A breakfast club wants to know about you. What food do you like and when do you normally eat it?",
+    "response": "I like fresh bread. I eat it every morning.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "adult-1-write",
+    "prompt": "A breakfast club wants to know about you. What food do you like and when do you normally eat it?",
+    "response": "I enjoy apples. They are crunchy.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "adult-2-write",
+    "prompt": "Tell the book club you will miss this week's session. Give your reason and ask about the date of the next meeting.",
+    "response": "I can't attend this week because I am working late. When is the next meeting?",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "adult-2-write",
+    "prompt": "Tell the book club you will miss this week's session. Give your reason and ask about the date of the next meeting.",
+    "response": "I cannot come this week because my train is cancelled.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "adult-4-speak",
+    "prompt": "Your park needs volunteers. Choose tree planting or litter collection and tell the coordinator how you would run the activity.",
+    "response": "We should plant trees. I would put volunteers into teams and ask each team to dig two holes.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "adult-4-speak",
+    "prompt": "Your park needs volunteers. Choose tree planting or litter collection and tell the coordinator how you would run the activity.",
+    "response": "I recommend planting trees.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-7-write",
+    "prompt": "Contact a bus operator on behalf of hotel workers. Describe a problem caused by evening delays, propose a pilot and say how you will assess it.",
+    "response": "Evening delays make hotel staff late for work. Please test a shuttle for three weeks. Compare staff arrival times before and during the trial.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-7-write",
+    "prompt": "Contact a bus operator on behalf of hotel workers. Describe a problem caused by evening delays, propose a pilot and say how you will assess it.",
+    "response": "Delayed evening buses leave hotel workers waiting in the dark. Please trial a shuttle for a fortnight.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-9-write",
+    "prompt": "A museum visitor could not reach a gallery advertised as accessible. Reply with an acknowledgement, a remedy and a way to avoid another lift-related incident.",
+    "response": "I apologise for the lift breakdown that stopped you reaching the exhibition. We will refund both tickets. We will inspect the lift daily to prevent another disruption.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-9-write",
+    "prompt": "A museum visitor could not reach a gallery advertised as accessible. Reply with an acknowledgement, a remedy and a way to avoid another lift-related incident.",
+    "response": "I am sorry the broken lift prevented you from joining the tour. We will reimburse your travel expenses.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-11-speak",
+    "prompt": "Two exporters have accepted a vague delivery clause. Explain its short-term usefulness, its risks and how to write the next agreement.",
+    "response": "Vague language may allow trade talks to continue. It can lead to costly legal disputes when obligations fall due. A binding annex should define delivery dates and specify penalties for each breach.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-11-speak",
+    "prompt": "Two exporters have accepted a vague delivery clause. Explain its short-term usefulness, its risks and how to write the next agreement.",
+    "response": "Vague promises can keep the negotiations alive. They may trigger expensive litigation when the parties interpret them differently.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  }
+]

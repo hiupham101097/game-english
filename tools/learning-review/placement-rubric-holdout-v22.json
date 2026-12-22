@@ -1,0 +1,134 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "teen-0-speak",
+    "prompt": "Make a voice note about your regular pastime. Include the activity, place and time.",
+    "response": "I swim at the pool every weekend.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "teen-0-speak",
+    "prompt": "Make a voice note about your regular pastime. Include the activity, place and time.",
+    "response": "I swim every weekend.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "adult-3-speak",
+    "prompt": "Your hiking group faced a surprise. Explain how plans changed and what you did about it.",
+    "response": "Our hike was postponed because of lightning. We visited a gallery instead.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "adult-3-speak",
+    "prompt": "Your hiking group faced a surprise. Explain how plans changed and what you did about it.",
+    "response": "Our hike was postponed because of lightning.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "child-4-write",
+    "prompt": "Tell the drama group which room to use instead, why the rehearsal moved and what to bring.",
+    "response": "Our rehearsal will take place in Studio 2 because the stage is wet. Please bring your script.",
+    "expected": [
+      "met",
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "child-4-write",
+    "prompt": "Tell the drama group which room to use instead, why the rehearsal moved and what to bring.",
+    "response": "Our rehearsal will take place in Studio 2. Please bring your script.",
+    "expected": [
+      "met",
+      "missing",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-7-write",
+    "prompt": "Ask the bus operator to try a change for evening commuters near the port. Describe the impact of delays and how you would evaluate the trial.",
+    "response": "Late evening buses leave dock workers stranded. Please trial an extra bus for a month. Count the passengers left behind each night.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-7-write",
+    "prompt": "Ask the bus operator to try a change for evening commuters near the port. Describe the impact of delays and how you would evaluate the trial.",
+    "response": "Late evening buses leave dock workers stranded. Please trial an extra bus for a month.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-9-write",
+    "prompt": "Respond to a guest who could not attend a lecture because the venue lift failed. Address the impact, compensation and prevention.",
+    "response": "I am sorry the broken lift prevented you from attending the lecture. We will refund the fee. We will test the lift before every lecture.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-9-write",
+    "prompt": "Respond to a guest who could not attend a lecture because the venue lift failed. Address the impact, compensation and prevention.",
+    "response": "I am sorry the broken lift prevented you from attending the lecture. We will refund the fee.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-10-speak",
+    "prompt": "The same scholarship application is open to all pupils. Explain why access may differ, address a criticism and propose a fairness check.",
+    "response": "Everyone can apply, but students in remote areas lack internet access. Some argue printed forms are expensive, but schools can share printing costs. Compare completion rates between rural and urban schools.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-10-speak",
+    "prompt": "The same scholarship application is open to all pupils. Explain why access may differ, address a criticism and propose a fairness check.",
+    "response": "Everyone can apply, but students in remote areas lack internet access. Compare completion rates between rural and urban schools.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  }
+]

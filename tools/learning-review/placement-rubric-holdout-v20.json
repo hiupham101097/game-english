@@ -1,0 +1,134 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "adult-1-write",
+    "prompt": "Write a short message for a food exchange. Tell a partner which food you enjoy and when you normally eat it.",
+    "response": "I love fish. I usually eat it on Fridays.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "adult-1-write",
+    "prompt": "Write a short message for a food exchange. Tell a partner which food you enjoy and when you normally eat it.",
+    "response": "I like oranges. They are juicy.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "adult-2-write",
+    "prompt": "Send a message to your local chess group explaining your absence this week and asking when the group will next meet.",
+    "response": "I cannot attend this week because my daughter is sick. When is the next meeting?",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "adult-2-write",
+    "prompt": "Send a message to your local chess group explaining your absence this week and asking when the group will next meet.",
+    "response": "I can't come this week. When is the next meeting?",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "adult-4-write",
+    "prompt": "Write a note to visitors about a school sports day moving indoors. Include why it is moving, where to go and one instruction.",
+    "response": "Because of the rain, our school sports day will move indoors. We will meet in Maple Gym. Bring your team shirt.",
+    "expected": [
+      "met",
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "adult-4-write",
+    "prompt": "Write a note to visitors about a school sports day moving indoors. Include why it is moving, where to go and one instruction.",
+    "response": "Our school sports day is moving indoors to the gym. Please wear socks.",
+    "expected": [
+      "met",
+      "missing",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-6-speak",
+    "prompt": "A cycling association must choose between a smoother path and additional bike parking. Give the effects of both and justify your first choice.",
+    "response": "Repairing the path would reduce injuries. More bicycle parking would prevent theft. I would repair the path first because safety matters most.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-6-speak",
+    "prompt": "A cycling association must choose between a smoother path and additional bike parking. Give the effects of both and justify your first choice.",
+    "response": "Fixing the path would reduce injuries. I would repair the path first because fewer accidents would save lives.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-9-write",
+    "prompt": "Reply to a cinema guest who was promised accessible seats but found the lift broken. Address the impact, offer a remedy and describe a preventive measure.",
+    "response": "I am sorry the lift fault left you unable to reach your seat. We can refund your ticket. We will test the lift before each screening.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-9-write",
+    "prompt": "Reply to a cinema guest who was promised accessible seats but found the lift broken. Address the impact, offer a remedy and describe a preventive measure.",
+    "response": "I am sorry the lift failure stopped you seeing the film. We can refund your ticket.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-11-speak",
+    "prompt": "A wage deal contains deliberately ambiguous wording. Explain how that can help, why it might fail and how a subsequent agreement should be drafted.",
+    "response": "Vague wording can help two unions avoid a strike. It may fuel resentment if their pay expectations differ. The agreement should state the wage increase and the exact date it takes effect.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-11-speak",
+    "prompt": "A wage deal contains deliberately ambiguous wording. Explain how that can help, why it might fail and how a subsequent agreement should be drafted.",
+    "response": "Ambiguity can ease tension during talks. It may fuel resentment when workers expect different pay increases.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  }
+]

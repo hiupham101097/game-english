@@ -1,0 +1,134 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "teen-0-speak",
+    "prompt": "Tell the exchange students your favourite hobby, where you do it and when.",
+    "response": "I play tennis at the park on Sundays.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "teen-0-speak",
+    "prompt": "Tell the exchange students your favourite hobby, where you do it and when.",
+    "response": "I play tennis on Fridays.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "child-2-write",
+    "prompt": "You forgot your art project after class. Describe your picture and ask your teacher where to get it back.",
+    "response": "My drawing shows a green dragon with blue wings. Where can I collect it?",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "child-2-write",
+    "prompt": "You forgot your art project after class. Describe your picture and ask your teacher where to get it back.",
+    "response": "I left my picture in class. It shows a yellow boat on a lake.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "child-4-write",
+    "prompt": "Tell your friends about a science activity changing rooms. Include the reason, the new room and something to bring.",
+    "response": "Our science lesson will move to Lab 3 because a pipe is leaking. Bring your notebook.",
+    "expected": [
+      "met",
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "child-4-write",
+    "prompt": "Tell your friends about a science activity changing rooms. Include the reason, the new room and something to bring.",
+    "response": "Our science lesson will move to Lab 5. Bring a ruler.",
+    "expected": [
+      "met",
+      "missing",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-6-write",
+    "prompt": "Should a neighbourhood language centre run free conversation groups? Consider an advantage and a drawback and defend your proposal.",
+    "response": "Free sessions would help migrants practise English. The centre would need another tutor. I suggest starting with one free evening to keep expenses low.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-6-write",
+    "prompt": "Should a neighbourhood language centre run free conversation groups? Consider an advantage and a drawback and defend your proposal.",
+    "response": "Free lessons would help newcomers practise English. I recommend one free class to reach new residents.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-9-write",
+    "prompt": "A visitor missed an award ceremony because the promised accessible lift broke down. Reply acknowledging the impact, with redress and prevention.",
+    "response": "I am sorry the lift failure prevented you from collecting your award. We will reimburse your travel costs. We will inspect the lift before every ceremony.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-9-write",
+    "prompt": "A visitor missed an award ceremony because the promised accessible lift broke down. Reply acknowledging the impact, with redress and prevention.",
+    "response": "I am sorry the broken lift stopped you reaching the stage. We can refund your admission fee.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-10-speak",
+    "prompt": "A city uses the same online grant form for all applicants. Contrast eligibility with actual access, answer an objection and propose a test of fairness.",
+    "response": "Everyone may apply, but families without internet access face barriers. Critics argue public terminals are costly, yet libraries already have computers. Compare completion rates between households with and without broadband.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-10-speak",
+    "prompt": "A city uses the same online grant form for all applicants. Contrast eligibility with actual access, answer an objection and propose a test of fairness.",
+    "response": "Everyone may apply, but shift workers lack time to complete the form. Compare completion rates across work schedules.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  }
+]

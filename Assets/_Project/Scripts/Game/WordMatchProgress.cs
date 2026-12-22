@@ -45,13 +45,13 @@ namespace EnglishAdventure.Presentation
 
         public void Save()
         {
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(this));
-            PlayerPrefs.Save();
+            LearnerPrefs.SetString(SaveKey, JsonUtility.ToJson(this));
+            LearnerPrefs.Save();
         }
 
         public static WordMatchProgress Load(int cardCount)
         {
-            string saved = PlayerPrefs.GetString(SaveKey);
+            string saved = LearnerPrefs.GetString(SaveKey);
             if (saved.Length > 0)
             {
                 try

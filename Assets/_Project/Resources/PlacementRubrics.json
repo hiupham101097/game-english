@@ -629,6 +629,325 @@
         "State safeguards for small groups",
         "Say when to review the safeguards"
       ]
+    },
+    {
+      "id": "child-a1-3-speak",
+      "prompt": "Tell me about a pet you like. What animal is it? What does it eat?",
+      "criteria": [
+        "Name an animal you like",
+        "Name a food it eats"
+      ]
+    },
+    {
+      "id": "child-a1-3-write",
+      "prompt": "Tell Sam about your school bag. Say what colour it is and name one thing inside it.",
+      "criteria": [
+        "Give the colour of your school bag",
+        "Name something inside the bag"
+      ]
+    },
+    {
+      "id": "child-a2-3-speak",
+      "prompt": "Describe a game you play outside. Who plays with you, and what do you do?",
+      "criteria": [
+        "Name an outdoor game",
+        "Say who plays with you",
+        "Describe an action in the game"
+      ]
+    },
+    {
+      "id": "child-a2-3-write",
+      "prompt": "Write to a friend about a class picnic. Say where it is and ask your friend to bring something to eat.",
+      "criteria": [
+        "Name the picnic location",
+        "Ask your friend to bring food"
+      ]
+    },
+    {
+      "id": "child-b1-3-speak",
+      "prompt": "Tell a story about losing something. Explain where you searched and how the story ended.",
+      "criteria": [
+        "Identify the lost object",
+        "Say where you looked",
+        "Describe the outcome"
+      ]
+    },
+    {
+      "id": "child-b1-3-write",
+      "prompt": "Write to a classmate who missed a science activity. Describe what you tested, what happened and what surprised you.",
+      "criteria": [
+        "Describe the test",
+        "Report the result",
+        "Explain a surprising detail"
+      ]
+    },
+    {
+      "id": "child-b2-3-speak",
+      "prompt": "Your class can build a reading corner or a games corner. Compare the two, choose one and explain how to include quieter children.",
+      "criteria": [
+        "Compare both options",
+        "Justify your choice",
+        "Suggest how to include quieter children"
+      ]
+    },
+    {
+      "id": "child-b2-3-write",
+      "prompt": "Suggest a way to share a popular playground toy. Explain a problem with your rule and how you would solve it.",
+      "criteria": [
+        "Propose a sharing rule",
+        "Explain a drawback of the rule",
+        "Offer a solution to that drawback"
+      ]
+    },
+    {
+      "id": "child-c1-3-speak",
+      "prompt": "A friend says the quickest puzzle solver should always lead the team. Explain the appeal of this idea, challenge it and suggest another way to choose a leader.",
+      "criteria": [
+        "Explain why speed can be useful",
+        "Explain a limit of speed as a measure of leadership",
+        "Suggest another selection method"
+      ]
+    },
+    {
+      "id": "child-c1-3-write",
+      "prompt": "Your school wants to reward the pupils who read the most pages. Explain how this might change book choices, consider a benefit and propose a fairer reward.",
+      "criteria": [
+        "Explain an effect on book choices",
+        "Acknowledge a benefit",
+        "Propose a fairer way to reward reading"
+      ]
+    },
+    {
+      "id": "child-c2-3-speak",
+      "prompt": "A story gives a dragon two different reasons for hiding a treasure. Invent both reasons, explain how each changes our view of the dragon and say what clue might settle the question.",
+      "criteria": [
+        "Give two distinct motives",
+        "Explain how each affects our view of the dragon",
+        "Identify a clue that could distinguish the motives"
+      ]
+    },
+    {
+      "id": "child-c2-3-write",
+      "prompt": "A class votes to keep a playground rule, but only children who already play there were asked. Explain what the vote shows, what it cannot show and how to hear from those who stay away.",
+      "criteria": [
+        "State what the vote establishes",
+        "Identify a limit caused by who was asked",
+        "Suggest a way to hear from absent children"
+      ]
+    },
+    {
+      "id": "teen-a1-3-speak",
+      "prompt": "Tell me about a school subject you like. Name it and say when you have the class.",
+      "criteria": [
+        "Name a subject you like",
+        "Give a day or time for that class"
+      ]
+    },
+    {
+      "id": "teen-a1-3-write",
+      "prompt": "Text a classmate about the sports club. Say which sport you play and where you practise.",
+      "criteria": [
+        "Name the sport you play",
+        "State where you practise"
+      ]
+    },
+    {
+      "id": "teen-a2-3-speak",
+      "prompt": "Tell me about a film you watched. Who was in it, and what did you like about it?",
+      "criteria": [
+        "Identify a film",
+        "Name an actor or character",
+        "Describe something you liked"
+      ]
+    },
+    {
+      "id": "teen-a2-3-write",
+      "prompt": "Write to your study partner. Say why you cannot meet today and suggest a new time and place.",
+      "criteria": [
+        "Explain why you cannot meet today",
+        "Suggest another time",
+        "Suggest a place to meet"
+      ]
+    },
+    {
+      "id": "teen-b1-3-speak",
+      "prompt": "Describe a group project. What were you responsible for, what went wrong and how did you respond?",
+      "criteria": [
+        "Describe your role",
+        "Identify a problem",
+        "Describe how you responded"
+      ]
+    },
+    {
+      "id": "teen-b1-3-write",
+      "prompt": "Write to a student joining your school. Recommend an activity, explain why it might suit them and tell them how to join.",
+      "criteria": [
+        "Recommend an activity",
+        "Explain why it could suit the student",
+        "Explain how to join"
+      ]
+    },
+    {
+      "id": "teen-b2-3-speak",
+      "prompt": "Should students be allowed to use phones during group work? Give a benefit, discuss a risk and propose a classroom rule.",
+      "criteria": [
+        "Describe a benefit during group work",
+        "Discuss a risk",
+        "Propose a rule for phone use"
+      ]
+    },
+    {
+      "id": "teen-b2-3-write",
+      "prompt": "Write a post about replacing one homework task each week with a practical project. Give a reason, address a concern and suggest an example project.",
+      "criteria": [
+        "Give a reason for the change",
+        "Respond to a concern",
+        "Describe a possible project"
+      ]
+    },
+    {
+      "id": "teen-c1-3-speak",
+      "prompt": "An app ranks students by study time. Explain what this may encourage, identify a misleading result and suggest a better measure of learning.",
+      "criteria": [
+        "Explain a likely incentive",
+        "Describe how the ranking can mislead",
+        "Propose a better learning measure"
+      ]
+    },
+    {
+      "id": "teen-c1-3-write",
+      "prompt": "Advise a school newspaper about publishing anonymous comments. Weigh the value of anonymity against a risk, then propose a moderation rule and justify it.",
+      "criteria": [
+        "Explain a benefit of anonymity",
+        "Discuss a risk",
+        "Propose a moderation rule",
+        "Justify the rule"
+      ]
+    },
+    {
+      "id": "teen-c2-3-speak",
+      "prompt": "A student council claims that silence means agreement. Describe two other explanations for silence, explain how to distinguish them and suggest how to report the result fairly.",
+      "criteria": [
+        "Offer two alternative explanations for silence",
+        "Propose a way to distinguish them",
+        "Explain how to report uncertainty fairly"
+      ]
+    },
+    {
+      "id": "teen-c2-3-write",
+      "prompt": "A school celebrates a fall in reported bullying after making reports public. Distinguish a change in behaviour from a change in reporting, suggest evidence to separate them and address a privacy concern.",
+      "criteria": [
+        "Distinguish behaviour from reporting",
+        "Suggest evidence that could separate the explanations",
+        "Address a privacy concern"
+      ]
+    },
+    {
+      "id": "adult-a1-3-speak",
+      "prompt": "Tell me about your breakfast. What do you eat and what do you drink?",
+      "criteria": [
+        "Name a breakfast food you eat",
+        "Name a drink you have with breakfast"
+      ]
+    },
+    {
+      "id": "adult-a1-3-write",
+      "prompt": "Text a friend about your new flat. Say how many rooms it has and name one thing you like about it.",
+      "criteria": [
+        "State the number of rooms",
+        "Name something you like about the flat"
+      ]
+    },
+    {
+      "id": "adult-a2-3-speak",
+      "prompt": "Describe a shop you often visit. Where is it, what do you buy and why do you go there?",
+      "criteria": [
+        "Describe the location of the shop",
+        "Name something you buy",
+        "Give a reason for going there"
+      ]
+    },
+    {
+      "id": "adult-a2-3-write",
+      "prompt": "Email a hotel to book a room. Say when you will arrive, how many nights you will stay and ask about breakfast.",
+      "criteria": [
+        "Give an arrival date or day",
+        "State the number of nights",
+        "Ask about breakfast"
+      ]
+    },
+    {
+      "id": "adult-b1-3-speak",
+      "prompt": "Describe a time you changed a travel plan. Explain the original plan, why it changed and what you did instead.",
+      "criteria": [
+        "Describe the original plan",
+        "Explain why it changed",
+        "Describe the alternative you chose"
+      ]
+    },
+    {
+      "id": "adult-b1-3-write",
+      "prompt": "Write to a shop about a damaged delivery. Identify the item, describe the damage and explain what you would like the shop to do.",
+      "criteria": [
+        "Identify the item",
+        "Describe the damage",
+        "Request a specific solution"
+      ]
+    },
+    {
+      "id": "adult-b2-3-speak",
+      "prompt": "A town is considering a car-free weekend in the centre. Describe a benefit and a drawback, then suggest a compromise.",
+      "criteria": [
+        "Describe a benefit of restricting cars",
+        "Explain a drawback",
+        "Propose a compromise"
+      ]
+    },
+    {
+      "id": "adult-b2-3-write",
+      "prompt": "Write to a community centre about extending its evening hours. Identify who would benefit, explain a staffing problem and propose a trial period.",
+      "criteria": [
+        "Identify who would benefit and why",
+        "Explain a staffing problem",
+        "Propose a trial with a duration"
+      ]
+    },
+    {
+      "id": "adult-c1-3-speak",
+      "prompt": "A business measures customer service by call length. Explain why this is attractive, describe an unintended consequence and suggest a complementary measure.",
+      "criteria": [
+        "Explain the appeal of measuring call length",
+        "Describe an unintended consequence",
+        "Suggest a complementary measure"
+      ]
+    },
+    {
+      "id": "adult-c1-3-write",
+      "prompt": "Advise a library on lending tools as well as books. Weigh a community benefit against a practical risk and recommend a safeguard with a reason.",
+      "criteria": [
+        "Explain a benefit for the community",
+        "Discuss a practical risk",
+        "Recommend a safeguard",
+        "Explain how the safeguard addresses the risk"
+      ]
+    },
+    {
+      "id": "adult-c2-3-speak",
+      "prompt": "A company claims its service is accessible because nobody has complained. Distinguish satisfaction from barriers to complaining, explain how to investigate both and qualify the claim.",
+      "criteria": [
+        "Distinguish satisfaction from barriers to reporting",
+        "Explain how to investigate both possibilities",
+        "Offer a qualified version of the claim"
+      ]
+    },
+    {
+      "id": "adult-c2-3-write",
+      "prompt": "A city ranks neighbourhoods by the number of complaints it receives. Explain two competing interpretations of a high count, address a defence of the ranking and propose a less misleading comparison.",
+      "criteria": [
+        "Give two distinct interpretations of a high count",
+        "Respond to a defence of the ranking",
+        "Propose a more informative comparison"
+      ]
     }
   ]
 }

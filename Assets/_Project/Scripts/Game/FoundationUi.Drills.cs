@@ -10,22 +10,15 @@ namespace EnglishAdventure.Presentation
     {
         internal void ShowLibraryDrill(DrillSet set, DrillItem item, int mode, int step, int total, bool hint,
             string draft, List<int> tiles, Action<int> select, Action undo, Action<string> change, Action submit,
-            Action toggleHint, Action back, int limit)
+            Action toggleHint, Action back, int limit, string activity = null)
         {
-            ShowPlacementPage($"{set.level} · {LibraryDrills.Modes[mode]} · {step}/{total}");
+            ShowPlacementPage($"{set.level} · {activity ?? LibraryDrills.Modes[mode]} · {step}/{total}");
             RectTransform artwork = Rect("Minh họa tình huống", placementPage);
-            Place(artwork, Center, new Vector2(-250, 78), new Vector2(204, 130));
-            RawImage picture = AddArtwork(artwork, set.image);
-            if (picture.texture != null)
-            {
-                float aspect = picture.texture.width / (float)picture.texture.height;
-                float crop = 204f / (130f * aspect);
-                picture.uvRect = crop < 1f ? new Rect((1f - crop) / 2f, 0, crop, 1) :
-                    new Rect(0, (1f - 1f / crop) / 2f, 1, 1f / crop);
-            }
-            Label(placementPage, set.scene, 16, Teal, Center, new Vector2(-250, 0), new Vector2(204, 22),
+            Place(artwork, Center, new Vector2(-264, 78), new Vector2(192, 124));
+            LessonIllustration(artwork, set, item.illustration);
+            Label(placementPage, set.age == "Adult" ? "Đời sống trong làng" : set.scene, 16, Teal, Center, new Vector2(-264, 0), new Vector2(192, 22),
                 TextAnchor.MiddleCenter);
-            Label(placementPage, item.prompt, 23, Ink, Center, new Vector2(104, 91), new Vector2(500, 91),
+            Label(placementPage, item.prompt, 23, Ink, Center, new Vector2(104, hint ? 91 : 78), new Vector2(500, 91),
                 TextAnchor.MiddleLeft, true);
             if (hint)
                 Label(placementPage, item.hint, 17, Teal, Center, new Vector2(104, 29), new Vector2(500, 52),
@@ -86,14 +79,17 @@ namespace EnglishAdventure.Presentation
                 _ => matches ? "Đúng" : mode == 1 ? "Đối chiếu thứ tự mẫu" : "Sửa câu trả lời",
             };
             string answer = $"Bạn trả lời · {response}\nMẫu · {item.model}\nNghĩa · {item.meaning}";
-            if (mode == 0)
+            if (!matches && mode < 3)
+                answer = (mode==0 ? $"Bạn chọn sai · {response}\nĐáp án · {item.model}" : AnswerFeedback.Compare(response,item.model,"")) + "\nNghĩa · " + item.meaning;
+            if (mode == 3 || mode == 4)
+            {
+                if (!matches && item.KnownError(response)) heading = "Chỗ cần sửa";
+                answer = item.ExplainOpenAnswer(response, matches);
+            }
+            else if (mode == 0)
                 answer += "\n\n" + string.Join("\n", item.choices.Select((choice, i) => $"{choice}\n{item.choiceNotes[i]}"));
             else
                 answer += "\n\n" + item.note;
-            if (mode == 3 && !matches)
-                answer += "\n\nBản dịch khác cách diễn đạt vẫn có thể đủ ý. Hãy đối chiếu các ý trong ghi chú.";
-            if (mode == 4 && !matches)
-                answer += "\n\nSo sánh nghĩa và cấu trúc với câu mẫu. Bạn có thể diễn đạt đúng bằng câu khác.";
             ShowLibraryExplanation(heading, answer, "Câu tiếp", next, "Làm lại", retry, back);
         }
 
@@ -101,7 +97,7 @@ namespace EnglishAdventure.Presentation
             string retryLabel, Action retry, Action back = null, string backLabel = "Về bài học")
         {
             ShowPlacementPage(heading);
-            AddSpokenText(body, -8, 292, 19);
+            AddSpokenText(body, -8, 292, 19, feedback: true);
             if (back != null) PracticeButton(backLabel, -259, -192, 192, back);
             if (retry != null) PracticeButton(retryLabel, back == null ? -259 : 0, -192, 175, retry);
             PracticeButton(nextLabel, 240, -192, 224, next, true).Select();

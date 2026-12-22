@@ -14,6 +14,7 @@ namespace EnglishAdventure.Presentation
         private readonly Action exit;
         private readonly DrillSet set;
         private readonly DailyReview daily;
+        private readonly AgeBand age;
         private readonly List<int> review = new List<int>();
         private readonly List<int> tiles = new List<int>();
         private int[] steps = AllSteps();
@@ -22,12 +23,13 @@ namespace EnglishAdventure.Presentation
         private bool hint;
         private const int AnswerLength = 240;
 
-        internal LibraryDrills(FoundationUi ui, DrillSet set, Action exit, DailyReview daily)
+        internal LibraryDrills(FoundationUi ui, DrillSet set, Action exit, DailyReview daily, AgeBand age)
         {
             this.ui = ui;
             this.set = set;
             this.exit = exit;
             this.daily = daily;
+            this.age = age;
         }
 
         internal void Back() => exit();
@@ -62,6 +64,8 @@ namespace EnglishAdventure.Presentation
             int mode = steps[position];
             DrillItem item = set.items[mode];
             bool matches = item.Matches(response);
+            if (mode >= 3 && !matches && item.KnownError(response))
+                OpenAnswerReview.Schedule(age, set.level, mode);
             if (mode == 2 && !matches) daily?.ScheduleMistake();
             if (matches) review.Remove(mode);
             else if (!review.Contains(mode)) review.Add(mode);
@@ -95,6 +99,77 @@ namespace EnglishAdventure.Presentation
             draft = "";
             hint = false;
             tiles.Clear();
+        }
+    }
+
+    // One item per age, level and direction. No draft or recording is stored here.
+    [Serializable]
+    internal sealed class OpenAnswerReview
+    {
+        public int day, streak;
+        [NonSerialized] private string key;
+        [NonSerialized] internal int Mode;
+        internal const int TranslateToEnglish = (int)CourseMode.Translate;
+        private static int Today => (DateTime.Today - new DateTime(2020, 1, 1)).Days;
+        internal bool Due => day > 0 && day <= Today;
+        internal string Label => Mode == 3 ? "Dịch Anh–Việt" : Mode == 4 ? "Viết lại câu" : "Dịch Việt–Anh";
+        internal string Status => Label + (Due ? " đến hạn" : $" sau {day - Today} ngày");
+
+        internal static OpenAnswerReview Load(AgeBand age, string level, int mode)
+        {
+            string key = $"EnglishAdventure.OpenReview.v1.{age}.{level}.{mode}";
+            OpenAnswerReview review = null;
+            if (LearnerPrefs.HasKey(key))
+            {
+                try { review = JsonUtility.FromJson<OpenAnswerReview>(LearnerPrefs.GetString(key)); }
+                catch (ArgumentException) { }
+            }
+            if (review == null || review.day < 1 || review.day > Today + 7 || review.streak < 0 || review.streak > 2)
+                review = new OpenAnswerReview();
+            review.key = key;
+            review.Mode = mode;
+            return review;
+        }
+
+        internal static void Schedule(AgeBand age, string level, int mode)
+        {
+            var review = Load(age, level, mode);
+            review.streak = 0;
+            if (!review.Due) review.day = Today + 1;
+            review.Save();
+        }
+
+        private void Save()
+        {
+            LearnerPrefs.SetString(key, JsonUtility.ToJson(this));
+            LearnerPrefs.Save();
+        }
+
+        internal void Practice(FoundationUi ui, DrillSet set, Action home)
+        {
+            var item = set.items[Mode];
+            bool hint = false, assisted = false;
+            string draft = "";
+            void Show() => ui.ShowLibraryDrill(set, item, Mode == 3 ? 3 : 4, 1, 1, hint, draft,
+                null, null, null, value => draft = value, Submit,
+                () => { hint = !hint; assisted = true; Show(); }, home, 240, Label);
+            void Submit()
+            {
+                if (string.IsNullOrWhiteSpace(draft)) return;
+                bool match = item.Matches(draft);
+                bool error = !match && item.KnownError(draft);
+                if (Due && (match || error))
+                {
+                    streak = match && !assisted ? Math.Min(2, streak + 1) : 0;
+                    day = Today + (streak == 0 ? 1 : streak == 1 ? 3 : 7);
+                    Save();
+                }
+                assisted = true;
+                ui.ShowLibraryExplanation(match ? "Đúng" : error ? "Chỗ cần sửa" : "Đối chiếu với mẫu",
+                    item.ExplainOpenAnswer(draft, match) + "\n\n" + Status,
+                    "Về lịch ôn", home, "Làm lại", Show);
+            }
+            Show();
         }
     }
 
@@ -144,8 +219,15 @@ namespace EnglishAdventure.Presentation
     }
 
     [Serializable]
+    internal sealed class AnswerContrast
+    {
+        public string example, original, replacement, reason;
+    }
+
+    [Serializable]
     internal sealed class DrillItem
     {
+        public string illustration;
         public string prompt;
         public string hint;
         public string[] accepted;
@@ -158,6 +240,7 @@ namespace EnglishAdventure.Presentation
         public string[] matches;
         public string audio;
         public string passage;
+        public AnswerContrast contrast;
 
         internal bool IsValid(int mode) => MiraLessonData.HasText(prompt, hint, model, meaning, note) &&
             accepted != null && accepted.Length > 0 && MiraLessonData.HasText(accepted) &&
@@ -167,8 +250,40 @@ namespace EnglishAdventure.Presentation
 
         internal bool Matches(string response)
         {
-            string value = Normalize(response);
-            return accepted.Any(answer => Normalize(answer) == value);
+            string value = AnswerKey(response);
+            return accepted.Any(answer => AnswerKey(answer) == value);
+        }
+
+        // Keep dictation, cloze, tile and multiple-choice scoring strict.
+        private string AnswerKey(string text)
+        {
+            string key = Normalize(text);
+            if (string.IsNullOrEmpty(contrast?.example)) return key;
+            return Regex.Replace(key, @"\b(?:i'm|i've|i'll|we'll|can't|couldn't|don't|it's)\b", m => m.Value switch
+            {
+                "i'm" => "i am", "i've" => "i have", "i'll" => "i will", "we'll" => "we will",
+                "can't" => "cannot", "couldn't" => "could not", "don't" => "do not", "it's" => "it is",
+                _ => m.Value,
+            });
+        }
+
+        internal bool KnownError(string response) => !string.IsNullOrEmpty(contrast?.example) &&
+            AnswerKey(response) == AnswerKey(contrast.example);
+
+        internal string ExplainOpenAnswer(string response, bool acceptedAnswer)
+        {
+            string feedback = "";
+            if (!acceptedAnswer)
+            {
+                feedback = KnownError(response)
+                    ? $"“{contrast.original}” → “{contrast.replacement}”\n{contrast.reason}\n\n"
+                    : "Chưa xác định được cách diễn đạt này. Hãy kiểm tra nghĩa và cấu trúc với các ví dụ dưới đây.\n\n";
+            }
+            string alternative = accepted.FirstOrDefault(a => AnswerKey(a) != AnswerKey(accepted[0]) &&
+                AnswerKey(a) != AnswerKey(response));
+            string explanation = note.Split('\n')[0];
+            if (alternative != null) explanation += "\n\nCách diễn đạt khác · " + alternative;
+            return $"Bạn trả lời · {response.Trim()}\n\n{feedback}Mẫu · {model}\nNghĩa · {meaning}\n\n{explanation}";
         }
 
         internal bool IsCourseValid(CourseMode mode)

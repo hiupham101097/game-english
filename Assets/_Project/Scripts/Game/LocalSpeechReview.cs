@@ -64,8 +64,27 @@ ws ::= [ \t\n\r]*";
 
         internal bool WritingAvailable() => File.Exists(reviewer) && File.Exists(reviewModel);
 
-        internal Task<SpokenResult> Check(byte[] recording, string level, string target, bool readAloud, CancellationToken cancellation) =>
-            Task.Run(() => Review(recording, level, target, readAloud, null, cancellation), cancellation);
+        internal Task<SpokenResult> Check(byte[] recording, string level, string target, bool readAloud, CancellationToken cancellation)
+        {
+            // Resolve Unity resources on the main thread before starting recognition.
+            var quest = readAloud ? null : GuardianQuest.SpeakingTask(level, target);
+            return Task.Run(() => Review(recording, level, target, readAloud, null, cancellation,
+                quest: quest), cancellation);
+        }
+
+        internal static SpokenResult CheckExample(string transcript, string example)
+        {
+            if (string.IsNullOrWhiteSpace(example)) return null;
+            string[] reference = SpokenAssessment.Words(example);
+            string[] spoken = SpokenAssessment.Words(transcript);
+            if (reference.Length > 0 && reference.SequenceEqual(spoken))
+                return new SpokenResult("Nhận xét bài nói", "Trả lời đúng trọng tâm. Lời nhận dạng khớp với câu mẫu.", transcript, true);
+            if (spoken.Length == reference.Length + 1 && !reference.Contains("not") &&
+                spoken.Contains("not") && spoken.Where(word => word != "not").SequenceEqual(reference))
+                return new SpokenResult("Xem lại ý phủ định", "Từ “not” làm thay đổi ý của câu mẫu.\n\n" + example,
+                    transcript, assessed: true);
+            return null;
+        }
 
         internal Task<SpokenResult> CheckWithRubric(byte[] recording, string level, string target, string[] criteria, CancellationToken cancellation) =>
             Task.Run(() => Review(recording, level, target, false, criteria, cancellation), cancellation);
@@ -74,7 +93,7 @@ ws ::= [ \t\n\r]*";
             Task.Run(() => Review(recording, null, null, false, null, cancellation, transcriptOnly: true), cancellation);
 
         private SpokenResult Review(byte[] recording, string level, string target, bool readAloud, string[] criteria,
-            CancellationToken cancellation, bool transcriptOnly = false)
+            CancellationToken cancellation, bool transcriptOnly = false, GuardianQuest quest = null)
         {
             if (criteria?.Length == 0) return MissingRubric();
             string folder = Path.Combine(Path.GetTempPath(), "EnglishAdventureSpeech-" + Guid.NewGuid().ToString("N"));
@@ -94,13 +113,26 @@ ws ::= [ \t\n\r]*";
                     return SpokenResult.Unclear(transcriptOnly ? "" : transcript);
                 if (transcriptOnly)
                     return new SpokenResult("Lời nhận dạng", "Đối chiếu lời game nghe được với mục tiêu bài nói.", transcript);
+                SpokenResult WithSound(SpokenResult assessment)
+                {
+                    var note = SpeechAcoustics.Coach(recording, readAloud && assessment.Accepted ? target : null);
+                    if (note.Length == 0) return assessment;
+                    return new SpokenResult(assessment.Heading, assessment.Summary+"\n\n"+note,
+                        assessment.Transcript, assessment.Accepted, assessment.Assessed);
+                }
                 if (readAloud)
-                    return SpokenAssessment.CompareReading(target, transcript);
+                    return WithSound(SpokenAssessment.CompareReading(target, transcript));
 
+                var matched = CheckExample(transcript, quest?.example);
+                if (matched != null) return WithSound(matched);
                 var input = new ReviewInput { level = level, task = target, transcript = SpokenAssessment.ExpandClockForReview(transcript) };
                 string output = AskTeacher(folder, Teacher, input, cancellation);
                 RequiredIdeas ideas = ReviewIdeas(folder, target, transcript, criteria, cancellation);
-                return ParseReviewCore(output, transcript, target, false, ideas);
+                var feedback = ParseReviewCore(output, transcript, target, false, ideas, quest != null);
+                if (feedback.Accepted || quest == null) return WithSound(feedback);
+                string guide = feedback.Assessed ? "Đối chiếu yêu cầu" : "Kiểm tra xem câu có thiếu hoặc lệch ý không";
+                return new SpokenResult(feedback.Heading, feedback.Summary + "\n\n" + guide + " · " +
+                    quest.focus + "\n\nVí dụ · " + quest.example, transcript, assessed: feedback.Assessed);
             }
             finally
             {
@@ -212,7 +244,7 @@ ws ::= [ \t\n\r]*";
         private static SpokenResult ParseReview(string output, string transcript, string task, bool writing)
             => ParseReviewCore(output, transcript, task, writing, null);
 
-        private static SpokenResult ParseReviewCore(string output, string transcript, string task, bool writing, RequiredIdeas ideas)
+        private static SpokenResult ParseReviewCore(string output, string transcript, string task, bool writing, RequiredIdeas ideas, bool guardian = false)
         {
             int first = output.IndexOf('{');
             int last = output.LastIndexOf('}');
@@ -260,7 +292,7 @@ ws ::= [ \t\n\r]*";
             if (ideas != null)
                 meaningVerdict = ideas.Verdict;
             else if (invitation.Length > 0)
-                meaningVerdict = invitation;
+                meaningVerdict = invitation == "ok" ? "ok" : "issue";
             else if (clearMeeting)
                 meaningVerdict = "ok";
             else if (meaningVerdict == "ok")
@@ -278,10 +310,12 @@ ws ::= [ \t\n\r]*";
             };
             string reason = ideas != null ? ideas.Explain() :
                 invitation == "ok" ? "Bài viết có lời mời và thời gian theo đề." :
+                invitation == "past" ? "Ngày bạn nêu đã qua. Dùng “this Friday” hoặc “next Friday” để hẹn sắp tới." :
+                invitation == "clock" ? "Đã có ngày. Hãy thêm giờ hẹn, ví dụ “at three”." :
                 invitation == "issue" ? "Bài viết cần nêu ngày hẹn theo đề." :
                 missingTime ? "Chưa nghe được giờ hoặc ngày hẹn trong câu trả lời." :
                 clearMeeting ? "Câu nói đã nêu nơi gặp và giờ hẹn." :
-                meaningVerdict == "unclear" ? "" : Clean(result.reason, 220);
+                guardian || meaningVerdict == "unclear" ? "" : Clean(result.reason, 220);
             return new SpokenResult(writing ? "Nhận xét bài viết" : "Nhận xét bài nói", grammar + "\n\n" + meaning +
                 (reason.Length == 0 ? "" : "\n" + reason), transcript, syntax == "ok" && meaningVerdict == "ok",
                 assessed: syntax == "issue" || meaningVerdict == "issue");
@@ -295,13 +329,21 @@ ws ::= [ \t\n\r]*";
             if (!task.StartsWith("Text a friend", StringComparison.Ordinal) || !task.Contains("day"))
                 return "";
             string words = string.Join(" ", SpokenAssessment.Words(transcript));
-            if (!Regex.IsMatch(words, @"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|today|tomorrow|weekend)\b"))
-                return "issue";
-            if (!Regex.IsMatch(words, @"\b(?:can you|could you|will you|would you like to|do you want to|want to|shall we|can we|let us|i invite you)\b") ||
-                Regex.IsMatch(words, @"\b(?:not|never|cannot|cancel)\b"))
+            const string weekday = @"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend)";
+            string future = Regex.Replace(words, @"\b(?:(?:last|past|previous) " + weekday +
+                @"|" + weekday + @" last week|yesterday)\b", " ");
+            if (!Regex.IsMatch(future, @"\b(?:" + weekday + @"|today|tomorrow|tonight)\b"))
+                return future != words ? "past" : "issue";
+            bool parkTask = task.Contains("to the park");
+            bool clock = Regex.IsMatch(future,
+                @"\b(?:at|around|by|about|after|before|past|to|from|between) (?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|noon|midnight)\b") ||
+                Regex.IsMatch(transcript, @"\b(?:[01]?\d|2[0-3])[:.][0-5]\d\b|\b(?:[1-9]|1[0-2])\s*(?:[ap]\.?m\.?|o['’]clock)\b|\b(?:noon|midnight)\b",
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            if (parkTask && !clock) return "clock";
+            if (!Regex.IsMatch(future, @"\b(?:can you|could you|will you|would you like to|do you want to|want to|shall we|can we|let us|i invite you|how about|what about|would you care to)\b") ||
+                Regex.IsMatch(future, @"\b(?:not|never|cannot|cancel)\b"))
                 return "";
-            bool park = task.Contains("to the park") && Regex.IsMatch(words, @"\bpark\b") && Regex.IsMatch(words,
-                @"\b(?:at|around|by|about|past|to) (?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight)\b");
+            bool park = parkTask && Regex.IsMatch(future, @"\bpark\b") && clock;
             bool game = task.Contains("play a game") && Regex.IsMatch(words, @"\b(?:play|join)\b") &&
                 Regex.IsMatch(words, @"\b(?:game|football|soccer|basketball|chess|tennis|cards|badminton|volleyball)\b");
             return park || game ? "ok" : "";

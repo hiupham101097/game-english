@@ -1,0 +1,5 @@
+.cloudflare/
+.dev.vars*
+.cloud-assets/
+.wrangler/
+data/

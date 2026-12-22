@@ -30,15 +30,22 @@ namespace EnglishAdventure.Presentation
 
     internal static class PlacementLevelChecks
     {
-        internal const int FormCount = 2;
+        internal const int FormCount = 3;
         internal const string FormKey = "EnglishAdventure.Placement.Form";
-        internal static PlacementForm Get(EnglishLevel level, int form) => Forms[(int)level, form];
+        private static readonly Lazy<AgePacks> ThirdForms = new Lazy<AgePacks>(() => Load("PlacementThird", 18));
         internal static string Audio(EnglishLevel level, int form) => "Placement" + level + (form + 1);
         private static readonly Lazy<AgePacks> ChildPacks = new Lazy<AgePacks>(() => Load("PlacementChild"));
         private static readonly Lazy<AgePacks> TeenPacks = new Lazy<AgePacks>(() => Load("PlacementTeen"));
 
         internal static PlacementForm GetForAge(AgeBand age, EnglishLevel level, int form)
         {
+            if (form < 0 || form >= FormCount) return null;
+            if (form == 2)
+            {
+                string groupName = (age == AgeBand.PreferNotToSay ? AgeBand.Adult : age).ToString();
+                return Array.Find(ThirdForms.Value?.packs ?? Array.Empty<AgePack>(),
+                    p => p != null && p.age == groupName && p.level == level.ToString())?.ToForm();
+            }
             AgePacks group = age switch
             {
                 AgeBand.Child => ChildPacks.Value,
@@ -46,8 +53,8 @@ namespace EnglishAdventure.Presentation
                 _ => null,
             };
             if (age == AgeBand.Child || age == AgeBand.Teen)
-                return group?.packs[(int)level * FormCount + form]?.ToForm();
-            return Get(level, form);
+                return group?.packs[(int)level * Forms.GetLength(1) + form]?.ToForm();
+            return Forms[(int)level, form];
         }
 
         internal static string AudioForAge(AgeBand age, EnglishLevel level, int form) => age switch
@@ -59,17 +66,30 @@ namespace EnglishAdventure.Presentation
 
         internal static string RotationKey(AgeBand age) => age == AgeBand.Adult ? FormKey : FormKey + "." + age;
 
-        private static AgePacks Load(string resource)
+        internal static int TakeForm(AgeBand age, EnglishLevel level)
+        {
+            // Use the old age-wide cursor as the starting point for each untouched level.
+            string legacy = RotationKey(age);
+            string key = legacy + "." + level;
+            int current = LearnerPrefs.GetInt(key, LearnerPrefs.GetInt(legacy));
+            if (current < 0 || current >= FormCount) current = 0;
+            LearnerPrefs.SetInt(key, (current + 1) % FormCount);
+            LearnerPrefs.Save();
+            return current;
+        }
+
+        private static AgePacks Load(string resource, int expected = 12)
         {
             TextAsset data = Resources.Load<TextAsset>(resource);
             if (data == null) return null;
             AgePacks forms = JsonUtility.FromJson<AgePacks>(data.text);
-            return forms?.packs?.Length == Forms.Length ? forms : null;
+            return forms?.packs?.Length == expected ? forms : null;
         }
 
         [Serializable] private sealed class AgePacks { public AgePack[] packs; }
         [Serializable] private sealed class AgePack
         {
+            public string age, level;
             public string audioScript, listeningPrompt, readingPrompt, speakingPrompt, writingGenre, writingPrompt;
             public int listeningAnswer, readingAnswer, minimum, maximum;
             public string[] listeningOptions, readingOptions;

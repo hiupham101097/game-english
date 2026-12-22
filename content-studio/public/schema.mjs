@@ -48,10 +48,46 @@ export function validateEntry(kind, entry) {
   return null;
 }
 
+export function validateActivity(a) {
+  const common=["id","skill","level","age","goal","title","prompt"];
+  const listening=a?.skill==="Listening";
+  const fields=listening?["audio","transcript","options","answer","explanation"]:
+    a?.skill==="Writing"?["criteria","model","min","max"]:["criteria","model"];
+  if(!checkRecord(a,[...common,...fields]) || !["Listening","Speaking","Writing"].includes(a.skill) ||
+      !levels.includes(a.level)||!Object.hasOwn(ages,a.age)||!Object.hasOwn(goals,a.goal)||
+      (a.age==="Child" && a.goal==="Work")||!uuid(a.id)) return "Kiểm tra đối tượng và kỹ năng.";
+  if(!validText(a.title,52)||!validText(a.prompt,listening?80:160))return "Kiểm tra tên và đề bài.";
+  if(listening){
+    if(!uuid(a.audio)||!validText(a.transcript,320,4)||!validText(a.explanation,220,4))return "Cần bản ghi, lời thoại và giải thích.";
+    if(!distinct(a.options,3,3,60)||!a.options.includes(a.answer))return "Cần ba phương án khác nhau và một đáp án đúng.";
+  } else {
+    if(!distinct(a.criteria,2,5,100))return "Nhập 2–5 tiêu chí khác nhau, tối đa 100 ký tự mỗi ý.";
+    if(!validText(a.model,1200,16))return "Nhập bài mẫu hợp lệ.";
+    if(a.skill==="Writing" && (!Number.isInteger(a.min)||!Number.isInteger(a.max)||a.min<1||a.min>a.max||a.max>180))
+      return "Giới hạn bài viết từ 1 đến 180 từ.";
+  }
+  return null;
+}
+function uuid(x){return typeof x==="string" && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(x);}
+function distinct(xs,min,max,limit){
+  return Array.isArray(xs)&&xs.length>=min&&xs.length<=max&&xs.every(x=>validText(x,limit))&&
+    new Set(xs.map(x=>x.toLowerCase())).size===xs.length;
+}
+
 export function validateCatalog(data) {
-  if (!checkRecord(data, ["schemaVersion", "revision", "questions", "plans"]) || data.schemaVersion !== 1 ||
+  if (!checkRecord(data, ["schemaVersion", "revision", "questions", "plans",...(data?.activities===undefined?[]:["activities"])]) || data.schemaVersion !== 1 ||
       !Number.isSafeInteger(data.revision) || data.revision < 0)
     return "Phiên bản dữ liệu không hợp lệ.";
+  if(data.activities!==undefined){
+    if(!Array.isArray(data.activities)||data.activities.length>100)return "Tối đa 100 bài luyện thêm.";
+    const seen=new Set();
+    for(const a of data.activities){
+      const problem=validateActivity(a);
+      if(problem)return problem;
+      if(seen.has(a.id))return "Mã bài bị trùng.";
+      seen.add(a.id);
+    }
+  }
   for (const kind of ["questions", "plans"]) {
     const entries = data[kind];
     if (!Array.isArray(entries) || entries.length > 250) return "Mỗi danh sách được lưu tối đa 250 mục.";

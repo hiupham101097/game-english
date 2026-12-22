@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiến độ học · English Adventure World</title><link rel="stylesheet" href="/account.css"><script type="module" src="/account.mjs"></script></head>
+<body><main class="report">
+<aside><strong>English Adventure World</strong></aside>
+<section>
+<header><span id="user"></span><button id="logout">Đăng xuất</button></header>
+<h1>Tiến độ học</h1>
+<p id="saved" role="status">Đang tải…</p>
+<div id="filters" hidden>
+<label>Hồ sơ<select id="profile"><option value="0">Người chơi 1</option><option value="1">Người chơi 2</option><option value="2">Người chơi 3</option></select></label>
+<label id="groupLabel">Nhóm học<select id="group"></select></label>
+</div>
+<p id="next" aria-live="polite"></p>
+<div id="results" hidden>
+<table><caption>Kết quả trong Thư viện</caption><thead><tr><th>Kỹ năng</th><th>Tự làm đúng</th><th>Có hỗ trợ</th></tr></thead><tbody id="scores"></tbody></table>
+<table><caption>Lần tự làm đầu tiên vào ngày ôn</caption><thead><tr><th>Kỹ năng</th><th>Ngày 1</th><th>Ngày 7</th><th>Ngày 30</th></tr></thead><tbody id="reviews"></tbody></table>
+<p class="note">Tính từ lần đầu tự làm đúng từng kỹ năng. Dấu — nghĩa là chưa có kết quả đúng ngày. Luyện lại không thay đổi kết quả lần đầu.</p>
+</div>
+<p id="notice" role="status"></p></section></main></body></html>

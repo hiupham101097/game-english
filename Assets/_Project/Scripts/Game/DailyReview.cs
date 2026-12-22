@@ -99,7 +99,7 @@ namespace EnglishAdventure.Presentation
 
         private ReviewState Load()
         {
-            string raw = PlayerPrefs.GetString(key);
+            string raw = LearnerPrefs.GetString(key);
             if (string.IsNullOrEmpty(raw)) return new ReviewState();
             try
             {
@@ -115,8 +115,8 @@ namespace EnglishAdventure.Presentation
 
         private void Save(ReviewState state)
         {
-            PlayerPrefs.SetString(key, JsonUtility.ToJson(state));
-            PlayerPrefs.Save();
+            LearnerPrefs.SetString(key, JsonUtility.ToJson(state));
+            LearnerPrefs.Save();
         }
 
         [Serializable]

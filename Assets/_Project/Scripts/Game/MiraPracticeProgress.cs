@@ -32,13 +32,13 @@ namespace EnglishAdventure.Presentation
 
         public void Save()
         {
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(this));
-            PlayerPrefs.Save();
+            LearnerPrefs.SetString(SaveKey, JsonUtility.ToJson(this));
+            LearnerPrefs.Save();
         }
 
         public static MiraPracticeProgress Load()
         {
-            string json = PlayerPrefs.GetString(SaveKey);
+            string json = LearnerPrefs.GetString(SaveKey);
             if (json.Length > 0)
             {
                 try
@@ -56,7 +56,7 @@ namespace EnglishAdventure.Presentation
                 }
             }
 
-            int legacy = PlayerPrefs.GetInt(LegacyKey);
+            int legacy = LearnerPrefs.GetInt(LegacyKey);
             return new MiraPracticeProgress { completed = IsValidMask(legacy) ? legacy : 0 };
         }
 

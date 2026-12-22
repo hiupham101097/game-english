@@ -1,0 +1,128 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "adult-1-write",
+    "prompt": "Send your pen pal a note about a favourite food and the time you normally have it.",
+    "response": "I enjoy noodles. I usually eat them after school.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "adult-1-write",
+    "prompt": "Send your pen pal a note about a favourite food and the time you normally have it.",
+    "response": "I love peaches. They are sweet.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "adult-3-speak",
+    "prompt": "Tell your host what went wrong on the way to the island and what you did next.",
+    "response": "The morning ferry was delayed. We rented bikes instead.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "adult-3-speak",
+    "prompt": "Tell your host what went wrong on the way to the island and what you did next.",
+    "response": "The ferry was delayed because of fog.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "adult-4-speak",
+    "prompt": "Choose between planting trees and collecting litter for a riverbank project. Explain how to organise your choice.",
+    "response": "I recommend collecting litter. We could split into pairs and give each pair a rubbish bag.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "adult-4-speak",
+    "prompt": "Choose between planting trees and collecting litter for a riverbank project. Explain how to organise your choice.",
+    "response": "We should collect litter.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-7-write",
+    "prompt": "Write to the bus operator about evening delays near the hospital. Describe their impact, a trial change and how to measure its success.",
+    "response": "Late buses force staff to pay for taxis. Please trial a second bus at ten for a month. Count how many workers still need taxis each week.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-7-write",
+    "prompt": "Write to the bus operator about evening delays near the hospital. Describe their impact, a trial change and how to measure its success.",
+    "response": "Late evening buses make us miss our connections. Please pilot a direct service for two months.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-9-write",
+    "prompt": "Respond to a concertgoer who was promised step-free entry but encountered a broken lift. Acknowledge the harm, offer redress and describe prevention.",
+    "response": "I am sorry the lift outage kept you from the concert. We can offer replacement tickets. Staff will test the lift before every performance.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-9-write",
+    "prompt": "Respond to a concertgoer who was promised step-free entry but encountered a broken lift. Acknowledge the harm, offer redress and describe prevention.",
+    "response": "I am sorry the faulty lift prevented you from seeing the show. We can reimburse your fare.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-11-speak",
+    "prompt": "Delegates endorse an ambiguous truce. Explain a benefit, a possible failure and how to draft a clearer follow-up agreement.",
+    "response": "Ambiguous language can prevent a walkout during a fragile truce. It can cause conflict when delegates implement different promises. The written agreement should specify the duties and deadlines of each delegation.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-11-speak",
+    "prompt": "Delegates endorse an ambiguous truce. Explain a benefit, a possible failure and how to draft a clearer follow-up agreement.",
+    "response": "Ambiguity may help delegates reach a temporary compromise. It can cause disputes when their expectations diverge.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  }
+]

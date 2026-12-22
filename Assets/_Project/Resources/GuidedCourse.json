@@ -6,14 +6,14 @@
       "objective": "Hỏi mượn và chỉ chỗ để đồ trong vườn.",
       "phrase": "Can I borrow…?",
       "usage": "Xin mượn một món đồ.",
-      "example": "Can I borrow your basket?",
-      "translation": "Em mượn giỏ của bạn được không?",
+      "example": "Can I borrow your watering can?",
+      "translation": "Em mượn bình tưới của bạn được không?",
       "contrast": "Borrow là mượn. Lend là cho mượn.",
       "speaking": {
-        "prompt": "Em muốn mượn cái giỏ. Hỏi bạn bằng tiếng Anh.",
+        "prompt": "Em muốn mượn bình tưới. Hỏi bạn bằng tiếng Anh.",
         "checklist": "Nêu món đồ và dùng câu hỏi xin phép.",
-        "model": "Can I borrow your basket, please?",
-        "translation": "Em mượn giỏ của bạn được không?"
+        "model": "Can I borrow your watering can, please?",
+        "translation": "Em mượn bình tưới của bạn được không?"
       },
       "writing": {
         "prompt": "Nhắn bạn vị trí chiếc giỏ và cái túi.",

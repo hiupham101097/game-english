@@ -51,22 +51,60 @@ namespace EnglishAdventure.Presentation
             }
             PracticeButton("Về bài học", -257, -192, 193, back);
             if (guided != null) PracticeButton("Buổi học 4 kỹ năng", 0, -112, 310, guided, true).Select();
-            Button saved = PracticeButton($"Ôn lỗi đã lưu ({pending})", 218, -192, 281, review);
+            Button saved = PracticeButton($"Ôn câu đã lưu ({pending})", 218, -192, 281, review);
             saved.interactable = pending > 0;
+        }
+
+        // Each sheet is a 3 by 3 grid in reading order. Items refer to subjects, not screen coordinates.
+        private static readonly string[] ChildArt = { "watering", "seeds", "flowers", "indoors", "sunshine", "hose", "storm", "rabbit", "poll" };
+        private static readonly string[] TeenArt = { "bridge", "backpack", "water", "shelter", "mist", "photo", "hikers", "map", "stairs" };
+        private static readonly string[] AdultArt = { "library", "cafe", "market", "meeting", "phone", "restaurant", "printer", "letter", "queue" };
+        private static readonly string[] SharedArt = { "borrow", "garden", "turns", "fork", "mountain", "route", "shop", "parcel", "report" };
+
+        private static void LessonIllustration(RectTransform rect, DrillSet set, string subject = null)
+        {
+            string[] subjects = set.age == "Child" ? ChildArt : set.age == "Adult" ? AdultArt : TeenArt;
+            int cell = Array.IndexOf(subjects, subject);
+            bool personal = cell >= 0;
+            var picture = AddArtwork(rect, personal ? "Practice" + set.age : "LessonScenes");
+            if (!personal || picture.texture == null)
+            {
+                if (personal) picture.texture = Resources.Load<Texture2D>("Visuals/LessonScenes");
+                cell = Array.IndexOf(SharedArt, subject);
+                if (cell < 0)
+                {
+                    int group = set.age == "Child" ? 0 : set.age == "Adult" ? 2 : 1;
+                    cell = group * 3 + (set.level[0] == 'A' ? 0 : set.level[0] == 'B' ? 1 : 2);
+                }
+                personal = false;
+            }
+            if (picture.texture == null)
+            {
+                picture.texture = Resources.Load<Texture2D>("Visuals/" + set.image);
+                picture.color = picture.texture == null ? Color.clear : Color.white;
+                return;
+            }
+            picture.color = Color.white;
+            float scale = rect.sizeDelta.x / rect.sizeDelta.y * picture.texture.height / picture.texture.width;
+            float w = Mathf.Min(.321f, .316f * scale);
+            float h = w / scale;
+            float x = (cell % 3 + .5f) / 3, y = (2 - cell / 3 + .5f) / 3;
+            if (personal && subject == "backpack")
+            {
+                // Keep the map lying outside the bag out of the translation prompt.
+                w = .15f;
+                h = w / scale;
+                x = .416f;
+            }
+            picture.uvRect = new Rect(x - w / 2, y - h / 2, w, h);
         }
 
         internal void ShowGuidedIntro(DrillSet set, GuidedLesson lesson, string focus, Action begin, Action practice, Action back)
         {
             ShowPlacementPage(set.level + " · Buổi học 4 kỹ năng");
             RectTransform art = Rect("Bối cảnh buổi học", placementPage);
-            Place(art, Center, new Vector2(-250, 52), new Vector2(220, 172));
-            RawImage illustration = AddArtwork(art, set.image);
-            if (illustration.texture != null)
-            {
-                float crop = 220f * illustration.texture.height / (172f * illustration.texture.width);
-                illustration.uvRect = crop <= 1f ? new Rect((1f - crop) / 2, 0, crop, 1) :
-                    new Rect(0, (1f - 1f / crop) / 2, 1, 1f / crop);
-            }
+            Place(art, Center, new Vector2(-242, 55), new Vector2(236, 158));
+            LessonIllustration(art, set);
             Label(placementPage, lesson.objective, 23, Ink, Center, new Vector2(126, 115), new Vector2(468, 57),
                 TextAnchor.MiddleLeft, true);
             Label(placementPage, lesson.phrase + "\n" + lesson.usage, 19, Teal, Center,
@@ -96,16 +134,16 @@ namespace EnglishAdventure.Presentation
                 return;
             }
             InputField input = AddWritingInput(draft, -86, 110);
-            next.interactable = !string.IsNullOrWhiteSpace(draft);
+            next.interactable = LibraryCourse.HasGuidedResponse(draft);
             input.onValueChanged.AddListener(value =>
             {
                 change(value);
-                next.interactable = !string.IsNullOrWhiteSpace(value);
+                next.interactable = LibraryCourse.HasGuidedResponse(value);
             });
             input.Select();
         }
 
-        internal void ShowGuidedSummary(int evidence, int practiced, Action<int> choose, Action back)
+        internal void ShowGuidedSummary(int correct, int submitted, int practiced, Action<int> choose, Action back)
         {
             ShowPlacementPage("Tổng kết buổi học");
             PracticeText("Bạn muốn luyện kỹ năng nào ở buổi sau?", 109, 52, 23, true);
@@ -113,7 +151,8 @@ namespace EnglishAdventure.Presentation
             {
                 int skill = i;
                 int bit = 1 << i;
-                string status = (evidence & bit) != 0 ? (i < 2 ? "Đã trả lời đúng" : "Đã tự đối chiếu") :
+                string status = (correct & bit) != 0 ? "Đã trả lời đúng" :
+                    (submitted & bit) != 0 ? "Có bài, chưa chấm" :
                     (practiced & bit) != 0 ? "Cần luyện thêm" : "Chưa mở trong lượt này";
                 Button button = PracticeButton(LibraryCourse.SkillNames[i] + " · " + status,
                     i % 2 == 0 ? -183 : 183, 39 - i / 2 * 74, 350, () => choose(skill));
@@ -216,7 +255,7 @@ namespace EnglishAdventure.Presentation
             PracticeText(pending == 0 ? "Bạn đã xử lý hết các câu cần ôn ở cấp này." :
                 $"Còn {pending} dạng đã lưu để ôn lại. Bạn có thể mở lại ở lần chơi sau.", 10, 83, 22);
             PracticeButton("Về các chặng", -259, -192, 192, back).Select();
-            if (pending > 0) PracticeButton("Ôn lỗi đã lưu", 238, -192, 224, review, true);
+            if (pending > 0) PracticeButton("Ôn câu đã lưu", 238, -192, 224, review, true);
         }
     }
 }

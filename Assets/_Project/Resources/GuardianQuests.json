@@ -1,0 +1,382 @@
+{
+  "items": [
+    {
+      "region": "Forest",
+      "level": "A1",
+      "lines": [
+        "I lost my red scarf. Can you help me?",
+        "It's under a tree, near the river."
+      ],
+      "answers": [
+        "I'll look for it.",
+        "Look under the tree."
+      ],
+      "others": [
+        "I like my hat.",
+        "Look in the river."
+      ],
+      "note": "Under là bên dưới. Near là gần, chiếc khăn vẫn ở trên bờ.",
+      "firstNote": "Lost nghĩa là đánh mất. I’ll look for it là lời hứa giúp tìm chiếc khăn.",
+      "speaking": "Your friend lost a red scarf near the river. Offer to help and say where you will look.",
+      "example": "I'll help you look for your scarf under the tree near the river.",
+      "focus": "Hãy đề nghị giúp tìm khăn và nói rõ nơi bạn sẽ tìm."
+    },
+    {
+      "region": "Forest",
+      "level": "A2",
+      "lines": [
+        "The little fox is cold. Please bring something warm.",
+        "Leave it by the den, but don't go inside."
+      ],
+      "answers": [
+        "I'll bring a blanket.",
+        "I'll stay outside."
+      ],
+      "others": [
+        "I'll bring some ice.",
+        "I'll enter the den."
+      ],
+      "note": "By the den là cạnh hang. Don't go inside nghĩa là ở bên ngoài.",
+      "firstNote": "Cold là lạnh. A blanket là một chiếc chăn giúp giữ ấm cho cáo.",
+      "speaking": "A fox is cold. Say what you will bring and where you will leave it without entering the den.",
+      "example": "I'll bring a warm blanket and leave it outside the den.",
+      "focus": "Nêu vật giữ ấm và chỗ bạn sẽ để nó bên ngoài hang."
+    },
+    {
+      "region": "Forest",
+      "level": "B1",
+      "lines": [
+        "The nest fell in the storm. Can you keep people away while I check it?",
+        "Let them through as soon as I wave, not when I whistle."
+      ],
+      "answers": [
+        "I'll block the path.",
+        "Wait for your wave."
+      ],
+      "others": [
+        "I'll invite visitors.",
+        "Wait for your whistle."
+      ],
+      "note": "As soon as là ngay khi. Wave là vẫy tay, whistle là huýt sáo.",
+      "firstNote": "Keep people away nghĩa là ngăn mọi người đến gần tổ chim. Invite lại là mời họ đến.",
+      "speaking": "A nest fell in a storm. Tell visitors why the path is closed and ask them to wait for a wave.",
+      "example": "A nest fell in the storm, so the path is closed. Please wait until I wave.",
+      "focus": "Giải thích vì sao đường đóng và khi nào khách được đi tiếp."
+    },
+    {
+      "region": "Forest",
+      "level": "B2",
+      "lines": [
+        "The trail is open to walkers, provided they keep their dogs on leads.",
+        "Unless the stream rises, the lower path will remain open. The water is rising now."
+      ],
+      "answers": [
+        "Leads are required.",
+        "Check before crossing."
+      ],
+      "others": [
+        "Dogs are banned.",
+        "Assume it's still open."
+      ],
+      "note": "Unless là trừ khi. Nước đang lên nên lời đảm bảo không còn hiệu lực.",
+      "firstNote": "Provided nghĩa là với điều kiện. Chó được đi cùng nếu có dây dắt.",
+      "speaking": "Dogs must be on leads. The stream is rising. Explain the rule and suggest a safe route.",
+      "example": "Keep your dog on a lead and take the upper path because the stream is rising.",
+      "focus": "Nhắc quy định về dây dắt chó và gợi ý đường an toàn khi nước lên."
+    },
+    {
+      "region": "Forest",
+      "level": "C1",
+      "lines": [
+        "Few owls were spotted, but the survey ended before dusk. Can we infer a decline?",
+        "Repeat the count at dusk, keeping the route unchanged. What will you vary?"
+      ],
+      "answers": [
+        "The timing limits the evidence.",
+        "The observation time."
+      ],
+      "others": [
+        "The decline is certain.",
+        "The survey route."
+      ],
+      "note": "Keeping the route unchanged nghĩa là giữ nguyên tuyến đường để so sánh thời điểm.",
+      "firstNote": "Before dusk là trước lúc chạng vạng. Quan sát quá sớm có thể khiến người khảo sát bỏ sót cú.",
+      "speaking": "Explain why counting owls before dusk may be misleading. Propose a fair follow-up survey.",
+      "example": "Owls may be less active before dusk. I would repeat the count at dusk along the same route.",
+      "focus": "Nêu hạn chế của giờ quan sát và cách đếm lại để so sánh công bằng."
+    },
+    {
+      "region": "Forest",
+      "level": "C2",
+      "lines": [
+        "Calling the grove deserted says more about our vantage point than about its inhabitants.",
+        "I wouldn't rule out a decline, but absence of sightings hardly settles the matter."
+      ],
+      "answers": [
+        "Our view may be limited.",
+        "A decline remains possible."
+      ],
+      "others": [
+        "The grove is empty.",
+        "A decline is ruled out."
+      ],
+      "note": "Wouldn't rule out là chưa loại trừ. Hardly settles nhấn mạnh bằng chứng chưa đủ.",
+      "firstNote": "Vantage point là vị trí quan sát. Người nói nghi ngờ khả năng nhìn thấy các con vật từ vị trí đó.",
+      "speaking": "No animals were seen from the lookout. Explain why this alone cannot establish a population decline.",
+      "example": "Our vantage point may have obscured the animals, so a lack of sightings alone cannot establish a decline.",
+      "focus": "Phân biệt việc không nhìn thấy động vật với bằng chứng suy giảm số lượng."
+    },
+    {
+      "region": "Dungeon",
+      "level": "A1",
+      "lines": [
+        "It's dark here. Can you bring me a light?",
+        "Put the lamp next to the door."
+      ],
+      "answers": [
+        "Here is a lamp.",
+        "Beside the door."
+      ],
+      "others": [
+        "Here is a key.",
+        "Behind the door."
+      ],
+      "note": "Next to và beside đều là bên cạnh. Behind là phía sau.",
+      "firstNote": "A light là nguồn sáng. A lamp là đèn, còn a key là chìa khóa.",
+      "speaking": "It is dark by the door. Offer a lamp and say where you will put it.",
+      "example": "I can bring a lamp and put it next to the door.",
+      "focus": "Đề nghị mang đèn và nói nơi đặt đèn."
+    },
+    {
+      "region": "Dungeon",
+      "level": "A2",
+      "lines": [
+        "We need to open the gate. The silver key is broken.",
+        "Turn it twice, then push the gate."
+      ],
+      "answers": [
+        "Try the gold key.",
+        "Two turns first."
+      ],
+      "others": [
+        "Use the broken key.",
+        "Push first."
+      ],
+      "note": "Twice là hai lần. Then chỉ bước tiếp theo.",
+      "firstNote": "Broken nghĩa là bị hỏng. Hãy thử chìa vàng thay cho chìa bạc bị hỏng.",
+      "speaking": "The silver key broke. Explain how to open the gate by turning the gold key twice and pushing.",
+      "example": "Turn the gold key twice and then push the gate.",
+      "focus": "Nêu thứ tự dùng chìa vàng, số lần xoay rồi đẩy cổng."
+    },
+    {
+      "region": "Dungeon",
+      "level": "B1",
+      "lines": [
+        "The tunnel floods at noon. It takes an hour to cross. We must be out before noon.",
+        "The bridge is down. Take the stairs instead of the lift."
+      ],
+      "answers": [
+        "Leave at ten.",
+        "Use the stairs."
+      ],
+      "others": [
+        "Leave at eleven.",
+        "Use the lift."
+      ],
+      "note": "Before noon là trước 12 giờ. Instead of chỉ phương án được thay thế.",
+      "firstNote": "Before noon nghĩa là trước 12 giờ trưa. Đi lúc 11 giờ sẽ đến đúng 12 giờ, quá muộn.",
+      "speaking": "The tunnel floods at noon and takes an hour to cross. Suggest a safe start time and explain why.",
+      "example": "Leave at ten so you can get out at eleven, before the tunnel floods.",
+      "focus": "Chọn giờ xuất phát để ra khỏi hầm trước buổi trưa và giải thích phép tính."
+    },
+    {
+      "region": "Dungeon",
+      "level": "B2",
+      "lines": [
+        "Only explorers carrying a torch may enter. I have a torch. Is that enough to guarantee entry?",
+        "You also need a pass, unless a guard escorts you. You're travelling alone."
+      ],
+      "answers": [
+        "Other rules may apply.",
+        "I'll get a pass."
+      ],
+      "others": [
+        "Entry is guaranteed.",
+        "I'll skip the pass."
+      ],
+      "note": "Only đặt điều kiện cần. Unless nêu ngoại lệ khi có người hộ tống.",
+      "firstNote": "Only giới hạn người được vào. Mang đuốc là điều kiện cần, vẫn có thể còn yêu cầu khác.",
+      "speaking": "Visitors need a torch and either a pass or an escort. Explain how to enter without a pass.",
+      "example": "Bring a torch and ask a guard to escort you if you have no pass.",
+      "focus": "Nêu cách vào khi không có giấy phép, gồm đuốc và người hộ tống."
+    },
+    {
+      "region": "Dungeon",
+      "level": "C1",
+      "lines": [
+        "The inscription is thought to predate the gate. How certain is that?",
+        "A later copy may preserve older wording. What should we date separately?"
+      ],
+      "answers": [
+        "It's a tentative claim.",
+        "The text and its copy."
+      ],
+      "others": [
+        "It's an established fact.",
+        "Only the wording."
+      ],
+      "note": "Is thought to là được cho là. Bản sao và lời văn gốc có thể khác niên đại.",
+      "firstNote": "Is thought to diễn tả nhận định. Người nói chưa khẳng định đây là sự thật đã được chứng minh.",
+      "speaking": "Explain why the date of a copy may differ from the age of the words it preserves.",
+      "example": "A later copy may preserve much older wording, so the dates need not coincide.",
+      "focus": "Phân biệt thời điểm sao chép với niên đại của lời văn gốc."
+    },
+    {
+      "region": "Dungeon",
+      "level": "C2",
+      "lines": [
+        "The seal appears intact, which is hardly proof that the chamber has never been entered.",
+        "An alternative entrance would account for both the footprints and the seal. What is its status?"
+      ],
+      "answers": [
+        "The seal is inconclusive.",
+        "A plausible explanation."
+      ],
+      "others": [
+        "Entry was impossible.",
+        "A verified discovery."
+      ],
+      "note": "Would account for là có thể giải thích. Giả thuyết phù hợp với dấu vết vẫn cần kiểm chứng.",
+      "firstNote": "Hardly proof nghĩa là chưa đủ làm bằng chứng. Niêm phong còn nguyên chưa loại trừ lối vào khác.",
+      "speaking": "Explain how an intact seal and footprints could coexist without treating your explanation as proven.",
+      "example": "A second entrance could explain the footprints without disturbing the seal, but we would need further evidence.",
+      "focus": "Nêu một giả thuyết giải thích cả dấu chân và niêm phong, kèm mức độ chắc chắn."
+    },
+    {
+      "region": "Battlefield",
+      "level": "A1",
+      "lines": [
+        "My shield is heavy. Can you help me carry it?",
+        "Take it to the blue tent."
+      ],
+      "answers": [
+        "Yes, I can.",
+        "The blue tent."
+      ],
+      "others": [
+        "Yes, it is red.",
+        "The red tent."
+      ],
+      "note": "Carry là mang. Take it to chỉ nơi cần mang khiên tới.",
+      "firstNote": "Can you help me…? là lời nhờ giúp đỡ. Yes, I can nhận lời, còn red chỉ màu sắc.",
+      "speaking": "Offer to help carry a heavy shield to the blue tent.",
+      "example": "I'll help you carry the shield to the blue tent.",
+      "focus": "Đề nghị giúp mang khiên và nói rõ đích đến là lều xanh dương."
+    },
+    {
+      "region": "Battlefield",
+      "level": "A2",
+      "lines": [
+        "We train after lunch. Can you bring two shields?",
+        "Meet me at a quarter past two."
+      ],
+      "answers": [
+        "I'll bring a pair.",
+        "At 2:15."
+      ],
+      "others": [
+        "I'll bring just one.",
+        "At 2:45."
+      ],
+      "note": "A pair là một đôi. A quarter past two là hai giờ mười lăm.",
+      "firstNote": "A pair là một đôi, đúng với yêu cầu mang hai chiếc khiên.",
+      "speaking": "You need two shields for training at 2:15. Confirm what you will bring and when you will arrive.",
+      "example": "I'll bring two shields and arrive at two fifteen.",
+      "focus": "Xác nhận hai chiếc khiên và giờ có mặt là hai giờ mười lăm."
+    },
+    {
+      "region": "Battlefield",
+      "level": "B1",
+      "lines": [
+        "Our scout hasn't returned yet. Stay here until she arrives.",
+        "She's back. Tell the team to rest before they march."
+      ],
+      "answers": [
+        "I'll wait here.",
+        "Rest first."
+      ],
+      "others": [
+        "I'll leave at once.",
+        "March first."
+      ],
+      "note": "Until nêu mốc kết thúc việc chờ. Before cho biết cần nghỉ trước khi đi.",
+      "firstNote": "Stay here until… yêu cầu ở lại cho tới khi trinh sát trở về. At once nghĩa là ngay lập tức.",
+      "speaking": "The scout has returned. Tell the team to rest before marching and explain why a break might help.",
+      "example": "Rest before you march so you have enough energy for the journey.",
+      "focus": "Yêu cầu cả đội nghỉ trước khi hành quân và nêu lý do."
+    },
+    {
+      "region": "Battlefield",
+      "level": "B2",
+      "lines": [
+        "I'd rather delay the drill than risk training in a storm. What's my preference?",
+        "Once it clears, start with a warm-up rather than a race."
+      ],
+      "answers": [
+        "Postpone the drill.",
+        "Warm up first."
+      ],
+      "others": [
+        "Train despite the storm.",
+        "Race first."
+      ],
+      "note": "Would rather và rather than diễn tả ưu tiên giữa hai lựa chọn.",
+      "firstNote": "Would rather delay… than risk… nghĩa là muốn hoãn buổi tập để tránh nguy hiểm.",
+      "speaking": "Explain why you would postpone training in a storm and how you would start once it clears.",
+      "example": "I would wait until the storm clears for safety and then start with a warm-up.",
+      "focus": "Giải thích vì sao nên hoãn buổi tập và cách bắt đầu khi trời quang."
+    },
+    {
+      "region": "Battlefield",
+      "level": "C1",
+      "lines": [
+        "The apparent improvement coincided with shorter drills. Can we credit the new coach alone?",
+        "Compare teams with identical schedules but different coaches. What stays constant?"
+      ],
+      "answers": [
+        "There is another factor.",
+        "The training schedule."
+      ],
+      "others": [
+        "Only the coach matters.",
+        "The coach."
+      ],
+      "note": "Coincided with là xảy ra cùng lúc. Identical schedules nghĩa là lịch tập giống nhau.",
+      "firstNote": "Coincided with nghĩa là xảy ra cùng lúc. Thời lượng tập ngắn hơn cũng có thể ảnh hưởng kết quả.",
+      "speaking": "Explain why shorter drills complicate judging a new coach and suggest a fair comparison.",
+      "example": "Shorter drills may reduce fatigue. Compare teams with different coaches but identical training schedules.",
+      "focus": "Nêu ảnh hưởng của thời lượng bài tập và đề xuất cách so sánh công bằng."
+    },
+    {
+      "region": "Battlefield",
+      "level": "C2",
+      "lines": [
+        "I'm all for rewarding speed, provided it doesn't come at the expense of accuracy.",
+        "A faster finish with twice as many errors is scarcely a triumph. What is implied?"
+      ],
+      "answers": [
+        "Support is conditional.",
+        "The trade-off is poor."
+      ],
+      "others": [
+        "Speed takes priority at any cost.",
+        "The errors are negligible."
+      ],
+      "note": "At the expense of nghĩa là phải đánh đổi. Scarcely a triumph thể hiện thái độ hoài nghi.",
+      "firstNote": "Provided đặt điều kiện. Người nói chỉ ủng hộ tốc độ nếu độ chính xác được giữ nguyên.",
+      "speaking": "A team finishes faster but makes twice as many errors. Evaluate that trade-off and justify your judgement.",
+      "example": "The gain in speed hardly justifies twice as many errors, since correcting them may wipe out the time saved.",
+      "focus": "Đánh giá sự đánh đổi giữa tốc độ và số lỗi rồi giải thích nhận định."
+    }
+  ]
+}

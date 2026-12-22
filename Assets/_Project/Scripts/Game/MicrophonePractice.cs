@@ -26,6 +26,7 @@ namespace EnglishAdventure.Presentation
         private string[] criteria;
         private bool readAloud;
         private bool transcriptOnly;
+        private int soundPractice = -1;
         private AudioClip capture;
         private AudioClip preview;
         private byte[] wav;
@@ -34,7 +35,8 @@ namespace EnglishAdventure.Presentation
         private CancellationTokenSource cancellation;
 
         internal void Setup(FoundationUi ui, Text status, Button start, Button stop, Button replay, Button submit,
-            string level, string target, bool readAloud, Action<SpokenResult> showResult, string[] criteria, bool transcriptOnly)
+            string level, string target, bool readAloud, Action<SpokenResult> showResult, string[] criteria, bool transcriptOnly,
+            int soundPractice = -1)
         {
             this.ui = ui;
             this.status = status;
@@ -47,6 +49,7 @@ namespace EnglishAdventure.Presentation
             this.criteria = criteria;
             this.readAloud = readAloud;
             this.transcriptOnly = transcriptOnly;
+            this.soundPractice = soundPractice;
             this.showResult = showResult;
             review = new LocalSpeechReview();
             start.onClick.AddListener(Begin);
@@ -58,7 +61,7 @@ namespace EnglishAdventure.Presentation
 
         private void Begin()
         {
-            if (!review.Available(readAloud || transcriptOnly))
+            if (soundPractice < 0 && !review.Available(readAloud || transcriptOnly))
             {
                 status.text = "Bộ kiểm tra trên máy chưa sẵn sàng. Mở game từ thư mục bản tổng.";
                 return;
@@ -151,6 +154,11 @@ namespace EnglishAdventure.Presentation
         {
             if (wav == null || cancellation != null) return;
             ui.StopPracticeAudio();
+            if (soundPractice >= 0)
+            {
+                showResult(new SpokenResult("Luyện âm", SpeechAcoustics.Practice(wav,soundPractice), ""));
+                return;
+            }
             start.gameObject.SetActive(false);
             replay.gameObject.SetActive(false);
             submit.gameObject.SetActive(false);

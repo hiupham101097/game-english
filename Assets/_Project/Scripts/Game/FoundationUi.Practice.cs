@@ -119,7 +119,9 @@ namespace EnglishAdventure.Presentation
         {
             ShowPlacementPage();
             PracticeText(title, 122, 70, 35, true);
-            PracticeText(message, 29, 102, 26);
+            if (title == "Chưa đúng" || message.Contains("Chỗ cần sửa:"))
+                AddSpokenText(message,-17,201,19,feedback:true);
+            else PracticeText(message, 29, 102, 26);
             PracticeButton(action, 230, -192, 232, next, true).Select();
             if (secondaryAction != null)
                 PracticeButton(secondary, -280, -192, 152, secondaryAction);
@@ -127,9 +129,13 @@ namespace EnglishAdventure.Presentation
                 PracticeButton("Xem giải thích", -25, -192, 230, details);
         }
 
+        private AudioClip studioClip;
         private Button AddAudioButton(string title, string audio, float x, float y)
         {
-            AudioClip clip = Resources.Load<AudioClip>("LearningAudio/" + audio);
+            if (studioClip != null) Destroy(studioClip);
+            AudioClip clip = audio != null && audio.StartsWith("studio:")
+                ? (studioClip = StudioActivity.LoadClip(audio.Substring(7)))
+                : Resources.Load<AudioClip>("LearningAudio/" + audio);
             Button button = PracticeButton(clip == null ? "Thiếu âm thanh" : title, x, y, 200, () => PlayPracticeAudio(clip));
             button.interactable = clip != null;
             return button;

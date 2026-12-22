@@ -132,3 +132,7 @@ dialog::backdrop { background: #11241cb8; }
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .intro img { height: 160px; }
 }
+.top #logout {font:600 14px var(--font);padding:10px 12px;color:var(--champagne);border:1px solid #ffffff70;border-radius:8px;background:transparent}
+.top #logout:hover {background:#ffffff18}
+.tabs {flex-wrap:wrap;row-gap:2px}
+@media(max-width:960px){.work-heading{align-items:start;flex-direction:column}.tabs{align-self:stretch;gap:4px 14px}.top-inner{flex-wrap:wrap}}

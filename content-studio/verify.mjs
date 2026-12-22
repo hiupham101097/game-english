@@ -34,6 +34,11 @@ const origin = "http://127.0.0.1:" + studio.address().port;
 const headers = { "Content-Type": "application/json", "X-Studio-Write": "1", Origin: origin };
 
 try {
+  const guard = await (await fetch(origin + "/api/guardians")).json();
+  assert.equal(guard.draft?.items.length,18, JSON.stringify(guard.message));
+  const invalid = structuredClone(guard.draft);
+  invalid.items[0].others[0] = invalid.items[0].answers[0];
+  assert.equal((await fetch(origin + "/api/guardians", {method:"PUT",headers,body:JSON.stringify(invalid)})).status,422);
   const initial = await (await fetch(origin + "/api/state")).json();
   assert.equal(initial.draft.revision, 0);
   assert.equal(initial.published, null);
@@ -124,6 +129,26 @@ try {
     await confirm.getByRole("button", { name: "Xóa khỏi bản nháp" }).click();
     await page.getByText("Đã xóa khỏi bản nháp.", { exact: true }).waitFor();
     assert.equal(JSON.parse(await readFile(livePath, "utf8")).plans.length, 1);
+    await page.goto(origin + "/guardians.html");
+    await page.getByLabel("Tên quái").waitFor();
+    await page.getByLabel("Tên quái").fill("Thần Cây");
+    await page.getByLabel("Huy hiệu").fill("Mầm Non");
+    await page.getByLabel("Lời thoại").first().fill("I lost a red scarf. Can you help me find it?");
+    await page.getByLabel("Khu vực").selectOption("Dungeon");
+    await page.getByLabel("Cấp độ").selectOption("C2");
+    await page.locator("#save").click();
+    await page.getByText("Đã lưu bản nháp.", {exact:true}).waitFor();
+    await page.reload();
+    await page.getByLabel("Tên quái").waitFor();
+    assert.equal(await page.getByLabel("Tên quái").inputValue(), "Thần Cây");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.screenshot({path:join(report,"guardian-mobile.png")});
+    await page.setViewportSize({width:1280,height:820});
+    await page.locator("#publish").click();
+    await page.getByText("Đã xuất bản. Mở lại game để cập nhật.",{exact:true}).waitFor();
+    await page.screenshot({path:join(report,"guardian-editor.png")});
+    assert.equal(JSON.parse(await readFile(join(report,"StudioGuardians.json"),"utf8")).items[0].badge,"Mầm Non");
+    assert.equal((await fetch(origin + "/api/guardians", {method:"PUT",headers,body:JSON.stringify(guard.draft)})).status,409);
     assert.deepEqual(uncaught, []);
     console.log("Web: keyboard focus, AI draft, save, search, order, publish, export and draft deletion passed");
     console.log("Published Windows QA fixture: " + livePath);

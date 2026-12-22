@@ -196,11 +196,11 @@ namespace EnglishAdventure.Presentation
             };
             WritingTask task = WritingTask.For(EnglishLevel.A1, index, original);
             string key = $"EnglishAdventure.Mira.Writing.v1.{index}";
-            string draft = PlayerPrefs.GetString(key);
+            string draft = LearnerPrefs.GetString(key);
             void Save()
             {
-                PlayerPrefs.SetString(key, draft);
-                PlayerPrefs.Save();
+                LearnerPrefs.SetString(key, draft);
+                LearnerPrefs.Save();
             }
             ui.ShowLibraryWriting("A1", task, index, draft, value => draft = value,
                 next => { Save(); ShowFreeWriting(next); },
@@ -210,7 +210,7 @@ namespace EnglishAdventure.Presentation
 
         private void ShowQuestion(string label, PracticeQuestion question, Action toggleTranscript) =>
             ui.ShowPracticeQuestion(label, question.prompt, question.options,
-                choice => Answer(question.options[choice] == question.answer, question.explanation, question.hint),
+                choice => Answer(question.options[choice] == question.answer, question.explanation, AnswerFeedback.Choice(question,choice)),
                 question.audio, question.transcript, showTranscript, toggleTranscript, returnToVillage,
                 label == "Đọc" && !string.IsNullOrWhiteSpace(question.transcript)
                     ? () => ui.ShowMicrophone("A1", question.transcript, true, Render) : null);
@@ -228,7 +228,7 @@ namespace EnglishAdventure.Presentation
             }
 
             var words = wordOrder.ConvertAll(i => lesson.writing.words[i]);
-            Answer(string.Join(" ", words) == lesson.writing.answer, lesson.writing.explanation, lesson.writing.hint);
+            Answer(string.Join(" ", words) == lesson.writing.answer, lesson.writing.explanation, AnswerFeedback.Compare(string.Join(" ", words),lesson.writing.answer,lesson.writing.explanation));
         }
 
         private void Answer(bool correct, string explanation, string hint)

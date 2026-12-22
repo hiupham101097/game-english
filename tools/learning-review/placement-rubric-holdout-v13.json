@@ -1,0 +1,122 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "adult-0-write",
+    "response": "Shall we play badminton together on Friday?",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "adult-0-write",
+    "response": "We played cards last Wednesday. It was a great match.",
+    "expected": [
+      "missing",
+      "missing"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "adult-2-write",
+    "response": "I can't come this week because I'm looking after my sister. Could you tell me when the next meeting is?",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "adult-2-write",
+    "response": "I won't be able to come this week. When is the next meeting?",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "adult-4-write",
+    "response": "Our basketball tournament will move indoors because of the storm. It will take place in the school gym. Bring a water bottle.",
+    "expected": [
+      "met",
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "adult-4-write",
+    "response": "The tournament is moving indoors to the school gym. Please wear trainers.",
+    "expected": [
+      "met",
+      "missing",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-6-write",
+    "response": "Free courses would widen access for parents on tight budgets, but staff costs could overwhelm the centre. I suggest offering one free course per term to limit expenditure.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-6-write",
+    "response": "Free tuition opens doors to families who cannot pay, but lost revenue would make it harder to hire tutors.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-8-write",
+    "response": "Reduced waiting times suggest more efficient scheduling. Increased absences may reflect confusion about booking. We should compare missed visits by age group to identify barriers.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-8-write",
+    "response": "The drop in waiting times probably reflects more efficient scheduling. I suggest checking whether appointment reminders arrive on time.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-10-write",
+    "response": "A single rating aids comparison without capturing the full range of pupil outcomes. Supporters say a single number saves time, but it can mislead families. A dashboard showing separate indicators and uncertainty would better reflect performance.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-10-write",
+    "response": "A league table makes comparison easy but cannot capture everything a school does. Report progress and attainment separately, with estimates of uncertainty.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  }
+]

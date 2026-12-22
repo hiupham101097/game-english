@@ -13,6 +13,7 @@ namespace EnglishAdventure.Presentation
         public int schemaVersion;
         public StudioReading[] questions;
         public StudioPlan[] plans;
+        public StudioActivity[] activities;
 
         internal static StudioLearningContent Load()
         {

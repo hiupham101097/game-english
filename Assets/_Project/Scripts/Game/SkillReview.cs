@@ -32,7 +32,7 @@ namespace EnglishAdventure.Presentation
         {
             Skill = skill;
             key = $"EnglishAdventure.SkillReview.v1.{age}.{level}.{skill}";
-            string raw = PlayerPrefs.GetString(key);
+            string raw = LearnerPrefs.GetString(key);
             if (!string.IsNullOrEmpty(raw))
             {
                 try { state = JsonUtility.FromJson<State>(raw); }
@@ -44,9 +44,10 @@ namespace EnglishAdventure.Presentation
 
         internal string Schedule => Day == 0 ? "" : Name + (Due ? " đến hạn" : $" sau {Day - Today} ngày");
 
-        internal void Mistake(bool nextContinuation)
+        internal void Mistake(bool nextContinuation, bool fromAgeReview = false)
         {
-            if (state.rotation != 2) state.rotation = 1;
+            if (fromAgeReview) state.rotation = 2;
+            else if (state.rotation != 2) state.rotation = 1;
             state.assisted = false;
             state.continuation = nextContinuation;
             state.streak = 0;
@@ -72,8 +73,8 @@ namespace EnglishAdventure.Presentation
 
         private void Save()
         {
-            PlayerPrefs.SetString(key, JsonUtility.ToJson(state));
-            PlayerPrefs.Save();
+            LearnerPrefs.SetString(key, JsonUtility.ToJson(state));
+            LearnerPrefs.Save();
         }
     }
 }

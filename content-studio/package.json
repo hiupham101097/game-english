@@ -1,0 +1,23 @@
+{
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.0",
+    "cf": "1.2.0",
+    "vite": "8.4.4",
+    "miniflare": "5.20261216.0"
+  },
+  "name": "english-adventure-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "setup": "node cloud-setup.mjs",
+    "dev": "cf dev --host 127.0.0.1 --port 8791 --strictPort",
+    "build": "cf build",
+    "preview:deploy": "cf deploy --dry-run --provision --secrets-file .dev.vars",
+    "deploy": "cf deploy --provision --secrets-file .dev.vars",
+    "sync": "node sync-game.mjs",
+    "test": "node --test cloud.test.mjs",
+    "login": "cf auth login",
+    "pretest": "cf build"
+  }
+}

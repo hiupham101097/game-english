@@ -99,6 +99,49 @@ namespace EnglishAdventure.Presentation
             MakeButton("Đánh giá lại", left, new Vector2(180, -155), new Vector2(240, 48), Teal, Paper, retake);
         }
 
+        internal void AddProfileButton(Action choose, bool agePage)
+        {
+            MakeButton($"Đổi hồ sơ · {LearnerPrefs.Active + 1}", agePage ? Center : new Vector2(1, 1),
+                agePage ? new Vector2(240, -192) : new Vector2(-142, -54),
+                new Vector2(232, 48), Ink, Paper, choose, agePage ? placementPage : safeArea);
+        }
+
+        internal void ShowProfiles(Action<int> choose, Action back)
+        {
+            var account = CloudPlayer.Current;
+            ShowPlacementPage(account == null ? "Hồ sơ trên máy này" : "Tài khoản · " + account.User);
+            if (CloudPlayer.Enabled)
+            {
+                var exit = MakeButton(account == null ? "Đăng nhập" : "Đăng xuất", Center, new Vector2(230, -184),
+                    new Vector2(190, 48), Ink, Paper, null, placementPage);
+                exit.onClick.AddListener(async () =>
+                {
+                    placementPage.gameObject.AddComponent<CanvasGroup>().interactable = false;
+                    exit.GetComponentInChildren<Text>().text = "Đang thoát…";
+                    CloudPlayer.Guest = false;
+                    if (account != null) await account.Close();
+                    UnityEngine.SceneManagement.SceneManager.LoadScene("Bootstrap");
+                });
+                if (account != null) Label(placementPage, account.Status, 15, Ink, Center, new Vector2(0,-140), new Vector2(680,34), TextAnchor.MiddleCenter);
+            }
+            Label(placementPage, "Ai đang chơi?", 30, Ink, Center, new Vector2(0, 124),
+                new Vector2(660, 54), TextAnchor.MiddleLeft, true);
+            int active = LearnerPrefs.Active;
+            for (int i = 0; i < LearnerPrefs.Count; i++)
+            {
+                int slot = i;
+                var profile = PlacementSave.LoadFor(slot);
+                string level = profile == null ? "Chưa đánh giá" : profile.StartWithBasics ? "Pre-A1" : profile.Level.ToString();
+                bool current = active == slot;
+                string title = $"Người chơi {slot + 1}  ·  {level}" + (current ? "  ·  Đang dùng" : "");
+                var button = MakeButton(title, Center, new Vector2(0, 58 - 74 * i), new Vector2(660, 58),
+                    current ? Amber : Teal, Ink, () => choose(slot), placementPage);
+                button.name = $"Hồ sơ {slot + 1}";
+                if (current) button.Select();
+            }
+            MakeButton("Quay lại", Center, new Vector2(-252, -184), new Vector2(156, 48), Ink, Paper, back, placementPage);
+        }
+
         internal void BeginPlacement()
         {
             foreach (Transform child in safeArea)
@@ -137,15 +180,24 @@ namespace EnglishAdventure.Presentation
             first?.Select();
         }
 
-        internal void ShowPlacementResult(PlacementProfile profile, Action enter, Action back, Action nextCheck, Action review = null)
+        internal void ShowPlacementResult(PlacementProfile profile, Action enter, Action back, Action nextCheck, Action review = null, Action startA1 = null)
         {
-            ShowPlacementPage("Bài nên học");
-            StudioPlan plan = StudioLearningContent.Load()?.PlanFor(profile);
-            Label(placementPage, profile.StartingPoint, 38, Ink, Center, new Vector2(0, 98), new Vector2(720, 58),
+            bool pending = startA1 != null;
+            bool partial = Array.Exists(profile.Marks, mark => mark == PlacementMark.NotAssessed);
+            ShowPlacementPage(pending ? "Đánh giá đầu vào" : "Bài nên học");
+            StudioPlan plan = pending ? null : StudioLearningContent.Load()?.PlanFor(profile);
+            string heading = pending ? $"Chưa xác nhận cấp {profile.TestedBand}" :
+                partial && profile.Level == profile.TestedBand ? (profile.StartWithBasics ? "Tạm bắt đầu ở Pre-A1" : "Tạm bắt đầu ở A1") :
+                profile.StartingPoint;
+            Label(placementPage, heading, 34, Ink, Center, new Vector2(0, 98), new Vector2(720, 58),
                 TextAnchor.MiddleLeft, true);
-            string topic = profile.StartWithBasics ? "Bữa sáng cùng Mira" : plan?.title ?? LearningSituation.For(profile).Topic;
+            string topic = pending ? (partial ? "Còn kỹ năng chưa đánh giá." : "Có kỹ năng cần luyện thêm.") :
+                profile.StartWithBasics ? "Bữa sáng cùng Mira" : plan?.title ?? LearningSituation.For(profile).Topic;
             Label(placementPage, topic, 27, Ink, Center, new Vector2(0, 32), new Vector2(720, 52), TextAnchor.MiddleLeft);
-            string nextStep = profile.StartWithBasics ? "Gặp Mira ở quảng trường để học từ và câu ngắn." :
+            string nextStep = pending ? "Quay lại để bổ sung bài hoặc thử đề dễ hơn." :
+                partial && profile.Level != profile.TestedBand ? $"Giữ cấp {profile.Level} đã đạt trong lượt này." :
+                partial ? "Bạn có thể bổ sung kỹ năng còn thiếu khi đánh giá lại." :
+                profile.StartWithBasics ? "Gặp Mira ở quảng trường để học từ và câu ngắn." :
                 plan != null || profile.Level != EnglishLevel.A1
                 ? "Vào thư viện và chọn Bài của bạn."
                 : "Gặp Mira để làm quen. Bài của bạn ở thư viện.";
@@ -168,12 +220,18 @@ namespace EnglishAdventure.Presentation
                 Label(placementPage, $"Kết quả bài {profile.TestedBand}", 18, Teal, Center,
                     new Vector2(0, -55), new Vector2(720, 28), TextAnchor.MiddleLeft, true);
             }
-            if (nextCheck != null)
+            if (pending)
+            {
+                if (profile.TestedBand > EnglishLevel.A2)
+                    PracticeButton("Thử đề A1", -15, -192, 199, startA1);
+                PracticeButton("Thử đề " + (profile.TestedBand - 1), 240, -192, 236, nextCheck, true).Select();
+            }
+            else if (nextCheck != null)
                 MakeButton("Thử cấp cao hơn", Center, new Vector2(0, -192), new Vector2(228, 54), Teal, Paper, nextCheck, placementPage);
             if (review != null)
                 MakeButton("Xem nhận xét", Center, new Vector2(245, 206), new Vector2(224, 41), Teal, Paper, review, placementPage);
             MakeButton("Quay lại", Center, new Vector2(-285, -192), new Vector2(150, 48), Ink, Paper, back, placementPage);
-            MakeButton("Tới menu chính", Center, new Vector2(248, -192), new Vector2(224, 54), Amber, Ink, enter, placementPage).Select();
+            if (!pending) MakeButton("Tới menu chính", Center, new Vector2(248, -192), new Vector2(224, 54), Amber, Ink, enter, placementPage).Select();
         }
 
         private void ShowPlacementPage(string progress = null)
@@ -454,6 +512,8 @@ namespace EnglishAdventure.Presentation
 
         private void OnDestroy()
         {
+            if (studioClip != null) Destroy(studioClip);
+            if (duelShadow != null) Destroy(duelShadow);
             if (titleFont != null) Destroy(titleFont);
             if (panelSprite != null) Destroy(panelSprite);
             if (panelTexture != null) Destroy(panelTexture);

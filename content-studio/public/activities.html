@@ -1,0 +1,29 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nghe, nói, viết · English Adventure World</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/guardians.css"><link rel="stylesheet" href="/activities.css">
+<script type="module" src="/activities.mjs"></script></head><body>
+<header class="top"><div class="shell top-inner"><a class="identity" href="/"><span class="seal">✦</span><span>English Adventure <b>World</b><small>Soạn bài</small></span></a>
+<div class="release"><button id="save" form="editor" disabled>Lưu nháp</button><button class="primary" id="publish" disabled>Xuất bản</button></div></div></header>
+<main class="shell"><div class="work-heading"><div><h1>Nghe, nói, viết</h1><p id="state" role="status">Đang tải…</p></div>
+<nav class="tabs" aria-label="Nội dung biên soạn"><a href="/">Câu hỏi</a><a href="/?view=plans">Lộ trình</a><a href="/activities.html" aria-current="page">Nghe, nói, viết</a><a href='/guardians.html'>Nhiệm vụ</a></nav></div>
+<div class="quest-layout"><aside><div class="map"></div><div class="picker">
+<label>Kỹ năng<select id="skill"></select></label><label>Bài luyện<select id="list"></select></label>
+<button id="add" class="primary">Thêm bài</button><p id="count"></p></div></aside>
+<form id="editor" autocomplete="off"><div id="fields"><fieldset><legend id="heading">Bài mới</legend>
+<label class="wide">Tên bài<input id="title" maxlength="52" required></label>
+<label>Cấp độ<select id="level"></select></label><label>Nhóm tuổi<select id="age"></select></label>
+<label class="wide">Mục tiêu<select id="goal"></select></label>
+<label class="wide">Đề bài bằng tiếng Anh<textarea id="prompt" rows="2" required></textarea></label></fieldset>
+<fieldset id="listening"><legend>Đoạn nghe</legend>
+<label class="wide">Tệp âm thanh · 0,5–45 giây<input id="file" type="file" accept="audio/*"></label>
+<audio class="wide" id="preview" controls hidden></audio>
+<label class="wide">Lời thoại tiếng Anh<textarea id="transcript" rows="3" maxlength="320"></textarea></label>
+<label class="wide">Ba lựa chọn · mỗi dòng một phương án<textarea id="options" rows="3"></textarea></label>
+<label class="wide">Đáp án đúng<select id="answer"></select></label>
+<label class="wide">Giải thích tiếng Việt<textarea id="explanation" rows="3" maxlength="220"></textarea></label></fieldset>
+<fieldset id="production" hidden><legend>Tiêu chí chấm</legend>
+<label class="wide">Mỗi dòng một ý bắt buộc bằng tiếng Anh · 2–5 ý<textarea rows="5" id="criteria" placeholder="Name a place to meet&#10;Suggest a day and time"></textarea></label>
+<label class="wide">Bài mẫu<textarea id="model" maxlength="1200" rows="5"></textarea></label>
+<label id="minimum">Số từ tối thiểu<input id="min" type="number" min="1" max="180"></label>
+<label id="maximum">Số từ gợi ý tối đa<input id="max" type="number" min="1" max="180"></label></fieldset>
+</div><div id="footer"><button id="remove" type="button">Xóa bài</button><button type="submit" class="primary">Lưu bản nháp</button></div><p id="message" role="alert"></p></form></div></main>
+</body></html>

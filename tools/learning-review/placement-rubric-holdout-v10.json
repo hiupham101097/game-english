@@ -1,0 +1,56 @@
+[
+  {
+    "id": "v10-future",
+    "taskId": "adult-0-write",
+    "response": "Shall we play badminton next Sunday?",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "v10-refused",
+    "taskId": "adult-0-write",
+    "response": "Would you like to play tennis? I cannot meet on Wednesday.",
+    "expected": [
+      "met",
+      "conflict"
+    ]
+  },
+  {
+    "id": "v10-switch",
+    "taskId": "adult-0-write",
+    "response": "I am not available on Tuesday, but Thursday works for me. Can you play basketball with me?",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "v10-history",
+    "taskId": "adult-0-write",
+    "response": "We played football last Friday. Our team won.",
+    "expected": [
+      "missing",
+      "missing"
+    ]
+  },
+  {
+    "id": "v10-undated",
+    "taskId": "adult-0-write",
+    "response": "Do you want to play chess with me?",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "v10-another",
+    "taskId": "adult-0-write",
+    "response": "We played cards last Monday. Shall we play again next Friday?",
+    "expected": [
+      "met",
+      "met"
+    ]
+  }
+]

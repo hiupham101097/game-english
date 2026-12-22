@@ -36,8 +36,9 @@ namespace EnglishAdventure.Presentation
             }
 
             PracticeButton("Quay lại", -282, -192, 150, back);
-            Button skip = PracticeButton("Chưa trả lời", 240, -192, 232, () => submit(-1));
-            (first != null && first.interactable ? first : audio != null ? skip : answers[0]).Select();
+            if (audio != null && !first.interactable)
+                PracticeButton("Tiếp tục khi thiếu âm thanh", 201, -192, 316, () => submit(-1)).Select();
+            else (first ?? answers[0]).Select();
         }
 
         internal void ShowPlacementReview(EnglishLevel band, string[] notes, Action back, Action<Action> setBack,
@@ -53,7 +54,7 @@ namespace EnglishAdventure.Presentation
                 PracticeButton("Xem nhận xét " + skills[i].ToLowerInvariant(), 0, 105 - i * 62, 490, () =>
                 {
                     ShowPlacementPage(band + " · " + skills[section]);
-                    AddSpokenText(notes[section], 31, 244, 21);
+                    AddSpokenText(notes[section], 31, 244, 21, feedback: true);
                     Action returnToList = () => ShowPlacementReview(band, notes, back, setBack, editWriting);
                     setBack(returnToList);
                     PracticeButton("Về nhận xét", -250, -192, 205, returnToList, true).Select();

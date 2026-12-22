@@ -21,7 +21,7 @@ namespace EnglishAdventure.Presentation
             this.openMira = openMira;
             this.leave = leave;
             key = "EnglishAdventure.Unit." + unit.id + "." + unit.version;
-            string[] saved = PlayerPrefs.GetString(key).Split(':');
+            string[] saved = LearnerPrefs.GetString(key).Split(':');
             if (saved.Length == 2)
             {
                 if (int.TryParse(saved[0], out int step)) index = Mathf.Clamp(step, 0, unit.activities.Length);
@@ -43,8 +43,8 @@ namespace EnglishAdventure.Presentation
         {
             index++;
             draft = "";
-            PlayerPrefs.SetString(key, FormattableString.Invariant($"{index}:{correctChecks}"));
-            PlayerPrefs.Save();
+            LearnerPrefs.SetString(key, FormattableString.Invariant($"{index}:{correctChecks}"));
+            LearnerPrefs.Save();
             Render();
         }
 

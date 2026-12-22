@@ -1,0 +1,436 @@
+{
+  "packs": [
+    {
+      "age": "Child",
+      "level": "A1",
+      "audioScript": "My red hat is on the chair. Please put the blue hat in my bag.",
+      "listeningPrompt": "Which hat goes in the bag?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "The red hat",
+        "The green hat",
+        "The blue hat"
+      ],
+      "readingPrompt": "Ben has a rabbit. It eats a carrot in the garden and sleeps in a box.\nWhere does the rabbit sleep?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "In a box",
+        "In the garden",
+        "On a chair"
+      ],
+      "speakingPrompt": "Tell me about a pet you like. What animal is it? What does it eat?",
+      "writingGenre": "Tin nhắn",
+      "writingPrompt": "Tell Sam about your school bag. Say what colour it is and name one thing inside it.",
+      "minimum": 6,
+      "maximum": 25
+    },
+    {
+      "age": "Child",
+      "level": "A2",
+      "audioScript": "We usually paint on Friday. This week we will paint on Thursday because the art room is closed on Friday. Bring an old shirt.",
+      "listeningPrompt": "When will the class paint this week?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "On Wednesday",
+        "On Thursday",
+        "On Friday"
+      ],
+      "readingPrompt": "Lea wants to fly her kite. There is no wind today, so she takes a ball to the park instead.\nWhy does Lea leave the kite at home?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "The park is closed.",
+        "She has lost it.",
+        "There is no wind."
+      ],
+      "speakingPrompt": "Describe a game you play outside. Who plays with you, and what do you do?",
+      "writingGenre": "Lời nhắn",
+      "writingPrompt": "Write to a friend about a class picnic. Say where it is and ask your friend to bring something to eat.",
+      "minimum": 10,
+      "maximum": 35
+    },
+    {
+      "age": "Child",
+      "level": "B1",
+      "audioScript": "I thought our team needed a bigger boat for the race. Then I saw water coming through a tiny hole. We fixed it with tape and the same boat finished first.",
+      "listeningPrompt": "What solved the team's problem?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "Covering a hole",
+        "Building a larger boat",
+        "Changing the race route"
+      ],
+      "readingPrompt": "Mia had planned to read her story aloud. When her partner lost his voice, she read his part too. Afterwards he thanked her with a drawing of their two characters.\nWhy did Mia read both parts?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "She wanted a longer part.",
+        "Her partner could not speak.",
+        "She had written both parts."
+      ],
+      "speakingPrompt": "Tell a story about losing something. Explain where you searched and how the story ended.",
+      "writingGenre": "Thư ngắn",
+      "writingPrompt": "Write to a classmate who missed a science activity. Describe what you tested, what happened and what surprised you.",
+      "minimum": 18,
+      "maximum": 55
+    },
+    {
+      "age": "Child",
+      "level": "B2",
+      "audioScript": "We tried giving every child exactly two minutes to tell a story. Nobody ran over time, but some children rushed through the ending. Next time we will show a yellow card when they have half a minute left.",
+      "listeningPrompt": "Why will the group use a yellow card?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "To choose the next speaker",
+        "To allow longer stories",
+        "To help speakers pace their endings"
+      ],
+      "readingPrompt": "The class voted to keep the playground pond. Few children had noticed the insects there until they drew them. Their teacher suggested repeating the drawing activity in winter before deciding which plants to add.\nWhat does the teacher want to find out?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "Who draws most accurately",
+        "How pond life changes with the seasons",
+        "Whether the vote was fair"
+      ],
+      "speakingPrompt": "Your class can build a reading corner or a games corner. Compare the two, choose one and explain how to include quieter children.",
+      "writingGenre": "Đề xuất",
+      "writingPrompt": "Suggest a way to share a popular playground toy. Explain a problem with your rule and how you would solve it.",
+      "minimum": 25,
+      "maximum": 75
+    },
+    {
+      "age": "Child",
+      "level": "C1",
+      "audioScript": "Our puppet show got the loudest laughs when a string broke. We were tempted to plan the same trick for the next show. But the audience had laughed at how quickly we invented a new ending, not simply at the broken string.",
+      "listeningPrompt": "What does the speaker doubt?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "Whether the audience noticed the accident",
+        "Whether staging the accident would be as funny",
+        "Whether the ending was improvised"
+      ],
+      "readingPrompt": "Two classes built shelters from identical kits. The judges praised the neatest shelter, although the other one kept its builders dry for longer. A pupil asked whether the judges would have made the same choice in a rainstorm.\nWhat is the pupil challenging?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "The importance given to appearance",
+        "The number of kits provided",
+        "The accuracy of the weather forecast"
+      ],
+      "speakingPrompt": "A friend says the quickest puzzle solver should always lead the team. Explain the appeal of this idea, challenge it and suggest another way to choose a leader.",
+      "writingGenre": "Kiến nghị",
+      "writingPrompt": "Your school wants to reward the pupils who read the most pages. Explain how this might change book choices, consider a benefit and propose a fairer reward.",
+      "minimum": 35,
+      "maximum": 100
+    },
+    {
+      "age": "Child",
+      "level": "C2",
+      "audioScript": "We called the garden a project run by children. We chose the flowers, after all. Only later did we realise that someone had already decided there would be flowers, rather than vegetables or a patch of wild grass. That earlier choice was never ours to make.",
+      "listeningPrompt": "What distinction is the speaker drawing?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "Choosing details versus setting the purpose",
+        "Growing food versus buying food",
+        "Planning together versus working alone"
+      ],
+      "readingPrompt": "The fox tells us that every animal was free to speak. Oddly, he reports the rabbits' views only in his own words, while quoting the wolves at length. The story never tells us whether the rabbits actually spoke less.\nWhat does the storyteller leave uncertain?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "Whether the wolves attended",
+        "Whether the fox heard the rabbits",
+        "Whether the account reflects equal chances to be heard"
+      ],
+      "speakingPrompt": "A story gives a dragon two different reasons for hiding a treasure. Invent both reasons, explain how each changes our view of the dragon and say what clue might settle the question.",
+      "writingGenre": "Bình luận",
+      "writingPrompt": "A class votes to keep a playground rule, but only children who already play there were asked. Explain what the vote shows, what it cannot show and how to hear from those who stay away.",
+      "minimum": 45,
+      "maximum": 115
+    },
+    {
+      "age": "Teen",
+      "level": "A1",
+      "audioScript": "Our football practice starts at five. Meet me at the school gate at four thirty. We can walk to the field together.",
+      "listeningPrompt": "When should you meet at the gate?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "At four",
+        "At four thirty",
+        "At five"
+      ],
+      "readingPrompt": "Lina likes music. She plays the guitar at home and the drums at school.\nWhat does Lina play at school?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "The piano",
+        "The guitar",
+        "The drums"
+      ],
+      "speakingPrompt": "Tell me about a school subject you like. Name it and say when you have the class.",
+      "writingGenre": "Tin nhắn",
+      "writingPrompt": "Text a classmate about the sports club. Say which sport you play and where you practise.",
+      "minimum": 6,
+      "maximum": 25
+    },
+    {
+      "age": "Teen",
+      "level": "A2",
+      "audioScript": "The film club meets upstairs today. The lift is broken, so take the stairs next to the library. The film starts in ten minutes.",
+      "listeningPrompt": "How should students get upstairs?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "Use the stairs by the library.",
+        "Take the lift.",
+        "Use the stairs by the gym."
+      ],
+      "readingPrompt": "My laptop stopped working on Sunday. I borrowed my sister's on Monday and sent the project to my teacher that night. Mine came back from the shop on Wednesday.\nWhen did the writer send the project?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "On Sunday",
+        "On Monday",
+        "On Wednesday"
+      ],
+      "speakingPrompt": "Tell me about a film you watched. Who was in it, and what did you like about it?",
+      "writingGenre": "Lời nhắn",
+      "writingPrompt": "Write to your study partner. Say why you cannot meet today and suggest a new time and place.",
+      "minimum": 12,
+      "maximum": 40
+    },
+    {
+      "age": "Teen",
+      "level": "B1",
+      "audioScript": "Our school podcast used to come out on Mondays. Listeners said they wanted to hear about events before the weekend, so we now release it on Thursdays. We still record on Tuesdays.",
+      "listeningPrompt": "Why did the team change the release day?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "The studio was closed on Tuesday.",
+        "The school asked for shorter episodes.",
+        "Listeners wanted time to plan their weekend."
+      ],
+      "readingPrompt": "Jay was sure the robotics club would need an experienced programmer. Instead, the team asked him to sketch their designs so that everyone could spot problems before building anything.\nWhy did the team need Jay?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "To help them see design problems early",
+        "To teach a programming course",
+        "To repair an old robot"
+      ],
+      "speakingPrompt": "Describe a group project. What were you responsible for, what went wrong and how did you respond?",
+      "writingGenre": "Email",
+      "writingPrompt": "Write to a student joining your school. Recommend an activity, explain why it might suit them and tell them how to join.",
+      "minimum": 20,
+      "maximum": 60
+    },
+    {
+      "age": "Teen",
+      "level": "B2",
+      "audioScript": "We posted a video explaining the maths challenge and hundreds of students watched it. Only a handful submitted answers. Before we make another video, I'd like to ask those who stopped halfway what put them off.",
+      "listeningPrompt": "What does the speaker want to investigate?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "How to attract more viewers",
+        "Why few viewers submitted answers",
+        "Who solved the challenge first"
+      ],
+      "readingPrompt": "The drama club stopped charging for tickets. Attendance rose, but the same few families still occupied most seats. The club is now reserving some places for students who have never attended.\nWhat is the new policy intended to do?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "Raise money for the club",
+        "Reduce the size of the audience",
+        "Reach a wider range of students"
+      ],
+      "speakingPrompt": "Should students be allowed to use phones during group work? Give a benefit, discuss a risk and propose a classroom rule.",
+      "writingGenre": "Bài đăng",
+      "writingPrompt": "Write a post about replacing one homework task each week with a practical project. Give a reason, address a concern and suggest an example project.",
+      "minimum": 30,
+      "maximum": 80
+    },
+    {
+      "age": "Teen",
+      "level": "C1",
+      "audioScript": "When we moved the debate online, more people contributed. At first I thought the quieter students had finally found their voice. A closer look showed that most of the new comments came from a few regular speakers using several short messages each.",
+      "listeningPrompt": "What weakened the speaker's initial conclusion?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "Frequent speakers split their contributions into many posts.",
+        "Most quiet students had left the group.",
+        "The debate had fewer comments overall."
+      ],
+      "readingPrompt": "A school paper removed the names from competition entries. Yet the judges recognised several writers from details about their clubs and neighbourhoods. The editor still supports anonymous judging but wants to change the instructions for entrants.\nWhich assumption has been called into question?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "Students prefer local stories.",
+        "Removing names alone conceals identity.",
+        "Judges should explain their choices."
+      ],
+      "speakingPrompt": "An app ranks students by study time. Explain what this may encourage, identify a misleading result and suggest a better measure of learning.",
+      "writingGenre": "Thư góp ý",
+      "writingPrompt": "Advise a school newspaper about publishing anonymous comments. Weigh the value of anonymity against a risk, then propose a moderation rule and justify it.",
+      "minimum": 40,
+      "maximum": 110
+    },
+    {
+      "age": "Teen",
+      "level": "C2",
+      "audioScript": "Our survey asked whether students wanted more choice. Predictably, they did. We then announced support for optional exams, although the survey never specified what anyone would be choosing between. The headline had rather more imagination than the questionnaire.",
+      "listeningPrompt": "What is the speaker implying about the headline?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "It understated opposition to exams.",
+        "It accurately summarised the options.",
+        "It attributed a specific preference to a vague response."
+      ],
+      "readingPrompt": "A prize for originality has gone to a film that borrows nearly every scene from older works. The jury argues that the borrowed scenes, placed side by side, expose assumptions that each original took for granted.\nHow does the jury defend its decision?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "The arrangement creates a new critical meaning.",
+        "The director invented the individual scenes.",
+        "The source material is too old to matter."
+      ],
+      "speakingPrompt": "A student council claims that silence means agreement. Describe two other explanations for silence, explain how to distinguish them and suggest how to report the result fairly.",
+      "writingGenre": "Bình luận",
+      "writingPrompt": "A school celebrates a fall in reported bullying after making reports public. Distinguish a change in behaviour from a change in reporting, suggest evidence to separate them and address a privacy concern.",
+      "minimum": 55,
+      "maximum": 140
+    },
+    {
+      "age": "Adult",
+      "level": "A1",
+      "audioScript": "Your order is ready. Please collect it at the front desk. The shop closes at six.",
+      "listeningPrompt": "Where can you collect your order?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "At the front desk",
+        "At the back door",
+        "At the bus stop"
+      ],
+      "readingPrompt": "The market opens at seven. The bread shop opens at eight. Both close at noon.\nWhen does the bread shop open?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "At seven",
+        "At eight",
+        "At noon"
+      ],
+      "speakingPrompt": "Tell me about your breakfast. What do you eat and what do you drink?",
+      "writingGenre": "Tin nhắn",
+      "writingPrompt": "Text a friend about your new flat. Say how many rooms it has and name one thing you like about it.",
+      "minimum": 7,
+      "maximum": 28
+    },
+    {
+      "age": "Adult",
+      "level": "A2",
+      "audioScript": "This is a message from the bike shop. Your bike is ready, but we are closing early today. Please come before three, or pick it up tomorrow morning.",
+      "listeningPrompt": "When can you collect the bike today?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "After six",
+        "At four",
+        "Before three"
+      ],
+      "readingPrompt": "The train ticket includes a seat and a small bag. You must pay extra for a large suitcase. Bikes are not allowed on this train.\nWhat costs extra?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "A large suitcase",
+        "A seat",
+        "A small bag"
+      ],
+      "speakingPrompt": "Describe a shop you often visit. Where is it, what do you buy and why do you go there?",
+      "writingGenre": "Email",
+      "writingPrompt": "Email a hotel to book a room. Say when you will arrive, how many nights you will stay and ask about breakfast.",
+      "minimum": 15,
+      "maximum": 45
+    },
+    {
+      "age": "Adult",
+      "level": "B1",
+      "audioScript": "I was going to drive to the training course, but the organiser warned us that parking was limited. A colleague offered me a lift, so I cancelled the taxi I had just booked.",
+      "listeningPrompt": "How will the speaker get to the course?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "By taxi",
+        "In a colleague's car",
+        "By driving alone"
+      ],
+      "readingPrompt": "The repair service can replace the screen today, but the part comes with no guarantee. If I wait until next week, I can get a part covered for a year. I have a spare phone, so I chose to wait.\nWhy did the writer choose the later repair?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "The shop had closed.",
+        "The spare phone needed a screen.",
+        "The replacement part comes with a guarantee."
+      ],
+      "speakingPrompt": "Describe a time you changed a travel plan. Explain the original plan, why it changed and what you did instead.",
+      "writingGenre": "Yêu cầu hỗ trợ",
+      "writingPrompt": "Write to a shop about a damaged delivery. Identify the item, describe the damage and explain what you would like the shop to do.",
+      "minimum": 20,
+      "maximum": 65
+    },
+    {
+      "age": "Adult",
+      "level": "B2",
+      "audioScript": "We expected the new booking system to cut queues. It did, but staff now spend longer on the phone helping people who cannot change a booking online. We need to count that time before we claim a saving.",
+      "listeningPrompt": "What does the speaker recommend?",
+      "listeningAnswer": 0,
+      "listeningOptions": [
+        "Include time spent on support calls.",
+        "Stop accepting bookings online.",
+        "Hire more reception staff immediately."
+      ],
+      "readingPrompt": "A company offered staff a choice of working hours. Most people kept their usual schedule, yet satisfaction rose. In interviews, several employees said that knowing they could adjust their hours made unexpected family commitments easier to manage.\nWhat appears to have improved satisfaction?",
+      "readingAnswer": 2,
+      "readingOptions": [
+        "A reduction in weekly hours",
+        "A new childcare service",
+        "The option to change hours when needed"
+      ],
+      "speakingPrompt": "A town is considering a car-free weekend in the centre. Describe a benefit and a drawback, then suggest a compromise.",
+      "writingGenre": "Đề xuất",
+      "writingPrompt": "Write to a community centre about extending its evening hours. Identify who would benefit, explain a staffing problem and propose a trial period.",
+      "minimum": 30,
+      "maximum": 85
+    },
+    {
+      "age": "Adult",
+      "level": "C1",
+      "audioScript": "The pilot attracted excellent reviews from volunteers. That tells us the service can work for people keen enough to sign up. What it tells us about those who found the sign-up process daunting is, of course, another matter.",
+      "listeningPrompt": "Which limitation is the speaker highlighting?",
+      "listeningAnswer": 2,
+      "listeningOptions": [
+        "The service received no feedback.",
+        "Participants had no choice about joining.",
+        "The pilot may have excluded people facing barriers."
+      ],
+      "readingPrompt": "A repair grant reimburses households once the work is complete. Although poorer households qualify for a larger share, they rarely apply. The council is considering paying contractors directly before work begins.\nWhich barrier is the council trying to remove?",
+      "readingAnswer": 1,
+      "readingOptions": [
+        "A shortage of qualified contractors",
+        "The need to cover costs in advance",
+        "A limit on the number of repairs"
+      ],
+      "speakingPrompt": "A business measures customer service by call length. Explain why this is attractive, describe an unintended consequence and suggest a complementary measure.",
+      "writingGenre": "Khuyến nghị",
+      "writingPrompt": "Advise a library on lending tools as well as books. Weigh a community benefit against a practical risk and recommend a safeguard with a reason.",
+      "minimum": 45,
+      "maximum": 120
+    },
+    {
+      "age": "Adult",
+      "level": "C2",
+      "audioScript": "I welcome the promise to consult residents before the final decision. I would welcome it rather more if the contracts already signed did not make every alternative prohibitively expensive. There is a difference between leaving a question formally open and leaving it open in practice.",
+      "listeningPrompt": "What reservation lies behind the speaker's apparent approval?",
+      "listeningAnswer": 1,
+      "listeningOptions": [
+        "Residents have refused to take part.",
+        "Earlier commitments have effectively narrowed the choice.",
+        "The consultation has no scheduled end date."
+      ],
+      "readingPrompt": "An archive describes its collection as a record of ordinary life. Preserving letters, however, favours people who wrote regularly and whose families thought the letters worth keeping. The curator proposes exhibiting the gaps alongside the surviving material.\nWhat is the purpose of this proposal?",
+      "readingAnswer": 0,
+      "readingOptions": [
+        "To reveal how selective survival shapes the historical record",
+        "To reconstruct the exact contents of lost letters",
+        "To dismiss personal letters as historical evidence"
+      ],
+      "speakingPrompt": "A company claims its service is accessible because nobody has complained. Distinguish satisfaction from barriers to complaining, explain how to investigate both and qualify the claim.",
+      "writingGenre": "Phân tích",
+      "writingPrompt": "A city ranks neighbourhoods by the number of complaints it receives. Explain two competing interpretations of a high count, address a defence of the ranking and propose a less misleading comparison.",
+      "minimum": 60,
+      "maximum": 150
+    }
+  ]
+}

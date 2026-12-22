@@ -27,17 +27,26 @@ function Invoke-Hidden([string]$Program, [string[]]$Arguments, [int]$TimeoutSeco
 
 $buildLog = Join-Path $logs 'build.log'
 $environment = @{}
-foreach ($name in @('ENGLISH_FOUNDATION_PLAYER', 'ENGLISH_FOUNDATION_STAGE', 'ENGLISH_FOUNDATION_RESULTS', 'BEE_BUILD_THREADS')) {
+foreach ($name in @('ENGLISH_FOUNDATION_PLAYER', 'ENGLISH_FOUNDATION_STAGE', 'ENGLISH_FOUNDATION_RESULTS', 'ENGLISH_RECORDED_RUBRICS', 'BEE_BUILD_THREADS')) {
     $environment[$name] = [Environment]::GetEnvironmentVariable($name)
 }
 $lock = [IO.File]::Open((Join-Path $project 'Logs/phase-1-windows-acceptance.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
 try {
+    $env:ENGLISH_RECORDED_RUBRICS = Join-Path $project 'tools/learning-review/recorded-idea-checks.json'
     $env:ENGLISH_FOUNDATION_PLAYER = $exe
     $env:BEE_BUILD_THREADS = '2'
     Write-Output "Building the isolated Windows acceptance player. Logs: $logs"
-    $buildExit = Invoke-Hidden $editor @('-batchmode', '-projectPath', "`"$project`"", '-buildTarget', 'StandaloneWindows64',
-        '-runTests', '-testPlatform', 'StandaloneWindows64', '-testFilter', 'FoundationFlowTests',
-        '-doNotReportTestResultsBackToEditor', '-logFile', "`"$buildLog`"") 600
+    try {
+        $buildExit = Invoke-Hidden $editor @('-batchmode', '-projectPath', "`"$project`"", '-buildTarget', 'StandaloneWindows64',
+            '-runTests', '-testPlatform', 'StandaloneWindows64', '-testFilter', 'FoundationFlowTests',
+            '-doNotReportTestResultsBackToEditor', '-logFile', "`"$buildLog`"") 1500
+    } finally {
+        $settings = Join-Path $project 'ProjectSettings/ProjectSettings.asset'
+        $yaml = [IO.File]::ReadAllText($settings)
+        if ($yaml.Contains('productName: English Adventure World Phase 1 QA')) {
+            [IO.File]::WriteAllText($settings, $yaml.Replace('productName: English Adventure World Phase 1 QA', 'productName: English Adventure World'))
+        }
+    }
     $buildReport = Get-Content -LiteralPath $buildLog -Raw
     # Unity can report no test callbacks when the Editor builds a player without launching it.
     $buildOnly = $buildExit -eq 3 -and $buildReport -match 'RunError\)\. No callbacks received\.'
@@ -51,7 +60,7 @@ try {
         $env:ENGLISH_FOUNDATION_RESULTS = Join-Path $logs "$stage.xml"
         $playerLog = Join-Path $logs "$stage.log"
         $checksSpeech = $stage -eq 'save' -and $env:ENGLISH_SPEECH_QA_FIXTURES -and $env:ENGLISH_SPEECH_QA_ROOT
-        $timeout = if ($checksSpeech) { 320 } else { 150 }
+        $timeout = if ($checksSpeech) { 1100 } else { 420 }
         $playerExit = Invoke-Hidden $exe @('-batchmode', '-screen-fullscreen', '0', '-screen-width', '1152',
             '-screen-height', '648', '-logFile', "`"$playerLog`"") $timeout
         if (!(Test-Path -LiteralPath $env:ENGLISH_FOUNDATION_RESULTS -PathType Leaf)) {
@@ -60,7 +69,7 @@ try {
 
         [xml]$report = Get-Content -LiteralPath $env:ENGLISH_FOUNDATION_RESULTS -Raw
         $tests = $report.SelectNodes('//test-case')
-        $expected = if ($env:ENGLISH_STUDIO_QA_CONTENT) { 11 } else { 10 }
+        $expected = if ($env:ENGLISH_STUDIO_QA_CONTENT) { 12 } else { 11 }
         if ($checksSpeech) { $expected += 1 }
         $passed = @($tests | Where-Object result -eq 'Passed')
         $failed = @($tests | Where-Object result -eq 'Failed')
@@ -69,6 +78,7 @@ try {
         }
         Write-Output "$stage passed ($($passed.Count)/$expected)."
     }
+    & (Join-Path $PSScriptRoot 'check-guardian-runs.ps1') -Folder $logs
 } finally {
     foreach ($name in $environment.Keys) {
         [Environment]::SetEnvironmentVariable($name, $environment[$name])

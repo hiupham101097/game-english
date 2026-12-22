@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhiệm vụ · English Adventure World</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/guardians.css">
+<script type="module" src="/guardians.mjs"></script></head>
+<body><header class="top"><div class="shell top-inner">
+<a class="identity" href="/"><span class="seal" aria-hidden="true">✦</span><span>English Adventure <b>World</b><small>Soạn bài</small></span></a>
+<div class="release"><button type="submit" form="editor" id="save" disabled>Lưu nháp</button>
+<button type="button" id="publish" class="primary" disabled>Xuất bản vào game</button></div></div></header>
+<main class="shell">
+<div class="work-heading"><div><h1>Nhiệm vụ canh giữ</h1><p id="state" role="status">Đang tải…</p></div>
+<nav class="tabs" aria-label="Nội dung biên soạn"><a href="/">Câu hỏi</a><a href="/?view=plans">Lộ trình</a><a href="/guardians.html" aria-current="page">Nhiệm vụ</a></nav></div>
+<div class="quest-layout"><aside><div class="map"></div><div class="picker">
+<label>Khu vực<select id="area"><option value="Forest">Rừng</option><option value="Dungeon">Hầm ngục</option><option value="Battlefield">Chiến trường</option></select></label>
+<label>Cấp độ<select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+<p>Hai lời đáp đúng mở một huy hiệu. Mỗi huy hiệu cho phép hồi một máu mỗi trận.</p>
+</div></aside>
+<form id="editor"><div id="fields"></div><button type="submit" class="primary" disabled>Lưu nháp</button></form></div>
+</main></body></html>

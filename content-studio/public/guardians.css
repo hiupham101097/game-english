@@ -1,0 +1,15 @@
+.quest-layout{display:grid;grid-template-columns:minmax(225px,28%) 1fr;gap:32px;margin:26px auto 64px;align-items:start}
+.quest-layout aside,#editor{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.map{background:linear-gradient(0deg,#132a1745,transparent),url(/forest.png) center/cover;height:155px}
+.picker,#editor{padding:clamp(18px,2.6vw,34px)}
+.quest-layout aside{position:sticky;top:18px}
+.quest-layout label{display:grid;gap:7px;min-width:0;font-weight:600;font-size:15px}
+.quest-layout :is(input,select,textarea){padding:11px 13px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--paper);width:100%;min-width:0;font-weight:400;resize:vertical;line-height:1.45}
+.picker{display:grid;gap:20px}
+.picker p,#state{color:var(--muted);line-height:1.55;margin:0}
+#state.error{color:var(--danger)}
+#fields fieldset{border:none;min-width:0;margin:0;padding:0 0 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#fields legend{width:100%;font:600 23px var(--display);padding:0 0 13px;margin-bottom:15px;border-bottom:1px solid var(--line)}
+.wide{grid-column:1/-1}
+#save{min-height:42px;padding:8px 16px;border-radius:8px;font-weight:600;color:var(--champagne);border:1px solid #ffffff70;background:transparent}
+@media(max-width:760px){.quest-layout{grid-template-columns:minmax(0,1fr);gap:16px}.quest-layout aside{position:static}.map{display:none}.picker{grid-template-columns:1fr 1fr}.picker p{grid-column:1/-1}.tabs{gap:12px}#fields fieldset{grid-template-columns:minmax(0,1fr)}}

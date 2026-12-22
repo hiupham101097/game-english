@@ -41,7 +41,19 @@ namespace EnglishAdventure.Presentation
                         "Cách dùng: với câu hỏi thông tin, thường đặt từ hỏi rồi trợ động từ và chủ ngữ: Where do you live? (Bạn sống ở đâu?)",
                     _ => "Đọc lại câu với cụm được gợi ý. Thay cụm đó nếu câu sửa giữ đúng ý bạn muốn diễn đạt.",
                 };
-                return $"Chỗ cần sửa: “{Original}”\nGợi ý: “{Suggested}”\n{lesson}" +
+                string subject=Original.Split(' ')[0];
+                string reason = Rule switch
+                {
+                    "present_simple" => $"Trong cụm này, động từ phải hòa hợp với chủ ngữ “{subject}”. Dạng phù hợp là “{Suggested}”.",
+                    "past_simple" => "Sự việc đã kết thúc nên động từ phải chia ở quá khứ đơn.",
+                    "article" when Suggested.StartsWith("an ",StringComparison.OrdinalIgnoreCase) => "Từ sau mạo từ bắt đầu bằng âm nguyên âm nên dùng an thay cho a.",
+                    "article" when Suggested.StartsWith("a ",StringComparison.OrdinalIgnoreCase) => "Từ sau mạo từ bắt đầu bằng âm phụ âm nên dùng a thay cho an.",
+                    "modal" or "future_will" => "Sau động từ khuyết thiếu, dùng động từ nguyên mẫu, không thêm -s hoặc chia quá khứ.",
+                    "present_continuous" => "Khi diễn tả việc đang diễn ra, cần chia be theo chủ ngữ rồi dùng động từ đuôi -ing.",
+                    "present_perfect" => "Sau have hoặc has trong thì hiện tại hoàn thành, dùng quá khứ phân từ.",
+                    _ => "",
+                };
+                return $"Chỗ cần sửa: “{Original}”\nGợi ý: “{Suggested}”\n" + (reason.Length>0 ? reason+"\n\n" : "") + lesson +
                     (string.IsNullOrWhiteSpace(translation) ? "" : "\nNghĩa gợi ý: " + translation);
             }
         }

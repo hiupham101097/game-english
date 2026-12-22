@@ -30,6 +30,8 @@ namespace EnglishAdventure.Presentation
         private RectTransform monsterMarker;
         private RectTransform exitMarker;
         private Button challengeButton;
+        private Button practiceBattle;
+        private PlacementProfile learner;
         private Button advanceButton;
         private AdventureTrial trial;
         private Vector2 patrolCentre;
@@ -53,6 +55,7 @@ namespace EnglishAdventure.Presentation
 
         internal void Initialize(AdventureRegion region, PlacementProfile profile, Action retreat, Action advance)
         {
+            learner = profile;
             int index = (int)region;
             EnglishLevel level = profile.Level;
             ui = FoundationUi.Create();
@@ -85,7 +88,7 @@ namespace EnglishAdventure.Presentation
                 return collider;
             });
 
-            monsterName = Monsters[index];
+            monsterName = GuardianQuest.Find(region, level)?.monster ?? Monsters[index];
             patrolCentre = MapPoint(region switch
             {
                 AdventureRegion.Forest => AdventurePaths.ForestMonster,
@@ -110,12 +113,17 @@ namespace EnglishAdventure.Presentation
                 (trial.Cleared || (point - (Vector2)monster.position).sqrMagnitude > .20f);
             player = art.AddExplorer(explorer, MapPoint(spawn), CanStand);
 
-            ui.ShowAdventureControls(Names[index], retreat);
+            ui.ShowAdventureControls(Names[index], retreat, () => OpenQuest(region));
             monsterMarker = inForest
                 ? ui.ForestLandmark(monsterName, 142, () => SeekForest(AdventurePaths.ForestGuardianApproach, OpenEncounter))
                 : ui.CreateVillageMarker(monsterName, 156);
             challengeButton = ui.VillageAction(inDungeon ? "Mở cổng đá" : "Thách đấu", OpenEncounter);
             challengeButton.gameObject.SetActive(false);
+            if (region == AdventureRegion.Battlefield)
+            {
+                practiceBattle = ui.VillageAction("Đấu luyện", OpenEncounter);
+                practiceBattle.gameObject.SetActive(trial.Cleared);
+            }
             if (inForest)
             {
                 Sprite rail = art.MakeSprite(Texture2D.whiteTexture, WorldArt.Full(Texture2D.whiteTexture), new Vector2(.5f, .5f), 1f);
@@ -205,7 +213,7 @@ namespace EnglishAdventure.Presentation
             if (!controls.GetButtonDown("Talk to Mira"))
                 return;
             CancelWalk();
-            if (challenge)
+            if (challenge || (practiceBattle != null && trial.Cleared))
                 OpenEncounter();
             else if (advance)
                 advanceButton.onClick.Invoke();
@@ -302,14 +310,77 @@ namespace EnglishAdventure.Presentation
             dungeon?.Frame(view);
         }
 
+        private void OpenQuest(AdventureRegion region)
+        {
+            if (openEncounter) return;
+            CancelWalk();
+            player.Move(Vector2.zero, 0f);
+            openEncounter = true;
+            ui.BeginEncounter();
+            var level = learner.Level;
+            int index = (int)region;
+            string badge = GuardianQuest.Badge(region, level);
+            int step = GuardianQuest.Progress(region, level);
+            var quest = GuardianQuest.Find(region, level);
+            if (quest == null)
+            {
+                ui.ShowPracticeFeedback("Chưa mở được nhiệm vụ", "Hãy thử lại sau.", "Quay lại", CloseEncounter, null, null);
+                return;
+            }
+            if (!trial.Cleared)
+            {
+                string goal = region switch
+                {
+                    AdventureRegion.Forest => trial.NeedsForestTrail ? "Đọc biển chỉ đường và tìm đúng lối." : "Gặp Quái Rêu để mở lối vào hầm ngục.",
+                    AdventureRegion.Dungeon => trial.NeedsDungeonPassage ? "Nghe chỉ dẫn và chọn đúng cửa." : "Nghe mật lệnh và chọn hai cổ tự theo thứ tự.",
+                    _ => $"Thách đấu Giáp Cổ. Đã phá {trial.BrokenWards}/2 lớp khiên."
+                };
+                ui.ShowPracticeFeedback(Names[index] + " · " + level, goal + "\nVượt ải để nhận nhiệm vụ từ " + monsterName + ".",
+                    "Quay lại", CloseEncounter, null, null);
+                return;
+            }
+
+            void Summary(bool earned)
+            {
+                ui.ShowGuardianCollection((earned ? "Nhận huy hiệu · " : "Huy hiệu · ") + badge,
+                    level, MonsterSlices, quest, CloseEncounter);
+            }
+
+            void Ask()
+            {
+                if (step == 2) { Summary(false); return; }
+                bool handled = false;
+                ui.ShowGuardianReply(monsterName, MonsterSlices[index], badge, quest, step, correct =>
+                {
+                    if (handled) return;
+                    handled = true;
+                    if (!correct)
+                    {
+                        quest.MarkPractice(1 << step);
+                        ui.ShowLibraryExplanation("Thử lại lời đáp", quest.lines[step] + "\n\nBạn chọn sai · " + quest.others[step] +
+                            "\n\nGợi ý · " + (step == 0 ? quest.firstNote : quest.note) + "\n\nLời đáp phù hợp · " + quest.answers[step],
+                            "Thử lại", Ask, null, null, CloseEncounter, "Để sau");
+                        return;
+                    }
+                    quest.CompleteReply(step);
+                    step++;
+                    if (step == 2) Summary(true);
+                    else Ask();
+                }, CloseEncounter);
+            }
+            Ask();
+        }
+
         private void OpenEncounter()
         {
-            if (openEncounter || !CanChallenge())
+            if (openEncounter || (!CanChallenge() && !(practiceBattle != null && trial.Cleared)))
                 return;
             player.Move(Vector2.zero, 0f);
             openEncounter = true;
             ui.BeginEncounter();
-            if (dungeon == null)
+            if (practiceBattle != null)
+                new BattleDuel(ui, trial, learner, CloseEncounter).Show();
+            else if (dungeon == null)
                 ShowQuestion();
             else
                 dungeon.ShowSeal(() => ui.ShowPracticeFeedback("Cổng đá đã mở", "Đi qua cổng để ra Chiến trường.",
@@ -319,18 +390,14 @@ namespace EnglishAdventure.Presentation
         private void ShowQuestion()
         {
             PracticeQuestion question = trial.Question;
-            string heading = inForest ? monsterName + " · Dấu đường" : $"{monsterName} · Khiên {trial.BrokenWards + 1}/2";
-            ui.ShowWardQuestion(heading, question, option =>
+            ui.ShowWardQuestion(monsterName + " · Dấu đường", question, option =>
             {
                 if (!trial.Answer(question, option))
-                    ui.ShowPracticeFeedback(inForest ? "Chưa đúng" : "Khiên vẫn còn", question.hint,
-                        "Thử lại", ShowQuestion, "Rút lui", CloseEncounter);
-                else if (!trial.Cleared)
-                    ui.ShowPracticeFeedback("Đã phá một lớp khiên", question.explanation, "Tiếp tục", ShowQuestion, "Rút lui", CloseEncounter);
+                    ui.ShowPracticeFeedback("Chưa đúng", AnswerFeedback.Choice(question,option), "Thử lại", ShowQuestion, "Rút lui", CloseEncounter);
                 else
-                    ui.ShowPracticeFeedback(nextArea == null ? "Chiến thắng" : "Đã mở đường tới " + nextArea,
-                        question.explanation, "Tiếp tục đi", CloseEncounter, null, null);
-            }, CloseEncounter, inForest ? trial.QuestionTranslation : null);
+                    ui.ShowPracticeFeedback("Đã mở đường tới " + nextArea, question.explanation,
+                        "Tiếp tục đi", CloseEncounter, null, null);
+            }, CloseEncounter, trial.QuestionTranslation);
         }
 
         internal bool TryCloseEncounter()
@@ -347,6 +414,7 @@ namespace EnglishAdventure.Presentation
             openEncounter = false;
             if (!trial.Cleared)
                 return;
+            if (practiceBattle != null) practiceBattle.gameObject.SetActive(true);
             forestGate?.Open(false);
             trail?.ShowCleared();
             monster.gameObject.SetActive(false);

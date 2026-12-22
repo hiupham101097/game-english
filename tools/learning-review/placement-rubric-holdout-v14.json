@@ -1,0 +1,116 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "adult-0-speak",
+    "response": "I get up at seven. Before lunch I walk my dog.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "adult-0-speak",
+    "response": "I get up at eight. I watch TV after dinner.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "adult-2-speak",
+    "response": "Visit the castle and take a boat ride. Start at the castle because it closes at two.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "adult-2-speak",
+    "response": "We could visit the castle and take a boat ride.",
+    "expected": [
+      "met",
+      "missing",
+      "missing"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "adult-4-speak",
+    "response": "I recommend collecting litter. I would divide volunteers into pairs and give each pair gloves and a bag.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "adult-4-speak",
+    "response": "I think we should plant trees.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-6-speak",
+    "response": "Fixing the path would reduce accidents, while more parking would discourage theft. I would repair the path first because safety matters more.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-6-speak",
+    "response": "Repairs would reduce accidents. I would fix the path first because safety is urgent.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-8-speak",
+    "response": "People who never heard about the trial could not sign up, so the results may overrepresent enthusiasts. I would invite a random sample of residents and compare their experiences.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-8-speak",
+    "response": "Only people who heard about the trial could join, so the findings may overstate public support.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-10-speak",
+    "response": "Everyone can apply in theory, but in practice poorer applicants lack time to complete the forms. Some argue identical rules guarantee fairness, yet those rules ignore unequal resources. Compare completion rates across income groups.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-10-speak",
+    "response": "The same application rules apply to everyone, but those with less time face greater practical barriers. Compare completion rates across income groups.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  }
+]

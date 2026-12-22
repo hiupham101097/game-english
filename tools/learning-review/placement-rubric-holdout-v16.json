@@ -1,0 +1,118 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "adult-1-write",
+    "response": "I love rice. I usually eat it for lunch.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "adult-1-write",
+    "response": "I like bananas. They are yellow.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "adult-3-speak",
+    "response": "Our train was cancelled. We took a bus instead.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "adult-3-speak",
+    "response": "Our picnic was cancelled because of the rain.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "adult-5-speak",
+    "response": "I recommend learning to cook. It saves money. Beginners could practise making soup at home.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "adult-5-speak",
+    "response": "Learn to swim. It could save your life.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-7-write",
+    "response": "Late evening buses make nurses miss their shifts. Please try an extra departure for a month. Compare late arrivals before and after the trial.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-7-write",
+    "response": "Unreliable evening buses leave workers stranded. Please test a later departure for six weeks.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-9-write",
+    "response": "I am sorry the broken lift prevented you from entering. We can refund your ticket. We will check the lift every morning before advertising access.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-9-write",
+    "response": "I apologise for the lift failure that left you unable to attend. We will refund your booking in full.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-11-speak",
+    "response": "Ambiguity can keep negotiations alive while trust develops. It can trigger disputes when the parties act on incompatible interpretations. The agreement should define each term and assign deadlines to named parties.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-11-speak",
+    "response": "Vague wording allows rivals to maintain dialogue. It can unravel when each side expects a different outcome.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  }
+]

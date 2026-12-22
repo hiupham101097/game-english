@@ -1,0 +1,2900 @@
+{
+  "cases": [
+    {
+      "id": "1-new-complete-notice",
+      "criteria": [
+        "Announce the room change",
+        "Give the reason",
+        "Name the new room",
+        "Name one thing to bring"
+      ],
+      "response": "The craft lesson will move to Room 8 because the art room is being painted. Please bring scissors.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The craft lesson will move to Room 8\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because the art room is being painted\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Please bring scissors.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true,
+      "evidence": [
+        "",
+        "",
+        "Room 8",
+        "Please bring scissors."
+      ]
+    },
+    {
+      "id": "1-new-notice-missing-reason",
+      "criteria": [
+        "Announce the room change",
+        "Give the reason",
+        "Name the new room",
+        "Name one thing to bring"
+      ],
+      "response": "The classroom craft activity will take place in Room 8. Bring a pencil.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The classroom craft activity will take place in Room 8.\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Bring a pencil.\"},{\"id\":3,\"status\":\"met\",\"quote\":\"\"},{\"id\":4,\"status\":\"met\",\"quote\":\"Room 8\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met",
+        "met"
+      ],
+      "accept": false,
+      "evidence": [
+        "",
+        "",
+        "Room 8",
+        "Bring a pencil."
+      ]
+    },
+    {
+      "id": "1-new-hobby-complete",
+      "criteria": [
+        "Name a hobby",
+        "Say where you do it",
+        "Say when you do it"
+      ],
+      "response": "I play badminton at the community gym after school on Wednesdays.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I play badminton\"},{\"id\":2,\"status\":\"met\",\"quote\":\"at the community gym\"},{\"id\":3,\"status\":\"met\",\"quote\":\"after school on Wednesdays\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "1-new-hobby-no-place",
+      "criteria": [
+        "Name a hobby",
+        "Say where you do it",
+        "Say when you do it"
+      ],
+      "response": "I play badminton after school on Wednesdays.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I play badminton\"},{\"id\":2,\"status\":\"met\",\"quote\":\"after school on Wednesdays\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "1-new-b2-all",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free classes would let more people on tight budgets join. On the other hand, the centre might earn less in fees. I would fund ten free places in each class to keep the scheme affordable.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free classes would let more people on tight budgets join.\"},{\"id\":2,\"status\":\"met\",\"quote\":\"On the other hand, the centre might earn less in fees.\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I would fund ten free places in each class to keep the scheme affordable.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "1-new-b2-no-cost",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free classes could welcome people on low incomes. I suggest offering a free session every Monday to reach people who work weekends.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free classes could welcome people on low incomes.\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I suggest offering a free session every Monday to reach people who work weekends.\"},{\"id\":3,\"status\":\"met\",\"quote\":\"\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "1-new-invitation-contradiction",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Hi Jo! Want to play volleyball? I can't meet on Friday or Saturday.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Want to play volleyball? I can't meet on Friday or Saturday.\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I can't meet on Friday or Saturday.\"}]}",
+      "expected": [
+        "met",
+        "conflict"
+      ],
+      "accept": false
+    },
+    {
+      "id": "1-new-a2-email-missing-question",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "Hi Alex, I can't make club this week because I have a dentist appointment. Thanks, Pat.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Hi Alex, I can't make club this week because I have a dentist appointment.\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Hi Alex, I can't make club this week because I have a dentist appointment.\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Thanks, Pat.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "2-v2-teen-borrow-full",
+      "criteria": [
+        "Ask to borrow an item for school",
+        "Say when you will return it"
+      ],
+      "response": "Can I borrow your calculator for maths? I'll give it back after lunch.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Can I borrow your calculator for maths?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I'll give it back after lunch.\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "2-v2-teen-borrow-no-return",
+      "criteria": [
+        "Ask to borrow an item for school",
+        "Say when you will return it"
+      ],
+      "response": "May I borrow your ruler for geometry tomorrow? I left mine at home.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"borrow your ruler for geometry\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I left mine at home\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "2-v2-adult-availability-positive",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Hey Sam, want to play cards? I can't do Tuesday, but Wednesday works for me.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"want to play cards\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Wednesday works for me\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "2-v2-adult-availability-negative",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Hey Sam, want to play cards? I won't be free on Monday or Tuesday.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"want to play cards\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I won't be free on Monday or Tuesday\"}]}",
+      "expected": [
+        "met",
+        "conflict"
+      ],
+      "accept": false
+    },
+    {
+      "id": "2-v2-adult-club-valid",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "Dear Kim, I cannot join the club this week because I have a school trip. Could you tell me when the next meeting is? Thanks, Jo.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I cannot join the club this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I have a school trip\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Could you tell me when the next meeting is? Thanks, Jo.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "2-v2-adult-club-statement",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "Dear Kim, I can't come this week because my train was cancelled. I wrote the next meeting date in my calendar. Best, Jo.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I can't come this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because my train was cancelled\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I wrote the next meeting date in my calendar. Best, Jo.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "2-v2-teen-showcase-full",
+      "criteria": [
+        "Explain the schedule change",
+        "Say where performers check in",
+        "Tell performers one thing to bring"
+      ],
+      "response": "The showcase will start an hour later because of a lighting test. Check in at the main desk and bring your student card.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The showcase will start an hour later because of a lighting test\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Check in at the main desk\"},{\"id\":3,\"status\":\"met\",\"quote\":\"bring your student card\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "2-v2-adult-review-limited",
+      "criteria": [
+        "Describe one strength of the public place",
+        "Describe one weakness of the public place",
+        "Identify who would benefit from visiting"
+      ],
+      "response": "The museum has well-labelled exhibits and a bright reading room. I recommend it for families with young children.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The museum has well-labelled exhibits and a bright reading room\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I recommend it for families with young children\"},{\"id\":3,\"status\":\"met\",\"quote\":\"\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "3-v3-child-room-move-complete",
+      "criteria": [
+        "Announce the room change",
+        "Give the reason",
+        "Name the new room",
+        "Name one thing to bring"
+      ],
+      "response": "Craft club is moving to Room 12. The art room has a broken window, so we cannot use it. Bring a glue stick.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Craft club is moving to Room 12\"},{\"id\":2,\"status\":\"met\",\"quote\":\"The art room has a broken window\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Room 12\"},{\"id\":4,\"status\":\"met\",\"quote\":\"bring a glue stick\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "3-v3-teen-borrow-return-missing",
+      "criteria": [
+        "Ask to borrow an item for school",
+        "Say when you will return it"
+      ],
+      "response": "Hello, could I borrow your compass on Thursday for the geometry test? Mine has a bent point.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"borrow your compass\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Thursday for the geometry test\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "3-v3-teen-borrow-indirect-return",
+      "criteria": [
+        "Ask to borrow an item for school",
+        "Say when you will return it"
+      ],
+      "response": "Could I use your dictionary for English class until the end of the day?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Could I use your dictionary for English class until the end of the day?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Could I use your dictionary for English class until the end of the day?\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "3-v3-adult-invite-negative",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Want to play table tennis with me? I'm unavailable on Tuesday and Wednesday.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Want to play table tennis with me?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I'm unavailable on Tuesday and Wednesday.\"}]}",
+      "expected": [
+        "met",
+        "conflict"
+      ],
+      "accept": false
+    },
+    {
+      "id": "3-v3-b2-one-sided-policy",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free sessions let more residents take part. I would offer free places to residents on low incomes so they can join regularly.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free sessions let more residents take part\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I would offer free places to residents on low incomes so they can join regularly\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Free sessions let more residents take part\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "3-v3-teen-hobby-all",
+      "criteria": [
+        "Name a hobby",
+        "Say where you do it",
+        "Say when you do it"
+      ],
+      "response": "I practise photography in the town square on Sunday mornings.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I practise photography\"},{\"id\":2,\"status\":\"met\",\"quote\":\"in the town square\"},{\"id\":3,\"status\":\"met\",\"quote\":\"on Sunday mornings\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "4-v4-child-story-complete",
+      "criteria": [
+        "State the problem",
+        "Explain what you did",
+        "Say what happened next"
+      ],
+      "response": "My school bag got wet when I left it outside. I took the books out and dried them on a towel. The next morning I could use the books again.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"My school bag got wet when I left it outside\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I took the books out and dried them on a towel\"},{\"id\":3,\"status\":\"met\",\"quote\":\"The next morning I could use the books again\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "4-v4-adult-policy-missing-benefit",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "The centre would need another instructor to cope with extra registrations. I would start with one free class per week so the centre can stay within its budget.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I would start with one free class per week so the centre can stay within its budget\"},{\"id\":2,\"status\":\"met\",\"quote\":\"The centre would need another instructor to cope with extra registrations\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I would start with one free class per week so the centre can stay within its budget\"}]}",
+      "expected": [
+        "missing",
+        "met",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "4-v4-teen-borrow-explicit-return",
+      "criteria": [
+        "Ask to borrow an item for school",
+        "Say when you will return it"
+      ],
+      "response": "Hi, could I use your history book for class? I'll return it before school on Friday.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"could I use your history book for class\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I'll return it before school on Friday\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "4-v4-teen-borrow-no-deadline",
+      "criteria": [
+        "Ask to borrow an item for school",
+        "Say when you will return it"
+      ],
+      "response": "Could you lend me your science notes for class tomorrow? I promise I'll return them.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Could you lend me your science notes for class tomorrow?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I promise I'll return them.\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "4-v4-adult-fairness-empty-objection",
+      "criteria": [
+        "Distinguish formal eligibility from practical access",
+        "Address an objection",
+        "Propose a test for fairness"
+      ],
+      "response": "An open application form gives everyone permission to apply, but some people have no time away from work. I'd compare completion rates before and after offering more flexible times.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"An open application form gives everyone permission to apply, but some people have no time away from \"},{\"id\":2,\"status\":\"met\",\"quote\":\"I'd compare completion rates before and after offering more flexible times\"},{\"id\":3,\"status\":\"met\",\"quote\":\"an open application form gives everyone permission to apply, but some people have no time away from \"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "5-v5-adult-access-explicit-rebuttal",
+      "criteria": [
+        "Distinguish formal eligibility from practical access",
+        "Address an objection",
+        "Propose a test for fairness"
+      ],
+      "response": "Formal fairness means everyone may apply. Practical fairness depends on whether they have time and transport. Some argue extra sessions would be too expensive, but the same staff could rotate their shifts. I would compare completion rates for workers before and after the pilot.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Formal fairness means everyone may apply. Practical fairness depends on whether they have time and\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I would compare completion rates for workers before and after the pilot.\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Some argue extra sessions would be too expensive, but the same staff could rotate their shifts.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true,
+      "evidence": [
+        "",
+        "Some argue extra sessions would be too expensive, but the same staff could rotate their shifts.",
+        "I would compare completion rates for workers before and after the pilot."
+      ]
+    },
+    {
+      "id": "5-v5-adult-access-proposal-only",
+      "criteria": [
+        "Distinguish formal eligibility from practical access",
+        "Address an objection",
+        "Propose a test for fairness"
+      ],
+      "response": "An identical form gives everyone the same formal permission, yet parents without childcare can struggle to submit it. I would offer weekend sessions and compare the submission rates.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"An identical form gives everyone the same formal permission, yet parents without childcare can \\nstr\\n\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I would offer weekend sessions and compare the submission rates.\"},{\"id\":3,\"status\":\"met\",\"quote\":\"An identical form gives everyone the same formal permission, yet parents without childcare can \\nstr\\n\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "5-v5-teen-comparison-objection-only",
+      "criteria": [
+        "Explain a benefit of a single attendance measure",
+        "Explain how the measure can distort comparisons",
+        "Address an objection",
+        "Propose a fairer comparison"
+      ],
+      "response": "A single count is easy to publish. It misleads when clubs have different capacities. Some argue that separate figures make comparisons harder. I would report attendance as a share of available places.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"A single count is easy to publish\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It misleads when clubs have different capacities\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Some argue that separate figures make comparisons harder\"},{\"id\":4,\"status\":\"met\",\"quote\":\"I would report attendance as a share of available places\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "6-v6-fairness-full",
+      "criteria": [
+        "Distinguish formal eligibility from practical access",
+        "Address an objection",
+        "Propose a test for fairness"
+      ],
+      "response": "Formal access lets everyone fill in the same form. Real access also depends on internet and time. Critics argue weekend support costs too much, but volunteers could staff one session. I would compare completion rates before and after the pilot.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Formal access lets everyone fill in the same form\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Real access also depends on internet and time\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I would compare completion rates before and after the pilot\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "6-v6-fairness-no-test",
+      "criteria": [
+        "Distinguish formal eligibility from practical access",
+        "Address an objection",
+        "Propose a test for fairness"
+      ],
+      "response": "Everyone may sign up, but not everyone has a computer. Some argue paper copies slow the process down, yet staff can scan them after each session.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"not everyone has a computer\"},{\"id\":2,\"status\":\"met\",\"quote\":\"staff can scan them after each session\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Everyone may sign up, but not everyone has a computer. Some argue paper copies slow the process down\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "6-v6-teen-no-objection",
+      "criteria": [
+        "Explain a benefit of a single attendance measure",
+        "Explain how the measure can distort comparisons",
+        "Address an objection",
+        "Propose a fairer comparison"
+      ],
+      "response": "One attendance figure is easy to read. It hides the fact that some clubs have smaller rooms. I would divide attendance by the number of places offered.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"One attendance figure is easy to read\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It hides the fact that some clubs have smaller rooms\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I would divide attendance by the number of places offered\"},{\"id\":4,\"status\":\"met\",\"quote\":\"One attendance figure is easy to read. It hides the fact that some clubs have smaller rooms. I would\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false,
+      "evidence": [
+        "",
+        "",
+        "",
+        "I would divide attendance by the number of places offered."
+      ]
+    },
+    {
+      "id": "6-v6-child-full",
+      "criteria": [
+        "Compare equal time and meeting different needs",
+        "Address an objection",
+        "Suggest a fair trial"
+      ],
+      "response": "Equal time is easy to schedule, while giving more time to some classes can help larger groups. Some object that extra time rewards poor planning, but larger classes simply need longer to finish. I would try flexible bookings for two weeks and ask both classes whether the rule worked.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"equal time is easy to schedule, while giving more time to some classes can help larger groups\"},{\"id\":2,\"status\":\"met\",\"quote\":\"some object that extra time rewards poor planning, but larger classes simply need longer to finish\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I would try flexible bookings for two weeks and ask both classes whether the rule worked\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "7-v7-speech-morning-full",
+      "criteria": [
+        "State when you get up",
+        "Name an activity before lunch"
+      ],
+      "response": "My alarm goes off at seven, and I get straight out of bed. I walk the dog at ten.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I get straight out of bed\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I walk the dog at ten\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "7-v7-speech-morning-missing",
+      "criteria": [
+        "State when you get up",
+        "Name an activity before lunch"
+      ],
+      "response": "I get up at eight. I make dinner at six in the evening.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I get up at eight\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I make dinner at six in the evening\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "7-v7-speech-room-full",
+      "criteria": [
+        "Name two distinct items in one room",
+        "State where one item is"
+      ],
+      "response": "There is a desk and a lamp in my room. The lamp is on the desk.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"a desk\"},{\"id\":2,\"status\":\"met\",\"quote\":\"a lamp\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "7-v7-speech-room-missing",
+      "criteria": [
+        "Name two distinct items in one room",
+        "State where one item is"
+      ],
+      "response": "A lamp stands beside the window in my room. I like its warm light.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"a lamp\"},{\"id\":2,\"status\":\"met\",\"quote\":\"beside the window\"}]}",
+      "expected": [
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "7-v7-writing-invite-full",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Fancy a game of chess? I'm free on Thursday.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Fancy a game of chess?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I'm free on Thursday.\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "7-v7-writing-invite-missing",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "I played chess on Thursday. I won twice.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I played chess on Thursday\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I can meet you on Thursday\"}]}",
+      "expected": [
+        "missing",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "7-v7-writing-club-full",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "Hello, I won't be at the club this week because I have a dentist appointment. Could you tell me when the next meeting is? Best, Pat.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I won't be at the club this week because I have a dentist appointment\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Could you tell me when the next meeting is?\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Hello, I won't be at the club this week because I have a dentist appointment. Could you tell me when\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "7-v7-writing-club-missing",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "Hello, I can't join the meeting this week because I have a school concert. Thanks for understanding. Pat.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I can't join the meeting this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because I have a school concert\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Thanks for understanding. Pat.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "8-v8-speech-lunch-time",
+      "criteria": [
+        "State when you get up",
+        "Name an activity before lunch"
+      ],
+      "response": "I get out of bed at six thirty. I wash my bike before lunch.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I get out of bed at six thirty\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I wash my bike before lunch\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "8-v8-speech-after-lunch",
+      "criteria": [
+        "State when you get up",
+        "Name an activity before lunch"
+      ],
+      "response": "I get up at seven. I water the garden after lunch.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I get up at seven\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I water the garden after lunch\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "8-v8-speech-room-list",
+      "criteria": [
+        "Name two distinct items in one room",
+        "State where one item is"
+      ],
+      "response": "Our study has a stool, a bookshelf and a clock. The clock hangs over the door.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"a bookshelf\"},{\"id\":2,\"status\":\"met\",\"quote\":\"a clock\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "8-v8-speech-room-one",
+      "criteria": [
+        "Name two distinct items in one room",
+        "State where one item is"
+      ],
+      "response": "A rug lies under the window in my room. It is green.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"A rug lies under the window\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It is green\"}]}",
+      "expected": [
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "8-v8-writing-invite-polite",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Would you like to play cards with me on Saturday?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Would you like to play cards with me on Saturday?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Saturday\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "8-v8-writing-invite-past",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "We played cards last Monday. I hope your week is going well.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"played cards\"},{\"id\":2,\"status\":\"met\",\"quote\":\"last Monday\"}]}",
+      "expected": [
+        "missing",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "9-v9-invite",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Can you play chess with me on Thursday?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Can you play chess with me on Thursday?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Thursday\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "9-v9-past",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "We played dominoes last Wednesday. It was fun.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We played dominoes last Wednesday\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It was fun\"}]}",
+      "expected": [
+        "missing",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "9-v9-alternative",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Would you like to play chess? I can't meet on Monday, but Friday works for me.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I can't meet on Monday, but Friday works for me.\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Would you like to play chess? I can't meet on Monday, but Friday works for me.\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "9-v9-decline",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Let's play a game of cards. I'm not free on Sunday.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Let's play a game of cards\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I'm not free on Sunday\"}]}",
+      "expected": [
+        "met",
+        "conflict"
+      ],
+      "accept": false
+    },
+    {
+      "id": "9-v9-reschedule",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "We played chess last Tuesday. Would you like to play again this Saturday?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Would you like to play again this Saturday?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We played chess last Tuesday.\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "9-v9-no-day",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Would you like to play a board game with me?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Would you like to play a board game with me?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I can meet you on Saturday.\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "10-v10-future",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Shall we play badminton next Sunday?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Shall we play badminton next Sunday?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"next Sunday\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "10-v10-refused",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Would you like to play tennis? I cannot meet on Wednesday.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Would you like to play tennis?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I cannot meet on Wednesday.\"}]}",
+      "expected": [
+        "met",
+        "conflict"
+      ],
+      "accept": false
+    },
+    {
+      "id": "10-v10-switch",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "I am not available on Tuesday, but Thursday works for me. Can you play basketball with me?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Can you play basketball with me?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Thursday works for me.\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "10-v10-history",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "We played football last Friday. Our team won.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We played football last Friday\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Our team won\"}]}",
+      "expected": [
+        "missing",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "10-v10-undated",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Do you want to play chess with me?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Do you want to play chess with me?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Do you want to play chess with me?\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "10-v10-another",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "We played cards last Monday. Shall we play again next Friday?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We played cards last Monday. Shall we play again next Friday?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We can meet by the fountain\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "11-v11-future",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Would you like to play soccer with me on Tuesday?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Would you like to play soccer with me on Tuesday?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Tuesday\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "11-v11-busy",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Shall we play badminton? I am busy on Saturday.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Shall we play badminton?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I am busy on Saturday.\"}]}",
+      "expected": [
+        "met",
+        "conflict"
+      ],
+      "accept": false
+    },
+    {
+      "id": "11-v11-change",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Do you want to play cards? I cannot meet on Friday, but Sunday works for me.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Do you want to play cards?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Sunday works for me.\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "11-v11-past",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "We played tennis last Thursday. You won the match!",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We played tennis last Thursday\"},{\"id\":2,\"status\":\"met\",\"quote\":\"You won the match!\"}]}",
+      "expected": [
+        "missing",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "11-v11-missing",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Shall we play dominoes?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Shall we play dominoes?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"can meet\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "11-v11-two",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "We played chess last Saturday. Can you play basketball with me next Monday?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Can you play basketball with me next Monday?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We played chess last Saturday. Can you play basketball with me next Monday?\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "12-A1-complete",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Would you like to play chess with me this Wednesday?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Would you like to play chess with me this Wednesday?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Wednesday\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "12-A1-partial",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Let's play chess together. I'm busy on Friday.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Let's play chess together\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I'm busy on Friday\"}]}",
+      "expected": [
+        "met",
+        "conflict"
+      ],
+      "accept": false
+    },
+    {
+      "id": "12-A2-complete",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "I cannot attend this week because my son is ill. When will the club meet again?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I cannot attend this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because my son is ill\"},{\"id\":3,\"status\":\"met\",\"quote\":\"When will the club meet again?\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "12-A2-partial",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "I cannot attend this week because my son is ill. Thank you for understanding.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I cannot attend this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because my son is ill\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Thank you for understanding, I am looking forward to the next meeting\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "12-B1-complete",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ],
+      "response": "The community sports day is moving indoors because of heavy rain. We will meet in Cedar Hall. Please bring clean shoes.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The community sports day is moving indoors\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because of heavy rain\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We will meet in Cedar Hall\"},{\"id\":4,\"status\":\"met\",\"quote\":\"Please bring clean shoes\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "12-B1-partial",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ],
+      "response": "The community sports day is moving indoors because of rain. Please bring clean shoes.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The community sports day is moving indoors\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because of rain\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Please bring clean shoes\"},{\"id\":4,\"status\":\"met\",\"quote\":\"The community sports day is moving indoors because of rain. Please bring clean shoes.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "12-B2-complete",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free classes let low-income families take part, but the centre would lose fee income. I would waive fees for beginners only so that existing courses still fund the programme.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free classes let low-income families take part\"},{\"id\":2,\"status\":\"met\",\"quote\":\"the centre would lose fee income\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I would waive fees for beginners only so that existing courses still fund the programme\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "12-B2-partial",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free classes let families on low incomes join. I recommend free beginner classes to make participation easier.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free classes let families on low incomes join\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Free classes let families on low incomes join\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I recommend free beginner classes to make participation easier\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "12-C1-complete",
+      "criteria": [
+        "Interpret the shorter average wait",
+        "Interpret the increase in missed appointments",
+        "Recommend what to investigate next"
+      ],
+      "response": "Shorter waits suggest that the clinic uses its capacity more efficiently. More missed appointments may indicate that the new booking process excludes some patients. I would investigate whether reminders reach older patients.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Shorter waits suggest that the clinic uses its capacity more efficiently\"},{\"id\":2,\"status\":\"met\",\"quote\":\"More missed appointments may indicate that the new booking process excludes some patients\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I would investigate whether reminders reach older patients\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "12-C1-partial",
+      "criteria": [
+        "Interpret the shorter average wait",
+        "Interpret the increase in missed appointments",
+        "Recommend what to investigate next"
+      ],
+      "response": "Shorter waits suggest better use of capacity. Rising no-shows could indicate that patients struggle with the new booking process.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Shorter waits suggest better use of capacity\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Rising no-shows could indicate that patients struggle with the new booking process\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Recommend what to investigate next\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "12-C2-complete",
+      "criteria": [
+        "Distinguish comparability from completeness",
+        "Address a counterargument",
+        "Propose less distorted reporting"
+      ],
+      "response": "A single score makes schools easy to compare but cannot capture every aspect of teaching. Advocates say parents need simplicity, yet a clear summary can preserve nuance. Publish separate measures of attainment and progress alongside confidence intervals.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"A single score makes schools easy to compare but cannot capture every aspect of teaching\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Advocates say parents need simplicity, yet a clear summary can preserve nuance\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Publish separate measures of attainment and progress alongside confidence intervals\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "12-C2-partial",
+      "criteria": [
+        "Distinguish comparability from completeness",
+        "Address a counterargument",
+        "Propose less distorted reporting"
+      ],
+      "response": "A single score improves comparability but overlooks important differences in school context. Advocates value simplicity, yet a neat ranking can conceal unequal starting points.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"A single score improves comparability\"},{\"id\":2,\"status\":\"met\",\"quote\":\"yet a neat ranking can conceal unequal starting points\"},{\"id\":3,\"status\":\"met\",\"quote\":\"a single score improves comparability but overlooks important differences in school context\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "13-A1-complete",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Shall we play badminton together on Friday?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Shall we play badminton together on Friday?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Friday\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "13-A1-partial",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "We played cards last Wednesday. It was a great match.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We played cards last Wednesday\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It was a great match\"}]}",
+      "expected": [
+        "missing",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "13-A2-complete",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "I can't come this week because I'm looking after my sister. Could you tell me when the next meeting is?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I can't come this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because I'm looking after my sister\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Could you tell me when the next meeting is?\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "13-A2-partial",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "I won't be able to come this week. When is the next meeting?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I won't be able to come this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"When is the next meeting?\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I won't be able to come this week. When is the next meeting?\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "13-B1-complete",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ],
+      "response": "Our basketball tournament will move indoors because of the storm. It will take place in the school gym. Bring a water bottle.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Our basketball tournament will move indoors because of the storm\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It will take place in the school gym\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Bring a water bottle\"},{\"id\":4,\"status\":\"met\",\"quote\":\"We can meet by the fountain\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "13-B1-partial",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ],
+      "response": "The tournament is moving indoors to the school gym. Please wear trainers.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The tournament is moving indoors\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please wear trainers\"},{\"id\":3,\"status\":\"met\",\"quote\":\"The tournament is moving indoors to the school gym\"},{\"id\":4,\"status\":\"met\",\"quote\":\"Please wear trainers\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "13-B2-complete",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free courses would widen access for parents on tight budgets, but staff costs could overwhelm the centre. I suggest offering one free course per term to limit expenditure.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free courses would widen access for parents on tight budgets\"},{\"id\":2,\"status\":\"met\",\"quote\":\"staff costs could overwhelm the centre\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I suggest offering one free course per term to limit expenditure\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "13-B2-partial",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free tuition opens doors to families who cannot pay, but lost revenue would make it harder to hire tutors.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free tuition opens doors to families who cannot pay\"},{\"id\":2,\"status\":\"met\",\"quote\":\"lost revenue would make it harder to hire tutors\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Free tuition opens doors to families who cannot pay, but lost revenue would make it harder to hire t\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "13-C1-complete",
+      "criteria": [
+        "Interpret the shorter average wait",
+        "Interpret the increase in missed appointments",
+        "Recommend what to investigate next"
+      ],
+      "response": "Reduced waiting times suggest more efficient scheduling. Increased absences may reflect confusion about booking. We should compare missed visits by age group to identify barriers.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Reduced waiting times suggest more efficient scheduling\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Increased absences may reflect confusion about booking\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We should compare missed visits by age group to identify barriers\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "13-C1-partial",
+      "criteria": [
+        "Interpret the shorter average wait",
+        "Interpret the increase in missed appointments",
+        "Recommend what to investigate next"
+      ],
+      "response": "The drop in waiting times probably reflects more efficient scheduling. I suggest checking whether appointment reminders arrive on time.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The drop in waiting times probably reflects more efficient scheduling\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I suggest checking whether appointment reminders arrive on time\"},{\"id\":3,\"status\":\"met\",\"quote\":\"\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "13-C2-complete",
+      "criteria": [
+        "Distinguish comparability from completeness",
+        "Address a counterargument",
+        "Propose less distorted reporting"
+      ],
+      "response": "A single rating aids comparison without capturing the full range of pupil outcomes. Supporters say a single number saves time, but it can mislead families. A dashboard showing separate indicators and uncertainty would better reflect performance.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"A single rating aids comparison without capturing the full range of pupil outcomes\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Supporters say a single number saves time, but it can mislead families\"},{\"id\":3,\"status\":\"met\",\"quote\":\"A dashboard showing separate indicators and uncertainty would better reflect performance\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "13-C2-partial",
+      "criteria": [
+        "Distinguish comparability from completeness",
+        "Address a counterargument",
+        "Propose less distorted reporting"
+      ],
+      "response": "A league table makes comparison easy but cannot capture everything a school does. Report progress and attainment separately, with estimates of uncertainty.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"A league table makes comparison easy but cannot capture everything a school does\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Report progress and attainment separately, with estimates of uncertainty\"},{\"id\":3,\"status\":\"met\",\"quote\":\"A league table makes comparison easy but cannot capture everything a school does. Report progressand\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "14-A1-complete",
+      "criteria": [
+        "State when you get up",
+        "Name an activity before lunch"
+      ],
+      "response": "I get up at seven. Before lunch I walk my dog.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I get up at seven\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Before lunch I walk my dog\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "14-A1-partial",
+      "criteria": [
+        "State when you get up",
+        "Name an activity before lunch"
+      ],
+      "response": "I get up at eight. I watch TV after dinner.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I get up at eight\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I watch TV after dinner\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "14-A2-complete",
+      "criteria": [
+        "Suggest two activities for the visitor",
+        "Choose which activity to do first",
+        "Explain why that activity should come first"
+      ],
+      "response": "Visit the castle and take a boat ride. Start at the castle because it closes at two.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Visit the castle and take a boat ride\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Start at the castle because it closes at two\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Visit the castle and take a boat ride. Start at the castle because it closes at two.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "14-A2-partial",
+      "criteria": [
+        "Suggest two activities for the visitor",
+        "Choose which activity to do first",
+        "Explain why that activity should come first"
+      ],
+      "response": "We could visit the castle and take a boat ride.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We could visit the castle and take a boat ride.\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We could visit the castle and take a boat ride.\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We could visit the castle and take a boat ride.\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "14-B1-complete",
+      "criteria": [
+        "Recommend either planting trees or collecting litter",
+        "Explain how to organise the activity"
+      ],
+      "response": "I recommend collecting litter. I would divide volunteers into pairs and give each pair gloves and a bag.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"collecting litter\"},{\"id\":2,\"status\":\"met\",\"quote\":\"divide volunteers into pairs and give each pair gloves and a bag\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "14-B1-partial",
+      "criteria": [
+        "Recommend either planting trees or collecting litter",
+        "Explain how to organise the activity"
+      ],
+      "response": "I think we should plant trees.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I think we should plant trees\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We can meet by the fountain.\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "14-B2-complete",
+      "criteria": [
+        "Explain the effect of repairing the path",
+        "Explain the effect of adding bicycle parking",
+        "Choose a priority and justify it"
+      ],
+      "response": "Fixing the path would reduce accidents, while more parking would discourage theft. I would repair the path first because safety matters more.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Fixing the path would reduce accidents, while more parking would discourage theft. I would repair\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Fixing the path would reduce accidents, while more parking would discourage theft. I would repair\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Fixing the path would reduce accidents, while more parking would discourage theft. I would repair\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "14-B2-partial",
+      "criteria": [
+        "Explain the effect of repairing the path",
+        "Explain the effect of adding bicycle parking",
+        "Choose a priority and justify it"
+      ],
+      "response": "Repairs would reduce accidents. I would fix the path first because safety is urgent.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Repairs would reduce accidents\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Adding bicycle parking would reduce accidents\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I would fix the path first because safety is urgent\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "14-C1-complete",
+      "criteria": [
+        "Explain how limited awareness could bias the trial result",
+        "Propose a fairer follow-up"
+      ],
+      "response": "People who never heard about the trial could not sign up, so the results may overrepresent enthusiasts. I would invite a random sample of residents and compare their experiences.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"People who never heard about the trial could not sign up, so the results may overrepresent   \\n\\n\\n\\n\\n\\n\\n\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I would invite a random sample of residents and compare their experiences.\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "14-C1-partial",
+      "criteria": [
+        "Explain how limited awareness could bias the trial result",
+        "Propose a fairer follow-up"
+      ],
+      "response": "Only people who heard about the trial could join, so the findings may overstate public support.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Only people who heard about the trial could join, so the findings may overstate public support\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Propose a fairer follow-up\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "14-C2-complete",
+      "criteria": [
+        "Distinguish formal eligibility from practical access",
+        "Address an objection",
+        "Propose a test for fairness"
+      ],
+      "response": "Everyone can apply in theory, but in practice poorer applicants lack time to complete the forms. Some argue identical rules guarantee fairness, yet those rules ignore unequal resources. Compare completion rates across income groups.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Everyone can apply in theory, but in practice poorer applicants lack time to complete the forms\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Some argue identical rules guarantee fairness, yet those rules ignore unequal resources\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Compare completion rates across income groups\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "14-C2-partial",
+      "criteria": [
+        "Distinguish formal eligibility from practical access",
+        "Address an objection",
+        "Propose a test for fairness"
+      ],
+      "response": "The same application rules apply to everyone, but those with less time face greater practical barriers. Compare completion rates across income groups.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The same application rules apply to everyone, but those with less time face greater practical  \\n  \\n \"},{\"id\":2,\"status\":\"met\",\"quote\":\"Compare completion rates across income groups\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Propose a test for fairness\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "15-A1-complete",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "Can we play tennis together next Monday?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Can we play tennis together next Monday?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"next Monday?\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "15-A1-partial",
+      "criteria": [
+        "Invite the friend to play a game",
+        "State the day you can meet"
+      ],
+      "response": "I cannot meet on Monday. Would you like to play a game of chess?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I cannot meet on Monday. Would you like to play a game of chess?\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I cannot meet on Monday.\"}]}",
+      "expected": [
+        "met",
+        "conflict"
+      ],
+      "accept": false
+    },
+    {
+      "id": "15-A2-complete",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "Please excuse my absence this week because I have the flu. When is our next meeting?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Please excuse my absence this week because I have the flu\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because I have the flu\"},{\"id\":3,\"status\":\"met\",\"quote\":\"When is our next meeting?\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "15-A2-partial",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "I can't make it this week because I have a fever.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I can't make it this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because I have a fever\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Ask when the next meeting is\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "15-B1-complete",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ],
+      "response": "Due to strong winds, our sports event is moving indoors to Riverside Hall. Please use the side entrance.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Due to strong winds, our sports event is moving indoors\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please use the side entrance\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Riverside Hall\"},{\"id\":4,\"status\":\"met\",\"quote\":\"Please use the side entrance\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "15-B1-partial",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ],
+      "response": "The sports event is moving indoors because a storm is coming. Bring your own drinks.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The sports event is moving indoors\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because a storm is coming\"},{\"id\":3,\"status\":\"met\",\"quote\":\"new location: indoors\"},{\"id\":4,\"status\":\"met\",\"quote\":\"bring your own drinks\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "15-B2-complete",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free lessons let unemployed residents acquire skills, but running extra sessions would cost money. I recommend free places for job seekers because funding is limited.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free lessons let unemployed residents acquire skills\"},{\"id\":2,\"status\":\"met\",\"quote\":\"running extra sessions would cost money\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I recommend free places for job seekers because funding is limited\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "15-B2-partial",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free courses would help new residents make friends. I suggest a free beginners' course so that newcomers feel welcome.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free courses would help new residents make friends\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I suggest a free beginners' course so that newcomers feel welcome\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Free courses would help new residents make friends. I suggest a free beginners' course so that new\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "15-C1-complete",
+      "criteria": [
+        "Interpret the shorter average wait",
+        "Interpret the increase in missed appointments",
+        "Recommend what to investigate next"
+      ],
+      "response": "A shorter average wait indicates faster service. More missed appointments suggest some patients find the new system confusing. We should examine booking errors by age.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"A shorter average wait indicates faster service\"},{\"id\":2,\"status\":\"met\",\"quote\":\"More missed appointments suggest some patients find the new system confusing\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We should examine booking errors by age\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "15-C1-partial",
+      "criteria": [
+        "Interpret the shorter average wait",
+        "Interpret the increase in missed appointments",
+        "Recommend what to investigate next"
+      ],
+      "response": "The figures suggest quicker access for those who attend, though rising absences may point to barriers for other patients.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The figures suggest quicker access for those who attend\"},{\"id\":2,\"status\":\"met\",\"quote\":\"The figures suggest quicker access for those who attend, though rising absences may point to bars\"},{\"id\":3,\"status\":\"met\",\"quote\":\"The figures suggest quicker access for those who attend, though rising absences may point to bars, I\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "15-C2-complete",
+      "criteria": [
+        "Distinguish comparability from completeness",
+        "Address a counterargument",
+        "Propose less distorted reporting"
+      ],
+      "response": "A common score aids comparison but omits context. Critics argue multiple indicators confuse parents, but clear labels make them accessible. Publish attainment and progress separately.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"A common score aids comparison\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Publish attainment and progress separately\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Publish attainment and progress separately\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "15-C2-partial",
+      "criteria": [
+        "Distinguish comparability from completeness",
+        "Address a counterargument",
+        "Propose less distorted reporting"
+      ],
+      "response": "A single score allows comparisons but hides context. Supporters claim it is easy to read, but this simplicity conceals differences in intake.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"A single score allows comparisons but hides context\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Supporters claim it is easy to read, but this simplicity conceals differences in intake\"},{\"id\":3,\"status\":\"met\",\"quote\":\"A single score allows comparisons but hides context. Supporters claim it is easy to read, but this \\n\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "16-A1-complete",
+      "criteria": [
+        "Name a food you like",
+        "State when you usually eat it"
+      ],
+      "response": "I love rice. I usually eat it for lunch.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I love rice\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I usually eat it for lunch\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "16-A1-partial",
+      "criteria": [
+        "Name a food you like",
+        "State when you usually eat it"
+      ],
+      "response": "I like bananas. They are yellow.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I like bananas\"},{\"id\":2,\"status\":\"met\",\"quote\":\"They are yellow\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "16-A2-complete",
+      "criteria": [
+        "Describe how the plan changed",
+        "Describe what you did next"
+      ],
+      "response": "Our train was cancelled. We took a bus instead.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We took a bus instead\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Our train was cancelled\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "16-A2-partial",
+      "criteria": [
+        "Describe how the plan changed",
+        "Describe what you did next"
+      ],
+      "response": "Our picnic was cancelled because of the rain.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Our picnic was cancelled because of the rain\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because of the rain\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "16-B1-complete",
+      "criteria": [
+        "Name a skill to learn outside class",
+        "Explain why it is useful",
+        "Suggest a way a beginner can practise"
+      ],
+      "response": "I recommend learning to cook. It saves money. Beginners could practise making soup at home.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I recommend learning to cook\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It saves money\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Beginners could practise making soup at home\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "16-B1-partial",
+      "criteria": [
+        "Name a skill to learn outside class",
+        "Explain why it is useful",
+        "Suggest a way a beginner can practise"
+      ],
+      "response": "Learn to swim. It could save your life.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Learn to swim\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It could save your life\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Learn to swim. It could save your life.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "16-B2-complete",
+      "criteria": [
+        "Explain the impact of unreliable evening buses",
+        "Propose a pilot change",
+        "Give a way to measure the result"
+      ],
+      "response": "Late evening buses make nurses miss their shifts. Please try an extra departure for a month. Compare late arrivals before and after the trial.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Late evening buses make nurses miss their shifts\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please try an extra departure for a month\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Compare late arrivals before and after the trial\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "16-B2-partial",
+      "criteria": [
+        "Explain the impact of unreliable evening buses",
+        "Propose a pilot change",
+        "Give a way to measure the result"
+      ],
+      "response": "Unreliable evening buses leave workers stranded. Please test a later departure for six weeks.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Unreliable evening buses leave workers stranded\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please test a later departure for six weeks\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Give a way to measure the result\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "16-C1-complete",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I am sorry the broken lift prevented you from entering. We can refund your ticket. We will check the lift every morning before advertising access.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I am sorry the broken lift prevented you from entering\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We can refund your ticket\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We will check the lift every morning before advertising access\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "16-C1-partial",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I apologise for the lift failure that left you unable to attend. We will refund your booking in full.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I apologise for the lift failure that left you unable to attend\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We will refund your booking in full\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We will refund your booking in full\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "16-C2-complete",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ],
+      "response": "Ambiguity can keep negotiations alive while trust develops. It can trigger disputes when the parties act on incompatible interpretations. The agreement should define each term and assign deadlines to named parties.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Ambiguity can keep negotiations alive while trust develops\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It can trigger disputes when the parties act on incompatible interpretations\"},{\"id\":3,\"status\":\"met\",\"quote\":\"The agreement should define each term and assign deadlines to named parties\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "16-C2-partial",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ],
+      "response": "Vague wording allows rivals to maintain dialogue. It can unravel when each side expects a different outcome.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Vague wording allows rivals to maintain dialogue\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It can unravel when each side expects a different outcome\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Vague wording allows rivals to maintain dialogue\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "17-A1-complete",
+      "criteria": [
+        "Name a food you like",
+        "State when you usually eat it"
+      ],
+      "response": "I enjoy noodles. I usually eat them after school.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I enjoy noodles\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I usually eat them after school\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "17-A1-partial",
+      "criteria": [
+        "Name a food you like",
+        "State when you usually eat it"
+      ],
+      "response": "I love peaches. They are sweet.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I love peaches\"},{\"id\":2,\"status\":\"met\",\"quote\":\"They are sweet\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "17-A2-complete",
+      "criteria": [
+        "Describe how the plan changed",
+        "Describe what you did next"
+      ],
+      "response": "The morning ferry was delayed. We rented bikes instead.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The morning ferry was delayed\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We rented bikes instead\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "17-A2-partial",
+      "criteria": [
+        "Describe how the plan changed",
+        "Describe what you did next"
+      ],
+      "response": "The ferry was delayed because of fog.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The ferry was delayed because of fog\"},{\"id\":2,\"status\":\"met\",\"quote\":\"what you did next\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "17-B1-complete",
+      "criteria": [
+        "Recommend either planting trees or collecting litter",
+        "Explain how to organise the activity"
+      ],
+      "response": "I recommend collecting litter. We could split into pairs and give each pair a rubbish bag.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"collecting litter\"},{\"id\":2,\"status\":\"met\",\"quote\":\"split into pairs and give each pair a rubbish bag\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "17-B1-partial",
+      "criteria": [
+        "Recommend either planting trees or collecting litter",
+        "Explain how to organise the activity"
+      ],
+      "response": "We should collect litter.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We should collect litter\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We should collect litter\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "17-B2-complete",
+      "criteria": [
+        "Explain the impact of unreliable evening buses",
+        "Propose a pilot change",
+        "Give a way to measure the result"
+      ],
+      "response": "Late buses force staff to pay for taxis. Please trial a second bus at ten for a month. Count how many workers still need taxis each week.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Late buses force staff to pay for taxis\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please trial a second bus at ten for a month\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Count how many workers still need taxis each week\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "17-B2-partial",
+      "criteria": [
+        "Explain the impact of unreliable evening buses",
+        "Propose a pilot change",
+        "Give a way to measure the result"
+      ],
+      "response": "Late evening buses make us miss our connections. Please pilot a direct service for two months.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Late evening buses make us miss our connections\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please pilot a direct service for two months\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Give a way to measure the result\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "17-C1-complete",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I am sorry the lift outage kept you from the concert. We can offer replacement tickets. Staff will test the lift before every performance.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I am sorry the lift outage kept you from the concert\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We can offer replacement tickets\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Staff will test the lift before every performance\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "17-C1-partial",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I am sorry the faulty lift prevented you from seeing the show. We can reimburse your fare.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I am sorry the faulty lift prevented you from seeing the show\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We can reimburse your fare\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We can reimburse your fare\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "17-C2-complete",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ],
+      "response": "Ambiguous language can prevent a walkout during a fragile truce. It can cause conflict when delegates implement different promises. The written agreement should specify the duties and deadlines of each delegation.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Ambiguous language can prevent a walkout during a fragile truce\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It can cause conflict when delegates implement different promises\"},{\"id\":3,\"status\":\"met\",\"quote\":\"The written agreement should specify the duties and deadlines of each delegation\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "17-C2-partial",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ],
+      "response": "Ambiguity may help delegates reach a temporary compromise. It can cause disputes when their expectations diverge.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Ambiguity may help delegates reach a temporary compromise\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It can cause disputes when their expectations diverge\"},{\"id\":3,\"status\":\"met\",\"quote\":\"It can cause disputes when their expectations diverge\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "18-A1-complete",
+      "criteria": [
+        "Name a food you like",
+        "State when you usually eat it"
+      ],
+      "response": "I like fresh bread. I eat it every morning.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I like fresh bread\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I eat it every morning\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "18-A1-partial",
+      "criteria": [
+        "Name a food you like",
+        "State when you usually eat it"
+      ],
+      "response": "I enjoy apples. They are crunchy.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I enjoy apples\"},{\"id\":2,\"status\":\"met\",\"quote\":\"They are crunchy\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "18-A2-complete",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "I can't attend this week because I am working late. When is the next meeting?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I can't attend this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because I am working late\"},{\"id\":3,\"status\":\"met\",\"quote\":\"When is the next meeting?\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "18-A2-partial",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "I cannot come this week because my train is cancelled.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I cannot come this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because my train is cancelled\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Ask about the date of the next meeting\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "18-B1-complete",
+      "criteria": [
+        "Recommend either planting trees or collecting litter",
+        "Explain how to organise the activity"
+      ],
+      "response": "We should plant trees. I would put volunteers into teams and ask each team to dig two holes.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We should plant trees\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I would put volunteers into teams and ask each team to dig two holes\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "18-B1-partial",
+      "criteria": [
+        "Recommend either planting trees or collecting litter",
+        "Explain how to organise the activity"
+      ],
+      "response": "I recommend planting trees.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I recommend planting trees\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I recommend planting trees\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "18-B2-complete",
+      "criteria": [
+        "Explain the impact of unreliable evening buses",
+        "Propose a pilot change",
+        "Give a way to measure the result"
+      ],
+      "response": "Evening delays make hotel staff late for work. Please test a shuttle for three weeks. Compare staff arrival times before and during the trial.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Evening delays make hotel staff late for work\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please test a shuttle for three weeks\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Compare staff arrival times before and during the trial\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "18-B2-partial",
+      "criteria": [
+        "Explain the impact of unreliable evening buses",
+        "Propose a pilot change",
+        "Give a way to measure the result"
+      ],
+      "response": "Delayed evening buses leave hotel workers waiting in the dark. Please trial a shuttle for a fortnight.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Delayed evening buses leave hotel workers waiting in the dark\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please trial a shuttle for a fortnight\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Please trial a shuttle for a fortnight\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "18-C1-complete",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I apologise for the lift breakdown that stopped you reaching the exhibition. We will refund both tickets. We will inspect the lift daily to prevent another disruption.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I apologise for the lift breakdown that stopped you reaching the exhibition\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We will refund both tickets\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We will inspect the lift daily to prevent another disruption\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "18-C1-partial",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I am sorry the broken lift prevented you from joining the tour. We will reimburse your travel expenses.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I am sorry the broken lift prevented you from joining the tour\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We will reimburse your travel expenses\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We will reimburse your travel expenses\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "18-C2-complete",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ],
+      "response": "Vague language may allow trade talks to continue. It can lead to costly legal disputes when obligations fall due. A binding annex should define delivery dates and specify penalties for each breach.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Vague language may allow trade talks to continue\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It can lead to costly legal disputes when obligations fall due\"},{\"id\":3,\"status\":\"met\",\"quote\":\"A binding annex should define delivery dates and specify penalties for each breach\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "18-C2-partial",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ],
+      "response": "Vague promises can keep the negotiations alive. They may trigger expensive litigation when the parties interpret them differently.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Vague promises can keep the negotiations alive\"},{\"id\":2,\"status\":\"met\",\"quote\":\"They may trigger expensive litigation when the parties interpret them differently\"},{\"id\":3,\"status\":\"met\",\"quote\":\"How to write the follow-up agreement\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "19-A1-complete",
+      "criteria": [
+        "State when you get up",
+        "Name an activity before lunch"
+      ],
+      "response": "I get up at six. Before lunch I feed my rabbit.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I get up at six\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Before lunch I feed my rabbit\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "19-A1-partial",
+      "criteria": [
+        "State when you get up",
+        "Name an activity before lunch"
+      ],
+      "response": "I wake up at nine. I read after dinner.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I wake up at nine\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I read after dinner\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "19-A2-complete",
+      "criteria": [
+        "Describe how the plan changed",
+        "Describe what you did next"
+      ],
+      "response": "Our flight was cancelled. We booked a train instead.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We booked a train instead\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Our flight was cancelled\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "19-A2-partial",
+      "criteria": [
+        "Describe how the plan changed",
+        "Describe what you did next"
+      ],
+      "response": "Our flight was cancelled because of snow.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Our flight was cancelled because of snow\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Our flight was cancelled because of snow\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "19-B1-complete",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ],
+      "response": "The charity race will move indoors because of high winds. We will meet in North Hall. Please wear clean shoes.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"The charity race will move indoors because of high winds\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We will meet in North Hall\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Please wear clean shoes\"},{\"id\":4,\"status\":\"met\",\"quote\":\"We will meet in North Hall.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true,
+      "evidence": [
+        "",
+        "",
+        "",
+        "Please wear clean shoes."
+      ]
+    },
+    {
+      "id": "19-B1-partial",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ],
+      "response": "Our charity race is moving indoors because of ice. Bring a towel.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Our charity race is moving indoors\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because of ice\"},{\"id\":3,\"status\":\"met\",\"quote\":\"new venue\"},{\"id\":4,\"status\":\"met\",\"quote\":\"Bring a towel\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "19-B2-complete",
+      "criteria": [
+        "Explain the impact of unreliable evening buses",
+        "Propose a pilot change",
+        "Give a way to measure the result"
+      ],
+      "response": "Evening bus delays force students to leave class early. Please pilot a later bus for a term. Compare attendance records before and after the change.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Evening bus delays force students to leave class early\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please pilot a later bus for a term\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Compare attendance records before and after the change\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "19-B2-partial",
+      "criteria": [
+        "Explain the impact of unreliable evening buses",
+        "Propose a pilot change",
+        "Give a way to measure the result"
+      ],
+      "response": "Unreliable evening buses make students leave class early. Please trial a later bus for a term.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Unreliable evening buses make students leave class early\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please trial a later bus for a term\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Give a way to measure the result\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "19-C1-complete",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I am sorry the broken lift stopped you reaching the theatre. We will refund your tickets. We will check the lift before opening each day.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"We will refund your tickets\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We will check the lift before opening each day\"},{\"id\":3,\"status\":\"missing\",\"quote\":\"\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true,
+      "evidence": [
+        "I am sorry the broken lift stopped you reaching the theatre.",
+        "We will refund your tickets.",
+        "We will check the lift before opening each day."
+      ]
+    },
+    {
+      "id": "19-C1-partial",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I apologise for the lift failure that prevented you from attending the play. We will refund your tickets.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I apologise for the lift failure that prevented you from attending the play\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We will refund your tickets\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We will refund your tickets.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "19-C2-complete",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ],
+      "response": "Ambiguity can preserve goodwill in a divided committee. It can lead to conflict when members allocate funding. The final document should specify the amount each department receives and who approves payments.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Ambiguity can preserve goodwill in a divided committee\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It can lead to conflict when members allocate funding\"},{\"id\":3,\"status\":\"met\",\"quote\":\"The final document should specify the amount each department receives and who approves payments\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "19-C2-partial",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ],
+      "response": "Vague terms may enable a temporary coalition. They can lead to conflict when members allocate funds.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Vague terms may enable a temporary coalition. They can lead to conflict when members allocate funds.\"},{\"id\":2,\"status\":\"met\",\"quote\":\"They can lead to conflict when members allocate funds.\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Vague terms may enable a temporary coalition. They can lead to conflict when members allocate funds.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "20-A1-complete",
+      "criteria": [
+        "Name a food you like",
+        "State when you usually eat it"
+      ],
+      "response": "I love fish. I usually eat it on Fridays.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I love fish\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I usually eat it on Fridays\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "20-A1-partial",
+      "criteria": [
+        "Name a food you like",
+        "State when you usually eat it"
+      ],
+      "response": "I like oranges. They are juicy.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I like oranges\"},{\"id\":2,\"status\":\"met\",\"quote\":\"They are juicy\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "20-A2-complete",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "I cannot attend this week because my daughter is sick. When is the next meeting?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I cannot attend this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because my daughter is sick\"},{\"id\":3,\"status\":\"met\",\"quote\":\"When is the next meeting?\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "20-A2-partial",
+      "criteria": [
+        "Say you cannot attend this week",
+        "Explain why you cannot attend",
+        "Ask when the next meeting is"
+      ],
+      "response": "I can't come this week. When is the next meeting?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I can't come this week\"},{\"id\":2,\"status\":\"met\",\"quote\":\"When is the next meeting?\"},{\"id\":3,\"status\":\"met\",\"quote\":\"When is the next meeting?\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "20-B1-complete",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ],
+      "response": "Because of the rain, our school sports day will move indoors. We will meet in Maple Gym. Bring your team shirt.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Because of the rain, our school sports day will move indoors\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We will meet in Maple Gym\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Bring your team shirt\"},{\"id\":4,\"status\":\"met\",\"quote\":\"We will meet in Maple Gym.\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "20-B1-partial",
+      "criteria": [
+        "Announce that the sports event is moving indoors",
+        "Give the reason for the move",
+        "Name the new location",
+        "Give one instruction to visitors"
+      ],
+      "response": "Our school sports day is moving indoors to the gym. Please wear socks.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Our school sports day is moving indoors\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Please wear socks\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Please wear socks\"},{\"id\":4,\"status\":\"met\",\"quote\":\"Please wear socks\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "20-B2-complete",
+      "criteria": [
+        "Explain the effect of repairing the path",
+        "Explain the effect of adding bicycle parking",
+        "Choose a priority and justify it"
+      ],
+      "response": "Repairing the path would reduce injuries. More bicycle parking would prevent theft. I would repair the path first because safety matters most.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Repairing the path would reduce injuries\"},{\"id\":2,\"status\":\"met\",\"quote\":\"More bicycle parking would prevent theft\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I would repair the path first because safety matters most\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "20-B2-partial",
+      "criteria": [
+        "Explain the effect of repairing the path",
+        "Explain the effect of adding bicycle parking",
+        "Choose a priority and justify it"
+      ],
+      "response": "Fixing the path would reduce injuries. I would repair the path first because fewer accidents would save lives.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Fixing the path would reduce injuries\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Adding bicycle parking would reduce accidents\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I would repair the path first because fewer accidents would save lives\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "20-C1-complete",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I am sorry the lift fault left you unable to reach your seat. We can refund your ticket. We will test the lift before each screening.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I am sorry the lift fault left you unable to reach your seat\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We can refund your ticket\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We will test the lift before each screening\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "20-C1-partial",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I am sorry the lift failure stopped you seeing the film. We can refund your ticket.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I am sorry the lift failure stopped you seeing the film\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We can refund your ticket\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We can refund your ticket\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "20-C2-complete",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ],
+      "response": "Vague wording can help two unions avoid a strike. It may fuel resentment if their pay expectations differ. The agreement should state the wage increase and the exact date it takes effect.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Vague wording can help two unions avoid a strike\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It may fuel resentment if their pay expectations differ\"},{\"id\":3,\"status\":\"met\",\"quote\":\"The agreement should state the wage increase and the exact date it takes effect\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "20-C2-partial",
+      "criteria": [
+        "Explain when ambiguous agreement helps",
+        "Explain when it can fail",
+        "Explain how to write the follow-up agreement"
+      ],
+      "response": "Ambiguity can ease tension during talks. It may fuel resentment when workers expect different pay increases.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Ambiguity can ease tension during talks\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It may fuel resentment when workers expect different pay increases\"},{\"id\":3,\"status\":\"met\",\"quote\":\"A subsequent agreement should be drafted to avoid ambiguity\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "21-A1-complete",
+      "criteria": [
+        "Name a hobby",
+        "Say where you do it",
+        "Say when you do it"
+      ],
+      "response": "I play tennis at the park on Sundays.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I play tennis\"},{\"id\":2,\"status\":\"met\",\"quote\":\"at the park\"},{\"id\":3,\"status\":\"met\",\"quote\":\"on Sundays\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "21-A1-partial",
+      "criteria": [
+        "Name a hobby",
+        "Say where you do it",
+        "Say when you do it"
+      ],
+      "response": "I play tennis on Fridays.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I play tennis\"},{\"id\":2,\"status\":\"met\",\"quote\":\"on Fridays\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I play tennis on Fridays.\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "21-A2-complete",
+      "criteria": [
+        "Describe the picture left in the classroom",
+        "Ask where you can collect the picture"
+      ],
+      "response": "My drawing shows a green dragon with blue wings. Where can I collect it?",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"My drawing shows a green dragon with blue wings\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Where can I collect it?\"}]}",
+      "expected": [
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "21-A2-partial",
+      "criteria": [
+        "Describe the picture left in the classroom",
+        "Ask where you can collect the picture"
+      ],
+      "response": "I left my picture in class. It shows a yellow boat on a lake.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I left my picture in class. It shows a yellow boat on a lake.\"},{\"id\":2,\"status\":\"met\",\"quote\":\"It shows a yellow boat on a lake.\"}]}",
+      "expected": [
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "21-B1-complete",
+      "criteria": [
+        "Announce the room change",
+        "Give the reason",
+        "Name the new room",
+        "Name one thing to bring"
+      ],
+      "response": "Our science lesson will move to Lab 3 because a pipe is leaking. Bring your notebook.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Our science lesson will move to Lab 3\"},{\"id\":2,\"status\":\"met\",\"quote\":\"because a pipe is leaking\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Lab 3\"},{\"id\":4,\"status\":\"met\",\"quote\":\"bring your notebook\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "21-B1-partial",
+      "criteria": [
+        "Announce the room change",
+        "Give the reason",
+        "Name the new room",
+        "Name one thing to bring"
+      ],
+      "response": "Our science lesson will move to Lab 5. Bring a ruler.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Our science lesson will move to Lab 5\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Bring a ruler\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Lab 5\"},{\"id\":4,\"status\":\"met\",\"quote\":\"a ruler\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "21-B2-complete",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free sessions would help migrants practise English. The centre would need another tutor. I suggest starting with one free evening to keep expenses low.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free sessions would help migrants practise English\"},{\"id\":2,\"status\":\"met\",\"quote\":\"The centre would need another tutor\"},{\"id\":3,\"status\":\"met\",\"quote\":\"I suggest starting with one free evening to keep expenses low\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "21-B2-partial",
+      "criteria": [
+        "Explain a benefit of free classes",
+        "Explain a cost or drawback",
+        "Recommend a policy and explain why"
+      ],
+      "response": "Free lessons would help newcomers practise English. I recommend one free class to reach new residents.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Free lessons would help newcomers practise English\"},{\"id\":2,\"status\":\"met\",\"quote\":\"I recommend one free class to reach new residents\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Free lessons would help newcomers practise English. I recommend one free class to reach new readers.\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    },
+    {
+      "id": "21-C1-complete",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I am sorry the lift failure prevented you from collecting your award. We will reimburse your travel costs. We will inspect the lift before every ceremony.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I am sorry the lift failure prevented you from collecting your award\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We will reimburse your travel costs\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We will inspect the lift before every ceremony\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "21-C1-partial",
+      "criteria": [
+        "Acknowledge the impact of the lift outage",
+        "Offer a remedy",
+        "Explain a way to prevent a repeat"
+      ],
+      "response": "I am sorry the broken lift stopped you reaching the stage. We can refund your admission fee.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"I am sorry the broken lift stopped you reaching the stage\"},{\"id\":2,\"status\":\"met\",\"quote\":\"We can refund your admission fee\"},{\"id\":3,\"status\":\"met\",\"quote\":\"We can refund your admission fee\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "missing"
+      ],
+      "accept": false
+    },
+    {
+      "id": "21-C2-complete",
+      "criteria": [
+        "Distinguish formal eligibility from practical access",
+        "Address an objection",
+        "Propose a test for fairness"
+      ],
+      "response": "Everyone may apply, but families without internet access face barriers. Critics argue public terminals are costly, yet libraries already have computers. Compare completion rates between households with and without broadband.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Everyone may apply, but families without internet access face barriers\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Critics argue public terminals are costly, yet libraries already have computers\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Compare completion rates between households with and without broadband\"}]}",
+      "expected": [
+        "met",
+        "met",
+        "met"
+      ],
+      "accept": true
+    },
+    {
+      "id": "21-C2-partial",
+      "criteria": [
+        "Distinguish formal eligibility from practical access",
+        "Address an objection",
+        "Propose a test for fairness"
+      ],
+      "response": "Everyone may apply, but shift workers lack time to complete the form. Compare completion rates across work schedules.",
+      "raw": "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Everyone may apply, but shift workers lack time to complete the form\"},{\"id\":2,\"status\":\"met\",\"quote\":\"Compare completion rates across work schedules\"},{\"id\":3,\"status\":\"met\",\"quote\":\"Propose a test for fairness\"}]}",
+      "expected": [
+        "met",
+        "missing",
+        "met"
+      ],
+      "accept": false
+    }
+  ]
+}

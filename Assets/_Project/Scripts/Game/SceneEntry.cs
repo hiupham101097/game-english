@@ -18,6 +18,7 @@ namespace EnglishAdventure.Bootstrap
         private static AdventureRegion? nextAdventure;
         private readonly IMiraLessonRepository miraLessons = new OfflineMiraLessonRepository();
         private PlacementOnboarding onboarding;
+        private bool choosingProfile;
         private MiraLesson miraLesson;
         private bool inBreakfast;
         private LibraryLearning library;
@@ -26,6 +27,11 @@ namespace EnglishAdventure.Bootstrap
         private void Start()
         {
             string scene = gameObject.scene.name;
+            if (CloudPlayer.Enabled && !CloudPlayer.Guest && CloudPlayer.Current == null)
+            {
+                FoundationUi.CreateMenuCanvas().ShowAccount(() => Open(Bootstrap));
+                return;
+            }
             if (scene != Bootstrap && PlacementSave.Load() == null)
             {
                 nextAdventure = null;
@@ -62,6 +68,7 @@ namespace EnglishAdventure.Bootstrap
 
         private void Update()
         {
+            CloudPlayer.Current?.Retry();
             if (!Input.GetKeyDown(KeyCode.Escape))
                 return;
 
@@ -69,7 +76,8 @@ namespace EnglishAdventure.Bootstrap
             {
                 case Menu:
                 case Bootstrap:
-                    onboarding?.Back();
+                    if (choosingProfile) Open(Bootstrap);
+                    else onboarding?.Back();
                     break;
                 case Village:
                     if (adventure == null)
@@ -94,6 +102,19 @@ namespace EnglishAdventure.Bootstrap
         {
             FoundationUi ui = FoundationUi.CreateMenuCanvas();
             ui.ShowWelcome(() => Open(Village), () => StartOnboarding(ui, true));
+            ui.AddProfileButton(() => ChooseProfile(ui), false);
+        }
+
+        private void ChooseProfile(FoundationUi ui)
+        {
+            choosingProfile = true;
+            ui.BeginPlacement();
+            ui.ShowProfiles(slot =>
+            {
+                if (!enabled) return;
+                LearnerPrefs.SwitchTo(slot);
+                Open(Bootstrap);
+            }, () => Open(Bootstrap));
         }
 
         private void CreateVillage()
@@ -125,7 +146,8 @@ namespace EnglishAdventure.Bootstrap
                 return;
 
             ui.BeginPlacement();
-            onboarding = new PlacementOnboarding(ui, () => Open(Menu), isRetake ? (System.Action)(() => Open(Menu)) : null);
+            onboarding = new PlacementOnboarding(ui, () => Open(Menu), isRetake ? (System.Action)(() => Open(Menu)) : null,
+                () => ChooseProfile(ui));
             onboarding.Render();
         }
 

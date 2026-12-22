@@ -1,0 +1,132 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "adult-0-speak",
+    "prompt": "Record your morning routine for a new classmate. Give your wake-up time and one activity before lunch.",
+    "response": "I get up at six. Before lunch I feed my rabbit.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "adult-0-speak",
+    "prompt": "Record your morning routine for a new classmate. Give your wake-up time and one activity before lunch.",
+    "response": "I wake up at nine. I read after dinner.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "adult-3-speak",
+    "prompt": "Describe a last-minute travel disruption and how you responded to it.",
+    "response": "Our flight was cancelled. We booked a train instead.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "adult-3-speak",
+    "prompt": "Describe a last-minute travel disruption and how you responded to it.",
+    "response": "Our flight was cancelled because of snow.",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "adult-4-write",
+    "prompt": "Write an announcement about taking a charity race indoors. State the reason, name the new venue and instruct runners what to do.",
+    "response": "The charity race will move indoors because of high winds. We will meet in North Hall. Please wear clean shoes.",
+    "expected": [
+      "met",
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "adult-4-write",
+    "prompt": "Write an announcement about taking a charity race indoors. State the reason, name the new venue and instruct runners what to do.",
+    "response": "Our charity race is moving indoors because of ice. Bring a towel.",
+    "expected": [
+      "met",
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-7-write",
+    "prompt": "Email the evening bus operator on behalf of college students. Describe how delays affect them, suggest a pilot and a measure of its success.",
+    "response": "Evening bus delays force students to leave class early. Please pilot a later bus for a term. Compare attendance records before and after the change.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-7-write",
+    "prompt": "Email the evening bus operator on behalf of college students. Describe how delays affect them, suggest a pilot and a measure of its success.",
+    "response": "Unreliable evening buses make students leave class early. Please trial a later bus for a term.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-9-write",
+    "prompt": "Reply to a complaint about inaccessible theatre seating after a lift failure. Recognise the impact, make amends and propose prevention.",
+    "response": "I am sorry the broken lift stopped you reaching the theatre. We will refund your tickets. We will check the lift before opening each day.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-9-write",
+    "prompt": "Reply to a complaint about inaccessible theatre seating after a lift failure. Recognise the impact, make amends and propose prevention.",
+    "response": "I apologise for the lift failure that prevented you from attending the play. We will refund your tickets.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-11-speak",
+    "prompt": "A committee approved a funding pledge without defining its terms. Explain why that may help initially, when it may backfire and how a follow-up agreement should be written.",
+    "response": "Ambiguity can preserve goodwill in a divided committee. It can lead to conflict when members allocate funding. The final document should specify the amount each department receives and who approves payments.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-11-speak",
+    "prompt": "A committee approved a funding pledge without defining its terms. Explain why that may help initially, when it may backfire and how a follow-up agreement should be written.",
+    "response": "Vague terms may enable a temporary coalition. They can lead to conflict when members allocate funds.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  }
+]

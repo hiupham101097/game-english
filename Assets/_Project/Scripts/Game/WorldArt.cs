@@ -103,7 +103,7 @@ namespace EnglishAdventure.Presentation
             return renderer;
         }
 
-        private static Texture2D MakeShadowTexture()
+        internal static Texture2D MakeShadowTexture()
         {
             const int width = 48;
             const int height = 12;

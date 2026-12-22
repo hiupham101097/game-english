@@ -1,0 +1,122 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "adult-0-write",
+    "response": "Can we play tennis together next Monday?",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "adult-0-write",
+    "response": "I cannot meet on Monday. Would you like to play a game of chess?",
+    "expected": [
+      "met",
+      "conflict"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "adult-2-write",
+    "response": "Please excuse my absence this week because I have the flu. When is our next meeting?",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "adult-2-write",
+    "response": "I can't make it this week because I have a fever.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "adult-4-write",
+    "response": "Due to strong winds, our sports event is moving indoors to Riverside Hall. Please use the side entrance.",
+    "expected": [
+      "met",
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "adult-4-write",
+    "response": "The sports event is moving indoors because a storm is coming. Bring your own drinks.",
+    "expected": [
+      "met",
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-6-write",
+    "response": "Free lessons let unemployed residents acquire skills, but running extra sessions would cost money. I recommend free places for job seekers because funding is limited.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-6-write",
+    "response": "Free courses would help new residents make friends. I suggest a free beginners' course so that newcomers feel welcome.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-8-write",
+    "response": "A shorter average wait indicates faster service. More missed appointments suggest some patients find the new system confusing. We should examine booking errors by age.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-8-write",
+    "response": "The figures suggest quicker access for those who attend, though rising absences may point to barriers for other patients.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-10-write",
+    "response": "A common score aids comparison but omits context. Critics argue multiple indicators confuse parents, but clear labels make them accessible. Publish attainment and progress separately.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-10-write",
+    "response": "A single score allows comparisons but hides context. Supporters claim it is easy to read, but this simplicity conceals differences in intake.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  }
+]

@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.IO;
+using System.Collections.Generic;
 
 namespace EnglishAdventure.Presentation
 {
@@ -48,6 +50,128 @@ namespace EnglishAdventure.Presentation
         internal static ForestTrailClue For(EnglishLevel level) => ByLevel[(int)level];
     }
 
+    [System.Serializable]
+    internal sealed class GuardianQuest
+    {
+        [System.Serializable] private sealed class Bank { public GuardianQuest[] items; }
+        public string region, level, firstNote, note, speaking, example, focus, monster, badge;
+        internal static readonly string[] BadgesByRegion = { "Lá Rừng", "Đá Vọng Âm", "Khiên Cổ" };
+        public string[] lines, answers, others;
+
+        private static Bank current;
+        private static Bank Catalog => current ??= LoadCatalog();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        internal static void Reload() => current = null;
+
+        private static bool Fits(string value, int limit) => !string.IsNullOrWhiteSpace(value) &&
+            value.Length <= limit && value.IndexOfAny(new[] { '<', '>', '/', '\n', '\r' }) < 0;
+
+        internal static bool ValidPublished(string raw) => Valid(JsonUtility.FromJson<Bank>(raw));
+
+        private static bool Valid(Bank catalog)
+        {
+            if (catalog?.items?.Length != 18) return false;
+            var keys = new HashSet<string>();
+            var prompts = new HashSet<string>();
+            foreach (var q in catalog.items)
+            {
+                if (q == null || !System.Enum.TryParse<AdventureRegion>(q.region, out var region) ||
+                    !System.Enum.IsDefined(typeof(AdventureRegion), region) || region.ToString() != q.region ||
+                    !System.Enum.TryParse<EnglishLevel>(q.level, out var level) ||
+                    !System.Enum.IsDefined(typeof(EnglishLevel), level) || level.ToString() != q.level ||
+                    !keys.Add(q.region + q.level) || !prompts.Add(q.speaking) ||
+                    !Fits(q.monster, 12) || !Fits(q.badge, 12) || !Fits(q.speaking, 145) ||
+                    !Fits(q.firstNote, 220) || !Fits(q.note, 220) || !Fits(q.focus, 220) || !Fits(q.example, 220) ||
+                    q.lines?.Length != 2 || q.answers?.Length != 2 || q.others?.Length != 2) return false;
+                for (int i = 0; i < 2; i++)
+                    if (!Fits(q.lines[i], 180) || !Fits(q.answers[i], 48) || !Fits(q.others[i], 48) ||
+                        string.Equals(q.answers[i].Trim(), q.others[i].Trim(), System.StringComparison.OrdinalIgnoreCase))
+                        return false;
+            }
+            return true;
+        }
+
+        private static Bank LoadCatalog()
+        {
+            string path = Path.Combine(Application.persistentDataPath, "StudioGuardians.json");
+            try
+            {
+                if (File.Exists(path))
+                {
+                    using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                    if (file.Length <= 256 * 1024)
+                    {
+                        using var reader = new StreamReader(file);
+                        var published = JsonUtility.FromJson<Bank>(reader.ReadToEnd());
+                        if (Valid(published)) return published;
+                    }
+                }
+            }
+            catch (System.Exception e) when (e is IOException || e is System.ArgumentException ||
+                e is System.UnauthorizedAccessException) { Debug.LogWarning("Cannot load StudioGuardians.json"); }
+            var source = Resources.Load<TextAsset>("GuardianQuests");
+            if (source == null) return null;
+            try { return JsonUtility.FromJson<Bank>(source.text); }
+            catch (System.ArgumentException) { return null; }
+        }
+
+        internal static string Badge(AdventureRegion area, EnglishLevel level) =>
+            Find(area, level)?.badge ?? BadgesByRegion[(int)area];
+
+        internal static GuardianQuest SpeakingTask(string level, string prompt)
+        {
+            var items = Catalog?.items;
+            return items == null ? null : System.Array.Find(items, q => q != null &&
+                q.level == level && q.speaking == prompt);
+        }
+
+        internal static GuardianQuest Find(AdventureRegion region, EnglishLevel level)
+        {
+            Bank data = Catalog;
+            if (data?.items == null) return null;
+            var quest = System.Array.Find(data.items, q => q != null && q.region == region.ToString() && q.level == level.ToString());
+            return quest?.lines?.Length == 2 && quest.answers?.Length == 2 && quest.others?.Length == 2 &&
+                MiraLessonData.HasText(quest.lines) && MiraLessonData.HasText(quest.answers) &&
+                MiraLessonData.HasText(quest.others) && MiraLessonData.HasText(quest.firstNote, quest.note, quest.speaking, quest.example, quest.focus) ? quest : null;
+        }
+
+        // Each area stores the number of completed replies. Step two is the badge itself.
+        internal static int Progress(AdventureRegion area, EnglishLevel level)
+        {
+            int step = LearnerPrefs.GetInt($"EnglishAdventure.Guardian.v1.{level}.{area}");
+            return step >= 0 && step <= 2 ? step : 0;
+        }
+
+        internal static int Badges(EnglishLevel level)
+        {
+            int total = 0;
+            foreach (AdventureRegion area in System.Enum.GetValues(typeof(AdventureRegion)))
+                if (Progress(area, level) == 2) total++;
+            return total;
+        }
+
+        private string PracticeKey => $"EnglishAdventure.GuardianPractice.v1.{level}.{region}";
+        // Bits 0–1 track missed replies, 2–3 matched readings, 4 an accepted free reply.
+        internal int Practice => LearnerPrefs.GetInt(PracticeKey) & 31;
+
+        internal void MarkPractice(int flag)
+        {
+            int previous = Practice;
+            if ((previous & flag) != 0) return;
+            LearnerPrefs.SetInt(PracticeKey, previous | flag);
+            LearnerPrefs.Save();
+        }
+
+        internal void CompleteReply(int step)
+        {
+            string key = $"EnglishAdventure.Guardian.v1.{level}.{region}";
+            if (LearnerPrefs.GetInt(key) == 2) return;
+            LearnerPrefs.SetInt(key, step + 1);
+            LearnerPrefs.Save();
+        }
+    }
+
     internal sealed class AdventureTrial
     {
         private readonly EnglishLevel level;
@@ -60,7 +184,7 @@ namespace EnglishAdventure.Presentation
         }
 
         internal string Key => $"EnglishAdventure.Adventure.v1.{region}.{level}";
-        internal int BrokenWards => Mathf.Clamp(PlayerPrefs.GetInt(Key), 0, 2);
+        internal int BrokenWards => Mathf.Clamp(LearnerPrefs.GetInt(Key), 0, 2);
         internal bool Cleared => BrokenWards == 2;
         internal bool NeedsForestTrail => region == AdventureRegion.Forest && BrokenWards == 0;
         internal bool NeedsDungeonPassage => region == AdventureRegion.Dungeon && BrokenWards == 0;
@@ -110,8 +234,8 @@ namespace EnglishAdventure.Presentation
 
         private void SaveProgress(int wards)
         {
-            PlayerPrefs.SetInt(Key, wards);
-            PlayerPrefs.Save();
+            LearnerPrefs.SetInt(Key, wards);
+            LearnerPrefs.Save();
         }
     }
 
@@ -142,6 +266,22 @@ namespace EnglishAdventure.Presentation
                 "Chú ý cụm “simply moved”.", "Đường mới có thể chỉ chuyển tình trạng đông đúc sang nơi khác."),
             Q("The forest is now more open, at least in the sense that the fences have gone. The silence of those who used to walk here tells a more complicated story.", "What is the effect of “at least in the sense”?", 0, "It qualifies the claim of greater openness.", "It confirms that nothing has changed.", "It attributes the change to silence.",
                 "Xem người viết chấp nhận từ “open” theo nghĩa nào.", "Người viết thừa nhận hàng rào đã được gỡ và đặt câu hỏi về trải nghiệm của những người từng tới."),
+        };
+
+        internal static readonly string[] BattleNotes =
+        {
+            "“Behind” là phía sau. Hãy đứng sau vạch vàng. “On” là ngay trên vạch, còn “in front of” là phía trước.",
+            "“On the left” nghĩa là bên trái. “On the right” là bên phải, “in the middle” là ở giữa.",
+            "“Half past three” là 3 giờ 30. Đến trước 15 phút nên giờ hẹn là 3 giờ 15.",
+            "“Until” nghĩa là cho đến khi. Nghe một tiếng chuông thì vẫn phải đợi tiếng thứ hai.",
+            "Cổng bắc đang sửa nên cả hai nhóm vào cổng nam. Giờ tập và số nhóm vẫn giữ nguyên.",
+            "“So people could keep crossing” nêu mục đích dời vật dụng sang bên để mọi người vẫn qua cầu được.",
+            "“Only their first attempt” giới hạn kết quả thi ở lượt đầu. Các lượt sau giúp luyện tập.",
+            "“Only if” nêu điều kiện bắt buộc. Cả hai đội phải đồng ý với luật mới thì sân mới được mở lại.",
+            "Quy định giống nhau nhưng chỉ một đội dùng được thiết bị. Bình đẳng trên giấy chưa đảm bảo cơ hội tiếp cận như nhau.",
+            "Số người đến sân tăng không chứng minh rằng nhóm ít lên tiếng cảm thấy được chào đón.",
+            "Đội trưởng chỉ khen đội đã tránh được thất bại. Việc không nhắc đến thành tích nào biến lời khen thành lời chê kín đáo.",
+            "Người nói thu hẹp nghĩa của “agreement” thành không ai ngắt lời. Sự im lặng chưa đủ để kết luận mọi người đồng ý.",
         };
 
         internal static readonly PracticeQuestion[] BattleOpening =

@@ -1,3 +1,4 @@
+import { initialGuardians, validateGuardians } from "./guardian-schema.mjs";
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
@@ -12,7 +13,10 @@ const maxBytes = 2 * 1024 * 1024;
 const contentFile = "StudioLearning.json";
 const gameFolder = join(homedir(), "AppData", "LocalLow", "English Adventure", "English Adventure World");
 const draftFile = join(root, "data", "draft.json");
+const guardianBase = join(root, "..", "Assets", "_Project", "Resources", "GuardianQuests.json");
 const media = new Map([
+  ...["guardians.html", "guardians.mjs", "guardians.css"].map(name =>
+    ["/" + name, [join(root, "public", name), ({html:"text/html",mjs:"text/javascript",css:"text/css"})[name.split(".")[1]] + "; charset=utf-8"]]),
   ["/", [join(root, "public", "index.html"), "text/html; charset=utf-8"]],
   ["/styles.css", [join(root, "public", "styles.css"), "text/css; charset=utf-8"]],
   ["/studio.mjs", [join(root, "public", "studio.mjs"), "text/javascript; charset=utf-8"]],
@@ -74,6 +78,20 @@ async function jsonBody(request) {
 
 export function createStudio({ draftPath = draftFile, livePath = join(gameFolder, contentFile),
   assistant = makeAssistant() } = {}) {
+  const questDraft = join(dirname(draftPath), "guardian-draft.json");
+  const questLive = join(dirname(livePath), "StudioGuardians.json");
+  async function guardians() {
+    const read = async path => {
+      try { return JSON.parse(await readFile(path, "utf8")); }
+      catch (error) { if (error.code !== "ENOENT") throw error; return null; }
+    };
+    const saved = await read(questDraft);
+    const live = await read(questLive);
+    const base = await read(guardianBase);
+    const draft = saved && saved.revision >= (live?.revision ?? 0) ? saved : live ?? initialGuardians(base);
+    if (!validateGuardians(draft)) throw new RequestError(422,"Dữ liệu nhiệm vụ không hợp lệ.");
+    return {draft, published:live?.revision ?? null};
+  }
   let pendingWrite = Promise.resolve();
   function queueWrite(operation) {
     const result = pendingWrite.then(operation);
@@ -117,13 +135,28 @@ export function createStudio({ draftPath = draftFile, livePath = join(gameFolder
         return json(200, published);
       }
 
+      if (request.method === "GET" && path === "/api/guardians") return json(200, await guardians());
+      const questSave = request.method === "PUT" && path === "/api/guardians";
+      const questPublish = request.method === "POST" && path === "/api/guardians/publish";
       const save = request.method === "PUT" && path === "/api/draft";
       const publish = request.method === "POST" && path === "/api/publish";
       const assist = request.method === "POST" && path === "/api/assist";
-      if (!save && !publish && !assist) throw new RequestError(404, "Không tìm thấy.");
+      if (!save && !publish && !assist && !questSave && !questPublish) throw new RequestError(404, "Không tìm thấy.");
       if (request.headers.origin !== "http://" + host || request.headers["x-studio-write"] !== "1")
         throw new RequestError(403, "Yêu cầu ghi cần được gửi từ web quản trị trên máy này.");
       const body = await jsonBody(request);
+      if (questSave || questPublish) return json(200, await queueWrite(async () => {
+        const {draft, published} = await guardians();
+        if (body?.revision !== draft.revision) throw new RequestError(409,"Bản nháp đã thay đổi. Tải lại trang trước khi lưu.");
+        if (questPublish) {
+          await writeCatalog(questLive, draft);
+          return {draft, published:draft.revision};
+        }
+        if (!validateGuardians(body)) throw new RequestError(422,"Kiểm tra độ dài, đáp án trùng, dấu gạch chéo hoặc ký tự < >.");
+        const next = {revision:draft.revision + 1, items:body.items};
+        await writeCatalog(questDraft, next);
+        return {draft:next, published};
+      }));
       if (assist) {
         if (!assistant) throw new RequestError(503, "Máy này chưa cấu hình khóa AI.");
         const input = assistRequest(body);

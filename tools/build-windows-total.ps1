@@ -3,6 +3,7 @@ param(
     [string]$EditorPath,
     [string]$AcceptanceFolder,
     [string]$StagedRelease,
+    [switch]$StageOnly,
     [switch]$IncludeSpeechAcceptance
 )
 
@@ -65,16 +66,17 @@ if (!$StagedRelease) {
         Copy-Item -LiteralPath (Join-Path $models $file) -Destination $speechModels.FullName
     }
 
+    if ((Get-Content (Join-Path $candidate 'EnglishAdventureWorld_Data/app.info') -Last 1) -ne 'English Adventure World') { throw 'Wrong release product name.' }
     $startupLog = Join-Path $logs 'startup.log'
     $player = Start-Process -FilePath $exe -ArgumentList '-batchmode', '-screen-fullscreen', '0', '-logFile', ('"' + $startupLog + '"') -WindowStyle Hidden -PassThru
     try {
-        $deadline = [DateTime]::UtcNow.AddSeconds(35)
+        $deadline = [DateTime]::UtcNow.AddSeconds(180)
         do {
             if ($player.HasExited) { throw "The player exited with code $($player.ExitCode)." }
             Start-Sleep -Milliseconds 500
             $log = if (Test-Path -LiteralPath $startupLog) { Get-Content -LiteralPath $startupLog -Raw } else { "" }
-        } until (($log -match 'Direct3D' -and $log -match 'UnloadTime') -or [DateTime]::UtcNow -ge $deadline)
-        if ($log -notmatch 'Direct3D' -or $log -notmatch 'UnloadTime' -or $log -match 'NullReferenceException|MissingMethodException') {
+        } until (($log -match 'Direct3D' -and $log -match 'UnloadTime' -and $log -match 'Account screen ready') -or [DateTime]::UtcNow -ge $deadline)
+        if ($log -notmatch 'Direct3D' -or $log -notmatch 'UnloadTime' -or $log -notmatch 'Account screen ready' -or $log -match 'NullReferenceException|MissingMethodException') {
             throw "The player did not initialize. See $startupLog."
         }
     } finally {
@@ -84,10 +86,13 @@ if (!$StagedRelease) {
 
     [IO.Compression.ZipFile]::CreateFromDirectory($candidate, $candidateArchive, [IO.Compression.CompressionLevel]::NoCompression, $false)
 } else {
+    if ((Get-Content (Join-Path $candidate 'EnglishAdventureWorld_Data/app.info') -Last 1) -ne 'English Adventure World') { throw 'Wrong release product name.' }
     $startupLog = Join-Path $logs 'startup.log'
+    $startup = Get-Content -LiteralPath $startupLog -Raw
     if (!(Test-Path -LiteralPath $exe -PathType Leaf) -or
         (Get-Content -LiteralPath $buildLog -Raw) -notmatch 'Build Finished, Result: Success\.' -or
-        (Get-Content -LiteralPath $startupLog -Raw) -notmatch 'Direct3D') {
+        $startup -notmatch 'Direct3D' -or $startup -notmatch 'UnloadTime' -or
+        $startup -notmatch 'Account screen ready' -or $startup -match 'NullReferenceException|MissingMethodException') {
         throw "The staged build did not finish or start successfully. See $logs."
     }
 }
@@ -120,6 +125,10 @@ try {
     $archive.Dispose()
 }
 
+if ($StageOnly) {
+    Write-Output "Verified $($files.Count) staged files. Pending Windows acceptance: $logs"
+    return
+}
 if ($AcceptanceFolder) {
     $deadline = [DateTime]::UtcNow.AddMinutes(8)
     foreach ($stage in @('save', 'resume', 'completed')) {
@@ -129,12 +138,13 @@ if ($AcceptanceFolder) {
             Start-Sleep -Seconds 5
         }
         [xml]$result = Get-Content -LiteralPath $file -Raw -Encoding UTF8
-        $expected = if ($stage -eq 'save' -and $IncludeSpeechAcceptance) { 12 } else { 11 }
+        $expected = if ($stage -eq 'save' -and $IncludeSpeechAcceptance) { 13 } else { 12 }
         if ($result.SelectNodes('//test-case[@result="Passed"]').Count -ne $expected -or
             $result.SelectNodes('//test-case[@result="Failed"]').Count -ne 0) {
             throw "The Windows report did not pass: $file"
         }
     }
+    & (Join-Path $PSScriptRoot 'check-guardian-runs.ps1') -Folder $AcceptanceFolder
 }
 
 $publishedWindows = Join-Path $builds 'Windows'

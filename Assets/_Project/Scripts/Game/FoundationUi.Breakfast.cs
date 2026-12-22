@@ -73,7 +73,7 @@ namespace EnglishAdventure.Presentation
         internal void ShowBreakfastFeedback(string title, string message, string action, Action next, Action leave)
         {
             ShowPlacementPage(title);
-            AddSpokenText(message, 29, 225, 22);
+            AddSpokenText(message, 29, 225, 22, feedback: true);
             PracticeButton("Về làng", -282, -192, 152, leave);
             PracticeButton(action, 240, -192, 229, next, true).Select();
         }

@@ -12,6 +12,7 @@ namespace EnglishAdventure.Presentation
 
         private readonly FoundationUi ui;
         private readonly Action openMenu;
+        private readonly Action profiles;
         private readonly Action returnToMenu;
         private readonly PlacementMark[] marks = new PlacementMark[4];
         private readonly string[] notes = new string[4];
@@ -22,12 +23,14 @@ namespace EnglishAdventure.Presentation
         private int form;
         private int section;
         private EnglishLevel band;
-        private EnglishLevel recommended;
+        private EnglishLevel? passedBeforeBand;
+        private bool preferBasics;
         private string draft = "";
 
-        public PlacementOnboarding(FoundationUi ui, Action openMenu, Action returnToMenu)
+        public PlacementOnboarding(FoundationUi ui, Action openMenu, Action returnToMenu, Action profiles)
         {
             this.ui = ui;
+            this.profiles = profiles;
             this.openMenu = openMenu;
             this.returnToMenu = returnToMenu;
         }
@@ -39,37 +42,31 @@ namespace EnglishAdventure.Presentation
             {
                 case 0:
                     ui.ShowPlacementChoices("Độ tuổi", "Bạn thuộc nhóm tuổi nào?", Ages, age, Choose, returnToMenu);
+                    if (returnToMenu == null) ui.AddProfileButton(profiles, true);
                     break;
                 case 1:
                     ui.ShowPlacementChoices("Mục tiêu", "Bạn muốn dùng tiếng Anh để làm gì?",
                         age == (int)AgeBand.Child ? ChildGoals : Goals, goal, Choose, Back);
                     break;
                 default:
-                    ui.ShowPlacementChoices("Điểm bắt đầu", "Chọn cấp bạn đang học hoặc làm bài đánh giá.", Levels, -1, Begin, Back);
+                    ui.ShowPlacementChoices("Đánh giá đầu vào", "Chọn cấp để thử đủ 4 kỹ năng.", Levels, -1, Begin, Back);
                     break;
             }
         }
 
         private void Begin(int choice)
         {
-            if (choice < Levels.Length - 1)
-            {
-                bool basics = Levels[choice] == "Pre-A1";
-                ShowResult(new PlacementProfile((AgeBand)age, (LearningGoal)goal, 0, 0, 0,
-                    basics ? EnglishLevel.A1 : (EnglishLevel)choice, false, startWithBasics: basics));
-                return;
-            }
-            string rotationKey = PlacementLevelChecks.RotationKey((AgeBand)age);
-            form = Mathf.Clamp(PlayerPrefs.GetInt(rotationKey), 0, PlacementLevelChecks.FormCount - 1);
-            PlayerPrefs.SetInt(rotationKey, (form + 1) % PlacementLevelChecks.FormCount);
-            PlayerPrefs.Save();
-            recommended = EnglishLevel.A1;
-            BeginBand(EnglishLevel.A1);
+            // The selected level determines the first test, never the saved result.
+            passedBeforeBand = null;
+            preferBasics = Levels[choice] == "Pre-A1";
+            EnglishLevel start = Enum.TryParse(Levels[choice], out EnglishLevel selected) ? selected : EnglishLevel.A1;
+            BeginBand(start);
         }
 
         private void BeginBand(EnglishLevel level)
         {
             band = level;
+            form = PlacementLevelChecks.TakeForm((AgeBand)age, level);
             section = 0;
             draft = "";
             Array.Clear(marks, 0, marks.Length);
@@ -127,7 +124,8 @@ namespace EnglishAdventure.Presentation
                 Skip();
                 return;
             }
-            notes[section] = $"Bạn chọn: {options[selected]}\nĐáp án: {options[correct]}\n\n{title}\n{source}";
+            notes[section] = selected == correct ? $"Bạn chọn: {options[selected]}\nĐáp án: {options[correct]}\n\n{title}\n{source}" :
+                $"Bạn chọn sai · {options[selected]}\nĐáp án: {options[correct]}\n\n{title} dùng để đối chiếu\n{source}";
             Submit(selected == correct ? PlacementMark.MeetsTask : PlacementMark.NeedsPractice);
         }
 
@@ -147,16 +145,26 @@ namespace EnglishAdventure.Presentation
                 return;
             }
             bool meetsBand = PlacementLevelChecks.MeetsBand(marks);
-            recommended = meetsBand || band == EnglishLevel.A1 ? band : band - 1;
+            // A failed C2 attempt alone is not evidence of C1. Only carry a band passed in this run.
+            EnglishLevel recommended = meetsBand ? band : passedBeforeBand ?? EnglishLevel.A1;
+            bool needsLowerTest = !meetsBand && !passedBeforeBand.HasValue && band > EnglishLevel.A1;
             int reading = marks[(int)PlacementSection.Reading] == PlacementMark.MeetsTask ? 2 : 0;
             int writing = marks[(int)PlacementSection.Writing] == PlacementMark.MeetsTask ? 2 : 0;
             int speaking = marks[(int)PlacementSection.Speaking] == PlacementMark.MeetsTask ? 2 : 0;
-            bool basics = band == EnglishLevel.A1 &&
+            bool basics = band == EnglishLevel.A1 && (preferBasics ||
                 marks[(int)PlacementSection.Listening] == PlacementMark.NeedsPractice &&
-                marks[(int)PlacementSection.Reading] == PlacementMark.NeedsPractice;
+                marks[(int)PlacementSection.Reading] == PlacementMark.NeedsPractice);
             var profile = new PlacementProfile((AgeBand)age, (LearningGoal)goal, speaking, writing, reading,
                 recommended, true, band, (PlacementMark[])marks.Clone(), basics);
-            ShowResult(profile, meetsBand && band < EnglishLevel.C2 ? () => BeginBand(band + 1) : null);
+            Action nextCheck = null;
+            if (meetsBand && band < EnglishLevel.C2)
+                nextCheck = () =>
+                {
+                    passedBeforeBand = band;
+                    preferBasics = false;
+                    BeginBand(band + 1);
+                };
+            ShowResult(profile, nextCheck, needsLowerTest);
         }
 
         private void BackSection()
@@ -169,15 +177,21 @@ namespace EnglishAdventure.Presentation
             }
         }
 
-        private void ShowResult(PlacementProfile profile, Action nextCheck = null)
+        private void ShowResult(PlacementProfile profile, Action nextCheck, bool needsLowerTest)
         {
-            screenBack = profile.Marks == null ? Render : BackToWriting;
+            screenBack = BackToWriting;
             Action editWriting = profile.Marks != null &&
                 profile.Marks[(int)PlacementSection.Writing] != PlacementMark.MeetsTask ? BackToWriting : null;
             Action review = Array.Exists(notes, note => !string.IsNullOrEmpty(note)) && profile.Marks != null
-                ? () => ui.ShowPlacementReview(profile.TestedBand, notes, () => ShowResult(profile, nextCheck),
+                ? () => ui.ShowPlacementReview(profile.TestedBand, notes, () => ShowResult(profile, nextCheck, needsLowerTest),
                     action => screenBack = action, editWriting)
                 : null;
+            if (needsLowerTest)
+            {
+                ui.ShowPlacementResult(profile, null, Back, () => BeginBand(band - 1), review,
+                    () => BeginBand(EnglishLevel.A1));
+                return;
+            }
             ui.ShowPlacementResult(profile, () =>
             {
                 PlacementSave.Store(profile);
@@ -221,9 +235,11 @@ namespace EnglishAdventure.Presentation
     {
         private const string Key = "EnglishAdventure.Placement.v1";
 
-        public static PlacementProfile Load()
+        public static PlacementProfile Load() => LoadFor(LearnerPrefs.Active);
+
+        internal static PlacementProfile LoadFor(int slot)
         {
-            string raw = PlayerPrefs.GetString(Key);
+            string raw = LearnerPrefs.ReadSlot(Key, slot);
             const string basicsSuffix = ":pre-a1";
             bool basics = raw.EndsWith(basicsSuffix, StringComparison.Ordinal);
             if (basics) raw = raw.Substring(0, raw.Length - basicsSuffix.Length);
@@ -268,8 +284,8 @@ namespace EnglishAdventure.Presentation
                 data += ":" + (int)profile.TestedBand + ":";
                 foreach (PlacementMark mark in profile.Marks) data += (int)mark;
             }
-            PlayerPrefs.SetString(Key, profile.StartWithBasics ? data + ":pre-a1" : data);
-            PlayerPrefs.Save();
+            LearnerPrefs.SetString(Key, profile.StartWithBasics ? data + ":pre-a1" : data);
+            LearnerPrefs.Save();
         }
 
         private static bool ReadSkill(string field, out int score) =>

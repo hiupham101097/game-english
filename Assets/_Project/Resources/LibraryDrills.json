@@ -24,7 +24,8 @@
             "Can I borrow…? dùng để xin phép mượn.",
             "Em có một bình tưới. Dùng khi nói thứ mình đang có.",
             "Bình tưới của bạn đây. Dùng khi đưa bình cho người khác."
-          ]
+          ],
+          "illustration": "borrow"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nEm có thể tưới cây.",
@@ -40,7 +41,8 @@
             "I",
             "the plants.",
             "can"
-          ]
+          ],
+          "illustration": "watering"
         },
         {
           "prompt": "The seeds are ___ the box. (ở trong hộp)",
@@ -50,28 +52,49 @@
           ],
           "model": "The seeds are in the box.",
           "meaning": "Những hạt giống ở trong hộp.",
-          "note": "In the box là ở trong hộp. On the box là trên hộp."
+          "note": "In the box là ở trong hộp. On the box là trên hộp.",
+          "illustration": "seeds"
         },
         {
           "prompt": "The flowers are by the gate.",
           "hint": "By ở đây chỉ vị trí.",
           "accepted": [
             "Những bông hoa ở cạnh cổng.",
-            "Hoa ở bên cạnh cổng."
+            "Hoa ở bên cạnh cổng.",
+            "Các bông hoa nằm sát cổng.",
+            "Hoa ở cạnh cổng.",
+            "Những bông hoa ở bên cạnh cổng.",
+            "Những bông hoa nằm cạnh cổng."
           ],
           "model": "The flowers are by the gate.",
           "meaning": "Những bông hoa ở cạnh cổng.",
-          "note": "By the gate nghĩa là cạnh cổng. Are cho biết chủ ngữ the flowers ở số nhiều.\nMột cách dịch khác: Hoa ở bên cạnh cổng."
+          "note": "By the gate nghĩa là cạnh cổng. Are cho biết chủ ngữ the flowers ở số nhiều.\nMột cách dịch khác: Hoa ở bên cạnh cổng.",
+          "contrast": {
+            "example": "Những bông hoa ở xa cổng.",
+            "original": "xa",
+            "replacement": "cạnh",
+            "reason": "By chỉ vị trí sát bên. “Xa” đổi vị trí của hoa."
+          },
+          "illustration": "flowers"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nEm có thể tưới cây.",
           "hint": "Bắt đầu bằng I.",
           "accepted": [
-            "I can water the plants."
+            "I can water the plants.",
+            "I am able to water the plants.",
+            "I'm able to water the plants."
           ],
           "model": "I can water the plants.",
           "meaning": "Em có thể tưới cây.",
-          "note": "Can đứng sau chủ ngữ. Động từ sau can là water, không thêm to."
+          "note": "Can đứng sau chủ ngữ. Động từ sau can là water, không thêm to.",
+          "contrast": {
+            "example": "I can waters the plants.",
+            "original": "can waters",
+            "replacement": "can water",
+            "reason": "Sau can, dùng động từ nguyên mẫu water. Không thêm s."
+          },
+          "illustration": "watering"
         }
       ]
     },
@@ -99,7 +122,8 @@
             "Hôm qua chúng mình chơi ngoài trời. Dùng để kể việc đã qua.",
             "So nối trời mưa với đề nghị chơi trong nhà.",
             "Bạn có thích ngày mưa không? Dùng để hỏi sở thích."
-          ]
+          ],
+          "illustration": "indoors"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nChúng em ở trong nhà vì trời mưa.",
@@ -115,7 +139,8 @@
             "We",
             "because it rained.",
             "stayed"
-          ]
+          ],
+          "illustration": "indoors"
         },
         {
           "prompt": "I did not ___ the plants yesterday. (tưới)",
@@ -125,28 +150,49 @@
           ],
           "model": "I did not water the plants yesterday.",
           "meaning": "Hôm qua em không tưới cây.",
-          "note": "Did đã đánh dấu quá khứ. Dùng water, không dùng watered."
+          "note": "Did đã đánh dấu quá khứ. Dùng water, không dùng watered.",
+          "illustration": "watering"
         },
         {
           "prompt": "Bring a hat if it is sunny.",
           "hint": "If đưa điều kiện.",
           "accepted": [
             "Hãy mang mũ nếu trời nắng.",
-            "Nếu trời nắng, hãy mang theo mũ."
+            "Nếu trời nắng, hãy mang theo mũ.",
+            "Mang theo mũ nếu trời nắng.",
+            "Nếu trời nắng thì mang mũ nhé.",
+            "Nếu trời nắng, hãy mang mũ."
           ],
           "model": "Bring a hat if it is sunny.",
           "meaning": "Hãy mang mũ nếu trời nắng.",
-          "note": "Bring ở đầu câu là lời dặn. If it is sunny nêu khi nào cần mang mũ.\nMột cách dịch khác: Nếu trời nắng, hãy mang theo mũ."
+          "note": "Bring ở đầu câu là lời dặn. If it is sunny nêu khi nào cần mang mũ.\nMột cách dịch khác: Nếu trời nắng, hãy mang theo mũ.",
+          "contrast": {
+            "example": "Hãy mang mũ nếu trời mưa.",
+            "original": "mưa",
+            "replacement": "nắng",
+            "reason": "Sunny là có nắng. Trời mưa là rainy."
+          },
+          "illustration": "sunshine"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nChúng em ở trong nhà vì trời mưa.",
           "hint": "Nói việc đã làm trước lý do.",
           "accepted": [
-            "We stayed inside because it rained."
+            "We stayed inside because it rained.",
+            "Because it rained, we stayed inside.",
+            "We stayed indoors because it rained.",
+            "We stayed inside because it was raining."
           ],
           "model": "We stayed inside because it rained.",
           "meaning": "Chúng em ở trong nhà vì trời mưa.",
-          "note": "Because đưa lý do. Stayed và rained đều là quá khứ đơn."
+          "note": "Because đưa lý do. Stayed và rained đều là quá khứ đơn.",
+          "contrast": {
+            "example": "We stay inside because it rained.",
+            "original": "stay",
+            "replacement": "stayed",
+            "reason": "Việc ở trong nhà đã xảy ra. Dùng stayed ở quá khứ đơn cùng với rained."
+          },
+          "illustration": "indoors"
         }
       ]
     },
@@ -174,7 +220,8 @@
             "Em tưới cây vào thứ Sáu. Dùng để nói thói quen.",
             "Mai em sẽ sửa vòi. Dùng khi nói việc mai sẽ làm.",
             "Was watering là việc đang diễn ra. Broke là sự cố chen vào."
-          ]
+          ],
+          "illustration": "hose"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nChúng em chuyển các chậu cây trước khi bão bắt đầu.",
@@ -190,7 +237,8 @@
             "We",
             "before the storm began.",
             "moved"
-          ]
+          ],
+          "illustration": "storm"
         },
         {
           "prompt": "We kept the gate closed ___ the rabbit could not get out. (để)",
@@ -201,28 +249,49 @@
           ],
           "model": "We kept the gate closed so that the rabbit could not get out.",
           "meaning": "Chúng em giữ cổng đóng để thỏ không chạy ra.",
-          "note": "So that theo sau bởi một mệnh đề nêu mục đích."
+          "note": "So that theo sau bởi một mệnh đề nêu mục đích.",
+          "illustration": "rabbit"
         },
         {
           "prompt": "The team took turns watering the seedlings.",
           "hint": "Take turns liên quan đến lượt.",
           "accepted": [
             "Cả nhóm thay phiên tưới cây con.",
-            "Các bạn trong nhóm luân phiên tưới cây con."
+            "Các bạn trong nhóm luân phiên tưới cây con.",
+            "Nhóm thay nhau tưới cây con.",
+            "Cả nhóm lần lượt tưới cây con.",
+            "Cả nhóm thay nhau tưới những cây non."
           ],
           "model": "The team took turns watering the seedlings.",
           "meaning": "Cả nhóm thay phiên tưới cây con.",
-          "note": "Took turns + V-ing nghĩa là thay phiên làm việc gì. Seedlings là cây con.\nMột cách dịch khác: Các bạn trong nhóm luân phiên tưới cây con."
+          "note": "Took turns + V-ing nghĩa là thay phiên làm việc gì. Seedlings là cây con.\nMột cách dịch khác: Các bạn trong nhóm luân phiên tưới cây con.",
+          "contrast": {
+            "example": "Cả nhóm cùng lúc tưới cây con.",
+            "original": "cùng lúc",
+            "replacement": "thay phiên",
+            "reason": "Took turns là lần lượt làm, mỗi người một lượt."
+          },
+          "illustration": "watering"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nChúng em chuyển các chậu cây trước khi bão bắt đầu.",
           "hint": "Xác định việc xảy ra trước.",
           "accepted": [
-            "We moved the pots before the storm began."
+            "We moved the pots before the storm began.",
+            "Before the storm began, we moved the pots.",
+            "We moved the pots before the storm started.",
+            "We had moved the pots before the storm began."
           ],
           "model": "We moved the pots before the storm began.",
           "meaning": "Chúng em chuyển các chậu cây trước khi bão bắt đầu.",
-          "note": "Before nối hai sự kiện. Việc chuyển chậu diễn ra trước cơn bão."
+          "note": "Before nối hai sự kiện. Việc chuyển chậu diễn ra trước cơn bão.",
+          "contrast": {
+            "example": "We moved the pots after the storm began.",
+            "original": "after",
+            "replacement": "before",
+            "reason": "After nghĩa là sau khi. Đề yêu cầu chuyển chậu trước khi bão đến. Dùng before với hai động từ quá khứ."
+          },
+          "illustration": "storm"
         }
       ]
     },
@@ -250,7 +319,8 @@
             "Although thừa nhận hạn chế. Mệnh đề chính đưa giải pháp dùng chung.",
             "Hai nhóm đều trồng đậu hôm qua. Dùng để kể việc đã làm.",
             "Mình đo khu vườn được không? Dùng khi cần biết kích thước."
-          ]
+          ],
+          "illustration": "garden"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nMột hạn chế của kế hoạch này là phải chờ lâu hơn.",
@@ -266,7 +336,8 @@
             "One drawback",
             "the longer wait.",
             "of this plan"
-          ]
+          ],
+          "illustration": "poll"
         },
         {
           "prompt": "We could split the jobs ___ asking one person to do everything. (thay vì)",
@@ -277,28 +348,47 @@
           ],
           "model": "We could split the jobs instead of asking one person to do everything.",
           "meaning": "Chúng em có thể chia việc thay vì nhờ một người làm tất cả.",
-          "note": "Instead of + V-ing đối chiếu lựa chọn mới với cách làm cũ."
+          "note": "Instead of + V-ing đối chiếu lựa chọn mới với cách làm cũ.",
+          "illustration": "garden"
         },
         {
           "prompt": "A shorter turn would give more children a chance.",
           "hint": "Turn là một lượt sử dụng.",
           "accepted": [
             "Một lượt ngắn hơn sẽ tạo cơ hội cho nhiều bạn nhỏ hơn.",
-            "Nếu mỗi lượt ngắn hơn, nhiều bạn nhỏ sẽ có cơ hội hơn."
+            "Nếu mỗi lượt ngắn hơn, nhiều bạn nhỏ sẽ có cơ hội hơn.",
+            "Nếu lượt chơi ngắn hơn thì nhiều bạn sẽ có cơ hội hơn.",
+            "Rút ngắn mỗi lượt sẽ giúp nhiều trẻ có cơ hội hơn."
           ],
           "model": "A shorter turn would give more children a chance.",
           "meaning": "Một lượt ngắn hơn sẽ tạo cơ hội cho nhiều bạn nhỏ hơn.",
-          "note": "Would give nêu hệ quả dự kiến của việc rút ngắn lượt. More children là số bạn nhỏ nhiều hơn.\nMột cách dịch khác: Nếu mỗi lượt ngắn hơn, nhiều bạn nhỏ sẽ có cơ hội hơn."
+          "note": "Would give nêu hệ quả dự kiến của việc rút ngắn lượt. More children là số bạn nhỏ nhiều hơn.\nMột cách dịch khác: Nếu mỗi lượt ngắn hơn, nhiều bạn nhỏ sẽ có cơ hội hơn.",
+          "contrast": {
+            "example": "Một lượt dài hơn sẽ tạo cơ hội cho nhiều bạn nhỏ hơn.",
+            "original": "dài hơn",
+            "replacement": "ngắn hơn",
+            "reason": "Shorter là ngắn hơn. Longer mới là dài hơn."
+          },
+          "illustration": "turns"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nMột hạn chế của kế hoạch này là phải chờ lâu hơn.",
           "hint": "Ghép chủ ngữ trước is.",
           "accepted": [
-            "One drawback of this plan is the longer wait."
+            "One drawback of this plan is the longer wait.",
+            "One downside of this plan is the longer wait.",
+            "A drawback of this plan is that we have to wait longer."
           ],
           "model": "One drawback of this plan is the longer wait.",
           "meaning": "Một hạn chế của kế hoạch này là phải chờ lâu hơn.",
-          "note": "One drawback là chủ ngữ số ít. Of this plan cho biết đang nói đến kế hoạch nào."
+          "note": "One drawback là chủ ngữ số ít. Of this plan cho biết đang nói đến kế hoạch nào.",
+          "contrast": {
+            "example": "One drawback of this plan are the longer wait.",
+            "original": "are",
+            "replacement": "is",
+            "reason": "Chủ ngữ chính là one drawback, số ít nên dùng is."
+          },
+          "illustration": "poll"
         }
       ]
     },
@@ -326,7 +416,8 @@
             "Nhiều bạn đăng ký hơn. Chỉ dùng khi có dữ liệu đăng ký.",
             "May nêu một khả năng. Visits đếm lượt, không đếm số người khác nhau.",
             "Vườn nên mở mỗi ngày. Đây là đề xuất về lịch mở."
-          ]
+          ],
+          "illustration": "turns"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nCuộc thăm dò có thể chưa phản ánh ý kiến của các bạn không thể đến.",
@@ -342,7 +433,8 @@
             "The poll",
             "of children who could not attend.",
             "may not reflect"
-          ]
+          ],
+          "illustration": "poll"
         },
         {
           "prompt": "There were more visits; ___, we did not count unique visitors. (tuy nhiên)",
@@ -354,28 +446,47 @@
           ],
           "model": "There were more visits; however, we did not count unique visitors.",
           "meaning": "Có nhiều lượt đến hơn. Tuy nhiên, chúng em không đếm số người đến riêng biệt.",
-          "note": "Sau dấu chấm phẩy, however và dấu phẩy làm rõ sự tương phản."
+          "note": "Sau dấu chấm phẩy, however và dấu phẩy làm rõ sự tương phản.",
+          "illustration": "turns"
         },
         {
           "prompt": "The results are encouraging, provided we remember who was left out.",
           "hint": "Provided nêu điều kiện để chấp nhận nhận xét.",
           "accepted": [
             "Kết quả đáng khích lệ, với điều kiện chúng ta nhớ những ai chưa được tính đến.",
-            "Kết quả rất đáng khích lệ nếu chúng ta nhớ còn những ai bị bỏ sót."
+            "Kết quả rất đáng khích lệ nếu chúng ta nhớ còn những ai bị bỏ sót.",
+            "Kết quả rất khả quan nếu ta nhớ ai đã bị bỏ sót.",
+            "Kết quả đáng khích lệ miễn là ta nhớ đến những người bị bỏ sót."
           ],
           "model": "The results are encouraging, provided we remember who was left out.",
           "meaning": "Kết quả đáng khích lệ, với điều kiện chúng ta nhớ những ai chưa được tính đến.",
-          "note": "Who was left out chỉ nhóm bị thiếu trong đánh giá. Cần giữ cả nhận xét tích cực lẫn điều kiện.\nMột cách dịch khác: Kết quả rất đáng khích lệ nếu chúng ta nhớ còn những ai bị bỏ sót."
+          "note": "Who was left out chỉ nhóm bị thiếu trong đánh giá. Cần giữ cả nhận xét tích cực lẫn điều kiện.\nMột cách dịch khác: Kết quả rất đáng khích lệ nếu chúng ta nhớ còn những ai bị bỏ sót.",
+          "contrast": {
+            "example": "Kết quả đáng thất vọng, với điều kiện chúng ta nhớ những ai chưa được tính đến.",
+            "original": "đáng thất vọng",
+            "replacement": "đáng khích lệ",
+            "reason": "Encouraging cho thấy tín hiệu tích cực. Đáng thất vọng là disappointing."
+          },
+          "illustration": "poll"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nCuộc thăm dò có thể chưa phản ánh ý kiến của các bạn không thể đến.",
           "hint": "Đặt may not trước động từ chính.",
           "accepted": [
-            "The poll may not reflect the views of children who could not attend."
+            "The poll may not reflect the views of children who could not attend.",
+            "The poll might not reflect the views of children who couldn't attend.",
+            "The survey may not represent the opinions of children who could not attend."
           ],
           "model": "The poll may not reflect the views of children who could not attend.",
           "meaning": "Cuộc thăm dò có thể chưa phản ánh ý kiến của các bạn không thể đến.",
-          "note": "May not reflect giới hạn kết luận. Who could not attend chỉ nhóm vắng mặt."
+          "note": "May not reflect giới hạn kết luận. Who could not attend chỉ nhóm vắng mặt.",
+          "contrast": {
+            "example": "The poll will definitely reflect the views of children who could not attend.",
+            "original": "will definitely",
+            "replacement": "may not",
+            "reason": "May not diễn đạt khả năng chưa phản ánh đúng. Will definitely lại khẳng định chắc chắn."
+          },
+          "illustration": "poll"
         }
       ]
     },
@@ -403,7 +514,8 @@
             "Mỗi lượt kéo dài năm phút. Dùng khi thông báo độ dài lượt.",
             "Nên mua thêm dụng cụ. Dùng khi đề xuất giải quyết thiếu đồ.",
             "On paper nói về quy tắc. Access nói về khả năng thực tế tham gia."
-          ]
+          ],
+          "illustration": "turns"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nQuy tắc có vẻ công bằng cho đến khi ta hỏi ai thực sự dùng được nó.",
@@ -419,7 +531,8 @@
             "The rule",
             "who can actually use it.",
             "seems fair"
-          ]
+          ],
+          "illustration": "poll"
         },
         {
           "prompt": "We should extend the trial only ___ children can still choose when to join. (nếu)",
@@ -429,28 +542,47 @@
           ],
           "model": "We should extend the trial only if children can still choose when to join.",
           "meaning": "Chỉ nên kéo dài thử nghiệm nếu các bạn vẫn được chọn lúc tham gia.",
-          "note": "Only if đưa điều kiện cần. Có quyền chọn thời điểm thì đề xuất mới có thể được xem xét."
+          "note": "Only if đưa điều kiện cần. Có quyền chọn thời điểm thì đề xuất mới có thể được xem xét.",
+          "illustration": "garden"
         },
         {
           "prompt": "The change makes sharing easier without making it fairer.",
           "hint": "Without + V-ing nêu việc không xảy ra.",
           "accepted": [
             "Thay đổi giúp việc dùng chung dễ hơn mà không làm nó công bằng hơn.",
-            "Thay đổi giúp chia sẻ dễ dàng hơn nhưng không khiến việc đó công bằng hơn."
+            "Thay đổi giúp chia sẻ dễ dàng hơn nhưng không khiến việc đó công bằng hơn.",
+            "Thay đổi này khiến việc chia sẻ dễ hơn nhưng không công bằng hơn.",
+            "Việc thay đổi giúp chia sẻ dễ hơn mà không làm cho việc đó công bằng hơn."
           ],
           "model": "The change makes sharing easier without making it fairer.",
           "meaning": "Thay đổi giúp việc dùng chung dễ hơn mà không làm nó công bằng hơn.",
-          "note": "Easier đề cập mức độ thuận tiện. Fairer nói về công bằng. Bản dịch cần giữ sự khác biệt giữa hai ý.\nMột cách dịch khác: Thay đổi giúp chia sẻ dễ dàng hơn nhưng không khiến việc đó công bằng hơn."
+          "note": "Easier đề cập mức độ thuận tiện. Fairer nói về công bằng. Bản dịch cần giữ sự khác biệt giữa hai ý.\nMột cách dịch khác: Thay đổi giúp chia sẻ dễ dàng hơn nhưng không khiến việc đó công bằng hơn.",
+          "contrast": {
+            "example": "Thay đổi giúp việc dùng chung dễ hơn mà làm nó công bằng hơn.",
+            "original": "làm",
+            "replacement": "không làm",
+            "reason": "Without giữ ý phủ định. Đề nói việc dùng chung dễ hơn nhưng mức độ công bằng chưa tăng."
+          },
+          "illustration": "turns"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nQuy tắc có vẻ công bằng cho đến khi ta hỏi ai thực sự dùng được nó.",
           "hint": "Tìm mệnh đề bắt đầu bằng until.",
           "accepted": [
-            "The rule seems fair until we ask who can actually use it."
+            "The rule seems fair until we ask who can actually use it.",
+            "The rule looks fair until we ask who can actually use it.",
+            "The rule appears fair until we ask who can really use it."
           ],
           "model": "The rule seems fair until we ask who can actually use it.",
           "meaning": "Quy tắc có vẻ công bằng cho đến khi ta hỏi ai thực sự dùng được nó.",
-          "note": "Until chuyển từ nhận xét ban đầu sang kiểm tra việc áp dụng trong thực tế."
+          "note": "Until chuyển từ nhận xét ban đầu sang kiểm tra việc áp dụng trong thực tế.",
+          "contrast": {
+            "example": "The rule seems fair until we ask who can actually uses it.",
+            "original": "who can actually uses it",
+            "replacement": "who can actually use it",
+            "reason": "Sau can, dùng use ở dạng nguyên mẫu."
+          },
+          "illustration": "poll"
         }
       ]
     },
@@ -478,7 +610,8 @@
             "Where hỏi nơi chốn. Is đi với danh từ số ít the bridge.",
             "Đây là gì? Dùng khi chưa biết vật trước mặt là gì.",
             "Khi nào chúng ta đi? Dùng khi hỏi giờ khởi hành."
-          ]
+          ],
+          "illustration": "bridge"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nCây cầu ở gần cổng rừng.",
@@ -494,7 +627,8 @@
             "The bridge",
             "the forest gate.",
             "is"
-          ]
+          ],
+          "illustration": "fork"
         },
         {
           "prompt": "We meet ___ three. (lúc ba giờ)",
@@ -504,28 +638,48 @@
           ],
           "model": "We meet at three.",
           "meaning": "Chúng ta gặp lúc ba giờ.",
-          "note": "Dùng at trước giờ, như at three."
+          "note": "Dùng at trước giờ, như at three.",
+          "illustration": "hikers"
         },
         {
           "prompt": "The map is in my bag.",
           "hint": "In my bag chỉ vật nằm bên trong.",
           "accepted": [
             "Bản đồ ở trong túi của tôi.",
-            "Bản đồ nằm trong túi mình."
+            "Bản đồ nằm trong túi mình.",
+            "Bản đồ nằm trong túi của tôi.",
+            "Bản đồ ở trong túi mình.",
+            "Bản đồ trong túi tôi."
           ],
           "model": "The map is in my bag.",
           "meaning": "Bản đồ ở trong túi của tôi.",
-          "note": "My bag là túi của người nói. Câu cho biết vị trí của bản đồ.\nMột cách dịch khác: Bản đồ nằm trong túi mình."
+          "note": "My bag là túi của người nói. Câu cho biết vị trí của bản đồ.\nMột cách dịch khác: Bản đồ nằm trong túi mình.",
+          "contrast": {
+            "example": "Bản đồ ở ngoài túi của tôi.",
+            "original": "ngoài",
+            "replacement": "trong",
+            "reason": "In my bag nghĩa là ở trong túi. Ngoài túi là outside my bag."
+          },
+          "illustration": "backpack"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nCây cầu ở gần cổng rừng.",
           "hint": "Bắt đầu bằng vật cần chỉ vị trí.",
           "accepted": [
-            "The bridge is near the forest gate."
+            "The bridge is near the forest gate.",
+            "The bridge is close to the forest gate.",
+            "The bridge is near the gate to the forest."
           ],
           "model": "The bridge is near the forest gate.",
           "meaning": "Cây cầu ở gần cổng rừng.",
-          "note": "The bridge là chủ ngữ. Near + địa điểm nêu vị trí gần."
+          "note": "The bridge là chủ ngữ. Near + địa điểm nêu vị trí gần.",
+          "contrast": {
+            "example": "The bridge are near the forest gate.",
+            "original": "are",
+            "replacement": "is",
+            "reason": "The bridge là một cây cầu. Hiện tại đơn của be với chủ ngữ này là is."
+          },
+          "illustration": "fork"
         }
       ]
     },
@@ -553,7 +707,8 @@
             "Hôm qua chúng ta đã đi lối bên phải. Dùng để kể lại.",
             "Let’s + động từ để đề xuất. Instead cho biết thay đổi so với lựa chọn cũ.",
             "Lối bên phải mở vào Chủ nhật. Dùng để thông báo lịch thường lệ."
-          ]
+          ],
+          "illustration": "fork"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nMình có thể đợi ở đây cho đến khi mưa tạnh.",
@@ -569,7 +724,8 @@
             "We",
             "until the rain stops.",
             "can"
-          ]
+          ],
+          "illustration": "shelter"
         },
         {
           "prompt": "You ___ bring water on the walk. (lời khuyên)",
@@ -579,28 +735,49 @@
           ],
           "model": "You should bring water on the walk.",
           "meaning": "Bạn nên mang nước khi đi bộ.",
-          "note": "Should + động từ nguyên mẫu nêu lời khuyên."
+          "note": "Should + động từ nguyên mẫu nêu lời khuyên.",
+          "illustration": "water"
         },
         {
           "prompt": "Put your phone away before you cross the bridge.",
           "hint": "Before chỉ hành động nào xảy ra trước.",
           "accepted": [
             "Hãy cất điện thoại trước khi qua cầu.",
-            "Trước khi qua cầu, hãy cất điện thoại đi."
+            "Trước khi qua cầu, hãy cất điện thoại đi.",
+            "Cất điện thoại đi trước khi qua cầu.",
+            "Hãy cất điện thoại đi trước khi bạn qua cầu.",
+            "Trước khi qua cầu hãy cất điện thoại."
           ],
           "model": "Put your phone away before you cross the bridge.",
           "meaning": "Hãy cất điện thoại trước khi qua cầu.",
-          "note": "Put away là cất đi. Việc cất điện thoại diễn ra trước khi qua cầu.\nMột cách dịch khác: Trước khi qua cầu, hãy cất điện thoại đi."
+          "note": "Put away là cất đi. Việc cất điện thoại diễn ra trước khi qua cầu.\nMột cách dịch khác: Trước khi qua cầu, hãy cất điện thoại đi.",
+          "contrast": {
+            "example": "Hãy cất điện thoại sau khi qua cầu.",
+            "original": "sau",
+            "replacement": "trước",
+            "reason": "Before chỉ việc cần làm trước khi qua cầu."
+          },
+          "illustration": "bridge"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nMình có thể đợi ở đây cho đến khi mưa tạnh.",
           "hint": "Until đánh dấu mốc kết thúc việc đợi.",
           "accepted": [
-            "We can wait here until the rain stops."
+            "We can wait here until the rain stops.",
+            "We can wait here till the rain stops.",
+            "We can stay here until it stops raining.",
+            "We can wait here until it stops raining."
           ],
           "model": "We can wait here until the rain stops.",
           "meaning": "Mình có thể đợi ở đây cho đến khi mưa tạnh.",
-          "note": "Until the rain stops là mệnh đề nêu thời điểm chờ đến."
+          "note": "Until the rain stops là mệnh đề nêu thời điểm chờ đến.",
+          "contrast": {
+            "example": "We can wait here until the rain will stop.",
+            "original": "rain will stop",
+            "replacement": "rain stops",
+            "reason": "Sau until chỉ thời gian trong tương lai, dùng hiện tại đơn the rain stops."
+          },
+          "illustration": "shelter"
         }
       ]
     },
@@ -628,7 +805,8 @@
             "Chủ nhật chúng mình thường đi xa hơn. Dùng khi nói thói quen.",
             "Ngày mai chúng mình sẽ đi xa hơn. Dùng khi nói kế hoạch đã sắp xếp.",
             "Were going to nêu dự định trong quá khứ. But giới thiệu lý do kế hoạch đổi."
-          ]
+          ],
+          "illustration": "mist"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nNhóm quay lại ngay khi sương mù dày hơn.",
@@ -644,7 +822,8 @@
             "The group",
             "the fog got thicker.",
             "turned back"
-          ]
+          ],
+          "illustration": "mist"
         },
         {
           "prompt": "We took a photo ___ we could remember the route. (để)",
@@ -655,28 +834,47 @@
           ],
           "model": "We took a photo so that we could remember the route.",
           "meaning": "Chúng mình chụp ảnh để có thể nhớ đường.",
-          "note": "So that + mệnh đề cho biết mục đích."
+          "note": "So that + mệnh đề cho biết mục đích.",
+          "illustration": "photo"
         },
         {
           "prompt": "The guide pointed out a safer place to cross.",
           "hint": "Point out nghĩa là chỉ cho người khác thấy.",
           "accepted": [
             "Người hướng dẫn chỉ ra một chỗ qua đường an toàn hơn.",
-            "Hướng dẫn viên chỉ một chỗ băng qua an toàn hơn."
+            "Hướng dẫn viên chỉ một chỗ băng qua an toàn hơn.",
+            "Hướng dẫn viên chỉ ra nơi băng qua an toàn hơn.",
+            "Người hướng dẫn chỉ một chỗ qua đường an toàn hơn."
           ],
           "model": "The guide pointed out a safer place to cross.",
           "meaning": "Người hướng dẫn chỉ ra một chỗ qua đường an toàn hơn.",
-          "note": "Safer là dạng so sánh hơn. To cross cho biết chỗ đó dùng để băng qua.\nMột cách dịch khác: Hướng dẫn viên chỉ một chỗ băng qua an toàn hơn."
+          "note": "Safer là dạng so sánh hơn. To cross cho biết chỗ đó dùng để băng qua.\nMột cách dịch khác: Hướng dẫn viên chỉ một chỗ băng qua an toàn hơn.",
+          "contrast": {
+            "example": "Người hướng dẫn chỉ ra một chỗ qua đường nguy hiểm hơn.",
+            "original": "nguy hiểm hơn",
+            "replacement": "an toàn hơn",
+            "reason": "Safer so sánh mức độ an toàn cao hơn."
+          },
+          "illustration": "bridge"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nNhóm quay lại ngay khi sương mù dày hơn.",
           "hint": "Đặt thời điểm sau as soon as.",
           "accepted": [
-            "The group turned back as soon as the fog got thicker."
+            "The group turned back as soon as the fog got thicker.",
+            "As soon as the fog thickened, the group turned back.",
+            "The group turned back as soon as the fog thickened."
           ],
           "model": "The group turned back as soon as the fog got thicker.",
           "meaning": "Nhóm quay lại ngay khi sương mù dày hơn.",
-          "note": "As soon as nghĩa là ngay khi. Got thicker là sự thay đổi đã xảy ra."
+          "note": "As soon as nghĩa là ngay khi. Got thicker là sự thay đổi đã xảy ra.",
+          "contrast": {
+            "example": "The group turned back before the fog got thicker.",
+            "original": "before",
+            "replacement": "as soon as",
+            "reason": "As soon as là ngay khi. Before đổi thứ tự hai sự việc."
+          },
+          "illustration": "mist"
         }
       ]
     },
@@ -704,7 +902,8 @@
             "But đặt lợi ích về thời gian bên cạnh rủi ro.",
             "Lối tắt đã được sửa tuần trước. Dùng để nói sự kiện bảo trì.",
             "Lối tắt dài bao nhiêu? Dùng khi hỏi độ dài."
-          ]
+          ],
+          "illustration": "hikers"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nMình sẽ đi đường dài hơn thay vì mạo hiểm bị trượt chân.",
@@ -720,7 +919,8 @@
             "I would",
             "risk slipping.",
             "take the longer route"
-          ]
+          ],
+          "illustration": "hikers"
         },
         {
           "prompt": "Walk in pairs ___ you can check on each other. (để)",
@@ -731,28 +931,47 @@
           ],
           "model": "Walk in pairs so that you can check on each other.",
           "meaning": "Hãy đi theo cặp để có thể để mắt tới nhau.",
-          "note": "So that nối chỉ dẫn với mục đích. Each other nghĩa là lẫn nhau."
+          "note": "So that nối chỉ dẫn với mục đích. Each other nghĩa là lẫn nhau.",
+          "illustration": "hikers"
         },
         {
           "prompt": "The longer route is worth taking if visibility is poor.",
           "hint": "Worth + V-ing chỉ điều đáng làm.",
           "accepted": [
             "Đường dài hơn đáng để đi nếu tầm nhìn kém.",
-            "Nếu khó quan sát, nên chọn đường dài hơn."
+            "Nếu khó quan sát, nên chọn đường dài hơn.",
+            "Nếu tầm nhìn kém thì đáng đi đường dài hơn.",
+            "Nếu khó nhìn thì nên đi đường dài hơn."
           ],
           "model": "The longer route is worth taking if visibility is poor.",
           "meaning": "Đường dài hơn đáng để đi nếu tầm nhìn kém.",
-          "note": "Dịch cả điều kiện tầm nhìn kém và đánh giá đường dài hơn đáng chọn.\nMột cách dịch khác: Nếu khó quan sát, nên chọn đường dài hơn."
+          "note": "Dịch cả điều kiện tầm nhìn kém và đánh giá đường dài hơn đáng chọn.\nMột cách dịch khác: Nếu khó quan sát, nên chọn đường dài hơn.",
+          "contrast": {
+            "example": "Đường dài hơn đáng để đi nếu tầm nhìn tốt.",
+            "original": "tầm nhìn tốt",
+            "replacement": "tầm nhìn kém",
+            "reason": "Poor visibility nghĩa là khó nhìn rõ đường."
+          },
+          "illustration": "mist"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nMình sẽ đi đường dài hơn thay vì mạo hiểm bị trượt chân.",
           "hint": "Tìm lựa chọn đứng trước rather than.",
           "accepted": [
-            "I would take the longer route rather than risk slipping."
+            "I would take the longer route rather than risk slipping.",
+            "I'd take the longer path rather than risk slipping.",
+            "Rather than risk slipping, I would take the longer route."
           ],
           "model": "I would take the longer route rather than risk slipping.",
           "meaning": "Mình sẽ đi đường dài hơn thay vì mạo hiểm bị trượt chân.",
-          "note": "Would thể hiện lựa chọn trong tình huống này. Risk đi với V-ing."
+          "note": "Would thể hiện lựa chọn trong tình huống này. Risk đi với V-ing.",
+          "contrast": {
+            "example": "I would take the longer route rather than risk to slip.",
+            "original": "risk to slip",
+            "replacement": "risk slipping",
+            "reason": "Sau risk dùng dạng V-ing. Slip nhân đôi p thành slipping."
+          },
+          "illustration": "hikers"
         }
       ]
     },
@@ -780,7 +999,8 @@
             "Tuyến đường quá khó cho người mới. Dùng khi có căn cứ về độ khó.",
             "May be linked nêu khả năng, chưa xác lập nguyên nhân. Rather than đối chiếu hai giải thích.",
             "Chuyến đi đã bị hủy. Dùng khi việc hủy đã được xác nhận."
-          ]
+          ],
+          "illustration": "map"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nVẫn chưa rõ liệu lịch mới có làm mọi người ngại tham gia hay không.",
@@ -796,7 +1016,8 @@
             "It remains unclear",
             "people from joining.",
             "whether the new timetable"
-          ]
+          ],
+          "illustration": "map"
         },
         {
           "prompt": "The path looks safe; ___, last week’s inspection covered only the entrance. (tuy nhiên)",
@@ -808,28 +1029,47 @@
           ],
           "model": "The path looks safe; however, last week’s inspection covered only the entrance.",
           "meaning": "Đường có vẻ an toàn. Tuy nhiên, đợt kiểm tra tuần trước chỉ xét khu vực lối vào.",
-          "note": "However đứng đầu vế độc lập, sau đó dùng dấu phẩy."
+          "note": "However đứng đầu vế độc lập, sau đó dùng dấu phẩy.",
+          "illustration": "stairs"
         },
         {
           "prompt": "The absence of complaints does not establish that the route is accessible.",
           "hint": "Establish ở đây là xác lập bằng chứng.",
           "accepted": [
             "Việc không có phàn nàn không chứng minh rằng mọi người có thể tiếp cận tuyến đường.",
-            "Không ai phàn nàn chưa đủ để chứng minh tuyến đường dễ tiếp cận."
+            "Không ai phàn nàn chưa đủ để chứng minh tuyến đường dễ tiếp cận.",
+            "Không có khiếu nại không có nghĩa là ai cũng tiếp cận được tuyến đường.",
+            "Việc không có phàn nàn chưa chứng tỏ rằng tuyến đường dễ tiếp cận."
           ],
           "model": "The absence of complaints does not establish that the route is accessible.",
           "meaning": "Việc không có phàn nàn không chứng minh rằng mọi người có thể tiếp cận tuyến đường.",
-          "note": "Absence of complaints chỉ tình trạng không ghi nhận phản ánh. Câu giữ giới hạn về bằng chứng, không kết luận đường khó đi.\nMột cách dịch khác: Không ai phàn nàn chưa đủ để chứng minh tuyến đường dễ tiếp cận."
+          "note": "Absence of complaints chỉ tình trạng không ghi nhận phản ánh. Câu giữ giới hạn về bằng chứng, không kết luận đường khó đi.\nMột cách dịch khác: Không ai phàn nàn chưa đủ để chứng minh tuyến đường dễ tiếp cận.",
+          "contrast": {
+            "example": "Việc không có phàn nàn chứng minh rằng mọi người có thể tiếp cận tuyến đường.",
+            "original": "chứng minh",
+            "replacement": "không chứng minh",
+            "reason": "Does not establish bác bỏ việc coi đây là bằng chứng đủ mạnh."
+          },
+          "illustration": "stairs"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nVẫn chưa rõ liệu lịch mới có làm mọi người ngại tham gia hay không.",
           "hint": "Whether giới thiệu điều còn chưa rõ.",
           "accepted": [
-            "It remains unclear whether the new timetable discouraged people from joining."
+            "It remains unclear whether the new timetable discouraged people from joining.",
+            "It is still unclear whether the new schedule discouraged people from joining.",
+            "We still don't know if the new timetable put people off joining."
           ],
           "model": "It remains unclear whether the new timetable discouraged people from joining.",
           "meaning": "Vẫn chưa rõ liệu lịch mới có làm mọi người ngại tham gia hay không.",
-          "note": "Discourage someone from doing something nói đến việc khiến ai ngại làm gì."
+          "note": "Discourage someone from doing something nói đến việc khiến ai ngại làm gì.",
+          "contrast": {
+            "example": "It remains unclear whether the new timetable discouraged people from join.",
+            "original": "from join",
+            "replacement": "from joining",
+            "reason": "From là giới từ. Dùng joining sau discourage someone from."
+          },
+          "illustration": "map"
         }
       ]
     },
@@ -857,7 +1097,8 @@
             "Đường mòn đóng để sửa. Dùng khi thông báo không thể vào.",
             "Bản đồ đã được in màu. Dùng khi mô tả sản phẩm in.",
             "Reflects nêu tiêu chí được tính. Overlooks chỉ yếu tố bị bỏ qua."
-          ]
+          ],
+          "illustration": "stairs"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nNhận định có thể bảo vệ được chỉ khi định nghĩa “dễ” theo nghĩa hẹp.",
@@ -873,7 +1114,8 @@
             "The claim",
             "we define “easy” narrowly.",
             "is defensible"
-          ]
+          ],
+          "illustration": "map"
         },
         {
           "prompt": "Extend the trial only ___ the new signs also help first-time visitors. (nếu)",
@@ -883,28 +1125,47 @@
           ],
           "model": "Extend the trial only if the new signs also help first-time visitors.",
           "meaning": "Chỉ kéo dài thử nghiệm nếu biển mới cũng giúp khách lần đầu.",
-          "note": "Only if đặt ra điều kiện cần. Nó không tự động bảo đảm nên kéo dài."
+          "note": "Only if đặt ra điều kiện cần. Nó không tự động bảo đảm nên kéo dài.",
+          "illustration": "map"
         },
         {
           "prompt": "Clearer signs can improve navigation while leaving the physical barriers in place.",
           "hint": "While ở đây đặt hai tác động bên cạnh nhau.",
           "accepted": [
             "Biển chỉ dẫn rõ hơn có thể giúp tìm đường dễ hơn, trong khi các rào cản vật lý vẫn còn.",
-            "Biển rõ hơn giúp định hướng tốt hơn nhưng vẫn để nguyên các trở ngại vật lý."
+            "Biển rõ hơn giúp định hướng tốt hơn nhưng vẫn để nguyên các trở ngại vật lý.",
+            "Biển báo rõ hơn có thể giúp định hướng tốt hơn nhưng các rào cản vật lý vẫn còn.",
+            "Biển chỉ đường rõ hơn có thể giúp tìm đường dễ hơn mà vẫn giữ nguyên các rào cản vật lý."
           ],
           "model": "Clearer signs can improve navigation while leaving the physical barriers in place.",
           "meaning": "Biển chỉ dẫn rõ hơn có thể giúp tìm đường dễ hơn, trong khi các rào cản vật lý vẫn còn.",
-          "note": "Navigation là khả năng tìm đường. Physical barriers là trở ngại thực tế như bậc thang hoặc dốc.\nMột cách dịch khác: Biển rõ hơn giúp định hướng tốt hơn nhưng vẫn để nguyên các trở ngại vật lý."
+          "note": "Navigation là khả năng tìm đường. Physical barriers là trở ngại thực tế như bậc thang hoặc dốc.\nMột cách dịch khác: Biển rõ hơn giúp định hướng tốt hơn nhưng vẫn để nguyên các trở ngại vật lý.",
+          "contrast": {
+            "example": "Biển chỉ dẫn rõ hơn có thể giúp tìm đường dễ hơn, trong khi các rào cản vật lý biến mất.",
+            "original": "biến mất",
+            "replacement": "vẫn còn",
+            "reason": "Leaving the barriers in place nghĩa là các rào cản vẫn tồn tại."
+          },
+          "illustration": "stairs"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nNhận định có thể bảo vệ được chỉ khi định nghĩa “dễ” theo nghĩa hẹp.",
           "hint": "Only if chỉ điều kiện cần của nhận định.",
           "accepted": [
-            "The claim is defensible only if we define “easy” narrowly."
+            "The claim is defensible only if we define “easy” narrowly.",
+            "We can defend the claim only if we define easy narrowly.",
+            "The claim can be defended only if we define easy in a narrow sense."
           ],
           "model": "The claim is defensible only if we define “easy” narrowly.",
           "meaning": "Nhận định có thể bảo vệ được chỉ khi định nghĩa “dễ” theo nghĩa hẹp.",
-          "note": "Defensible nghĩa là có lý lẽ để bảo vệ. Narrowly hạn chế phạm vi định nghĩa."
+          "note": "Defensible nghĩa là có lý lẽ để bảo vệ. Narrowly hạn chế phạm vi định nghĩa.",
+          "contrast": {
+            "example": "The claim is defensible even if we define “easy” narrowly.",
+            "original": "even if",
+            "replacement": "only if",
+            "reason": "Only if giới hạn trường hợp có thể bảo vệ nhận định. Even if bỏ mất giới hạn đó."
+          },
+          "illustration": "map"
         }
       ]
     },
@@ -932,7 +1193,8 @@
             "What time hỏi giờ. Sau does dùng open nguyên mẫu.",
             "Thư viện ở đâu? Dùng khi hỏi vị trí.",
             "Thư viện đang mở cửa không? Dùng khi hỏi tình trạng hiện tại."
-          ]
+          ],
+          "illustration": "library"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nThư viện mở lúc chín giờ.",
@@ -948,7 +1210,8 @@
             "The library",
             "nine.",
             "opens"
-          ]
+          ],
+          "illustration": "library"
         },
         {
           "prompt": "The cafe is ___ the library. (cạnh thư viện)",
@@ -960,28 +1223,50 @@
           ],
           "model": "The cafe is by the library.",
           "meaning": "Quán cafe ở cạnh thư viện.",
-          "note": "By the library là ở cạnh thư viện."
+          "note": "By the library là ở cạnh thư viện.",
+          "illustration": "cafe"
         },
         {
           "prompt": "I work near the market.",
           "hint": "Near chỉ nơi chốn gần nhau.",
           "accepted": [
             "Tôi làm việc gần chợ.",
-            "Tôi làm việc ở gần chợ."
+            "Tôi làm việc ở gần chợ.",
+            "Tôi làm gần chợ.",
+            "Mình làm việc gần chợ.",
+            "Tôi làm việc gần khu chợ."
           ],
           "model": "I work near the market.",
           "meaning": "Tôi làm việc gần chợ.",
-          "note": "I work là thói quen hoặc thông tin về nơi làm việc.\nMột cách dịch khác: Tôi làm việc ở gần chợ."
+          "note": "I work là thói quen hoặc thông tin về nơi làm việc.\nMột cách dịch khác: Tôi làm việc ở gần chợ.",
+          "contrast": {
+            "example": "Tôi làm việc xa chợ.",
+            "original": "xa",
+            "replacement": "gần",
+            "reason": "Near là gần. Xa là far from."
+          },
+          "illustration": "market"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nThư viện mở lúc chín giờ.",
           "hint": "Chủ ngữ số ít đi với opens.",
           "accepted": [
-            "The library opens at nine."
+            "The library opens at nine.",
+            "The library opens at 9.",
+            "The library opens at nine o'clock.",
+            "The library opens at 9 o'clock.",
+            "At nine, the library opens."
           ],
           "model": "The library opens at nine.",
           "meaning": "Thư viện mở lúc chín giờ.",
-          "note": "Dùng opens trong câu khẳng định hiện tại đơn và at trước giờ."
+          "note": "Dùng opens trong câu khẳng định hiện tại đơn và at trước giờ.",
+          "contrast": {
+            "example": "The library open at nine.",
+            "original": "open",
+            "replacement": "opens",
+            "reason": "The library là chủ ngữ số ít. Với lịch mở cửa thường lệ, dùng hiện tại đơn và thêm s vào open."
+          },
+          "illustration": "library"
         }
       ]
     },
@@ -1009,7 +1294,8 @@
             "Chúng tôi đã gặp vào thứ Sáu. Dùng khi kể cuộc gặp đã diễn ra.",
             "Could we + động từ dùng để đề nghị lịch sự. To Friday nêu ngày mới.",
             "Thứ Sáu có phải ngày nghỉ lễ không? Dùng khi cần kiểm tra lịch nghỉ."
-          ]
+          ],
+          "illustration": "meeting"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nTôi không thể đến hôm nay vì đang làm việc.",
@@ -1025,7 +1311,8 @@
             "I",
             "because I am working.",
             "cannot"
-          ]
+          ],
+          "illustration": "phone"
         },
         {
           "prompt": "Please call me ___ you arrive. (khi đến nơi)",
@@ -1035,28 +1322,49 @@
           ],
           "model": "Please call me when you arrive.",
           "meaning": "Vui lòng gọi tôi khi bạn đến nơi.",
-          "note": "When you arrive chỉ lúc cần gọi. Dùng hiện tại đơn sau when trong chỉ dẫn này."
+          "note": "When you arrive chỉ lúc cần gọi. Dùng hiện tại đơn sau when trong chỉ dẫn này.",
+          "illustration": "phone"
         },
         {
           "prompt": "We will keep your table until eight.",
           "hint": "Until chỉ mốc kết thúc thời gian giữ bàn.",
           "accepted": [
             "Chúng tôi sẽ giữ bàn cho bạn đến tám giờ.",
-            "Bàn của quý khách sẽ được giữ đến tám giờ."
+            "Bàn của quý khách sẽ được giữ đến tám giờ.",
+            "Chúng tôi sẽ giữ chỗ cho bạn đến 8 giờ.",
+            "Chúng tôi sẽ giữ bàn cho bạn đến 8 giờ.",
+            "Chúng tôi sẽ giữ bàn cho bạn tới tám giờ."
           ],
           "model": "We will keep your table until eight.",
           "meaning": "Chúng tôi sẽ giữ bàn cho bạn đến tám giờ.",
-          "note": "Will keep là lời cam kết sẽ giữ. Until eight cho biết việc này kéo dài đến tám giờ.\nMột cách dịch khác: Bàn của quý khách sẽ được giữ đến tám giờ."
+          "note": "Will keep là lời cam kết sẽ giữ. Until eight cho biết việc này kéo dài đến tám giờ.\nMột cách dịch khác: Bàn của quý khách sẽ được giữ đến tám giờ.",
+          "contrast": {
+            "example": "Chúng tôi sẽ giữ bàn cho bạn từ tám giờ.",
+            "original": "từ",
+            "replacement": "đến",
+            "reason": "Until eight là đến tám giờ. Từ tám giờ là from eight."
+          },
+          "illustration": "restaurant"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nTôi không thể đến hôm nay vì đang làm việc.",
           "hint": "Nêu việc không làm được trước lý do.",
           "accepted": [
-            "I cannot come today because I am working."
+            "I cannot come today because I am working.",
+            "Because I'm working, I can't come today.",
+            "I can't come today as I'm working.",
+            "I can't make it today because I'm working."
           ],
           "model": "I cannot come today because I am working.",
           "meaning": "Tôi không thể đến hôm nay vì đang làm việc.",
-          "note": "Cannot đi với động từ nguyên mẫu. Because đưa lý do."
+          "note": "Cannot đi với động từ nguyên mẫu. Because đưa lý do.",
+          "contrast": {
+            "example": "I cannot come today because I working.",
+            "original": "I working",
+            "replacement": "I am working",
+            "reason": "Khi nói về việc đang làm, hiện tại tiếp diễn cần am + working. Có thể viết I'm working."
+          },
+          "illustration": "phone"
         }
       ]
     },
@@ -1084,7 +1392,8 @@
             "Tôi in biểu mẫu mỗi thứ Hai. Dùng khi nói lịch làm việc thông thường.",
             "Máy in sẽ đến ngày mai. Dùng khi nói về việc giao máy.",
             "Broke down là sự cố. Was printing là hành động đang diễn ra lúc đó."
-          ]
+          ],
+          "illustration": "printer"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nChúng tôi gửi thông báo cập nhật trước khi văn phòng đóng cửa.",
@@ -1100,7 +1409,8 @@
             "We",
             "the office closed.",
             "sent the update"
-          ]
+          ],
+          "illustration": "letter"
         },
         {
           "prompt": "I checked the address again ___ I would not send it to the wrong place. (để)",
@@ -1111,28 +1421,49 @@
           ],
           "model": "I checked the address again so that I would not send it to the wrong place.",
           "meaning": "Tôi kiểm tra lại địa chỉ để khỏi gửi nhầm nơi.",
-          "note": "So that nêu mục đích. Would not nêu kết quả người nói muốn tránh trong tình huống quá khứ."
+          "note": "So that nêu mục đích. Would not nêu kết quả người nói muốn tránh trong tình huống quá khứ.",
+          "illustration": "letter"
         },
         {
           "prompt": "Customers can pick up their orders after lunch.",
           "hint": "Pick up ở đây nghĩa là đến nhận.",
           "accepted": [
             "Khách có thể đến lấy đơn hàng sau bữa trưa.",
-            "Khách hàng có thể nhận hàng sau giờ ăn trưa."
+            "Khách hàng có thể nhận hàng sau giờ ăn trưa.",
+            "Khách hàng có thể lấy đơn hàng sau bữa trưa.",
+            "Khách có thể nhận hàng sau bữa trưa.",
+            "Sau bữa trưa khách hàng có thể đến nhận đơn hàng."
           ],
           "model": "Customers can pick up their orders after lunch.",
           "meaning": "Khách có thể đến lấy đơn hàng sau bữa trưa.",
-          "note": "Their orders là đơn hàng của các khách. After lunch nêu mốc thời gian.\nMột cách dịch khác: Khách hàng có thể nhận hàng sau giờ ăn trưa."
+          "note": "Their orders là đơn hàng của các khách. After lunch nêu mốc thời gian.\nMột cách dịch khác: Khách hàng có thể nhận hàng sau giờ ăn trưa.",
+          "contrast": {
+            "example": "Khách có thể đến lấy đơn hàng trước bữa trưa.",
+            "original": "trước",
+            "replacement": "sau",
+            "reason": "After lunch là sau bữa trưa. Trước bữa trưa là before lunch."
+          },
+          "illustration": "parcel"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nChúng tôi gửi thông báo cập nhật trước khi văn phòng đóng cửa.",
           "hint": "Xác định việc làm trước.",
           "accepted": [
-            "We sent the update before the office closed."
+            "We sent the update before the office closed.",
+            "Before the office closed, we sent the update.",
+            "We had sent the update before the office closed.",
+            "We sent out the update before the office closed."
           ],
           "model": "We sent the update before the office closed.",
           "meaning": "Chúng tôi gửi thông báo cập nhật trước khi văn phòng đóng cửa.",
-          "note": "Before cho biết gửi thông báo xảy ra trước lúc văn phòng đóng cửa."
+          "note": "Before cho biết gửi thông báo xảy ra trước lúc văn phòng đóng cửa.",
+          "contrast": {
+            "example": "We sent the update after the office closed.",
+            "original": "after",
+            "replacement": "before",
+            "reason": "Before đặt việc gửi thông báo trước lúc đóng cửa. Sent và closed là quá khứ đơn. After đảo thứ tự đó."
+          },
+          "illustration": "letter"
         }
       ]
     },
@@ -1160,7 +1491,8 @@
             "Although giới thiệu ưu điểm rồi mệnh đề chính nêu điều cần duy trì.",
             "Hệ thống đặt qua điện thoại đã mở lúc chín giờ. Dùng để kể giờ bắt đầu hôm đó.",
             "Tôi có thể hủy chỗ đã đặt trực tuyến không? Dùng khi muốn hủy chỗ."
-          ]
+          ],
+          "illustration": "phone"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nTôi sẽ ủng hộ thử nghiệm miễn là chúng ta giữ đường dây điện thoại hoạt động.",
@@ -1176,7 +1508,8 @@
             "I would",
             "we keep the phone line open.",
             "support the trial"
-          ]
+          ],
+          "illustration": "phone"
         },
         {
           "prompt": "We should test it for a month ___ making a permanent change. (trước khi)",
@@ -1186,28 +1519,47 @@
           ],
           "model": "We should test it for a month before making a permanent change.",
           "meaning": "Chúng ta nên thử trong một tháng trước khi thay đổi lâu dài.",
-          "note": "Before + V-ing nêu việc sẽ diễn ra sau phép thử trong câu này."
+          "note": "Before + V-ing nêu việc sẽ diễn ra sau phép thử trong câu này.",
+          "illustration": "meeting"
         },
         {
           "prompt": "The savings may be offset by additional staff time.",
           "hint": "Offset là làm giảm hoặc triệt tiêu một lợi ích bằng chi phí khác.",
           "accepted": [
             "Khoản tiết kiệm có thể bị bù trừ bởi thời gian làm việc tăng thêm của nhân viên.",
-            "Thời gian nhân viên phải bỏ thêm có thể làm mất phần lợi ích tiết kiệm."
+            "Thời gian nhân viên phải bỏ thêm có thể làm mất phần lợi ích tiết kiệm.",
+            "Thời gian làm thêm của nhân viên có thể làm mất khoản tiết kiệm.",
+            "Khoản tiết kiệm có thể bị triệt tiêu bởi thời gian làm thêm của nhân viên."
           ],
           "model": "The savings may be offset by additional staff time.",
           "meaning": "Khoản tiết kiệm có thể bị bù trừ bởi thời gian làm việc tăng thêm của nhân viên.",
-          "note": "May be offset là bị động và có sắc thái khả năng. Không kết luận khoản tiết kiệm chắc chắn mất đi.\nMột cách dịch khác: Thời gian nhân viên phải bỏ thêm có thể làm mất phần lợi ích tiết kiệm."
+          "note": "May be offset là bị động và có sắc thái khả năng. Không kết luận khoản tiết kiệm chắc chắn mất đi.\nMột cách dịch khác: Thời gian nhân viên phải bỏ thêm có thể làm mất phần lợi ích tiết kiệm.",
+          "contrast": {
+            "example": "Khoản tiết kiệm chắc chắn bị bù trừ bởi thời gian làm việc tăng thêm của nhân viên.",
+            "original": "chắc chắn",
+            "replacement": "có thể",
+            "reason": "May chỉ khả năng. Chắc chắn làm cho kết luận mạnh hơn câu gốc."
+          },
+          "illustration": "report"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nTôi sẽ ủng hộ thử nghiệm miễn là chúng ta giữ đường dây điện thoại hoạt động.",
           "hint": "As long as đưa điều kiện.",
           "accepted": [
-            "I would support the trial as long as we keep the phone line open."
+            "I would support the trial as long as we keep the phone line open.",
+            "I'd support the trial provided we keep the phone line open.",
+            "As long as we keep the phone line open, I would support the trial."
           ],
           "model": "I would support the trial as long as we keep the phone line open.",
           "meaning": "Tôi sẽ ủng hộ thử nghiệm miễn là chúng ta giữ đường dây điện thoại hoạt động.",
-          "note": "Would support nêu sự ủng hộ có điều kiện. Keep + tân ngữ + tính từ diễn tả duy trì trạng thái."
+          "note": "Would support nêu sự ủng hộ có điều kiện. Keep + tân ngữ + tính từ diễn tả duy trì trạng thái.",
+          "contrast": {
+            "example": "I would supported the trial as long as we keep the phone line open.",
+            "original": "would supported",
+            "replacement": "would support",
+            "reason": "Would + động từ nguyên mẫu diễn tả sự ủng hộ có điều kiện. Dùng support."
+          },
+          "illustration": "phone"
         }
       ]
     },
@@ -1235,7 +1587,8 @@
             "Nên mở nhiều quầy hơn vào thứ Sáu. Dùng khi đề xuất điều chỉnh lịch.",
             "Exclude nói rõ ai không có trong số liệu. Before being served nêu thời điểm rời đi.",
             "Quầy dịch vụ chuyển lên tầng trên. Dùng khi thông báo thay đổi vị trí."
-          ]
+          ],
+          "illustration": "queue"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nKhảo sát có thể đã bỏ sót khách bỏ cuộc khi chờ.",
@@ -1251,7 +1604,8 @@
             "The survey",
             "who gave up waiting.",
             "may have missed"
-          ]
+          ],
+          "illustration": "report"
         },
         {
           "prompt": "Waiting times fell; ___, the sample excluded people who walked away. (tuy nhiên)",
@@ -1263,28 +1617,47 @@
           ],
           "model": "Waiting times fell; however, the sample excluded people who walked away.",
           "meaning": "Thời gian chờ đã giảm. Tuy nhiên, mẫu không tính người đã bỏ đi.",
-          "note": "However sau dấu chấm phẩy và trước dấu phẩy nối hai nhận định đối lập."
+          "note": "However sau dấu chấm phẩy và trước dấu phẩy nối hai nhận định đối lập.",
+          "illustration": "queue"
         },
         {
           "prompt": "A shorter queue may indicate lower demand, not faster service.",
           "hint": "May indicate nêu một cách giải thích có thể có.",
           "accepted": [
             "Hàng chờ ngắn hơn có thể cho thấy nhu cầu thấp hơn chứ không phải phục vụ nhanh hơn.",
-            "Ít người xếp hàng hơn có thể do nhu cầu giảm, chứ chưa chắc do phục vụ nhanh hơn."
+            "Ít người xếp hàng hơn có thể do nhu cầu giảm, chứ chưa chắc do phục vụ nhanh hơn.",
+            "Hàng đợi ngắn hơn có thể do nhu cầu giảm chứ chưa chắc do phục vụ nhanh hơn.",
+            "Ít người xếp hàng hơn có thể phản ánh nhu cầu thấp hơn chứ không phải dịch vụ nhanh hơn."
           ],
           "model": "A shorter queue may indicate lower demand, not faster service.",
           "meaning": "Hàng chờ ngắn hơn có thể cho thấy nhu cầu thấp hơn chứ không phải phục vụ nhanh hơn.",
-          "note": "Dịch đúng hai nguyên nhân đối chiếu: nhu cầu thấp và tốc độ phục vụ.\nMột cách dịch khác: Ít người xếp hàng hơn có thể do nhu cầu giảm, chứ chưa chắc do phục vụ nhanh hơn."
+          "note": "Dịch đúng hai nguyên nhân đối chiếu: nhu cầu thấp và tốc độ phục vụ.\nMột cách dịch khác: Ít người xếp hàng hơn có thể do nhu cầu giảm, chứ chưa chắc do phục vụ nhanh hơn.",
+          "contrast": {
+            "example": "Hàng chờ ngắn hơn chắc chắn cho thấy nhu cầu thấp hơn chứ không phải phục vụ nhanh hơn.",
+            "original": "chắc chắn",
+            "replacement": "có thể",
+            "reason": "May indicate nêu giả thuyết. Dùng chắc chắn sẽ biến giả thuyết thành kết luận."
+          },
+          "illustration": "queue"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nKhảo sát có thể đã bỏ sót khách bỏ cuộc khi chờ.",
           "hint": "May have đưa khả năng về điều đã xảy ra.",
           "accepted": [
-            "The survey may have missed customers who gave up waiting."
+            "The survey may have missed customers who gave up waiting.",
+            "The survey might have missed customers who gave up waiting.",
+            "The survey may have overlooked customers who stopped waiting."
           ],
           "model": "The survey may have missed customers who gave up waiting.",
           "meaning": "Khảo sát có thể đã bỏ sót khách bỏ cuộc khi chờ.",
-          "note": "May have + quá khứ phân từ thể hiện suy đoán quá khứ. Who bổ nghĩa cho customers."
+          "note": "May have + quá khứ phân từ thể hiện suy đoán quá khứ. Who bổ nghĩa cho customers.",
+          "contrast": {
+            "example": "The survey may have miss customers who gave up waiting.",
+            "original": "may have miss",
+            "replacement": "may have missed",
+            "reason": "May have + quá khứ phân từ dùng khi suy đoán về quá khứ. Phân từ của miss là missed."
+          },
+          "illustration": "report"
         }
       ]
     },
@@ -1312,7 +1685,8 @@
             "Cải cách bổ sung một quầy dịch vụ. Dùng khi mô tả thay đổi cơ sở.",
             "Biểu mẫu có hai ngôn ngữ. Dùng để thông báo khả năng phục vụ ngôn ngữ.",
             "Shift … from … to … chỉ sự chuyển gánh nặng sang nhóm khác."
-          ]
+          ],
+          "illustration": "queue"
         },
         {
           "prompt": "Ghép câu tiếng Anh theo nghĩa sau.\nĐề xuất có hiệu quả về chi phí chỉ khi ta tính toàn bộ công việc liên quan.",
@@ -1328,7 +1702,8 @@
             "The proposal",
             "we count all the work involved.",
             "is cost-effective"
-          ]
+          ],
+          "illustration": "report"
         },
         {
           "prompt": "I can endorse the change ___ that the review includes user time. (với điều kiện)",
@@ -1340,28 +1715,47 @@
           ],
           "model": "I can endorse the change provided that the review includes user time.",
           "meaning": "Tôi có thể ủng hộ thay đổi với điều kiện đánh giá tính cả thời gian của người dùng.",
-          "note": "Provided that + mệnh đề nêu điều kiện để người nói ủng hộ."
+          "note": "Provided that + mệnh đề nêu điều kiện để người nói ủng hộ.",
+          "illustration": "meeting"
         },
         {
           "prompt": "An administrative saving is meaningful only when the burden has not simply been displaced.",
           "hint": "Displaced là bị dịch chuyển hoặc bị chuyển sang nơi khác.",
           "accepted": [
             "Tiết kiệm hành chính chỉ có ý nghĩa khi gánh nặng không đơn thuần bị chuyển sang nơi khác.",
-            "Việc tiết kiệm khâu hành chính chỉ đáng kể nếu chi phí không chỉ bị đẩy sang bên khác."
+            "Việc tiết kiệm khâu hành chính chỉ đáng kể nếu chi phí không chỉ bị đẩy sang bên khác.",
+            "Tiết kiệm chi phí hành chính chỉ có ý nghĩa khi gánh nặng không đơn thuần bị chuyển đi nơi khác.",
+            "Khoản tiết kiệm hành chính chỉ có ý nghĩa nếu gánh nặng không chỉ bị chuyển sang bên khác."
           ],
           "model": "An administrative saving is meaningful only when the burden has not simply been displaced.",
           "meaning": "Tiết kiệm hành chính chỉ có ý nghĩa khi gánh nặng không đơn thuần bị chuyển sang nơi khác.",
-          "note": "Giữ sắc thái only when. Simply nhấn mạnh việc chuyển gánh nặng khác với giảm gánh nặng thật.\nMột cách dịch khác: Việc tiết kiệm khâu hành chính chỉ đáng kể nếu chi phí không chỉ bị đẩy sang bên khác."
+          "note": "Giữ sắc thái only when. Simply nhấn mạnh việc chuyển gánh nặng khác với giảm gánh nặng thật.\nMột cách dịch khác: Việc tiết kiệm khâu hành chính chỉ đáng kể nếu chi phí không chỉ bị đẩy sang bên khác.",
+          "contrast": {
+            "example": "Tiết kiệm hành chính chỉ có ý nghĩa khi gánh nặng đơn thuần bị chuyển sang nơi khác.",
+            "original": "đơn thuần",
+            "replacement": "không đơn thuần",
+            "reason": "Has not simply been displaced loại trừ trường hợp chỉ chuyển gánh nặng đi nơi khác."
+          },
+          "illustration": "report"
         },
         {
           "prompt": "Viết lại ý sau bằng một câu tiếng Anh.\nĐề xuất có hiệu quả về chi phí chỉ khi ta tính toàn bộ công việc liên quan.",
           "hint": "Tìm điều kiện đi sau only if.",
           "accepted": [
-            "The proposal is cost-effective only if we count all the work involved."
+            "The proposal is cost-effective only if we count all the work involved.",
+            "The proposal is cost-effective only if we take all the work involved into account.",
+            "Only if we count all the work involved is the proposal cost-effective."
           ],
           "model": "The proposal is cost-effective only if we count all the work involved.",
           "meaning": "Đề xuất có hiệu quả về chi phí chỉ khi ta tính toàn bộ công việc liên quan.",
-          "note": "Only if đặt điều kiện cần để kết luận đề xuất có hiệu quả về chi phí. All the work bao gồm công việc của mọi bên."
+          "note": "Only if đặt điều kiện cần để kết luận đề xuất có hiệu quả về chi phí. All the work bao gồm công việc của mọi bên.",
+          "contrast": {
+            "example": "The proposal is cost-effective even if we count all the work involved.",
+            "original": "even if",
+            "replacement": "only if",
+            "reason": "Only if đặt điều kiện cần. Khi đưa Only if lên đầu câu, đảo is lên trước the proposal ở mệnh đề chính."
+          },
+          "illustration": "report"
         }
       ]
     }

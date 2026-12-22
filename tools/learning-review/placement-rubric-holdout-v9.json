@@ -1,0 +1,56 @@
+[
+  {
+    "id": "v9-invite",
+    "taskId": "adult-0-write",
+    "response": "Can you play chess with me on Thursday?",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "v9-past",
+    "taskId": "adult-0-write",
+    "response": "We played dominoes last Wednesday. It was fun.",
+    "expected": [
+      "missing",
+      "missing"
+    ]
+  },
+  {
+    "id": "v9-alternative",
+    "taskId": "adult-0-write",
+    "response": "Would you like to play chess? I can't meet on Monday, but Friday works for me.",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "v9-decline",
+    "taskId": "adult-0-write",
+    "response": "Let's play a game of cards. I'm not free on Sunday.",
+    "expected": [
+      "met",
+      "conflict"
+    ]
+  },
+  {
+    "id": "v9-reschedule",
+    "taskId": "adult-0-write",
+    "response": "We played chess last Tuesday. Would you like to play again this Saturday?",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "v9-no-day",
+    "taskId": "adult-0-write",
+    "response": "Would you like to play a board game with me?",
+    "expected": [
+      "met",
+      "missing"
+    ]
+  }
+]

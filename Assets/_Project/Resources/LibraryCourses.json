@@ -125,11 +125,20 @@
           "hint": "Bắt đầu bằng I have hoặc I’ve got.",
           "accepted": [
             "I have two seeds.",
-            "I’ve got two seeds."
+            "I’ve got two seeds.",
+            "I have got two seeds.",
+            "I have 2 seeds."
           ],
           "model": "I have two seeds.",
           "meaning": "Em có hai hạt giống.",
-          "note": "Sau two dùng seeds số nhiều.\nCách viết khác: I’ve got two seeds."
+          "note": "Sau two dùng seeds số nhiều.\nCách viết khác: I’ve got two seeds.",
+          "contrast": {
+            "example": "I have two seed.",
+            "original": "two seed",
+            "replacement": "two seeds",
+            "reason": "Two chỉ số lượng lớn hơn một nên seed cần thêm s."
+          },
+          "illustration": "seeds"
         },
         {
           "prompt": "There is a basket on the bench.",
@@ -269,11 +278,20 @@
           "hint": "Dùng because để đưa lý do.",
           "accepted": [
             "We stayed indoors because the path was wet.",
-            "We stayed inside because the path was wet."
+            "We stayed inside because the path was wet.",
+            "Because the path was wet, we stayed inside.",
+            "We stayed in because the path was wet."
           ],
           "model": "We stayed indoors because the path was wet.",
           "meaning": "Chúng em ở trong nhà vì lối đi bị ướt.",
-          "note": "Stayed kể việc đã làm. Was wet mô tả lối đi lúc đó.\nCách viết khác: We stayed inside because the path was wet."
+          "note": "Stayed kể việc đã làm. Was wet mô tả lối đi lúc đó.\nCách viết khác: We stayed inside because the path was wet.",
+          "contrast": {
+            "example": "We stayed indoors because the path is wet.",
+            "original": "is wet",
+            "replacement": "was wet",
+            "reason": "Câu mẫu kể lại tình trạng của đường lúc đó. Dùng was để đặt cả hai việc trong quá khứ."
+          },
+          "illustration": "indoors"
         },
         {
           "prompt": "Please pick up the leaves before lunch.",
@@ -413,11 +431,20 @@
           "hint": "Dùng ahead of time hoặc in advance cho “từ trước”.",
           "accepted": [
             "We prepared the tools ahead of time.",
-            "We got the tools ready in advance."
+            "We got the tools ready in advance.",
+            "We got the tools ready ahead of time.",
+            "We prepared the tools in advance."
           ],
           "model": "We prepared the tools ahead of time.",
           "meaning": "Chúng em đã chuẩn bị dụng cụ từ trước.",
-          "note": "Prepared và got … ready đều diễn tả việc chuẩn bị.\nCách viết khác: We got the tools ready in advance."
+          "note": "Prepared và got … ready đều diễn tả việc chuẩn bị.\nCách viết khác: We got the tools ready in advance.",
+          "contrast": {
+            "example": "We prepared the tools too late.",
+            "original": "too late",
+            "replacement": "ahead of time",
+            "reason": "Too late là quá muộn. Đề yêu cầu chuẩn bị từ trước."
+          },
+          "illustration": "garden"
         },
         {
           "prompt": "We shared the tools so everyone could help.",
@@ -557,11 +584,20 @@
           "hint": "Dùng would để nêu hệ quả dự kiến.",
           "accepted": [
             "A larger plot would leave less room for the path.",
-            "A bigger plot would leave less space for the path."
+            "A bigger plot would leave less space for the path.",
+            "A bigger plot would leave less room for the path.",
+            "There would be less space for the path with a larger plot."
           ],
           "model": "A larger plot would leave less room for the path.",
           "meaning": "Một luống lớn hơn sẽ để lại ít chỗ hơn cho lối đi.",
-          "note": "Less room và less space đều diễn tả ít khoảng trống hơn.\nCách viết khác: A bigger plot would leave less space for the path."
+          "note": "Less room và less space đều diễn tả ít khoảng trống hơn.\nCách viết khác: A bigger plot would leave less space for the path.",
+          "contrast": {
+            "example": "A larger plot would leave more room for the path.",
+            "original": "more",
+            "replacement": "less",
+            "reason": "Luống lớn hơn khiến lối đi còn ít chỗ hơn. Dùng less với room khi nói về không gian."
+          },
+          "illustration": "garden"
         },
         {
           "prompt": "A wider path gives everyone more room to move.",
@@ -701,11 +737,20 @@
           "hint": "Dùng might để nêu một khả năng.",
           "accepted": [
             "The result might differ if we counted each child once.",
-            "The result might be different if we counted each child only once."
+            "The result might be different if we counted each child only once.",
+            "If we counted each child once, the result might differ.",
+            "The result could be different if we counted each child once."
           ],
           "model": "The result might differ if we counted each child once.",
           "meaning": "Kết quả có thể khác nếu đếm mỗi bạn một lần.",
-          "note": "If we counted diễn tả phương án đếm giả định.\nCách viết khác: The result might be different if we counted each child only once."
+          "note": "If we counted diễn tả phương án đếm giả định.\nCách viết khác: The result might be different if we counted each child only once.",
+          "contrast": {
+            "example": "The result might differ if we counts each child once.",
+            "original": "counts",
+            "replacement": "counted",
+            "reason": "Trong giả định này dùng if + quá khứ đơn, rồi might + động từ nguyên mẫu."
+          },
+          "illustration": "poll"
         },
         {
           "prompt": "A higher total does not tell us who was left out.",
@@ -845,11 +890,20 @@
           "hint": "Giữ điều kiện “chỉ nếu” bằng only if.",
           "accepted": [
             "Swapping turns is fair only if everyone can ask for a different time.",
-            "Exchanging slots is fair only if everyone can request another time."
+            "Exchanging slots is fair only if everyone can request another time.",
+            "Trading turns is fair only if everyone can request a different time.",
+            "Swapping turns is only fair if everyone can ask for another time."
           ],
           "model": "Swapping turns is fair only if everyone can ask for a different time.",
           "meaning": "Việc đổi lượt chỉ công bằng nếu ai cũng có thể đề nghị giờ khác.",
-          "note": "Swapping turns và exchanging slots phù hợp với việc đổi lượt đã phân.\nCách viết khác: Exchanging slots is fair only if everyone can request another time."
+          "note": "Swapping turns và exchanging slots phù hợp với việc đổi lượt đã phân.\nCách viết khác: Exchanging slots is fair only if everyone can request another time.",
+          "contrast": {
+            "example": "Swapping turns is fair even if everyone can ask for a different time.",
+            "original": "even if",
+            "replacement": "only if",
+            "reason": "Only if đặt điều kiện bắt buộc. Even if nghĩa là ngay cả khi."
+          },
+          "illustration": "turns"
         },
         {
           "prompt": "Equal time is useful only if the times are usable.",
@@ -989,11 +1043,20 @@
           "hint": "Dùng by hoặc next to cho “ở cạnh”.",
           "accepted": [
             "The trail is by the stream.",
-            "The trail is next to the stream."
+            "The trail is next to the stream.",
+            "The trail is beside the stream.",
+            "The path is next to the stream."
           ],
           "model": "The trail is by the stream.",
           "meaning": "Đường mòn ở cạnh con suối.",
-          "note": "The stream là con suối đã được xác định trong tình huống.\nCách viết khác: The trail is next to the stream."
+          "note": "The stream là con suối đã được xác định trong tình huống.\nCách viết khác: The trail is next to the stream.",
+          "contrast": {
+            "example": "The trail is far from the stream.",
+            "original": "far from",
+            "replacement": "by",
+            "reason": "By the stream nghĩa là cạnh suối. Far from là cách xa."
+          },
+          "illustration": "bridge"
         },
         {
           "prompt": "Turn left at the blue sign.",
@@ -1133,11 +1196,20 @@
           "hint": "Nêu nguyên nhân trước rồi dùng so để dẫn kết quả.",
           "accepted": [
             "The bridge is closed, so we’ll take the lower trail.",
-            "The bridge is closed, so we will take the lower route."
+            "The bridge is closed, so we will take the lower route.",
+            "The bridge is closed, so we'll take the lower path.",
+            "Since the bridge is closed, we'll take the lower trail."
           ],
           "model": "The bridge is closed, so we’ll take the lower trail.",
           "meaning": "Cây cầu đóng nên mình sẽ đi lối dưới.",
-          "note": "We’ll là cách viết gọn của we will.\nCách viết khác: The bridge is closed, so we will take the lower route."
+          "note": "We’ll là cách viết gọn của we will.\nCách viết khác: The bridge is closed, so we will take the lower route.",
+          "contrast": {
+            "example": "The bridge is closed, so we’ll took the lower trail.",
+            "original": "we’ll took",
+            "replacement": "we’ll take",
+            "reason": "We'll là we will. Sau will, dùng take ở dạng nguyên mẫu."
+          },
+          "illustration": "fork"
         },
         {
           "prompt": "Wait at the gate if you get there first.",
@@ -1277,11 +1349,20 @@
           "hint": "Dùng until để nói đợi đến lúc nào.",
           "accepted": [
             "We waited until we could see the next sign.",
-            "We waited until we could see the next marker."
+            "We waited until we could see the next marker.",
+            "We waited till we could see the next sign.",
+            "We waited until the next sign came into view."
           ],
           "model": "We waited until we could see the next sign.",
           "meaning": "Tụi mình chờ cho đến khi thấy được biển tiếp theo.",
-          "note": "Could see chỉ khả năng nhìn thấy ở thời điểm đó.\nCách viết khác: We waited until we could see the next marker."
+          "note": "Could see chỉ khả năng nhìn thấy ở thời điểm đó.\nCách viết khác: We waited until we could see the next marker.",
+          "contrast": {
+            "example": "We waited until we could saw the next sign.",
+            "original": "could saw",
+            "replacement": "could see",
+            "reason": "Could đã biểu thị khả năng ở quá khứ. Động từ theo sau giữ dạng see."
+          },
+          "illustration": "fork"
         },
         {
           "prompt": "The group went back to the shelter.",
@@ -1421,11 +1502,20 @@
           "hint": "Dùng even though để nhượng bộ điểm bất lợi.",
           "accepted": [
             "I’d take the longer route even though it takes more time.",
-            "I would take the longer path even though it takes longer."
+            "I would take the longer path even though it takes longer.",
+            "Although it takes longer, I would take the longer route.",
+            "I'd take the longer route even though it takes longer."
           ],
           "model": "I’d take the longer route even though it takes more time.",
           "meaning": "Tôi chọn đường dài hơn dù mất thêm thời gian.",
-          "note": "Take the route nghĩa là đi theo tuyến đó.\nCách viết khác: I would take the longer path even though it takes longer."
+          "note": "Take the route nghĩa là đi theo tuyến đó.\nCách viết khác: I would take the longer path even though it takes longer.",
+          "contrast": {
+            "example": "I’d take the longer route because it takes more time.",
+            "original": "because",
+            "replacement": "even though",
+            "reason": "Even though diễn tả sự nhượng bộ. Because biến việc mất thêm thời gian thành lý do lựa chọn."
+          },
+          "illustration": "hikers"
         },
         {
           "prompt": "The shorter route is slippery when the ground is wet.",
@@ -1565,11 +1655,20 @@
           "hint": "Dùng whether hoặc if để mở ý chưa chắc.",
           "accepted": [
             "It is hard to tell whether the easier route caused the increase.",
-            "It is difficult to know if the easier route led to the increase."
+            "It is difficult to know if the easier route led to the increase.",
+            "It is difficult to tell if the easier route caused the increase.",
+            "It's hard to say whether the easier route led to the increase."
           ],
           "model": "It is hard to tell whether the easier route caused the increase.",
           "meaning": "Khó biết lối dễ hơn có tạo ra mức tăng đó hay không.",
-          "note": "Cause và lead to đều nêu nguyên nhân trong ngữ cảnh này.\nCách viết khác: It is difficult to know if the easier route led to the increase."
+          "note": "Cause và lead to đều nêu nguyên nhân trong ngữ cảnh này.\nCách viết khác: It is difficult to know if the easier route led to the increase.",
+          "contrast": {
+            "example": "It is hard to tell whether the easier route cause the increase.",
+            "original": "cause",
+            "replacement": "caused",
+            "reason": "Đề nói đến mức tăng đã xảy ra. Dùng caused ở quá khứ đơn."
+          },
+          "illustration": "map"
         },
         {
           "prompt": "Better turnout does not establish why more people came.",
@@ -1709,11 +1808,20 @@
           "hint": "Giữ điều kiện bằng as long as hoặc provided that.",
           "accepted": [
             "The label is useful as long as readers understand its scope.",
-            "The label is useful provided that readers understand its scope."
+            "The label is useful provided that readers understand its scope.",
+            "The label is helpful as long as readers understand its scope.",
+            "Provided readers understand its scope, the label is useful."
           ],
           "model": "The label is useful as long as readers understand its scope.",
           "meaning": "Nhãn này hữu ích chừng nào người đọc hiểu phạm vi của nó.",
-          "note": "Scope là phạm vi điều mà nhãn mô tả.\nCách viết khác: The label is useful provided that readers understand its scope."
+          "note": "Scope là phạm vi điều mà nhãn mô tả.\nCách viết khác: The label is useful provided that readers understand its scope.",
+          "contrast": {
+            "example": "The label is useful as long as readers understand it's scope.",
+            "original": "it's",
+            "replacement": "its",
+            "reason": "Its là tính từ sở hữu. It's là dạng rút gọn của it is hoặc it has."
+          },
+          "illustration": "map"
         },
         {
           "prompt": "A short walk is not necessarily an easy one.",
@@ -1853,11 +1961,20 @@
           "hint": "Dùng need to + động từ nguyên mẫu.",
           "accepted": [
             "I need to keep the receipt.",
-            "I need to hold on to the receipt."
+            "I need to hold on to the receipt.",
+            "I need to save the receipt.",
+            "I have to keep the receipt."
           ],
           "model": "I need to keep the receipt.",
           "meaning": "Tôi cần giữ biên lai.",
-          "note": "Keep hoặc hold on to đều dùng khi cần giữ lại một vật.\nCách viết khác: I need to hold on to the receipt."
+          "note": "Keep hoặc hold on to đều dùng khi cần giữ lại một vật.\nCách viết khác: I need to hold on to the receipt.",
+          "contrast": {
+            "example": "I need keep the receipt.",
+            "original": "need keep",
+            "replacement": "need to keep",
+            "reason": "Need là động từ chính ở đây. Dùng need to + động từ nguyên mẫu."
+          },
+          "illustration": "shop"
         },
         {
           "prompt": "The market is across from the cafe.",
@@ -1997,11 +2114,20 @@
           "hint": "Dùng early để nói sớm hơn giờ đã hẹn.",
           "accepted": [
             "Please arrive ten minutes early.",
-            "Please come ten minutes early."
+            "Please come ten minutes early.",
+            "Please be here ten minutes early.",
+            "Please arrive 10 minutes early."
           ],
           "model": "Please arrive ten minutes early.",
           "meaning": "Vui lòng đến sớm mười phút.",
-          "note": "Arrive và come đều dùng được trong lời dặn này.\nCách viết khác: Please come ten minutes early."
+          "note": "Arrive và come đều dùng được trong lời dặn này.\nCách viết khác: Please come ten minutes early.",
+          "contrast": {
+            "example": "Please arrive ten minutes late.",
+            "original": "late",
+            "replacement": "early",
+            "reason": "Early là sớm, late là muộn. Hai từ đảo ngược yêu cầu về giờ đến."
+          },
+          "illustration": "meeting"
         },
         {
           "prompt": "Could we move the appointment to next week?",
@@ -2141,11 +2267,20 @@
           "hint": "Dùng before + mệnh đề hoặc before + V-ing khi cùng chủ ngữ.",
           "accepted": [
             "I’ll ask the driver before I sign.",
-            "I will speak to the driver before signing."
+            "I will speak to the driver before signing.",
+            "I'll ask the driver before signing.",
+            "Before I sign, I'll ask the driver."
           ],
           "model": "I’ll ask the driver before I sign.",
           "meaning": "Tôi sẽ hỏi tài xế trước khi ký.",
-          "note": "Cả hai cách đều giữ đúng thứ tự hỏi trước và ký sau.\nCách viết khác: I will speak to the driver before signing."
+          "note": "Cả hai cách đều giữ đúng thứ tự hỏi trước và ký sau.\nCách viết khác: I will speak to the driver before signing.",
+          "contrast": {
+            "example": "I’ll ask the driver before I will sign.",
+            "original": "before I will sign",
+            "replacement": "before I sign",
+            "reason": "Khi nói về tương lai, dùng will ở mệnh đề chính và hiện tại đơn sau before."
+          },
+          "illustration": "letter"
         },
         {
           "prompt": "Please check the delivery note before you sign.",
@@ -2285,11 +2420,20 @@
           "hint": "Dùng before + V-ing để chỉ thứ tự.",
           "accepted": [
             "Compare the total workload before expanding.",
-            "Compare the overall workload before expanding the scheme."
+            "Compare the overall workload before expanding the scheme.",
+            "Compare the overall workload before expanding.",
+            "Before expanding, compare the total workload."
           ],
           "model": "Compare the total workload before expanding.",
           "meaning": "Hãy so sánh tổng khối lượng công việc trước khi mở rộng.",
-          "note": "Total hoặc overall workload đều bao quát các phần công việc.\nCách viết khác: Compare the overall workload before expanding the scheme."
+          "note": "Total hoặc overall workload đều bao quát các phần công việc.\nCách viết khác: Compare the overall workload before expanding the scheme.",
+          "contrast": {
+            "example": "Compare the total workload after expanding.",
+            "original": "after",
+            "replacement": "before",
+            "reason": "Before expanding yêu cầu so sánh trước khi mở rộng."
+          },
+          "illustration": "report"
         },
         {
           "prompt": "Keep both options open during the trial period.",
@@ -2429,11 +2573,20 @@
           "hint": "Giữ “chưa” bằng not yet.",
           "accepted": [
             "The data do not yet show why customers gave up.",
-            "The data don’t yet explain why customers abandoned the process."
+            "The data don’t yet explain why customers abandoned the process.",
+            "The data don't yet show why customers abandoned the process.",
+            "The data have yet to reveal why customers gave up."
           ],
           "model": "The data do not yet show why customers gave up.",
           "meaning": "Dữ liệu chưa cho biết vì sao khách đã bỏ dở.",
-          "note": "Gave up và abandoned the process đều nói về việc bỏ dở.\nCách viết khác: The data don’t yet explain why customers abandoned the process."
+          "note": "Gave up và abandoned the process đều nói về việc bỏ dở.\nCách viết khác: The data don’t yet explain why customers abandoned the process.",
+          "contrast": {
+            "example": "The data already show why customers gave up.",
+            "original": "already show",
+            "replacement": "do not yet show",
+            "reason": "Do not yet show cho biết vẫn chưa có lời giải. Already show lại khẳng định dữ liệu đã cho thấy nguyên nhân."
+          },
+          "illustration": "report"
         },
         {
           "prompt": "We should distinguish a clear pattern from a proven cause.",
@@ -2573,11 +2726,20 @@
           "hint": "Giữ điều kiện cần bằng only if.",
           "accepted": [
             "We should expand the trial only if the report accounts for user time.",
-            "We should extend the pilot only if the report takes user time into account."
+            "We should extend the pilot only if the report takes user time into account.",
+            "We should expand the pilot only if the report takes user time into account.",
+            "We should extend the trial only if the report accounts for users' time."
           ],
           "model": "We should expand the trial only if the report accounts for user time.",
           "meaning": "Chỉ nên mở rộng thử nghiệm nếu báo cáo tính đến thời gian của người dùng.",
-          "note": "Account for và take into account đều có nghĩa tính đến trong câu này.\nCách viết khác: We should extend the pilot only if the report takes user time into account."
+          "note": "Account for và take into account đều có nghĩa tính đến trong câu này.\nCách viết khác: We should extend the pilot only if the report takes user time into account.",
+          "contrast": {
+            "example": "We should expand the trial even if the report accounts for user time.",
+            "original": "even if",
+            "replacement": "only if",
+            "reason": "Only if yêu cầu báo cáo phải tính cả thời gian người dùng trước khi mở rộng."
+          },
+          "illustration": "report"
         },
         {
           "prompt": "A lower figure can conceal costs shifted to other people.",

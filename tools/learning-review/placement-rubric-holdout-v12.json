@@ -1,0 +1,122 @@
+[
+  {
+    "id": "A1-complete",
+    "taskId": "adult-0-write",
+    "response": "Would you like to play chess with me this Wednesday?",
+    "expected": [
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A1-partial",
+    "taskId": "adult-0-write",
+    "response": "Let's play chess together. I'm busy on Friday.",
+    "expected": [
+      "met",
+      "conflict"
+    ]
+  },
+  {
+    "id": "A2-complete",
+    "taskId": "adult-2-write",
+    "response": "I cannot attend this week because my son is ill. When will the club meet again?",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "A2-partial",
+    "taskId": "adult-2-write",
+    "response": "I cannot attend this week because my son is ill. Thank you for understanding.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "B1-complete",
+    "taskId": "adult-4-write",
+    "response": "The community sports day is moving indoors because of heavy rain. We will meet in Cedar Hall. Please bring clean shoes.",
+    "expected": [
+      "met",
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B1-partial",
+    "taskId": "adult-4-write",
+    "response": "The community sports day is moving indoors because of rain. Please bring clean shoes.",
+    "expected": [
+      "met",
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-complete",
+    "taskId": "adult-6-write",
+    "response": "Free classes let low-income families take part, but the centre would lose fee income. I would waive fees for beginners only so that existing courses still fund the programme.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "B2-partial",
+    "taskId": "adult-6-write",
+    "response": "Free classes let families on low incomes join. I recommend free beginner classes to make participation easier.",
+    "expected": [
+      "met",
+      "missing",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-complete",
+    "taskId": "adult-8-write",
+    "response": "Shorter waits suggest that the clinic uses its capacity more efficiently. More missed appointments may indicate that the new booking process excludes some patients. I would investigate whether reminders reach older patients.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C1-partial",
+    "taskId": "adult-8-write",
+    "response": "Shorter waits suggest better use of capacity. Rising no-shows could indicate that patients struggle with the new booking process.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  },
+  {
+    "id": "C2-complete",
+    "taskId": "adult-10-write",
+    "response": "A single score makes schools easy to compare but cannot capture every aspect of teaching. Advocates say parents need simplicity, yet a clear summary can preserve nuance. Publish separate measures of attainment and progress alongside confidence intervals.",
+    "expected": [
+      "met",
+      "met",
+      "met"
+    ]
+  },
+  {
+    "id": "C2-partial",
+    "taskId": "adult-10-write",
+    "response": "A single score improves comparability but overlooks important differences in school context. Advocates value simplicity, yet a neat ranking can conceal unequal starting points.",
+    "expected": [
+      "met",
+      "met",
+      "missing"
+    ]
+  }
+]

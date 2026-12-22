@@ -29,7 +29,7 @@ try {
     const rows = task.criteria.map((_, i) => String.raw`"{" ws "\"id\"" ws ":" ws "${i + 1}" ws "," ws "\"status\"" ws ":" ws judgment ws "}"`);
     await writeFile(gbnf, grammar.replace('REQUIRED_ROWS', rows.join(' ws "," ws ')));
     const payload = JSON.stringify({
-      task: task.prompt, response: sample.response, criteria: task.criteria.map((idea, index) => (index + 1) + '. ' + idea),
+      task: sample.prompt ?? task.prompt, response: sample.response, criteria: task.criteria.map((idea, index) => (index + 1) + '. ' + idea),
     });
     await writeFile(request, '<|im_start|>system\n'+prompt+'<|im_end|>\n<|im_start|>user\n'+payload+'<|im_end|>\n<|im_start|>assistant\n');
     try {

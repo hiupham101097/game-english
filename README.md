@@ -13,6 +13,14 @@ Unity và NestJS nằm chung một repo Git để có thể cập nhật cùng t
 | Khung xác thực | Đăng ký, đăng nhập và đọc hồ sơ của chính tài khoản bằng JWT; request sai bị từ chối. |
 | CI | Workflow GitHub Actions chạy build TypeScript và kiểm thử API với PostgreSQL. |
 
+### Bài luyện bổ sung
+
+Quản trị viên dùng [trang soạn nghe, nói, viết](https://english-adventure-studio.hieupham101097.workers.dev/activities.html). Sau khi xuất bản, người chơi đăng nhập lại rồi chọn **Thư viện → Luyện thêm**. Xem [hướng dẫn và giới hạn](content-studio/DEPLOY.md).
+
+### Tiến độ theo tài khoản
+
+Đăng nhập trên web để xem kết quả Thư viện theo hồ sơ, nhóm tuổi và cấp độ. Xem [quy tắc tính ngày ôn](content-studio/DEPLOY.md#tiến-độ-học). Dữ liệu cũ giữ nguyên số lượt luyện. Không suy ra kết quả ngày 1, 7, 30 từ các lượt trước khi có tính năng này.
+
 ### Chạy bản Windows
 
 Mở `Builds/Windows/BanTong/EnglishAdventureWorld.exe`. Khi chép sang máy khác, giải nén toàn bộ `Builds/EnglishAdventureWorld-BanTong-Windows-x64.zip` rồi mở file game trong thư mục giải nén. [Tệp cần có trong bản Windows Unity](https://docs.unity.com/en-us/engine/6000.5/manual/platform-specific/windows/standalone-binaries)
@@ -21,22 +29,27 @@ Mở `Builds/Windows/BanTong/EnglishAdventureWorld.exe`. Khi chép sang máy kh�
 
 1. Trong Unity Hub, cài Editor `6000.5.8f1` và kích hoạt license.
 2. Dùng **Add → Add project from disk** và chọn thư mục gốc của repo. Mở `Assets/_Project/Scenes/Bootstrap.unity` rồi nhấn Play. Starter Village là cảnh 2D nhìn từ trên xuống, có đường từ cổng vào quảng trường. Mira trong làng và trong hội thoại dùng cùng một hình.
-3. Lần đầu, chọn độ tuổi, mục tiêu và cấp đang học. Chọn **Làm bài đánh giá** để thử từ A1. Mỗi cấp có đề Nghe, Nói, Đọc và Viết riêng. Bạn có thể thử cấp kế tiếp khi cả bốn phần đạt yêu cầu. Chọn **Tới menu chính** để lưu. Hồ sơ cũ vẫn mở được. Dùng **Đánh giá lại** để đổi thông tin hoặc làm lại bài thử.
+3. Lần đầu, chọn độ tuổi, mục tiêu và cấp muốn thử. Mọi lựa chọn đều mở bài đánh giá Nghe, Nói, Đọc và Viết. **Làm bài đánh giá** bắt đầu từ A1. Phải trả lời Nghe và Đọc trước khi lưu, trừ khi không tải được tệp nghe. Thiếu micro hoặc chưa nộp bài viết sẽ được ghi là chưa đánh giá. Nếu chưa đủ bằng chứng ở A1, game cho phép bắt đầu tạm ở mức cơ bản. Nếu chưa đạt cấp cao hơn, game giữ cấp đã đạt trong cùng lượt hoặc đề nghị thử đề thấp hơn. Chỉ khi đạt cả bốn kỹ năng mới có thể thử cấp tiếp theo. Chọn **Tới menu chính** để lưu. Hồ sơ cũ vẫn mở được qua menu và có thể chọn **Đánh giá lại**.
+   - **Đổi hồ sơ** ở màn hình chọn tuổi hoặc menu chính cho phép chọn một trong ba người chơi. Người chơi 1 giữ dữ liệu từ phiên bản cũ. Mỗi người có kết quả đánh giá, lượt đề, tiến độ học, bản nháp, trận đấu và huy hiệu riêng. Game nhớ lựa chọn trên tài khoản Windows hiện tại. Ai dùng chung tài khoản Windows cũng có thể chuyển hồ sơ.
 4. Dùng **WASD**, phím mũi tên hoặc các nút trên màn hình. Đi tới Mira ở quảng trường, bấm **Gặp Mira** hoặc **E**. Từ màn Learning, chọn **Về làng**. Dùng **Về menu** để quay về menu hoặc **Esc** để quay lại.
 
-Thư viện ở bên trái quảng trường có sáu cấp **A1, A2, B1, B2, C1, C2**. Mục **Bài của bạn** mở cấp đã chọn hoặc được gợi ý. Bài nói và viết theo hồ sơ dùng tình huống phù hợp với độ tuổi và mục tiêu. Bài nghe và đọc dùng bộ câu cùng cấp. Bản nháp và tiến độ nói, viết lưu riêng theo chủ đề. Bài đầu vào có hai bộ luân phiên cho mỗi cấp và từng nhóm tuổi dưới 13, 13–17, từ 18 tuổi. Nếu bỏ qua độ tuổi, game dùng đề tình huống chung. Phần Nói dùng micro, phần Viết yêu cầu tự viết, và cả hai dùng bộ đánh giá AI cục bộ. Chọn **Xem nhận xét** ở cuối bài để đối chiếu đáp án Nghe và Đọc, xem lỗi Nói và Viết, cấu trúc, nghĩa ví dụ và cách dùng thì. Phần bỏ qua hoặc chưa chấm được hiện **Chưa đánh giá**. Kết quả gợi ý cấp bắt đầu trong game. [Khung CEFR của Hội đồng châu Âu](https://rm.coe.int/common-european-framework-reference-for-languages-learning-teaching/16809ea0d4)
+Thư viện ở bên trái quảng trường có sáu cấp **A1, A2, B1, B2, C1, C2**. Mục **Bài của bạn** mở cấp đã chọn hoặc được gợi ý. Bài nói và viết theo hồ sơ dùng tình huống phù hợp với độ tuổi và mục tiêu. Bài nghe và đọc dùng bộ câu cùng cấp. Bản nháp và tiến độ nói, viết lưu riêng theo chủ đề. Bài đầu vào có 54 đề. Mỗi nhóm tuổi dưới 13, 13–17 và từ 18 tuổi có ba đề ở mỗi cấp A1–C2. Game ghi nhớ lượt đề riêng theo tuổi và cấp. Mỗi lần bắt đầu lại ở cấp đó sẽ chuyển sang đề tiếp theo, sau đề thứ ba sẽ quay lại đề đầu. Quay lại giữa các kỹ năng trong cùng đề vẫn giữ nguyên nội dung. Nếu bỏ qua độ tuổi, game dùng đề tình huống chung. Phần Nói dùng micro, phần Viết yêu cầu tự viết, và cả hai dùng bộ đánh giá AI cục bộ. Chọn **Xem nhận xét** ở cuối bài để đối chiếu đáp án Nghe và Đọc, xem lỗi Nói và Viết, cấu trúc, nghĩa ví dụ và cách dùng thì. Phần bỏ qua hoặc chưa chấm được hiện **Chưa đánh giá**. Kết quả gợi ý cấp bắt đầu trong game. [Khung CEFR của Hội đồng châu Âu](https://rm.coe.int/common-european-framework-reference-for-languages-learning-teaching/16809ea0d4)
+
+Trong **Thư viện → Tiến bộ**, mỗi cấp có lịch cho Nghe, Nói, Đọc và Viết. Chọn kỹ năng để luyện. Game ưu tiên bài đến hạn, sau đó đến kỹ năng chưa tự làm và kỹ năng có tỷ lệ tự làm đúng thấp. Lịch tính từ lần tự làm đúng đầu tiên, với các mốc 1, 7 và 30 ngày. Khi tự làm sai, game hẹn ôn lại ngày hôm sau. Lượt dùng trợ giúp được đếm riêng. Kết quả AI chưa đủ căn cứ không tính là sai. Bảng chỉ ghi hoạt động Thư viện từ phiên bản này, không suy điểm từ huy hiệu.
 
 Mỗi cấp trong Thư viện có hai bài liền nhau, mỗi bài gồm bốn kỹ năng. Chọn **Bài tiếp theo** để luyện một tình huống mới cùng cấp. Bản nháp và tiến độ của hai bài lưu riêng. **Tra cứu** trong từng bài mở mục tiêu, cách làm bốn kỹ năng, từ vựng trọng tâm với phiên âm Anh Mỹ, từ loại, nghĩa, cách kết hợp từ và ví dụ có dịch, cùng cấu trúc ngữ pháp có ví dụ. Quay lại từ tra cứu giữ lời thoại đang xem hoặc bản nháp đang viết. Audio của sáu bài tiếp theo dùng giọng Piper LJSpeech Medium. [Nguồn giọng đọc](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD)
 
-Chọn **Ôn nhanh** trong bài học để làm các câu chọn đáp án, xếp câu, điền từ, tự dịch Anh–Việt và viết lại câu từ trí nhớ. Bộ câu dựa trên cấp đang mở và nhóm tuổi trong hồ sơ. Vườn học, đường mòn hoặc quảng trường minh họa tình huống. Có thể mở gợi ý khi cần. Sau mỗi câu, game hiện phần đã trả lời, câu mẫu, bản dịch và chú thích. **Ôn câu cần xem lại** gom các câu còn khác mẫu trong lượt hiện tại. Bản dịch hoặc câu viết khác mẫu được đưa ra để tự đối chiếu với những ý và cấu trúc cần giữ.
+Chọn **Ôn nhanh** trong bài học để làm các câu chọn đáp án, xếp câu, điền từ, tự dịch Anh–Việt và viết lại câu từ trí nhớ. Bộ câu dựa trên cấp đang mở và nhóm tuổi trong hồ sơ. Tranh minh họa thay đổi theo câu hỏi trong vườn học, trên đường mòn và trong làng. Ví dụ, ở B1 người lớn, câu về máy in dùng tranh văn phòng, còn câu nhận đơn hàng dùng tranh quầy giao hàng. Có thể mở gợi ý khi cần. Sau mỗi câu, game hiện phần đã trả lời, câu mẫu, bản dịch và chú thích. **Ôn câu cần xem lại** gom các câu còn khác mẫu trong lượt hiện tại. Bản dịch hoặc câu viết khác mẫu được đưa ra để tự đối chiếu với những ý và cấu trúc cần giữ.
 
-**Luyện theo chặng** có ba chặng ngắn và một chặng tổng hợp. **Từ vựng và đọc** ghép từ với nghĩa và tìm ý trong đoạn đọc. **Nghe và nói** nghe chọn ý, nghe chép chính tả và nói lại câu mẫu qua micro. **Hội thoại và viết** chọn lời đáp, sửa câu và dịch Việt–Anh. **Luyện tổng hợp** xen kẽ cả tám dạng. Nút **Ôn lỗi đã lưu** mở các dạng còn cần luyện theo cấp và nhóm tuổi, kể cả lượt nói bỏ qua. Sau khi mở lại game, vào lại Thư viện và cấp đang học để tiếp tục ôn. Phần nói lại dùng bộ nhận dạng lời có sẵn trong bản Windows để đối chiếu từ và thứ tự từ; kết quả này chỉ mô tả lời được nhận dạng.
+Trong **Tự dịch**, **Viết lại câu** và **Dịch Việt–Anh**, mỗi câu có ít nhất ba cách trả lời được chấp nhận. Nếu khớp một lỗi đã biết, game chỉ rõ phần cần sửa và lý do. Câu chưa nhận ra được đưa ra để đối chiếu. Mở **Ôn hôm nay** ở cùng cấp để luyện lại lỗi đã biết từ ngày hôm sau. Mỗi chiều dịch và bài viết có lịch riêng theo nhóm tuổi và cấp. Nếu tự làm đúng, lần sau cách 3 ngày, rồi 7 ngày. Khi dùng gợi ý hoặc lặp lại lỗi đã biết, bài quay lại sau 1 ngày. Câu chưa xác định không thay đổi lịch. Game lưu lịch ôn, không lưu nội dung câu trả lời trong lịch.
+
+**Luyện theo chặng** có ba chặng ngắn và một chặng tổng hợp. **Từ vựng và đọc** ghép từ với nghĩa và tìm ý trong đoạn đọc. **Nghe và nói** nghe chọn ý, nghe chép chính tả và nói lại câu mẫu qua micro. **Hội thoại và viết** chọn lời đáp, sửa câu và dịch Việt–Anh. **Luyện tổng hợp** xen kẽ cả tám dạng. Nút **Ôn câu đã lưu** mở các dạng còn cần luyện theo cấp và nhóm tuổi, kể cả lượt nói bỏ qua. Sau khi mở lại game, vào lại Thư viện và cấp đang học để tiếp tục ôn. Phần nói lại dùng bộ nhận dạng lời có sẵn trong bản Windows để đối chiếu từ và thứ tự từ; kết quả này chỉ mô tả lời được nhận dạng.
 
 Trên Windows, dùng phím mũi tên để chuyển giữa các đáp án trong Thư viện. Vạch ở cạnh trái cho biết nút đang được chọn. Khi phần giải thích dài hơn khung, dùng con lăn chuột hoặc kéo thanh cuộn bên phải để đọc tiếp.
 
 Trong **Luyện theo chặng → Buổi học 4 kỹ năng**, xem cụm từ trọng tâm, câu mẫu có bản dịch và cách phân biệt với cụm dễ nhầm. Buổi học nối bài Nghe và Đọc với hai nhiệm vụ mở cùng chủ đề. Phần Nói mở micro và hiển thị lời nhận dạng để tự đối chiếu với ý cần có. Phần Viết hiện bài đã nhập, câu mẫu và bản dịch để tự so sánh. Cuối buổi, chọn kỹ năng muốn học tiếp. Game lưu lựa chọn theo cấp và nhóm tuổi, rồi hiện nút mở thẳng kỹ năng đó ở lần sau.
 
-Trong **Thư viện → A1–C2 → Ôn hôm nay**, game hẹn ôn khi bạn chọn sai ở phần Nghe hoặc Đọc của bài học hoặc ở lần trả lời đầu trong chặng. Hai kỹ năng có lịch riêng trên máy theo nhóm tuổi và cấp. Nếu cả hai đến hạn, game ưu tiên mục tiêu bạn chọn rồi đến bài quá hạn lâu hơn. Khi chưa có bài Nghe hoặc Đọc đến hạn, bạn có thể mở mục tiêu đã lưu hoặc bắt đầu buổi học bốn kỹ năng.
+Trong **Thư viện → A1–C2 → Ôn hôm nay**, game hẹn ôn khi bạn chọn sai ở phần Nghe hoặc Đọc của bài học hoặc ở lần trả lời đầu trong chặng. Hai kỹ năng có lịch riêng trên máy theo nhóm tuổi và cấp. Nếu cả hai đến hạn, game ưu tiên mục tiêu bạn chọn rồi đến bài quá hạn lâu hơn. Khi chưa có bài Nghe, Đọc, Dịch hoặc Viết đến hạn, bạn có thể mở mục tiêu đã lưu hoặc bắt đầu buổi học bốn kỹ năng.
 
 Mỗi kỹ năng Nghe và Đọc có một bài riêng theo nhóm tuổi và hai bài chung theo cấp để luân phiên. Khi bạn không cung cấp tuổi, game dùng tình huống của nhóm thiếu niên và lưu lịch riêng. Lịch cũ vẫn giữ bài đã hẹn. Chọn sai thì ôn lại hôm sau. Tự trả lời đúng khi ôn thì lần sau cách 3 ngày, sau đó 7 ngày. Nếu chưa bật âm thanh hoặc đã mở lời thoại, trả lời đúng bài Nghe vẫn được hẹn lại hôm sau. Game ghi nhận thao tác bật âm thanh, chưa xác định bạn nghe hết đoạn. Lịch này không thay đổi cấp tiếng Anh.
 
@@ -48,6 +61,8 @@ Trong bài Đọc, chọn **Đọc thành tiếng**. Trong bài Nói, chọn **N
 
 Trong **Viết**, bài đầu mỗi cấp có đề theo chủ đề và hai dạng văn bản phù hợp với cấp. Bài tiếp theo có một đề mới gắn với tình huống của bài. Xem các ý cần có, rồi viết câu trả lời. **Kiểm tra bài** dùng mô hình trên máy để xem ngữ pháp và mức độ đáp ứng đề. **Xem bài mẫu** cho phép tự đối chiếu. Bản nháp lưu theo đề, cấp và hồ sơ luyện tập.
 
+Trong Thư viện, **Đã xem mẫu** chỉ ghi nhận bạn đã mở mẫu. **Chưa chấm** nghĩa là có câu trả lời nhưng chưa đủ căn cứ đánh giá. **Cần sửa** nghĩa là bộ chấm tìm thấy lỗi. **Đã đạt** được giữ khi đã có một lần đạt yêu cầu của kỹ năng trong bài đó. Dấu ✓ trên cấp cần đủ bốn kỹ năng ở cả hai bài. Các lượt Nói, Viết từ bản trước hiển thị **Lịch sử cũ** vì dữ liệu cũ không phân biệt xem mẫu và làm bài. Bản nháp vẫn được giữ. Trong buổi học bốn kỹ năng, phần tự đối chiếu Nói và Viết hiển thị **Có bài, chưa chấm**.
+
 Windows dùng Whisper và Qwen chạy cục bộ, gồm các mô hình đi kèm bản tổng. Game giữ âm thanh trong bộ nhớ khi thu và xóa các tệp tạm sau lượt nhận dạng. Phản hồi ngữ pháp và ý nghĩa dựa trên bản nhận dạng tự động. Phần đọc thành tiếng đối chiếu từ và thứ tự, còn độ chính xác phát âm từng âm cần một phương pháp đánh giá riêng. [Whisper](https://github.com/ggml-org/whisper.cpp) · [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)
 
 Đi xuống cuối đường quảng trường và chọn **Ra vườn học**. Góc bên trái vào bài nói, góc bên phải vào bài viết. Đi lên đầu đường để trở về quảng trường. Bấm **E** hoặc nút tương ứng khi đến gần.
@@ -58,9 +73,23 @@ Trên PC, dùng **WASD** hoặc các phím mũi tên để di chuyển. Cụm n�
 
 Trong **Hầm ngục**, nghe **Đá vọng âm** rồi đi tới cửa được chỉ dẫn trong ba cửa **Crystal Door**, **Flame Door** và **Pillar Door**. Cửa đúng nâng song sắt để bạn bước qua. Tới Vệ Binh Đá, nghe mật lệnh rồi chạm hai biểu tượng theo thứ tự để mở cổng trên. Mỗi cấp A1–C2 có hai đoạn nghe riêng, có nút nghe lại và lời thoại tùy chọn. Mười hai clip tiếng Anh Mỹ đi kèm game được tạo bằng Piper LJSpeech Medium. [Model card của giọng đọc](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD)
 
-Ở **Chiến trường**, mỗi câu đọc đúng phá một lớp khiên. Tiến độ lưu riêng theo khu và cấp tiếng Anh. Có thể quay lại khỏi thử thách hoặc **Về vườn** từ mỗi khu.
+Chọn **Nhiệm vụ** ở góc trên bên phải của Rừng, Hầm ngục hoặc Chiến trường để xem mục tiêu. Sau khi vượt ải, mở lại nút này để đối thoại với quái canh giữ khu vực. Chọn đúng hai lời đáp tiếng Anh để nhận huy hiệu. Chọn **Để sau** để giữ lượt đã vượt qua. Mở lại nhiệm vụ đã hoàn thành để xem lời thoại và cách dùng từ.
+
+Chọn **Luyện nói** trong bộ huy hiệu để đọc lại từng lời đáp hoặc **Tự trả lời** theo tình huống mới. Game ưu tiên câu từng chọn sai và chưa đọc khớp mẫu. Khi bạn chọn **Kiểm tra**, bộ nhận dạng trên máy đối chiếu câu đọc với văn bản hoặc gửi lời nhận dạng tới mô hình cục bộ để nhận xét ngữ pháp và ý của câu tự nói. Bạn có thể nghe bản ghi và xem lời nhận dạng. Chỉ kết quả đạt mới đánh dấu bài luyện. Đọc khớp từ chưa đo được độ chính xác từng âm. Trạng thái luyện nói được lưu theo người chơi, khu và cấp, độc lập với huy hiệu và kết quả đầu vào.
+
+Mỗi cấp A1–C2 có ba huy hiệu riêng gồm Lá Rừng, Đá Vọng Âm và Khiên Cổ. Mỗi huy hiệu cho phép hồi một máu mỗi trận. Khi còn một hoặc hai máu, chọn **Hồi 1 máu** dưới thanh máu. Số trên nút là lượt hồi còn lại. Rút lui giữ số lượt đã dùng. Khi đấu lại sau thất bại hoặc bắt đầu trận mới, bạn được dùng lại các huy hiệu. Huy hiệu lưu theo cấp trên máy và không thay đổi kết quả đánh giá tiếng Anh.
+
+Ở **Chiến trường**, đến gần Giáp Cổ và chọn **Thách đấu**. Đọc chỉ dẫn tiếng Anh rồi chọn đáp án để tấn công. Mỗi câu đúng phá một lớp khiên. Nếu sai, Giáp Cổ phản công và bạn mất một máu. Chọn **Đỡ đòn** trước khi trả lời để chặn phản công ở lượt đó. Bạn chỉ có một lần đỡ mỗi trận, kể cả khi trả lời đúng. Khi hết ba máu, chọn **Đấu lại**. Lớp khiên đã phá trong thử thách chính vẫn được lưu theo cấp.
+
+Sau khi chiến thắng, chọn **Đấu luyện** ngay trên Chiến trường để luyện Nghe rồi Đọc ở cấp hiện tại. Bật đoạn nghe để mở các lựa chọn. Mỗi trận thắng chuyển sang bộ đề tiếp theo trong vòng ba bộ, gồm một bộ theo tuổi và hai bộ dùng chung. Câu sai được đưa vào lịch ôn của kỹ năng tương ứng. Rút lui giữ nguyên máu, số lớp khiên đã phá và lượt đỡ. Nếu đã bấm đỡ nhưng chưa trả lời, đòn đỡ vẫn có hiệu lực khi quay lại. Lượt Nghe chưa trả lời cần phát lại đoạn nghe. Nếu đã qua Nghe, bạn tiếp tục từ Đọc. Khi hết máu, chọn **Đấu lại** để hồi máu và nhận lại một lượt đỡ. Đấu luyện bắt đầu lại từ Nghe và chỉ đổi bộ đề khi thắng.
+
+Trạng thái trận chính lưu theo cấp cùng với tiến độ Chiến trường. Trạng thái đấu luyện lưu theo nhóm tuổi và cấp. Bản cũ chưa lưu máu và lượt đỡ sẽ tiếp tục từ lớp khiên đã lưu với ba máu và một lần đỡ.
+
+**Ôn nhanh** và **Buổi học 4 kỹ năng** dùng chín tranh chủ đề trong `Visuals/LessonScenes.png`. Mỗi hàng ứng với một nhóm tuổi, mỗi cột ứng với một cặp cấp A, B hoặc C.
 
 ### Web soạn nội dung bổ sung
+
+[Xem cách triển khai Cloudflare Workers, D1 và đồng bộ về Windows](content-studio/DEPLOY.md). Phiên bản web trên Cloudflare tách bản nháp khỏi nội dung đã xuất bản. Đăng nhập trực tiếp trong game Windows bằng tài khoản web để tải nội dung đã xuất bản và đồng bộ tiến độ ba hồ sơ. Chơi trên máy giữ riêng dữ liệu cũ.
 
 Chạy từ thư mục gốc bằng Node.js 24 rồi mở [trang soạn bài](http://127.0.0.1:4173).
 
@@ -73,6 +102,8 @@ node --env-file-if-exists=.env content-studio/server.mjs
 - Hai loại nội dung đều chọn được cấp **A1–C2**, nhóm tuổi và mục tiêu. Bấm **Lưu bản nháp** rồi **Xuất bản vào game**. Sau khi xuất bản, vào lại Thư viện hoặc xem lại kết quả đánh giá trên bản tổng.
 - Mục **Soạn nháp với AI** gửi chủ đề, cấp, nhóm tuổi và mục tiêu biên soạn để tạo đề xuất. Dùng biến môi trường `GEMINI_API_KEY` hoặc `OPENAI_API_KEY` như phần AI bên dưới. Khi có cả hai khóa, Gemini được ưu tiên. Đề xuất AI ở trong biểu mẫu cho tới khi bạn lưu.
 
+Trong **Nhiệm vụ**, chọn một khu và cấp để sửa tên quái, tên huy hiệu, hai lượt thoại, đáp án, giải thích, đề nói và ví dụ. **Lưu nháp** giữ thay đổi ở web. **Xuất bản vào game** ghi `StudioGuardians.json` vào cùng thư mục với `StudioLearning.json`. Mở lại game để đọc bản mới. Nếu tệp nhiệm vụ không hợp lệ, game dùng bộ 18 nhiệm vụ đi kèm. Huy hiệu vẫn gắn với khu và cấp, giữ hiệu lực hồi một máu mỗi trận.
+
 Web chỉ lắng nghe trên `127.0.0.1`. Bản nháp nằm trong `content-studio/data/`. Bản xuất bản nằm ở `%USERPROFILE%\AppData\LocalLow\English Adventure\English Adventure World\StudioLearning.json`. Unity trên cùng máy đọc tệp này khi mở Thư viện hoặc màn hình gợi ý sau đánh giá. Khi không có tệp hợp lệ, game dùng nội dung đi kèm. [Thư mục persistentDataPath của Unity trên Windows](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/application/persistentdatapath)
 
 Kiểm thử web dùng Microsoft Edge chạy ẩn với dữ liệu tách riêng. Lệnh dưới in đường dẫn tệp xuất bản dùng cho bộ kiểm thử Windows. Có thể đặt biến `ENGLISH_STUDIO_QA_CONTENT` bằng đường dẫn đó trước khi chạy `tools/test-windows-foundation.ps1`.
@@ -84,7 +115,7 @@ node content-studio/verify.mjs
 
 ### Bài luyện của Mira
 
-Chọn **Pre-A1** lúc thiết lập hồ sơ để gặp Mira và bắt đầu với **Bữa sáng cùng Mira**. Nếu người chơi đã trả lời nhưng sai cả Nghe và Đọc ở vòng A1, kết quả sẽ gợi ý cùng bài nhập môn. Hồ sơ từ A1 trở lên có thể mở bài qua nút **Bữa sáng cùng Mira** khi gặp NPC. Bài dùng từ *eat*, đi từ nghe và nhận diện tới chia *eat/eats*, tập hỏi qua micro hoặc tự luyện, báo lại thông tin, làm hai câu kiểm tra và ôn bằng câu mới. Game lưu bước đã hoàn thành và điểm kiểm tra theo phiên bản của đơn vị. Chọn **Học tiếp A1** để mở bài Mira đã có.
+Chọn **Pre-A1** lúc thiết lập hồ sơ và làm bài đầu vào cơ bản để gặp Mira và bắt đầu với **Bữa sáng cùng Mira**. Nếu người chơi đã trả lời nhưng sai cả Nghe và Đọc ở vòng A1, kết quả sẽ gợi ý cùng bài nhập môn. Hồ sơ từ A1 trở lên có thể mở bài qua nút **Bữa sáng cùng Mira** khi gặp NPC. Bài dùng từ *eat*, đi từ nghe và nhận diện tới chia *eat/eats*, tập hỏi qua micro hoặc tự luyện, báo lại thông tin, làm hai câu kiểm tra và ôn bằng câu mới. Game lưu bước đã hoàn thành và điểm kiểm tra theo phiên bản của đơn vị. Chọn **Học tiếp A1** để mở bài Mira đã có.
 
 Đơn vị này dùng dữ liệu [MiraBreakfast.json](Assets/_Project/Resources/MiraBreakfast.json) và bốn clip tiếng Anh tổng hợp bằng giọng tiếng Anh Mỹ cài sẵn trên Windows. Mỗi hoạt động có mã, giai đoạn, cấp, mục tiêu, cách chấm và giải thích nếu áp dụng. Phần kiểm tra viết dùng câu có yêu cầu từ cụ thể và chấp nhận các trật tự đúng đã ghi trong dữ liệu. Luyện nói qua micro đối chiếu từ trong câu. Hai câu kiểm tra đo mục tiêu của đơn vị.
 
@@ -119,6 +150,10 @@ Trong Editor, mở **Test Runner → PlayMode** và chạy `FoundationFlowTests`
 ```powershell
 ./tools/test-windows-foundation.ps1 -EditorPath 'C:/Program Files/Unity/Hub/Editor/6000.5.8f1/Editor/Unity.exe'
 ```
+
+Bài kiểm tra nhiệm vụ dùng ba lần mở bản QA riêng. Mỗi lần kiểm tra 3 hồ sơ × 6 cấp × 3 khu với trạng thái đã vượt ải. Các tệp `guardians-save.csv`, `guardians-resume.csv`, `guardians-completed.csv` ghi tiến độ trước và sau từng lượt. Chạy `./tools/check-guardian-runs.ps1 -Folder <thư-mục-báo-cáo>` để kiểm tra lại. Khi đặt `ENGLISH_SPEECH_QA_ROOT` và `ENGLISH_SPEECH_QA_FIXTURES`, lượt save dùng thêm WAV. Nếu có `guardian-reply.wav`, cần cả `speaking-off-topic.wav` để kiểm tra cặp câu đúng và lạc đề của Chiến trường A1.
+
+Dùng `python tools/speech/make-acceptance-audio.py <đường-dẫn-en_US-ljspeech-medium.onnx>` trong môi trường có `piper_tts` để tạo WAV thử nghiệm. Trỏ `ENGLISH_SPEECH_QA_FIXTURES` tới thư mục đầu ra và `ENGLISH_SPEECH_QA_ROOT` tới thư mục LocalSpeech của bản Windows. Khi có `solo-a1.wav`, lượt lưu thử thêm bảy bản ghi và ba bài viết đã gán kết quả mong đợi. Đây là kiểm tra hồi quy bằng giọng tổng hợp. Đánh giá chất lượng phát âm thực tế cần dữ liệu giọng người học.
 
 Để tạo bản tổng Windows x64 từ thư mục gốc, dùng Node.js 24 để tải bộ xử lý giọng nói và chạy PowerShell để đóng gói. Chương trình lưu các bản Windows trước đó bên dưới `Logs/windows-release-history/` sau khi kiểm tra bản mới.
 

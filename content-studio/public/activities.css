@@ -1,0 +1,10 @@
+[hidden],#fields fieldset[hidden],#fields label[hidden]{display:none!important}
+#preview{width:100%;min-width:0}#footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#remove,#message{color:var(--danger)}#message{margin:14px 0 0}
+.tabs{flex-wrap:wrap}.quest-layout>*{min-width:0}
+#fields textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--paper);width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+#count{font-size:14px}
+@media(max-width:760px){.top-inner,.release{flex-wrap:wrap}.picker{grid-template-columns:minmax(0,1fr)}.top{position:static}}
+#remove{padding:10px 16px;border:1px solid currentColor;border-radius:8px;background:transparent;font-weight:600}
+#editor legend,.work-heading h1{font-family:var(--font)}
+@media(max-width:540px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs a{text-align:center}.top-inner{gap:10px}.top #logout{font-size:13px}}

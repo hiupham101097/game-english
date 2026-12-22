@@ -43,7 +43,7 @@ namespace EnglishAdventure.Presentation
         private string pairFeedback = "";
         private string draft = "";
         private bool guided;
-        private int guidedCompleted;
+        private int guidedCorrect, guidedSubmitted;
 
         internal LibraryCourse(FoundationUi ui, DrillSet set, AgeBand age, Action exit, GuidedLesson guidedLesson)
         {
@@ -57,8 +57,8 @@ namespace EnglishAdventure.Presentation
 
         private CourseMode Mode => steps[position];
         private DrillItem Item => set.items[(int)Mode];
-        private int Completed => PlayerPrefs.GetInt(progressKey) & Mask;
-        private int Pending => (PlayerPrefs.GetInt(progressKey) >> PendingShift) & Mask;
+        private int Completed => LearnerPrefs.GetInt(progressKey) & Mask;
+        private int Pending => (LearnerPrefs.GetInt(progressKey) >> PendingShift) & Mask;
 
         internal static bool UsesChoices(CourseMode mode) => mode == CourseMode.Read || mode == CourseMode.Dialogue ||
             mode == CourseMode.Edit || mode == CourseMode.Listen;
@@ -76,7 +76,7 @@ namespace EnglishAdventure.Presentation
         internal void ShowGuidedIntro()
         {
             back = ShowMenu;
-            int focus = PlayerPrefs.GetInt(progressKey + ".focus", -1);
+            int focus = LearnerPrefs.GetInt(progressKey + ".focus", -1);
             bool validFocus = focus >= 0 && focus < GuidedSteps.Length;
             ui.ShowGuidedIntro(set, guidedLesson, validFocus ? SkillNames[focus] : null,
                 () => Start(GuidedSteps, true), validFocus ? () => Start(new[] { GuidedSteps[focus] }, true) : null, ShowMenu);
@@ -94,7 +94,7 @@ namespace EnglishAdventure.Presentation
         private void Start(CourseMode[] selectedSteps, bool guided = false)
         {
             this.guided = guided;
-            guidedCompleted = 0;
+            guidedCorrect = guidedSubmitted = 0;
             steps = selectedSteps;
             position = 0;
             ResetInput();
@@ -168,15 +168,26 @@ namespace EnglishAdventure.Presentation
                 new SkillReview(age, set.level, Mode == CourseMode.Listen ? PracticeSkill.Listening : PracticeSkill.Reading)
                     .Mistake(true);
             answered = true;
-            Record(correct);
-            if (guided) SetGuidedEvidence(correct);
+            bool openTranslation = Mode == CourseMode.Translate;
+            bool unverified = openTranslation && !correct && !Item.KnownError(answer);
+            if (openTranslation && !correct && !unverified)
+                OpenAnswerReview.Schedule(age, set.level, OpenAnswerReview.TranslateToEnglish);
+            // A different translation is worth reviewing, but cannot revoke a previous success.
+            if (!unverified || (Completed & Bit(Mode)) == 0) Record(correct);
+            if (guided) SetGuidedCorrect(correct);
             string title = correct ? "Đúng" : Mode == CourseMode.Translate ? "Đối chiếu bản dịch" : "Thử lại câu này";
             string body = $"Bạn trả lời · {answer.Trim()}\nMẫu · {Item.model}\nNghĩa · {Item.meaning}\n\n{Item.note}";
+            if (!correct && !openTranslation)
+                body = (UsesChoices(Mode) ? $"Bạn chọn sai · {answer.Trim()}\nĐáp án · {Item.model}" :
+                    AnswerFeedback.Compare(answer,Item.model,"")) + $"\nNghĩa · {Item.meaning}\n\n{Item.note}";
             if (UsesChoices(Mode))
                 body += "\n\n" + string.Join("\n", Item.choices.Select((choice, i) => $"{choice}\n{Item.choiceNotes[i]}"));
             if (Mode == CourseMode.Listen) body += "\n\nLời nghe · " + Item.passage;
-            if (Mode == CourseMode.Translate && !correct)
-                body += "\n\nCách diễn đạt khác mẫu vẫn có thể đúng nếu giữ đủ nghĩa.";
+            if (openTranslation)
+            {
+                if (!correct && !unverified) title = "Chỗ cần sửa";
+                body = Item.ExplainOpenAnswer(answer, correct);
+            }
             ShowResult(title, body, ShowStep);
         }
 
@@ -189,19 +200,26 @@ namespace EnglishAdventure.Presentation
                 recorded: result => ReviewGuidedResponse(task, result.Transcript));
         }
 
+        internal static bool HasGuidedResponse(string response) =>
+            !string.IsNullOrWhiteSpace(response) && response.Any(c => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z');
+
         private void ReviewGuidedResponse(GuidedTask task, string response)
         {
-            if (string.IsNullOrWhiteSpace(response)) return;
-            SetGuidedEvidence(true);
+            if (!HasGuidedResponse(response))
+            {
+                ShowResult("Chưa có câu trả lời", "Hãy thử lại bằng một câu tiếng Anh.", ShowStep);
+                return;
+            }
+            guidedSubmitted |= 1 << GuidedSkill;
             string label = Mode == CourseMode.GuidedSpeak ? "Lời nhận dạng" : "Bài của bạn";
             ShowResult("Tự đối chiếu " + SkillNames[GuidedSkill].ToLowerInvariant(),
                 $"{label} · {response.Trim()}\n\nTự kiểm · {task.checklist}\n\nMẫu · {task.model}\nNghĩa · {task.translation}", ShowStep);
         }
 
-        private void SetGuidedEvidence(bool present)
+        private void SetGuidedCorrect(bool present)
         {
             int bit = 1 << GuidedSkill;
-            guidedCompleted = present ? guidedCompleted | bit : guidedCompleted & ~bit;
+            guidedCorrect = present ? guidedCorrect | bit : guidedCorrect & ~bit;
         }
 
         private int GuidedSkill => Array.IndexOf(GuidedSteps, Mode);
@@ -220,7 +238,7 @@ namespace EnglishAdventure.Presentation
         private void Skip()
         {
             Record(false);
-            if (guided) SetGuidedEvidence(false);
+            if (guided) SetGuidedCorrect(false);
             Advance();
         }
 
@@ -243,10 +261,10 @@ namespace EnglishAdventure.Presentation
             if (guided)
             {
                 int practiced = steps.Aggregate(0, (mask, mode) => mask | (1 << Array.IndexOf(GuidedSteps, mode)));
-                ui.ShowGuidedSummary(guidedCompleted, practiced, skill =>
+                ui.ShowGuidedSummary(guidedCorrect, guidedSubmitted, practiced, skill =>
                 {
-                    PlayerPrefs.SetInt(progressKey + ".focus", skill);
-                    PlayerPrefs.Save();
+                    LearnerPrefs.SetInt(progressKey + ".focus", skill);
+                    LearnerPrefs.Save();
                     ShowGuidedIntro();
                 }, ShowMenu);
                 return;
@@ -259,8 +277,8 @@ namespace EnglishAdventure.Presentation
             int bit = Bit(Mode);
             int completed = passed ? Completed | bit : Completed & ~bit;
             int pending = passed ? Pending & ~bit : Pending | bit;
-            PlayerPrefs.SetInt(progressKey, completed | (pending << PendingShift));
-            PlayerPrefs.Save();
+            LearnerPrefs.SetInt(progressKey, completed | (pending << PendingShift));
+            LearnerPrefs.Save();
         }
 
         private void ResetInput()

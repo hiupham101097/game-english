@@ -13,9 +13,12 @@ namespace EnglishAdventure.Tests
 {
     public sealed class FoundationFlowTests
     {
+        private const string ActiveLearnerKey = "EnglishAdventure.ActiveLearner.v1";
+        private int originalLearner;
         private const string ProfileKey = "EnglishAdventure.Placement.v1";
         private const string AssessedTravelProfile = "2:2:2:2:2:0:1:0:3333";
         private const string PlacementFormKey = "EnglishAdventure.Placement.Form";
+        private readonly Dictionary<string, int> formCursors = new Dictionary<string, int>();
         private int previousForm = -1;
         private int previousChildForm = -1;
         private int previousTeenForm = -1;
@@ -35,6 +38,16 @@ namespace EnglishAdventure.Tests
         [SetUp]
         public void IsolatePlacement()
         {
+            originalLearner = PlayerPrefs.GetInt(ActiveLearnerKey, -1);
+            PlayerPrefs.DeleteKey(ActiveLearnerKey);
+            formCursors.Clear();
+            foreach (string suffix in new[] { "", ".Teen", ".Child", ".PreferNotToSay" })
+            foreach (string band in new[] { "A1", "A2", "B1", "B2", "C1", "C2" })
+            {
+                string key = PlacementFormKey + suffix + "." + band;
+                formCursors[key] = PlayerPrefs.GetInt(key, -1);
+                PlayerPrefs.DeleteKey(key);
+            }
             previousForm = PlayerPrefs.GetInt(PlacementFormKey, -1);
             PlayerPrefs.DeleteKey(PlacementFormKey);
             previousChildForm = PlayerPrefs.GetInt(PlacementFormKey + ".Child", -1);
@@ -63,6 +76,11 @@ namespace EnglishAdventure.Tests
         [TearDown]
         public void RestorePlacement()
         {
+            if (originalLearner < 0) PlayerPrefs.DeleteKey(ActiveLearnerKey);
+            else PlayerPrefs.SetInt(ActiveLearnerKey, originalLearner);
+            foreach (var cursor in formCursors)
+                if (cursor.Value < 0) PlayerPrefs.DeleteKey(cursor.Key);
+                else PlayerPrefs.SetInt(cursor.Key, cursor.Value);
             if (previousForm < 0) PlayerPrefs.DeleteKey(PlacementFormKey);
             else PlayerPrefs.SetInt(PlacementFormKey, previousForm);
             if (previousChildForm < 0) PlayerPrefs.DeleteKey(PlacementFormKey + ".Child");
@@ -160,6 +178,7 @@ namespace EnglishAdventure.Tests
             yield return WaitForScene("MainMenu");
             if (WindowsFoundationPlayer.Stage == "save")
                 yield return CaptureScreen("main-menu");
+            yield return CheckPlayerProfiles();
             Assert.That(GameObject.Find("Explorer"), Is.Null);
             yield return Click("Bắt đầu chơi");
             yield return WaitForScene("StarterVillage");
@@ -193,7 +212,10 @@ namespace EnglishAdventure.Tests
             }
             yield return CheckAudio("Nghe câu mẫu", "LibraryAtNine");
             yield return Click("8 giờ", placement: true);
-            Assert.That(PlacementPage().Find("Nghe lại và chú ý số đứng sau từ “at”."), Is.Not.Null);
+            var listeningFeedback = PlacementPage().GetComponentsInChildren<Text>().Single(t => t.text.Contains("Nghe lại và chú ý số đứng sau từ “at”."));
+            StringAssert.Contains("<color=#A21E2B><b>8 giờ</b></color>",listeningFeedback.text);
+            StringAssert.Contains("Đáp án · 9 giờ",listeningFeedback.text);
+            StringAssert.Contains("“Opens at nine” nghĩa là mở cửa lúc 9 giờ.",listeningFeedback.text);
             if (WindowsFoundationPlayer.Stage == "save")
                 yield return CaptureScreen("listening-hint");
             AssertPracticeProgress(PlayerPrefs.GetString(LessonKey), 0, "1,0,0,0");
@@ -466,9 +488,47 @@ namespace EnglishAdventure.Tests
             Assert.Fail($"The Unity audio listener reported no signal while {clipName} was playing.");
         }
 
+        [System.Serializable] private class RecordedReviews { public RecordedReview[] cases; }
+        [System.Serializable] private class RecordedReview
+        {
+            public string id, response, raw;
+            public string[] criteria, expected, evidence;
+            public bool accept;
+        }
+
         [Test]
         public void VoiceReviewSeparatesReadingMatchGrammarAndMeaning()
         {
+            var history = System.Type.GetType("EnglishAdventure.Presentation.SkillHistory, Assembly-CSharp", true);
+            var record = System.Activator.CreateInstance(history, true);
+            var instance = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            void Submit(int day, bool correct, bool independent = true) =>
+                history.GetMethod("Apply", instance).Invoke(record, new object[] { day, correct, independent });
+            int Due() => (int)history.GetProperty("Due", instance).GetValue(record);
+            Submit(100, true, false);
+            Assert.That(Due(), Is.Zero);
+            Submit(100, true);
+            Assert.That(Due(), Is.EqualTo(101));
+            int First(string day) => (int)history.GetField(day).GetValue(record);
+            Submit(101, false, false);
+            Assert.AreEqual(0, First("day1"));
+            Submit(101, true);
+            Assert.AreEqual(1, First("day1"));
+            Assert.That(Due(), Is.EqualTo(107));
+            Submit(107, false);
+            Assert.That(Due(), Is.EqualTo(108));
+            Submit(107, true);
+            Assert.That(Due(), Is.EqualTo(108));
+            Submit(108, true);
+            Assert.That(Due(), Is.EqualTo(130));
+            Assert.AreEqual(-1, First("day7"));
+            Assert.AreEqual(0, First("day30"));
+            record = JsonUtility.FromJson(JsonUtility.ToJson(record), history);
+            Assert.AreEqual(-1, First("day7"));
+            Submit(130, true);
+            Assert.AreEqual(1, First("day30"));
+            Assert.That(Due(), Is.Zero);
+
             const System.Reflection.BindingFlags methods =
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
             const System.Reflection.BindingFlags fields =
@@ -487,6 +547,13 @@ namespace EnglishAdventure.Tests
             StringAssert.Contains("nine", (string)details.GetValue(incorrect));
 
             var judge = System.Type.GetType("EnglishAdventure.Presentation.LocalSpeechReview, Assembly-CSharp", true);
+            var match = judge.GetMethod("CheckExample", methods);
+            const string offer = "I'll help you carry the shield to the blue tent.";
+            object positive = match.Invoke(null, new object[] { "I will help you carry the shield to the blue tent", offer });
+            Assert.That(status.GetValue(positive), Is.True);
+            object refusal = match.Invoke(null, new object[] { "I will not help you carry the shield to the blue tent.", offer });
+            Assert.That(status.GetValue(refusal), Is.False);
+            Assert.That(match.Invoke(null, new object[] { "I will carry the shield to the red tent.", offer }), Is.Null);
             var review = judge.GetMethod("ReadReview", methods);
             object grammar = review.Invoke(null, new object[]
             {
@@ -533,6 +600,20 @@ namespace EnglishAdventure.Tests
             Assert.That(status.GetValue(noDay), Is.False);
             StringAssert.Contains("ngày hẹn", (string)details.GetValue(noDay));
 
+            const string park = "Text a friend to invite them to the park. Say the day and time.";
+            foreach (var item in new[]
+            {
+                ("How about meeting at the park this Sunday at 3 pm?", true, "đúng trọng tâm"),
+                ("Can you come to the park last Monday at two?", false, "đã qua"),
+                ("Can you come to the park this Monday?", false, "giờ hẹn"),
+                ("I was busy last Monday. Shall we go to the park tomorrow at noon?", true, "đúng trọng tâm")
+            })
+            {
+                object verdict = writing.Invoke(null, new object[] { questionableVerdict, item.Item1, park, true });
+                Assert.That(status.GetValue(verdict), Is.EqualTo(item.Item2), item.Item1);
+                StringAssert.Contains(item.Item3, (string)details.GetValue(verdict));
+            }
+
             const string threeTenses = "Yesterday I go home. She play tennis every day. I will went to class tomorrow.";
             object corrections = writing.Invoke(null,
                 new object[] { "{}", threeTenses, "Describe your plans and activities.", true });
@@ -562,6 +643,55 @@ namespace EnglishAdventure.Tests
             var parseIdeas = rubricType.GetMethod("Parse", methods);
             var rubricStatus = rubricType.GetProperty("Verdict", fields);
             var explain = rubricType.GetMethod("Explain", fields);
+            string recorded = System.Environment.GetEnvironmentVariable("ENGLISH_RECORDED_RUBRICS");
+            if (!string.IsNullOrEmpty(recorded))
+            {
+                var samples=JsonUtility.FromJson<RecordedReviews>(File.ReadAllText(recorded));
+                Assert.AreEqual(186,samples.cases.Length);
+                Assert.AreEqual(samples.cases.Length, samples.cases.Select(c => c.id).Distinct().Count());
+                int checkedRows = 0;
+                foreach(var sample in samples.cases)
+                {
+                    object parsed=parseIdeas.Invoke(null,new object[]{sample.raw,sample.response,sample.criteria});
+                    Assert.AreEqual(sample.accept,(string)rubricStatus.GetValue(parsed)=="ok",sample.id);
+                    var lines = ((string)explain.Invoke(parsed, null)).Split('\n');
+                    Assert.AreEqual(sample.criteria.Length, sample.expected.Length);
+                    for(int i=0;i<sample.criteria.Length;i++)
+                    {
+                        string label = sample.expected[i] switch
+                        {
+                            "met" => "Đạt", "missing" => "Thiếu ý", "conflict" => "Sai ý",
+                            _ => throw new System.ArgumentException(sample.id)
+                        };
+                        int line = System.Array.IndexOf(lines, $"{i+1}. {label} — {sample.criteria[i]}");
+                        Assert.GreaterOrEqual(line, 0, sample.id + " " + sample.criteria[i]);
+                        if (sample.expected[i] != "missing" || (line+1 < lines.Length && lines[line+1].StartsWith("“") && lines[line+1].EndsWith("”")))
+                        {
+                            StringAssert.StartsWith("“", lines[line+1], sample.id);
+                            StringAssert.EndsWith("”", lines[line+1], sample.id);
+                            string quote = lines[line+1].Substring(1, lines[line+1].Length-2);
+                            Assert.IsNotEmpty(quote, sample.id);
+                            StringAssert.Contains(quote, sample.response, sample.id);
+                            if (sample.evidence != null && i < sample.evidence.Length && !string.IsNullOrEmpty(sample.evidence[i]))
+                                Assert.AreEqual(sample.evidence[i], quote, sample.id + " " + sample.criteria[i]);
+                        }
+                        else
+                            Assert.IsTrue(line+1 < lines.Length && !string.IsNullOrWhiteSpace(lines[line+1]), sample.id);
+                        checkedRows++;
+                    }
+                }
+                Assert.AreEqual(501, checkedRows);
+                Debug.Log($"Recorded rubric decisions verified: {samples.cases.Length}, criteria: {checkedRows}");
+            }
+            foreach (bool measured in new[] { false, true })
+            {
+                var pilotProposal = "Trial the new route for ten days" + (measured ? " and count late arrivals" : "");
+                var raw = "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"" + pilotProposal +
+                          "\"},{\"id\":2,\"status\":\"met\",\"quote\":\"" + pilotProposal + "\"}]}";
+                var pilotReview = parseIdeas.Invoke(null, new object[] { raw, pilotProposal,
+                    new[] { "Propose a pilot change", "Give a way to measure the result" } });
+                Assert.AreEqual(measured ? "ok" : "issue", rubricStatus.GetValue(pilotReview), pilotProposal);
+            }
             var criteria = new[] { "Name a place", "Name a time" };
             const string answer = "Meet me near the fountain after lunch.";
             object unsupported = parseIdeas.Invoke(null, new object[]
@@ -600,6 +730,39 @@ namespace EnglishAdventure.Tests
                 "I'm not free on Thursday, but Saturday works.", new[] { "State the day you can meet" },
             });
             Assert.That(rubricStatus.GetValue(availableDay), Is.EqualTo("ok"));
+            object CheckDate(string excerpt, string response, string criterion = "State the day you can meet")
+                => parseIdeas.Invoke(null, new object[]
+                {
+                    "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"" + excerpt + "\"}]}",
+                    response, new[] { criterion },
+                });
+            const string pastGame = "We played cards last Monday. I hope your week is going well.";
+            object oldDay = CheckDate("Monday", pastGame);
+            Assert.That(rubricStatus.GetValue(oldDay), Is.EqualTo("issue"));
+            StringAssert.Contains("We played cards last Monday", (string)explain.Invoke(oldDay, null));
+            StringAssert.Contains("đã qua", (string)explain.Invoke(oldDay, null));
+            Assert.That(rubricStatus.GetValue(CheckDate("played cards", pastGame, "Invite the friend to play a game")), Is.EqualTo("issue"));
+            Assert.That(rubricStatus.GetValue(CheckDate("Saturday", "Would you like to play on Saturday?")), Is.EqualTo("ok"));
+            const string alternative = "We played chess on Saturday. Can you come on Friday?";
+            Assert.That(rubricStatus.GetValue(CheckDate("Saturday", alternative)), Is.EqualTo("unclear"));
+            Assert.That(rubricStatus.GetValue(CheckDate("Friday", alternative)), Is.EqualTo("ok"));
+            const string changedDay = "We played chess last Tuesday. Would you like to play again this Saturday?";
+            object newDay = CheckDate("We played chess last Tuesday.", changedDay);
+            Assert.That(rubricStatus.GetValue(newDay), Is.EqualTo("ok"));
+            StringAssert.Contains("Would you like to play again this Saturday", (string)explain.Invoke(newDay, null));
+            StringAssert.DoesNotContain("Tuesday", (string)explain.Invoke(newDay, null));
+            object inventedDate = CheckDate("I can meet you on Saturday.", "Would you like to play a board game with me?");
+            Assert.That(rubricStatus.GetValue(inventedDate), Is.EqualTo("issue"));
+            StringAssert.DoesNotContain("I can meet you on Saturday.", (string)explain.Invoke(inventedDate, null));
+            const string changedPlan = "Would you like to play chess? I can't meet on Monday, but Friday works for me.";
+            object replacement = CheckDate(changedPlan, changedPlan);
+            Assert.That(rubricStatus.GetValue(replacement), Is.EqualTo("ok"));
+            StringAssert.Contains("Friday works for me", (string)explain.Invoke(replacement, null));
+            object unsupportedDate = CheckDate("We can meet by the fountain", "We played cards last Monday. Shall we play again next Friday?");
+            Assert.That(rubricStatus.GetValue(unsupportedDate), Is.EqualTo("ok"));
+            StringAssert.Contains("Shall we play again next Friday", (string)explain.Invoke(unsupportedDate, null));
+            StringAssert.DoesNotContain("fountain", (string)explain.Invoke(unsupportedDate, null));
+            Assert.That(rubricStatus.GetValue(CheckDate("Friday", "Maybe next week.")), Is.EqualTo("unclear"));
             object noQuestion = parseIdeas.Invoke(null, new object[]
             {
                 "{\"items\":[{\"id\":1,\"status\":\"met\",\"quote\":\"Thanks\"}]}",
@@ -678,12 +841,46 @@ namespace EnglishAdventure.Tests
 
             var reviewWithRubric = judge.GetMethod("ParseReviewCore", methods);
             const string flatteringReview = "{\"syntax\":\"ok\",\"meaning\":\"ok\",\"quote\":\"\",\"revision\":\"\",\"evidence\":\"the fountain\"}";
-            object blended = reviewWithRubric.Invoke(null, new[] { flatteringReview, answer, "Suggest a place and time.", (object)false, missing });
+            object blended = reviewWithRubric.Invoke(null, new[] { flatteringReview, answer, "Suggest a place and time.", (object)false, missing, false });
             Assert.That(status.GetValue(blended), Is.False);
             StringAssert.Contains("Thiếu ý — Name a time", (string)details.GetValue(blended));
 
             var catalog = System.Type.GetType("EnglishAdventure.Presentation.PlacementRubrics, Assembly-CSharp", true);
             var find = catalog.GetMethod("Find", methods);
+            var checks = System.Type.GetType("EnglishAdventure.Presentation.PlacementLevelChecks, Assembly-CSharp", true);
+            var get = checks.GetMethod("GetForAge", methods);
+            var audio = checks.GetMethod("AudioForAge", methods);
+            var types = get.GetParameters();
+            var prompts = new HashSet<string>();
+            var recordings = new HashSet<string>();
+            for (int age = 0; age < 3; age++)
+            for (int level = 0; level < 6; level++)
+            for (int form = 0; form < 3; form++)
+            {
+                object[] args = { System.Enum.ToObject(types[0].ParameterType, age),
+                    System.Enum.ToObject(types[1].ParameterType, level), form };
+                var pack = get.Invoke(null, args);
+                var name = (string)audio.Invoke(null, args);
+                Assert.That(pack, Is.Not.Null, name);
+                Assert.That(recordings.Add(name), Is.True, name);
+                var clip = Resources.Load<AudioClip>("LearningAudio/" + name);
+                Assert.That(clip != null && clip.length > 1, Is.True, name);
+                object Field(string key) => pack.GetType().GetField(key, fields).GetValue(pack);
+                foreach (var part in new[] { "Listening", "Reading" })
+                {
+                    var options = (string[])Field(part + "Options");
+                    Assert.That(options.Distinct().Count(), Is.EqualTo(3), name);
+                    Assert.That((int)Field(part + "Answer"), Is.InRange(0, 2), name);
+                }
+                object task = Field("Writing");
+                foreach (string prompt in new[] { (string)Field("SpeakingPrompt"),
+                    (string)task.GetType().GetField("Prompt", fields).GetValue(task) })
+                {
+                    Assert.That(prompts.Add(prompt), Is.True, name);
+                    Assert.That(((string[])find.Invoke(null, new object[] { prompt })).Length, Is.InRange(2, 5), name);
+                }
+            }
+            Assert.That(prompts.Count, Is.EqualTo(108));
             Assert.That((string[])find.Invoke(null, new object[]
             {
                 "Should a community centre make some classes free? Weigh a benefit and a cost, then defend a policy.",
@@ -691,6 +888,7 @@ namespace EnglishAdventure.Tests
         }
 
         [UnityTest]
+        [Timeout(900000)]
         public IEnumerator VoiceEnginesCheckRecordedEnglishOnWindows()
         {
             string fixtures = System.Environment.GetEnvironmentVariable("ENGLISH_SPEECH_QA_FIXTURES");
@@ -711,12 +909,40 @@ namespace EnglishAdventure.Tests
                 (name: "reading-match", prompt: task, read: false, accepted: true, proof: "đúng trọng tâm"),
                 (name: "speaking-grammar", prompt: task, read: false, accepted: false, proof: "She is"),
             };
+            if (File.Exists(Path.Combine(fixtures, "guardian-reply.wav")))
+            {
+                var guardian = JsonUtility.FromJson<QuestCases>(Resources.Load<TextAsset>("GuardianQuests").text)
+                    .items.Single(x => x.level == "A1" && x.region == "Battlefield");
+                string challenge = guardian.speaking;
+                cases = cases.Concat(new[]
+                {
+                    ("guardian-reply", challenge, false, true, "đúng trọng tâm"),
+                    ("speaking-off-topic", challenge, false, false, "giúp mang khiên")
+                }).ToArray();
+            }
+            bool solo = File.Exists(Path.Combine(fixtures, "solo-a1.wav"));
+            if (solo)
+            {
+                var quests = JsonUtility.FromJson<QuestCases>(Resources.Load<TextAsset>("GuardianQuests").text).items;
+                string Prompt(string level, string area) => quests.Single(x => x.level == level && x.region == area).speaking;
+                cases = cases.Concat(new[]
+                {
+                    ("solo-a1", Prompt("A1", "Dungeon"), false, true, "đúng trọng tâm"),
+                    ("solo-a2", Prompt("A2", "Battlefield"), false, true, "đúng trọng tâm"),
+                    ("solo-b1", "The train leaves at ten, but we must arrive at eight.", true, false, "ten"),
+                    ("solo-b2", "Bring a torch and ask a guard to escort you if you have no pass.", true, false, "“the”"),
+                    ("solo-c1", Prompt("C1", "Battlefield"), false, true, "đúng trọng tâm"),
+                    ("solo-c2", "The seal is inconclusive evidence.", true, false, "inconclusive"),
+                    ("solo-negative", Prompt("A1", "Battlefield"), false, false, "not")
+                }).ToArray();
+            }
             foreach (var lesson in cases)
             {
                 byte[] audio = File.ReadAllBytes(Path.Combine(fixtures, lesson.name + ".wav"));
                 var job = (System.Threading.Tasks.Task)check.Invoke(assessor, new object[]
                 {
-                    audio, "A1", lesson.prompt, lesson.read, System.Threading.CancellationToken.None,
+                    audio, lesson.name.StartsWith("solo-") && lesson.name != "solo-negative" ?
+                        lesson.name.Substring(5).ToUpperInvariant() : "A1", lesson.prompt, lesson.read, System.Threading.CancellationToken.None,
                 });
                 while (!job.IsCompleted) yield return null;
                 job.GetAwaiter().GetResult();
@@ -728,6 +954,31 @@ namespace EnglishAdventure.Tests
                 Assert.That(response.GetType().GetField("Accepted", resultFields).GetValue(response), Is.EqualTo(lesson.accepted), label);
                 StringAssert.Contains(lesson.proof, summary, label);
                 Debug.Log($"Offline speech fixture passed: {label}");
+            }
+            if (!solo) yield break;
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var writing = type.Assembly.GetType("EnglishAdventure.Presentation.WritingTask", true);
+            var assignment = System.Activator.CreateInstance(writing, flags, null, new object[]
+            {
+                "Tin nhắn", "Text a friend to invite them to the park. Say the day and time.",
+                "Mời bạn · Ngày · Giờ", "", 5, 55
+            }, null);
+            foreach (var sample in new[]
+            {
+                (text: "Hi Alex! Would you like to go to the park on Sunday at three?", pass: true, proof: "đúng trọng tâm"),
+                (text: "Hi Alex! Can you come to the park at three?", pass: false, proof: "ngày hẹn"),
+                (text: "She are my friend. Can you meet me at the park on Sunday at three?", pass: false, proof: "She is")
+            })
+            {
+                var job = (System.Threading.Tasks.Task)type.GetMethod("CheckWriting", flags).Invoke(assessor,
+                    new object[] { "A1", assignment, sample.text, System.Threading.CancellationToken.None, null });
+                while (!job.IsCompleted) yield return null;
+                job.GetAwaiter().GetResult();
+                object result = job.GetType().GetProperty("Result").GetValue(job);
+                var summary = (string)result.GetType().GetField("Summary", flags).GetValue(result);
+                Assert.That(result.GetType().GetField("Accepted", flags).GetValue(result), Is.EqualTo(sample.pass), summary);
+                StringAssert.Contains(sample.proof, summary);
+                Debug.Log("Solo writing passed: " + sample.text + "\n" + summary);
             }
         }
 
@@ -841,6 +1092,61 @@ namespace EnglishAdventure.Tests
             Assert.That(crystal.OverlapPoint(paving.bounds.center), Is.False);
         }
 
+        private static IEnumerator VerifyAccount()
+        {
+            var type = System.Type.GetType("EnglishAdventure.Presentation.CloudPlayer, Assembly-CSharp", true);
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            string user = "qa" + System.Guid.NewGuid().ToString("N").Substring(0,16);
+            string password = System.Guid.NewGuid().ToString("N");
+            for (int pass = 0; pass < 2; pass++)
+            {
+                yield return SceneManager.LoadSceneAsync("Bootstrap");
+                yield return WaitForScene("Bootstrap");
+                var view = GameObject.Find("Interface").GetComponent("FoundationUi");
+                var area = view.transform.Find("Safe Area");
+                foreach (Transform child in area) child.gameObject.SetActive(false);
+                bool entered = false;
+                view.GetType().GetMethod("ShowAccount",flags).Invoke(view, new object[] {new System.Action(() => entered = true)});
+                var card = area.Find("Account");
+                if (pass == 0) card.Find("Tạo tài khoản").GetComponent<Button>().onClick.Invoke();
+                yield return CaptureScreen(pass == 0 ? "account-register" : "account-login");
+                var inputs = card.GetComponentsInChildren<InputField>();
+                Assert.AreEqual(pass == 0 ? 3 : 2, inputs.Length);
+                inputs[0].text = user;
+                Assert.AreEqual(InputField.ContentType.Password, inputs[1].contentType);
+                var submit = card.GetComponentsInChildren<Button>().Single(b => b.name == "Đăng nhập");
+                inputs[1].text = "short";
+                submit.onClick.Invoke();
+                Assert.IsTrue(card.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("cần ít nhất 6")));
+                inputs[1].text = password;
+                if (pass == 0) inputs[2].text = password;
+                submit.onClick.Invoke();
+                float deadline = Time.realtimeSinceStartup + 36;
+                while (!entered && Time.realtimeSinceStartup < deadline && !card.GetComponent<CanvasGroup>().interactable) yield return null;
+                Assert.IsTrue(entered, "Account form did not open the profile");
+                var player = type.GetField("Current",System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic).GetValue(null);
+                var values = (Dictionary<string,string>)type.GetField("Values",flags).GetValue(player);
+                if (pass == 0)
+                {
+                    values["EnglishAdventure.Test"] = "checkpoint";
+                    type.GetMethod("Save",flags).Invoke(player,null);
+                }
+                else Assert.AreEqual("checkpoint",values["EnglishAdventure.Test"]);
+                if (System.Environment.GetEnvironmentVariable("ENGLISH_ACTIVITY_TEST") == "1")
+                {
+                    string path = Path.Combine(Application.persistentDataPath,"StudioLearning.json");
+                    float until = Time.realtimeSinceStartup + 18;
+                    while ((!File.Exists(path) || !File.ReadAllText(path).Contains("Studio Voice QA")) && Time.realtimeSinceStartup < until) yield return null;
+                    Assert.IsTrue(File.ReadAllText(path).Contains("Studio Voice QA"));
+                }
+                var close = (System.Threading.Tasks.Task)type.GetMethod("Close",flags).Invoke(player,null);
+                while (!close.IsCompleted) yield return null;
+                Assert.IsFalse(close.IsFaulted);
+                PlayerPrefs.DeleteKey("CloudPlayer.v1." + user);
+            }
+            Debug.Log("Account restore verified");
+        }
+
         [UnityTest]
         public IEnumerator PublishedStudioContentMatchesTheProfileAndOpensFromTheLibrary()
         {
@@ -850,6 +1156,30 @@ namespace EnglishAdventure.Tests
             if (string.IsNullOrEmpty(source))
                 Assert.Ignore("Set ENGLISH_STUDIO_QA_CONTENT to the published browser test fixture.");
 
+            if (System.Environment.GetEnvironmentVariable("ENGLISH_ACCOUNT_TEST") == "1")
+                yield return VerifyAccount();
+            string bankSource = Path.Combine(Path.GetDirectoryName(source), "StudioGuardians.json");
+            var apply = System.Type.GetType("EnglishAdventure.Presentation.StudioSync, Assembly-CSharp", true)
+                .GetMethod("Apply", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            string dir = Path.Combine(Application.temporaryCachePath, System.Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            try
+            {
+                foreach (bool quests in new[] { false, true })
+                {
+                    string raw = File.ReadAllText(quests ? bankSource : source);
+                    string file = Path.Combine(dir, quests ? "StudioGuardians.json" : "StudioLearning.json");
+                    File.WriteAllText(file, "previous");
+                    object Apply(string data) => apply.Invoke(null, new object[] { dir, quests, data });
+                    Assert.AreEqual("updated", Apply(raw));
+                    Assert.AreEqual("previous", File.ReadAllText(file + ".bak"));
+                    Assert.AreEqual("unchanged", Apply(raw));
+                    Assert.AreEqual("invalid", Apply("{}"));
+                    Assert.AreEqual(raw, File.ReadAllText(file));
+                }
+            }
+            finally { Directory.Delete(dir, true); }
+            if (File.Exists(bankSource)) yield return VerifyGuardianPublication(bankSource);
             string contentPath = Path.Combine(Application.persistentDataPath, "StudioLearning.json");
             byte[] previous = File.Exists(contentPath) ? File.ReadAllBytes(contentPath) : null;
             try
@@ -861,6 +1191,28 @@ namespace EnglishAdventure.Tests
                 yield return Click("Từ 18 tuổi", placement: true);
                 yield return Click("Du lịch", placement: true);
                 yield return Click("A2", placement: true);
+                yield return CheckAudio("Nghe đoạn ghi âm", "PlacementA21");
+                yield return Click("Outside at six", placement: true);
+                yield return Click("Chưa thu âm", placement: true);
+                yield return Click("The shop had no larger coat.", placement: true);
+                yield return Click("Chưa nộp bài", placement: true);
+                Assert.That(PlacementPage().Find("Tới menu chính"), Is.Null);
+                yield return Click("Thử đề A1", placement: true);
+                yield return CheckAudio("Nghe đoạn ghi âm", "PlacementA11");
+                yield return Click("Quay lại", placement: true);
+                yield return Click("A2", placement: true);
+                yield return CheckAudio("Nghe đoạn ghi âm", "PlacementA22");
+                yield return Click("Quay lại", placement: true);
+                yield return Click("A2", placement: true);
+                yield return CheckAudio("Nghe đoạn ghi âm", "PlacementA23");
+                yield return Click("Before three", placement: true);
+                Assert.That(PlacementPage().GetComponentsInChildren<Text>().Any(t => t.text.Contains("a shop you often visit")), Is.True);
+                SubmitPlacementMark("MeetsTask");
+                yield return Click("A large suitcase", placement: true);
+                Assert.That(PlacementPage().GetComponentsInChildren<Text>().Any(t => t.text.Contains("Email a hotel")), Is.True);
+                Assert.That(PlayerPrefs.GetInt(PlacementFormKey + ".A2"), Is.Zero);
+                Assert.That(PlayerPrefs.GetInt(PlacementFormKey + ".A1"), Is.EqualTo(1));
+                SubmitPlacementMark("MeetsTask");
                 Assert.That(PlacementPage().Find("Chuyến tàu cuối tuần"), Is.Not.Null);
                 yield return Click("Tới menu chính", placement: true);
                 yield return WaitForScene("MainMenu");
@@ -879,6 +1231,8 @@ namespace EnglishAdventure.Tests
                 Assert.That(PlacementPage().Find("Where is the train going?"), Is.Not.Null);
                 yield return Click("The airport", placement: true);
                 Assert.That(PlacementPage().Find("Chưa đúng"), Is.Not.Null);
+                Assert.IsTrue(PlacementPage().GetComponentsInChildren<Text>().Any(t=>t.text.Contains("<color=#A21E2B>") && t.text.Contains("Đáp án")));
+                yield return CaptureScreen("choice-correction");
                 yield return Click("Thử lại", placement: true);
                 yield return Click("The museum", placement: true);
                 Assert.That(PlacementPage().Find("Đúng"), Is.Not.Null);
@@ -890,6 +1244,39 @@ namespace EnglishAdventure.Tests
                 yield return Click("Về làng", placement: true);
                 yield return WaitForScene("StarterVillage");
 
+                if (System.Environment.GetEnvironmentVariable("ENGLISH_ACTIVITY_TEST") == "1")
+                {
+                    Assert.IsNotNull(previous);
+                    File.WriteAllBytes(contentPath,previous);
+                    yield return WalkToStudyStop("Vào thư viện",Vector2.left);
+                    yield return WaitForScene("Learning");
+                    yield return Click("Luyện thêm",placement:true);
+                    yield return CaptureScreen("studio-activities");
+                    yield return Click("Nghe · Studio Audio QA",placement:true);
+                    yield return Click("Nghe bài",placement:true);
+                    var player = GameObject.Find("Interface").GetComponent<AudioSource>();
+                    Assert.IsTrue(player.isPlaying);
+                    StringAssert.StartsWith("Studio-",player.clip.name);
+                    yield return Click("Museum",placement:true);
+                    Assert.IsNotNull(PlacementPage().Find("Đúng"));
+                    yield return Click("Quay lại",placement:true);
+                    yield return Click("Nói · Studio Voice QA",placement:true);
+                    yield return Click("Tiêu chí",placement:true);
+                    Assert.IsNotNull(PlacementPage().Find("Tiêu chí bắt buộc"));
+                    yield return Click("Quay lại",placement:true);
+                    yield return Click("Nói qua micro",placement:true);
+                    Assert.IsNotNull(PlacementPage().Find("Bắt đầu thu"));
+                    yield return Click("Quay lại",placement:true);
+                    yield return Click("Về bài học",placement:true);
+                    yield return Click("Viết · Studio Text QA",placement:true);
+                    PlacementPage().GetComponentInChildren<InputField>().text="We can go by train on Tuesday.";
+                    yield return Click("Về bài học",placement:true);
+                    yield return Click("Viết · Studio Text QA",placement:true);
+                    Assert.AreEqual("We can go by train on Tuesday.",PlacementPage().GetComponentInChildren<InputField>().text);
+                    yield return Click("Tiêu chí",placement:true);
+                    Assert.IsNotNull(PlacementPage().Find("Tiêu chí bắt buộc"));
+                    File.Copy(source,contentPath,true);
+                }
                 // The same level with a different learning goal still uses the built-in lesson.
                 PlayerPrefs.SetString(ProfileKey, "2:0:0:0:0:1:0");
                 yield return SceneManager.LoadSceneAsync("StarterVillage");
@@ -930,6 +1317,7 @@ namespace EnglishAdventure.Tests
             var schedules = levels.SelectMany(level => new[] { "Child", "Teen", "Adult" }
                 .SelectMany(age => new[] { "Listening", "Reading" }
                     .Select(skill => $"EnglishAdventure.SkillReview.v1.{age}.{level}.{skill}")))
+                .Concat(new[] { 3, 4, 6 }.Select(mode => $"EnglishAdventure.OpenReview.v1.Child.A1.{mode}"))
                 .ToDictionary(key => key, key => PlayerPrefs.GetString(key));
             foreach (string schedule in schedules.Keys) PlayerPrefs.DeleteKey(schedule);
             var masks = keys.ToDictionary(key => key, key => PlayerPrefs.GetInt(key, -1));
@@ -980,6 +1368,9 @@ namespace EnglishAdventure.Tests
                         yield return Click("Đọc thành tiếng", placement: true);
                         Assert.That(PlacementPage().Find("Bắt đầu thu"), Is.Not.Null);
                         CheckPracticeTextFits();
+                        string soundFolder = System.Environment.GetEnvironmentVariable("ENGLISH_SOUND_TESTS");
+                        if (WindowsFoundationPlayer.Stage == "save" && !string.IsNullOrEmpty(soundFolder))
+                            yield return CheckSoundPractice(soundFolder);
                         yield return Click("Quay lại", placement: true);
                     }
                     CheckPracticeTextFits();
@@ -987,6 +1378,11 @@ namespace EnglishAdventure.Tests
                         yield return CaptureScreen("library-c2-reading-compact");
                     yield return Click(reading[i], placement: true);
                     yield return Click("Về bài học", placement: true);
+                    yield return Click("Tiến bộ", true);
+                    CheckAdventureWard("Tiến bộ · " + levels[i]);
+                    CheckPracticeTextFits();
+                    if (i == 0 && WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("skill-history");
+                    yield return Click("Về bài học", true);
                     yield return Click("Nói", placement: true);
                     if (i == 0)
                     {
@@ -997,7 +1393,9 @@ namespace EnglishAdventure.Tests
                     }
                     yield return Click("Xem bài mẫu", placement: true);
                     CheckPracticeTextFits();
-                    yield return Click("Đã luyện", placement: true);
+                    Assert.That(PlacementPage().Find("Đã luyện"), Is.Null);
+                    yield return Click("Về bài học", placement: true);
+                    Assert.That(PlacementPage().Find("Nói").GetComponentInChildren<Text>().text, Is.EqualTo("Nói · Đã xem mẫu"));
                     yield return Click("Viết", placement: true);
                     InputField field = PlacementPage().Find("Bài viết").GetComponent<InputField>();
                     Assert.That(PlacementPage().Find("Xem bài mẫu").GetComponent<Button>().interactable, Is.False);
@@ -1021,7 +1419,7 @@ namespace EnglishAdventure.Tests
                     yield return Click("Xem bài mẫu", placement: true);
                     CheckPracticeTextFits();
                     yield return Click("Đã tự đối chiếu", placement: true);
-                    Assert.That(PlayerPrefs.GetInt(keys[i]), Is.EqualTo(15));
+                    Assert.That(PlayerPrefs.GetInt(keys[i]) & 15, Is.EqualTo(5));
                     if (i + 1 < levels.Length) Assert.That(PlayerPrefs.HasKey(keys[i + 1]), Is.False);
                     string practiceKey = keys[i] + ".practice";
                     Assert.That(PlayerPrefs.HasKey(practiceKey), Is.False);
@@ -1053,7 +1451,9 @@ namespace EnglishAdventure.Tests
                     yield return Click("Nói", placement: true);
                     CheckPracticeTextFits();
                     yield return Click("Xem bài mẫu", placement: true);
-                    yield return Click("Đã luyện", placement: true);
+                    Assert.That(PlacementPage().Find("Đã luyện"), Is.Null);
+                    yield return Click("Về bài học", placement: true);
+                    Assert.That(PlacementPage().Find("Nói").GetComponentInChildren<Text>().text, Is.EqualTo("Nói · Đã xem mẫu"));
                     yield return Click("Viết", placement: true);
                     field = PlacementPage().Find("Bài viết").GetComponent<InputField>();
                     Assert.That(field.text, Is.Empty);
@@ -1064,7 +1464,7 @@ namespace EnglishAdventure.Tests
                         Is.EqualTo("New draft for " + levels[i] + "."));
                     yield return Click("Xem bài mẫu", placement: true);
                     yield return Click("Đã tự đối chiếu", placement: true);
-                    Assert.That(PlayerPrefs.GetInt(practiceKey), Is.EqualTo(15));
+                    Assert.That(PlayerPrefs.GetInt(practiceKey) & 15, Is.EqualTo(5));
                     Assert.That(PlayerPrefs.GetString(keys[i] + ".draft"), Is.EqualTo("My practice response for " + levels[i] + "."));
                     yield return Click("Bài trước", placement: true);
                     yield return Click("Chọn cấp", placement: true);
@@ -1080,7 +1480,7 @@ namespace EnglishAdventure.Tests
                 yield return WalkToStudyStop("Vào thư viện", Vector2.left);
                 yield return WaitForScene("Learning");
                 yield return Click("C2", placement: true);
-                Assert.That(PlacementPage().Find("Viết").GetComponentInChildren<Text>().text, Is.EqualTo("Viết · Đã luyện"));
+                Assert.That(PlacementPage().Find("Viết").GetComponentInChildren<Text>().text, Is.EqualTo("Viết · Đã xem mẫu"));
                 yield return CheckAgeReview("Adult", "C2", "Influencing details versus choosing the site",
                     "Delivery delays can erode the response window");
                 yield return Click("Luyện theo chặng", placement: true);
@@ -1090,15 +1490,21 @@ namespace EnglishAdventure.Tests
                 yield return Click("Về bài học", placement: true);
                 yield return Click("Ôn nhanh", placement: true);
                 CheckVisibleTextFits(PlacementPage());
-                Assert.That(PlacementPage().Find("Minh họa tình huống").GetComponent<RawImage>().texture.name,
-                    Is.EqualTo("VillageMap2D"));
+                CheckIllustration("Minh họa tình huống", 0, 2, "PracticeAdult");
+                yield return Click("Về bài học", placement: true);
+                yield return Click("Chọn cấp", placement: true);
+                yield return Click("B1", placement: true);
+                yield return Click("Ôn nhanh", placement: true);
+                CheckIllustration("Minh họa tình huống", 0, 0, "PracticeAdult");
+                CheckVisibleTextFits(PlacementPage());
+                if (WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("practice-printer");
 
-                yield return OpenDrillForAge("1", "AdventureForestFork");
+                yield return OpenDrillForAge("1");
                 Assert.That(PlacementPage().Find("Where is the bridge?"), Is.Not.Null);
                 yield return Click("Về bài học", placement: true);
                 yield return CheckAgeReview("Teen", "A1", "At five", "On Wednesday");
                 yield return Click("Ôn nhanh", placement: true);
-                yield return OpenDrillForAge("0", "VillageGarden2D");
+                yield return OpenDrillForAge("0");
                 Assert.That(PlacementPage().Find("Can I borrow the watering can?"), Is.Not.Null);
                 yield return Click("Gợi ý", placement: true);
                 Assert.That(PlacementPage().GetComponentsInChildren<Text>().Any(label => label.text.Contains("Can I…?")), Is.True);
@@ -1127,11 +1533,23 @@ namespace EnglishAdventure.Tests
                 PlacementPage().Find("Bài viết").GetComponent<InputField>().text = " IN ";
                 yield return Click("Kiểm tra", placement: true);
                 yield return Click("Câu tiếp", placement: true);
+                CheckIllustration("Minh họa tình huống", 2, 2, "PracticeChild");
+                if (WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("practice-flowers");
                 PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "Các bông hoa nằm sát cổng.";
+                yield return Click("Kiểm tra", placement: true);
+                Assert.That(PlacementPage().Find("Bản dịch khớp mẫu"), Is.Not.Null);
+                yield return Click("Làm lại", placement: true);
+                PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "Hoa nở bên lối vào.";
                 yield return Click("Kiểm tra", placement: true);
                 Assert.That(PlacementPage().Find("Đối chiếu bản dịch"), Is.Not.Null);
                 yield return Click("Câu tiếp", placement: true);
-                PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "I can water the plants.";
+                PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "I can waters the plants.";
+                yield return Click("Kiểm tra", placement: true);
+                Assert.That(PlacementPage().Find("Chỗ cần sửa"), Is.Not.Null);
+                Assert.That(PlacementPage().GetComponentsInChildren<Text>().Any(t => t.text.Contains("<color=#A21E2B><b>waters</b></color>") && t.text.Contains("<color=#115B41><b>“can water”</b></color>")), Is.True);
+                yield return CaptureScreen("writing-correction");
+                yield return Click("Làm lại", placement: true);
+                PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "I’m able to water the plants.";
                 yield return Click("Kiểm tra", placement: true);
                 Assert.That(PlacementPage().Find("Câu viết khớp mẫu"), Is.Not.Null);
                 yield return Click("Câu tiếp", placement: true);
@@ -1145,6 +1563,8 @@ namespace EnglishAdventure.Tests
                 yield return CheckAgeReview("Child", "B1", "The wind moved their paper", "Both light and watering may have mattered");
                 yield return Click("Chọn cấp", placement: true);
                 yield return Click("A1", placement: true);
+                VerifyOpenAnswers();
+                VerifyLibraryEvidence();
                 yield return CompleteLibraryCourse();
             }
             finally
@@ -1165,7 +1585,24 @@ namespace EnglishAdventure.Tests
             }
         }
 
-        private static IEnumerator OpenDrillForAge(string age, string art)
+        private static void CheckIllustration(string name, int row, int column, string sheet = "LessonScenes")
+        {
+            var picture = PlacementPage().Find(name).GetComponent<RawImage>();
+            Assert.That(picture.texture.name, Is.EqualTo(sheet));
+            Assert.That(picture.raycastTarget, Is.False);
+            if (name == "Minh họa tình huống")
+            {
+                var edge = picture.rectTransform;
+                var prompt = PlacementPage().GetComponentsInChildren<Text>()
+                    .First(t => t.fontSize == 23 && t.rectTransform.sizeDelta.x == 500).rectTransform;
+                float gap = prompt.anchoredPosition.x + prompt.rect.xMin - edge.anchoredPosition.x - edge.rect.xMax;
+                Assert.That(gap, Is.GreaterThanOrEqualTo(20f));
+            }
+            Assert.That(picture.uvRect.center.x, Is.EqualTo((column + .5f) / 3).Within(.001f));
+            Assert.That(picture.uvRect.center.y, Is.EqualTo((row + .5f) / 3).Within(.001f));
+        }
+
+        private static IEnumerator OpenDrillForAge(string age)
         {
             PlayerPrefs.SetString(ProfileKey, age + ":0:2:2:2");
             yield return SceneManager.LoadSceneAsync("StarterVillage");
@@ -1174,7 +1611,79 @@ namespace EnglishAdventure.Tests
             yield return WaitForScene("Learning");
             yield return Click("A1", placement: true);
             yield return Click("Ôn nhanh", placement: true);
-            Assert.That(PlacementPage().Find("Minh họa tình huống").GetComponent<RawImage>().texture.name, Is.EqualTo(art));
+            CheckIllustration("Minh họa tình huống", 2, 0, age == "1" ? "PracticeTeen" : "LessonScenes");
+            if (age == "1" && WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("practice-bridge");
+        }
+
+        private static void VerifyOpenAnswers()
+        {
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic |
+                System.Reflection.BindingFlags.Instance;
+            var type = System.Type.GetType("EnglishAdventure.Presentation.DrillItem, Assembly-CSharp", true);
+            var matches = type.GetMethod("Matches", flags);
+            var known = type.GetMethod("KnownError", flags);
+            int count = 0;
+            foreach (string resource in new[] { "LibraryDrills", "LibraryCourses" })
+            {
+                var bank = JsonUtility.FromJson(Resources.Load<TextAsset>(resource).text,
+                    type.Assembly.GetType("EnglishAdventure.Presentation.DrillBank"));
+                foreach (object set in (System.Array)bank.GetType().GetField("sets").GetValue(bank))
+                {
+                    var items = (System.Array)set.GetType().GetField("items").GetValue(set);
+                    foreach (int index in resource == "LibraryDrills" ? new[] { 3, 4 } : new[] { 6 })
+                    {
+                        object item = items.GetValue(index);
+                        var answers = (string[])type.GetField("accepted").GetValue(item);
+                        Assert.That(answers.Length, Is.GreaterThanOrEqualTo(3));
+                        foreach (string valid in answers)
+                        {
+                            Assert.That(matches.Invoke(item, new object[] { valid }), Is.True, valid);
+                            Assert.That(known.Invoke(item, new object[] { valid }), Is.False, valid);
+                        }
+                        var contrast = type.GetField("contrast").GetValue(item);
+                        var invalid = contrast.GetType().GetField("example").GetValue(contrast);
+                        Assert.That(matches.Invoke(item, new[] { invalid }), Is.False, invalid.ToString());
+                        Assert.That(known.Invoke(item, new[] { invalid }), Is.True);
+                        count++;
+                    }
+                }
+            }
+            Assert.That(count, Is.EqualTo(54));
+        }
+
+        private static void VerifyLibraryEvidence()
+        {
+            const System.Reflection.BindingFlags flags =
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            var type = System.Type.GetType("EnglishAdventure.Presentation.LibraryLesson, Assembly-CSharp", true);
+            object lesson = System.Activator.CreateInstance(type, true);
+            type.GetField("level").SetValue(lesson, "QA-Evidence");
+            const string key = "EnglishAdventure.Library.v1.QA-Evidence";
+            var review = type.GetMethod("NoteReview", flags);
+            var complete = type.GetProperty("Complete", flags);
+            var ctor = review.GetParameters()[2].ParameterType.GetConstructors(flags).Single();
+            object Skill(string name) => System.Enum.Parse(review.GetParameters()[0].ParameterType, name);
+            void Submit(string name, string text, bool pass, bool assessed, string expected)
+            {
+                var result = ctor.Invoke(new object[] { "", "", text, pass, assessed });
+                review.Invoke(lesson, new object[] { Skill(name), null, result });
+                object[] args = { Skill(name), null, false };
+                Assert.That(type.GetMethod("Status", flags).Invoke(lesson, args), Is.EqualTo(expected));
+                Assert.That(args[2], Is.EqualTo(pass));
+            }
+            try
+            {
+                PlayerPrefs.SetInt(key, 15);
+                Assert.That(complete.GetValue(lesson), Is.False);
+                Submit("Speaking", "", false, false, "Lịch sử cũ");
+                Submit("Speaking", "Hello", false, false, "Chưa chấm");
+                Submit("Speaking", "I is here.", false, true, "Cần sửa");
+                Submit("Speaking", "I am here.", true, true, "Đã đạt");
+                Assert.That(complete.GetValue(lesson), Is.False);
+                Submit("Writing", "I am here.", true, true, "Đã đạt");
+                Assert.That(complete.GetValue(lesson), Is.True);
+            }
+            finally { PlayerPrefs.DeleteKey(key); }
         }
 
         private static IEnumerator CompleteLibraryCourse()
@@ -1187,7 +1696,7 @@ namespace EnglishAdventure.Tests
             try
             {
                 yield return Click("Luyện theo chặng", placement: true);
-                Assert.That(PlacementPage().Find("Ôn lỗi đã lưu (0)").GetComponent<Button>().interactable, Is.False);
+                Assert.That(PlacementPage().Find("Ôn câu đã lưu (0)").GetComponent<Button>().interactable, Is.False);
                 yield return Click("Luyện tổng hợp", placement: true);
                 CheckVisibleTextFits(PlacementPage());
                 yield return Click("basket", placement: true);
@@ -1220,7 +1729,11 @@ namespace EnglishAdventure.Tests
                 yield return Click("Nói qua micro", placement: true);
                 Assert.That(PlacementPage().Find("Bắt đầu thu"), Is.Not.Null);
                 yield return Click("Chưa thu âm", placement: true);
-                PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "I’ve got two seeds.";
+                PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "I have two seed.";
+                yield return Click("Kiểm tra", placement: true);
+                Assert.That(PlacementPage().Find("Chỗ cần sửa"), Is.Not.Null);
+                yield return Click("Luyện lại", placement: true);
+                PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "I have got two seeds.";
                 yield return Click("Kiểm tra", placement: true);
                 Assert.That(PlacementPage().Find("Đúng"), Is.Not.Null);
                 yield return Click("Tổng kết", placement: true);
@@ -1232,7 +1745,7 @@ namespace EnglishAdventure.Tests
                     label.text == "Đã khớp mẫu ở 5/8 dạng"), Is.True);
                 if (WindowsFoundationPlayer.Stage == "save")
                     yield return CaptureScreen("library-course-compact");
-                yield return Click("Ôn lỗi đã lưu (3)", placement: true);
+                yield return Click("Ôn câu đã lưu (3)", placement: true);
                 Assert.That(PlacementPage().GetComponentsInChildren<Text>().Any(label =>
                     label.text == "A1 · Ghép nghĩa · 1/3"), Is.True);
                 yield return Click("Về các chặng", placement: true);
@@ -1248,11 +1761,42 @@ namespace EnglishAdventure.Tests
             }
         }
 
+        private static IEnumerator CheckSoundPractice(string folder)
+        {
+            var clips = new[] { "008130282-PLACE", "000750106-BUS", "F16_stress38_word1",
+                "F16_stress38_word2", "F16_stress30_word1", "F16_stress30_word2",
+                "ex3b1banana", "ex1b1lemon" };
+            yield return Click("Luyện âm", true);
+            for (int step = 0; step < clips.Length; step++)
+            {
+                CheckPracticeTextFits();
+                var panel = PlacementPage();
+                Assert.IsTrue(panel.GetComponentsInChildren<Text>().Any(t => t.text.Contains($"Luyện âm · {step+1}/8")));
+                if (step == 2) yield return CaptureScreen("human-stress-prompt");
+                var mic = panel.GetComponents<MonoBehaviour>().First(b => b.GetType().Name=="MicrophonePractice");
+                var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+                // Inject after capture. Never start a Windows microphone in unattended tests.
+                byte[] recording=File.ReadAllBytes(Path.Combine(folder,step==1 ? "holdout" : "pcm",clips[step]+".wav"));
+                mic.GetType().GetField("wav",flags).SetValue(mic,recording);
+                mic.GetType().GetMethod("SetButtons",flags).Invoke(mic,new object[]{false,true});
+                yield return Click("Kiểm tra",true);
+                CheckPracticeTextFits();
+                Assert.IsTrue(PlacementPage().GetComponentsInChildren<Text>().Any(t=>t.text.Contains("không chấm nội dung")));
+                if(step==2) yield return CaptureScreen("human-stress-feedback");
+                if(step==6) yield return CaptureScreen("human-pitch-feedback");
+                if(step==0) yield return Click("Thu lại",true);
+                yield return Click("Mẫu tiếp",true);
+            }
+            yield return Click("Quay lại",true);
+            Assert.IsNotNull(PlacementPage().Find("Luyện âm"));
+            Debug.Log("Eight recorded sound exercises passed.");
+        }
+
         private static IEnumerator CompleteGuidedCourse(string key)
         {
             yield return Click("Buổi học 4 kỹ năng", placement: true);
             CheckVisibleTextFits(PlacementPage());
-            Assert.That(PlacementPage().Find("Bối cảnh buổi học").GetComponent<RawImage>().texture.name, Is.EqualTo("VillageGarden2D"));
+            CheckIllustration("Bối cảnh buổi học", 2, 0);
             Assert.That(PlacementPage().GetComponentsInChildren<Text>().Any(label => label.text.Contains("Lend là cho mượn")), Is.True);
             if (WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("library-guided-compact");
             yield return Click("Bắt đầu buổi học", placement: true);
@@ -1264,10 +1808,14 @@ namespace EnglishAdventure.Tests
             yield return Click("Nói qua micro", placement: true);
             Assert.That(PlacementPage().Find("Bắt đầu thu"), Is.Not.Null);
             yield return Click("Chưa thu âm", placement: true);
+            PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "...!";
+            Assert.That(PlacementPage().Find("Đối chiếu bài viết").GetComponent<Button>().interactable, Is.False);
             PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "The bag is on the bench, and the basket is by the gate.";
             yield return Click("Đối chiếu bài viết", placement: true);
             Assert.That(PlacementPage().GetComponentsInChildren<Text>().Any(label => label.text.Contains("Túi ở trên ghế.")), Is.True);
             yield return Click("Tổng kết", placement: true);
+            Assert.That(PlacementPage().Find("Viết · Có bài, chưa chấm"), Is.Not.Null);
+            CheckVisibleTextFits(PlacementPage());
             yield return Click("Nói · Cần luyện thêm", placement: true);
             Assert.That(PlayerPrefs.GetInt(key + ".focus"), Is.EqualTo(2));
             yield return Click("Về các chặng", placement: true);
@@ -1279,6 +1827,32 @@ namespace EnglishAdventure.Tests
             const string listen = "EnglishAdventure.SkillReview.v1.Child.A1.Listening";
             const string read = "EnglishAdventure.SkillReview.v1.Child.A1.Reading";
             int today = (System.DateTime.Today - new System.DateTime(2020, 1, 1)).Days;
+            const string open = "EnglishAdventure.OpenReview.v1.Child.A1.";
+            Assert.That(PlayerPrefs.HasKey(open + "3"), Is.False, "Unrecognised translations are not errors.");
+            Assert.That(PlayerPrefs.GetString(open + "4"), Does.Contain($"\"day\":{today + 1}"));
+            Assert.That(PlayerPrefs.GetString(open + "6"), Does.Contain($"\"day\":{today + 1}"));
+            PlayerPrefs.SetString(open + "4", $"{{\"day\":{today}}}");
+            yield return Click("Ôn hôm nay", placement: true);
+            yield return Click("Ôn viết lại câu", placement: true);
+            PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "I can water the plants.";
+            yield return Click("Kiểm tra", placement: true);
+            Assert.That(PlayerPrefs.GetString(open + "4"), Does.Contain($"\"day\":{today + 3}"));
+            PlayerPrefs.SetString(open + "6", $"{{\"day\":{today}}}");
+            yield return Click("Về lịch ôn", placement: true);
+            yield return Click("Ôn dịch Việt–Anh", placement: true);
+            yield return Click("Gợi ý", placement: true);
+            yield return Click("Ẩn gợi ý", placement: true);
+            PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "I have two seeds.";
+            yield return Click("Kiểm tra", placement: true);
+            Assert.That(PlayerPrefs.GetString(open + "6"), Does.Contain($"\"day\":{today + 1}"));
+            PlayerPrefs.SetString(open + "4", $"{{\"day\":{today},\"streak\":1}}");
+            yield return Click("Về lịch ôn", placement: true);
+            yield return Click("Ôn viết lại câu", placement: true);
+            PlacementPage().Find("Bài viết").GetComponent<InputField>().text = "I'm able to water the plants.";
+            yield return Click("Kiểm tra", placement: true);
+            Assert.That(PlayerPrefs.GetString(open + "4"), Does.Contain($"\"day\":{today + 7}"));
+            yield return Click("Về lịch ôn", placement: true);
+            yield return Click("Về bài học", placement: true);
             yield return Click("Đọc", placement: true);
             yield return Click("At 10:00", placement: true);
             Assert.That(PlayerPrefs.GetString(read), Does.Contain($"\"day\":{today + 1}"));
@@ -1481,8 +2055,32 @@ namespace EnglishAdventure.Tests
             for (int i = 0; i < 4; i++) yield return Click("Quay lại", placement: true);
             yield return Click("Dưới 13 tuổi", placement: true);
             yield return Click("Du lịch", placement: true);
+            PlayerPrefs.SetInt(PlacementFormKey + ".Child.C2", 1);
             yield return Click("C2", placement: true);
-            Assert.That(PlacementPage().Find("Bắt đầu ở C2"), Is.Not.Null);
+            Assert.That(PlacementPage().Find("Tới menu chính"), Is.Null);
+            Assert.That(PlacementPage().Find("Chưa trả lời"), Is.Null);
+            Assert.That(PlayerPrefs.HasKey(ProfileKey), Is.False);
+            yield return CheckAudio("Nghe đoạn ghi âm", "PlacementChildC22");
+            yield return Click("The views of children who stopped are missing.", placement: true);
+            yield return Click("Chưa thu âm", placement: true);
+            Assert.That(PlacementPage().Find("Chưa trả lời"), Is.Null);
+            yield return Click("The children meant different things by the same word.", placement: true);
+            yield return Click("Chưa nộp bài", placement: true);
+            Assert.That(PlacementPage().Find("Chưa xác nhận cấp C2"), Is.Not.Null);
+            Assert.That(PlacementPage().Find("Tới menu chính"), Is.Null);
+            Assert.That(PlacementPage().Find("Thử đề C1"), Is.Not.Null);
+            Assert.That(PlacementPage().Find("Thử đề A1"), Is.Not.Null);
+            Assert.That(PlayerPrefs.HasKey(ProfileKey), Is.False);
+            CheckPracticeTextFits();
+            if (WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("placement-pending-c2");
+            yield return Click("Xem nhận xét", placement: true);
+            yield return Click("Về kết quả", placement: true);
+            Assert.That(PlacementPage().Find("Tới menu chính"), Is.Null);
+            for (int i = 0; i < 3; i++) yield return Click("Quay lại", placement: true);
+            SubmitPlacementMark("MeetsTask");
+            yield return Click("The children meant different things by the same word.", placement: true);
+            SubmitPlacementMark("MeetsTask");
+            Assert.That(PlacementPage().Find("Gợi ý bắt đầu ở C2"), Is.Not.Null);
             Assert.That(PlacementPage().Find("Đi tham quan bảo tàng"), Is.Not.Null);
             Assert.That(PlacementPage().Find("Thử cấp cao hơn"), Is.Null);
             CheckPracticeTextFits();
@@ -1490,7 +2088,7 @@ namespace EnglishAdventure.Tests
                 yield return CaptureScreen("personalized-placement");
             yield return Click("Tới menu chính", placement: true);
             yield return WaitForScene("MainMenu");
-            Assert.That(PlayerPrefs.GetString(ProfileKey), Is.EqualTo("0:2:0:0:0:5:0"));
+            Assert.That(PlayerPrefs.GetString(ProfileKey), Is.EqualTo("0:2:2:2:2:5:1:5:3333"));
             yield return Click("Bắt đầu chơi");
             yield return WaitForScene("StarterVillage");
             CheckVillageObjective("Đến thư viện để vào bài");
@@ -1603,7 +2201,15 @@ namespace EnglishAdventure.Tests
                 yield return Click("13–17 tuổi", true);
                 yield return Click("Học ở trường", true);
                 yield return Click("Pre-A1", true);
-                Assert.That(PlacementPage().Find("Bắt đầu ở Pre-A1"), Is.Not.Null);
+                Assert.That(PlacementPage().Find("Tới menu chính"), Is.Null);
+                yield return CheckAudio("Nghe đoạn ghi âm", "PlacementTeenA11");
+                yield return Click("Your school card", true);
+                yield return Click("Chưa thu âm", true);
+                yield return Click("Thursday at four", true);
+                yield return Click("Chưa nộp bài", true);
+                Assert.That(PlacementPage().Find("Tạm bắt đầu ở Pre-A1"), Is.Not.Null);
+                Assert.That(PlacementPage().Find("Thử cấp cao hơn"), Is.Null);
+                Assert.That(PlayerPrefs.HasKey(ProfileKey), Is.False);
                 yield return Click("Tới menu chính", true);
                 yield return WaitForScene("MainMenu");
                 StringAssert.EndsWith(":pre-a1", PlayerPrefs.GetString(ProfileKey));
@@ -1756,16 +2362,39 @@ namespace EnglishAdventure.Tests
         [UnityTest]
         public IEnumerator AdventureOpensThreeRegionsAndKeepsWardProgressAfterRetreat()
         {
+            int player = WindowsFoundationPlayer.Stage switch { "resume" => 1, "completed" => 2, _ => 0 };
+            string prefix = player == 0 ? "" : $"Learner{player}.";
+            string profile = prefix + ProfileKey;
+            string prior = PlayerPrefs.GetString(profile);
+            PlayerPrefs.SetInt(ActiveLearnerKey, player);
             string[] keys = { "EnglishAdventure.Adventure.v1.Forest.A1", "EnglishAdventure.Adventure.v1.Dungeon.A1",
                 "EnglishAdventure.Adventure.v1.Battlefield.A1" };
+            keys = keys.Select(k => prefix + k).ToArray();
             var previous = keys.ToDictionary(key => key, key => PlayerPrefs.GetInt(key, -1));
             foreach (string key in keys)
                 PlayerPrefs.DeleteKey(key);
-            const string daily = "EnglishAdventure.DailyReview.v1.Teen.A1";
+            string duel = prefix + "EnglishAdventure.Duel.v1.Teen.A1";
+            string scheduleKey = prefix + "EnglishAdventure.SkillReview.v1.Teen.A1.Listening";
+            string savedSchedule = PlayerPrefs.GetString(scheduleKey);
+            PlayerPrefs.DeleteKey(scheduleKey);
+            string mainTurn = keys[2] + ".turn";
+            string practiceTurn = duel + ".turn";
+            string rewards = prefix + "EnglishAdventure.Guardian.v1.A1.";
+            string[] turns = { mainTurn, practiceTurn };
+            var badges = new[] { "Forest", "Dungeon", "Battlefield" }
+                .SelectMany(area => new[] { rewards + area, prefix + "EnglishAdventure.GuardianPractice.v1.A1." + area })
+                .ToDictionary(key => key, key => PlayerPrefs.GetInt(key, -1));
+            foreach (string key in badges.Keys) PlayerPrefs.DeleteKey(key);
+            var originals = turns.ToDictionary(k => k, k => PlayerPrefs.GetString(k));
+            foreach (string k in turns) PlayerPrefs.DeleteKey(k);
+            PlayerPrefs.SetString(mainTurn, "{\"version\":1,\"life\":99}");
+            int savedDuel = PlayerPrefs.GetInt(duel, -1);
+            PlayerPrefs.DeleteKey(duel);
+            string daily = prefix + "EnglishAdventure.DailyReview.v1.Teen.A1";
             string previousDaily = PlayerPrefs.GetString(daily);
             try
             {
-                PlayerPrefs.SetString(ProfileKey, "1:0:0:0:0:0:0");
+                PlayerPrefs.SetString(profile, "1:0:0:0:0:0:0");
                 PlayerPrefs.SetString(daily, "{\"day\":5000,\"stage\":1,\"variant\":1}");
                 yield return SceneManager.LoadSceneAsync("StarterVillage");
                 yield return WaitForScene("StarterVillage");
@@ -1840,6 +2469,28 @@ namespace EnglishAdventure.Tests
                 yield return Click("Tiếp tục đi", placement: true);
                 Assert.That(GameObject.Find("Adventure monster"), Is.Null);
                 Assert.That(DungeonBarrier("Forest Gate").enabled, Is.False);
+                yield return Click("Nhiệm vụ");
+                yield return Click("I like my hat.", placement: true);
+                Assert.That(PlayerPrefs.GetInt(rewards + "Forest"), Is.Zero);
+                yield return Click("Thử lại", placement: true);
+                yield return Click("I'll look for it.", placement: true);
+                yield return Click("Để sau", placement: true);
+                Assert.That(PlayerPrefs.GetInt(rewards + "Forest"), Is.EqualTo(1));
+                yield return Click("Nhiệm vụ");
+                CheckPracticeTextFits();
+                if (WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("guardian-forest", "Village Camera");
+                yield return Click("Look under the tree.", placement: true);
+                CheckAdventureWard("Nhận huy hiệu · Lá Rừng");
+                CheckAdventureWard("Đá Vọng Âm · Chưa có");
+                CheckVisibleTextFits(PlacementPage());
+                yield return Click("Xem lời thoại", placement: true);
+                CheckAdventureWard("Lời thoại · A1");
+                yield return Click("Về bộ huy hiệu", placement: true);
+                yield return Click("Quay lại", placement: true);
+                yield return Click("Nhiệm vụ");
+                CheckAdventureWard("Huy hiệu · Lá Rừng");
+                yield return Click("Quay lại", placement: true);
+                Assert.That(PlayerPrefs.GetInt(rewards + "Forest"), Is.EqualTo(2));
                 before = SceneManager.GetActiveScene().handle;
                 yield return Click("Hầm ngục");
                 yield return WaitForSceneChange("StarterVillage", before);
@@ -1877,11 +2528,19 @@ namespace EnglishAdventure.Tests
                 yield return Click("Star", placement: true);
                 Assert.That(PlacementPage().Find("Cổng đá đã mở"), Is.Not.Null);
                 yield return Click("Tiếp tục đi", placement: true);
+                yield return Click("Nhiệm vụ");
+                yield return Click("Here is a lamp.", placement: true);
+                yield return Click("Beside the door.", placement: true);
+                CheckAdventureWard("Nhận huy hiệu · Đá Vọng Âm");
+                yield return Click("Quay lại", placement: true);
                 before = SceneManager.GetActiveScene().handle;
                 yield return WalkAdventureMap(new Vector2(.501f, .269f), new Vector2(.501f, .141f));
                 yield return Click("Ra chiến trường");
                 yield return WaitForSceneChange("StarterVillage", before);
                 CheckAdventureMap("AdventureBattlefield");
+                yield return Click("Nhiệm vụ");
+                Assert.That(PlayerPrefs.GetInt(rewards + "Battlefield"), Is.Zero);
+                yield return Click("Quay lại", placement: true);
                 if (WindowsFoundationPlayer.Stage == "save")
                     yield return CaptureScreen("adventure-battlefield", "Village Camera");
                 yield return ApproachAdventureAction("Thách đấu");
@@ -1889,20 +2548,105 @@ namespace EnglishAdventure.Tests
                 if (WindowsFoundationPlayer.Stage == "save")
                     yield return CaptureScreen("adventure-ward", "Village Camera");
                 CheckPracticeTextFits();
+                Assert.That(PlayerPrefs.HasKey(mainTurn), Is.False);
+                yield return Click("Đỡ đòn · 1", placement: true);
+                yield return Click("Rút lui", placement: true);
+                yield return ApproachAdventureAction("Thách đấu");
+                CheckAdventureWard("Đang đỡ đòn");
+                yield return Click("On the line", placement: true);
+                CheckAdventureWard("Đã đỡ đòn");
+                CheckAdventureWard("Máu 3/3");
+                yield return Click("Thử lại", placement: true);
+                Assert.That(PlacementPage().Find("Đỡ đòn · 1"), Is.Null);
+                for (int health = 2; health >= 0; health--)
+                {
+                    yield return Click("In front of the line", placement: true);
+                    CheckAdventureWard($"Máu {health}/3");
+                    Assert.That(PlayerPrefs.GetInt(keys[2]), Is.Zero);
+                    if (health != 1)
+                    {
+                        yield return Click("Rút lui", placement: true);
+                        yield return ApproachAdventureAction("Thách đấu");
+                        if (health == 0) CheckAdventureWard("Hết máu");
+                        else
+                        {
+                            CheckAdventureWard("Máu 2/3");
+                            CheckAdventureWard("Đã dùng đỡ đòn");
+                            continue;
+                        }
+                    }
+                    yield return Click(health == 0 ? "Đấu lại" : "Thử lại", placement: true);
+                }
+                CheckAdventureWard("Máu 3/3");
                 yield return Click("Behind the line", placement: true);
-                yield return Click("Tiếp tục", placement: true);
+                CheckAdventureWard("Khiên 1/2");
+                yield return new WaitForSecondsRealtime(.75f);
+                yield return Click("Rút lui", placement: true);
+                yield return ApproachAdventureAction("Thách đấu");
+                CheckAdventureWard("Giáp Cổ · Khiên 2/2");
                 yield return Click("On the left", placement: true);
+                Assert.That(PlayerPrefs.HasKey(mainTurn), Is.False);
                 Assert.That(PlacementPage().Find("Chiến thắng"), Is.Not.Null);
                 yield return Click("Tiếp tục đi", placement: true);
+                yield return Click("Nhiệm vụ");
+                yield return Click("Yes, I can.", placement: true);
+                yield return Click("The blue tent.", placement: true);
+                CheckAdventureWard("Nhận huy hiệu · Khiên Cổ");
+                if (WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("guardian-reward", "Village Camera");
+                yield return Click("Quay lại", placement: true);
+                yield return Click("Đấu luyện");
+                Assert.That(PlacementPage().Find("At five").GetComponent<Button>().interactable, Is.False);
+                yield return CheckAudio("Nghe đoạn ghi âm", "ReviewTeenA1");
+                yield return Click("At six", placement: true);
+                CheckAdventureWard("Máu 2/3");
+                Assert.That(PlayerPrefs.GetString(scheduleKey), Does.Contain("\"rotation\":2"));
+                yield return Click("Thử lại", placement: true);
+                yield return CheckAudio("Nghe đoạn ghi âm", "ReviewTeenA1");
+                yield return Click("At five", placement: true);
+                yield return Click("Rút lui", placement: true);
+                yield return Click("Đấu luyện");
+                CheckAdventureWard("Đấu luyện · A1 · Đọc");
+                CheckAdventureWard("Máu 2/3");
+                CheckAdventureWard("Khiên 1/2");
+                if (WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("duel-resume", "Village Camera");
+                yield return Click("Hồi 1 máu · 3", placement: true);
+                CheckAdventureWard("Máu 3/3");
+                Assert.That(PlacementPage().Find("Hồi 1 máu · 2"), Is.Null);
+                yield return Click("Rút lui", placement: true);
+                yield return Click("Đấu luyện");
+                CheckAdventureWard("Máu 3/3");
+                Assert.That(PlayerPrefs.GetString(practiceTurn), Does.Contain("\"heals\":1"));
+                yield return Click("On Wednesday", placement: true);
+                CheckAdventureWard("Chiến thắng");
+                Assert.That(PlayerPrefs.GetInt(duel), Is.EqualTo(1));
+                Assert.That(PlayerPrefs.HasKey(practiceTurn), Is.False);
+                yield return Click("Tiếp tục đi", placement: true);
+                yield return Click("Đấu luyện");
+                yield return CheckAudio("Nghe đoạn ghi âm", "LibraryA1");
+                yield return Click("Rút lui", placement: true);
                 Assert.That(keys.All(key => PlayerPrefs.GetInt(key) == 2), Is.True);
-                Assert.That(PlayerPrefs.HasKey("EnglishAdventure.Adventure.v1.Forest.C2"), Is.False);
+                Assert.That(PlayerPrefs.HasKey(prefix + "EnglishAdventure.Adventure.v1.Forest.C2"), Is.False);
                 before = SceneManager.GetActiveScene().handle;
                 yield return Click("Về vườn");
                 yield return WaitForSceneChange("StarterVillage", before);
                 CheckAdventureMap("VillageGarden2D");
+                Debug.Log($"Full A1 guardian route passed for player {player + 1}");
             }
             finally
             {
+                PlayerPrefs.DeleteKey(ActiveLearnerKey);
+                if (prior.Length == 0) PlayerPrefs.DeleteKey(profile);
+                else PlayerPrefs.SetString(profile, prior);
+                if (string.IsNullOrEmpty(savedSchedule)) PlayerPrefs.DeleteKey(scheduleKey);
+                else PlayerPrefs.SetString(scheduleKey, savedSchedule);
+                foreach (var badge in badges)
+                    if (badge.Value < 0) PlayerPrefs.DeleteKey(badge.Key);
+                    else PlayerPrefs.SetInt(badge.Key, badge.Value);
+                foreach (var entry in originals)
+                    if (string.IsNullOrEmpty(entry.Value)) PlayerPrefs.DeleteKey(entry.Key);
+                    else PlayerPrefs.SetString(entry.Key, entry.Value);
+                if (savedDuel < 0) PlayerPrefs.DeleteKey(duel);
+                else PlayerPrefs.SetInt(duel, savedDuel);
                 if (string.IsNullOrEmpty(previousDaily)) PlayerPrefs.DeleteKey(daily);
                 else PlayerPrefs.SetString(daily, previousDaily);
                 foreach (string key in keys)
@@ -1973,6 +2717,45 @@ namespace EnglishAdventure.Tests
                     Assert.That(PlayerPrefs.GetInt(keys[i]), Is.EqualTo(2), levels[i]);
                     Assert.That(DungeonBarrier("Rune Gate").enabled, Is.False, levels[i]);
                     yield return Click("Tiếp tục đi", placement: true);
+                }
+                const string armorKey = "EnglishAdventure.Adventure.v1.Battlefield.C2";
+                const string rotation = "EnglishAdventure.Duel.v1.Adult.C2";
+                int oldArmor = PlayerPrefs.GetInt(armorKey, -1);
+                int oldRotation = PlayerPrefs.GetInt(rotation, -1);
+                string oldTurn = PlayerPrefs.GetString(rotation + ".turn");
+                PlayerPrefs.DeleteKey(rotation + ".turn");
+                try
+                {
+                    PlayerPrefs.SetInt(armorKey, 2);
+                    PlayerPrefs.SetInt(rotation, 1);
+                    next.SetValue(null, System.Enum.Parse(region, "Battlefield"));
+                    yield return SceneManager.LoadSceneAsync("StarterVillage");
+                    yield return WaitForScene("StarterVillage");
+                    yield return Click("Đấu luyện");
+                    yield return CheckAudio("Nghe đoạn ghi âm", "LibraryC2");
+                    yield return Click("Administrative savings versus costs shifted to users", placement: true);
+                    yield return Click("Tiếp tục", placement: true);
+                    Canvas.ForceUpdateCanvases();
+                    var passage = PlacementPage().GetComponentInChildren<ScrollRect>();
+                    Assert.That(passage, Is.Not.Null);
+                    Assert.That(passage.verticalScrollbar, Is.Not.Null);
+                    if (WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("duel-c2", "Village Camera");
+                    passage.verticalScrollbar.value = 0;
+                    Canvas.ForceUpdateCanvases();
+                    Assert.That(passage.content.anchoredPosition.y, Is.GreaterThan(0));
+                    yield return Click("Access and interpretation can change in different directions", placement: true);
+                    CheckAdventureWard("Chiến thắng");
+                    Assert.That(PlayerPrefs.GetInt(rotation), Is.EqualTo(2));
+                    yield return Click("Tiếp tục đi", placement: true);
+                }
+                finally
+                {
+                    if (oldArmor < 0) PlayerPrefs.DeleteKey(armorKey);
+                    else PlayerPrefs.SetInt(armorKey, oldArmor);
+                    if (string.IsNullOrEmpty(oldTurn)) PlayerPrefs.DeleteKey(rotation + ".turn");
+                    else PlayerPrefs.SetString(rotation + ".turn", oldTurn);
+                    if (oldRotation < 0) PlayerPrefs.DeleteKey(rotation);
+                    else PlayerPrefs.SetInt(rotation, oldRotation);
                 }
             }
             finally
@@ -2168,6 +2951,224 @@ namespace EnglishAdventure.Tests
                     return page;
             Assert.Fail("No active placement page found.");
             return null;
+        }
+
+        [System.Serializable] private sealed class QuestCases { public QuestCase[] items; }
+        [System.Serializable] private sealed class QuestCase
+        {
+            public string region, level, speaking;
+            public string[] lines, answers, others;
+        }
+
+        [UnityTest]
+        public IEnumerator GuardianQuestsAcrossPlayerProfiles()
+        {
+            string stage = WindowsFoundationPlayer.Stage;
+            if (stage == null) Assert.Ignore("Requires three launches of the isolated Windows QA player.");
+            int step = stage == "save" ? 0 : stage == "resume" ? 1 : 2;
+            string[] levels = { "A1", "A2", "B1", "B2", "C1", "C2" };
+            string[] areas = { "Forest", "Dungeon", "Battlefield" };
+            string[] badges = { "Lá Rừng", "Đá Vọng Âm", "Khiên Cổ" };
+            string[] prefixes = { "", "Learner1.", "Learner2." };
+            var quests = JsonUtility.FromJson<QuestCases>(Resources.Load<TextAsset>("GuardianQuests").text).items;
+            Assert.That(quests.Length, Is.EqualTo(18));
+            var entry = System.Type.GetType("EnglishAdventure.Bootstrap.SceneEntry, Assembly-CSharp", true);
+            var next = entry.GetField("nextAdventure", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            var region = System.Nullable.GetUnderlyingType(next.FieldType);
+            string report = Path.Combine(Path.GetDirectoryName(System.Environment.GetEnvironmentVariable("ENGLISH_FOUNDATION_RESULTS")),
+                "guardians-" + stage + ".csv");
+            File.WriteAllText(report, "player,level,area,before,after,expectedBadges\n");
+            int count = 0;
+            if (step == 0)
+                foreach (var prefix in prefixes)
+                foreach (var q in quests)
+                {
+                    PlayerPrefs.DeleteKey(prefix + $"EnglishAdventure.Guardian.v1.{q.level}.{q.region}");
+                    PlayerPrefs.DeleteKey(prefix + $"EnglishAdventure.GuardianPractice.v1.{q.level}.{q.region}");
+                }
+            for (int slot = 0; slot < 3; slot++)
+            {
+                string prefix = prefixes[slot];
+                PlayerPrefs.SetInt(ActiveLearnerKey, slot);
+                for (int band = 0; band < levels.Length; band++)
+                for (int area = 0; area < areas.Length; area++)
+                {
+                    string level = levels[band];
+                    string place = areas[area];
+                    var q = quests.Single(x => x.region == place && x.level == level);
+                    string key = $"EnglishAdventure.Guardian.v1.{level}.{place}";
+                    string practice = prefix + $"EnglishAdventure.GuardianPractice.v1.{level}.{place}";
+                    string trial = prefix + $"EnglishAdventure.Adventure.v1.{place}.{level}";
+                    int oldTrial = PlayerPrefs.GetInt(trial, -1);
+                    string profile = prefix + ProfileKey;
+                    bool had = PlayerPrefs.HasKey(profile);
+                    string oldProfile = PlayerPrefs.GetString(profile);
+                    Debug.Log($"Guardian QA {stage} player {slot + 1} {level} {place}");
+                    try
+                    {
+                        Assert.That(PlayerPrefs.GetInt(prefix + key), Is.EqualTo(step));
+                        Assert.That(PlayerPrefs.GetInt(practice), Is.EqualTo((1 << step) - 1));
+                        PlayerPrefs.SetString(profile, $"{slot}:0:0:0:0:{band}:0");
+                        PlayerPrefs.SetInt(trial, 2);
+                        next.SetValue(null, System.Enum.Parse(region, place));
+                        yield return SceneManager.LoadSceneAsync("StarterVillage");
+                        yield return WaitForScene("StarterVillage");
+                        yield return Click("Nhiệm vụ");
+                        if (step < 2)
+                        {
+                            CheckAdventureWard(q.lines[step]);
+                            CheckPracticeTextFits();
+                            yield return Click(q.others[step], true);
+                            Assert.That(PlayerPrefs.GetInt(prefix + key), Is.EqualTo(step));
+                            yield return Click("Thử lại", true);
+                            yield return Click(q.answers[step], true);
+                        }
+                        int total = step == 0 ? 0 : step == 1 ? area + 1 : 3;
+                        if (step == 0)
+                        {
+                            CheckAdventureWard(q.lines[1]);
+                            yield return Click("Để sau", true);
+                        }
+                        else
+                        {
+                            CheckAdventureWard((step == 1 ? "Nhận huy hiệu · " : "Huy hiệu · ") + badges[area]);
+                            CheckPracticeTextFits();
+                            Assert.That(PlacementPage().GetComponentsInChildren<Text>()
+                                .Any(x => x.text.StartsWith($"Bộ huy hiệu {level} · {total}/3")), Is.True);
+                            yield return Click("Xem lời thoại", true);
+                            CheckAdventureWard("Lời thoại · " + level);
+                            string review = string.Join(" ", PlacementPage().GetComponentsInChildren<Text>().Select(x => x.text));
+                            foreach (string line in q.lines.Concat(q.answers)) Assert.That(review, Does.Contain(line));
+                            yield return Click("Về bộ huy hiệu", true);
+                            if (step == 2)
+                            {
+                                yield return Click("Luyện nói", true);
+                                CheckPracticeTextFits();
+                                CheckAdventureWard("Bạn từng chọn sai câu 1. Hãy đọc lại lời đáp này.");
+                                if (slot == 2 && level == "C2" && area == 2)
+                                    yield return CaptureScreen("guardian-speaking", "Village Camera");
+                                yield return Click("Đọc câu " + (slot % 2 + 1), true);
+                                CheckAdventureWard(q.answers[slot % 2]);
+                                yield return Click("Quay lại", true);
+                                yield return Click("Tự trả lời", true);
+                                CheckAdventureWard(q.speaking);
+                                Assert.That(PlacementPage().Find("Bắt đầu thu"), Is.Not.Null);
+                                if (slot == 2 && level == "C2" && area == 2)
+                                    yield return CaptureScreen("guardian-free-reply", "Village Camera");
+                                yield return Click("Quay lại", true);
+                                yield return Click("Về bộ huy hiệu", true);
+                            }
+                            yield return Click("Quay lại", true);
+                        }
+                        int after = Mathf.Min(2, step + 1);
+                        Assert.That(PlayerPrefs.GetInt(practice), Is.EqualTo((1 << after) - 1));
+                        for (int other = 0; other < 3; other++)
+                            Assert.That(PlayerPrefs.GetInt(prefixes[other] + key), Is.EqualTo(other <= slot ? after : step));
+                        File.AppendAllText(report, $"{slot + 1},{level},{place},{step},{after},{total}\n");
+                        count++;
+                    }
+                    finally
+                    {
+                        next.SetValue(null, null);
+                        if (oldTrial < 0) PlayerPrefs.DeleteKey(trial);
+                        else PlayerPrefs.SetInt(trial, oldTrial);
+                        if (had) PlayerPrefs.SetString(profile, oldProfile);
+                        else PlayerPrefs.DeleteKey(profile);
+                    }
+                }
+            }
+            Assert.That(count, Is.EqualTo(54));
+            PlayerPrefs.Save();
+        }
+
+        private static IEnumerator VerifyGuardianPublication(string source)
+        {
+            string path = Path.Combine(Application.persistentDataPath, "StudioGuardians.json");
+            byte[] original = File.Exists(path) ? File.ReadAllBytes(path) : null;
+            string oldProfile = PlayerPrefs.GetString(ProfileKey);
+            const string trial = "EnglishAdventure.Adventure.v1.Forest.A1";
+            const string reward = "EnglishAdventure.Guardian.v1.A1.Forest";
+            int oldTrial = PlayerPrefs.GetInt(trial, -1), oldReward = PlayerPrefs.GetInt(reward, -1);
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+            var entry = System.Type.GetType("EnglishAdventure.Bootstrap.SceneEntry, Assembly-CSharp", true);
+            var next = entry.GetField("nextAdventure", flags);
+            var reset = entry.Assembly.GetType("EnglishAdventure.Presentation.GuardianQuest").GetMethod("Reload", flags);
+            try
+            {
+                Directory.CreateDirectory(Application.persistentDataPath);
+                PlayerPrefs.SetString(ProfileKey, "2:0:0:0:0:0:0");
+                PlayerPrefs.SetInt(trial, 2);
+                PlayerPrefs.DeleteKey(reward);
+                foreach (bool valid in new[] { true, false })
+                {
+                    if (valid) File.Copy(source, path, true);
+                    else File.WriteAllText(path, "{\"items\":[]}");
+                    reset.Invoke(null, null);
+                    next.SetValue(null, System.Enum.Parse(System.Nullable.GetUnderlyingType(next.FieldType), "Forest"));
+                    yield return SceneManager.LoadSceneAsync("StarterVillage");
+                    yield return WaitForScene("StarterVillage");
+                    yield return Click("Nhiệm vụ");
+                    CheckAdventureWard((valid ? "Thần Cây" : "Quái Rêu") + " · A1 · 1/2");
+                    CheckAdventureWard("Huy hiệu · " + (valid ? "Mầm Non" : "Lá Rừng"));
+                    CheckAdventureWard(valid ? "I lost a red scarf. Can you help me find it?" : "I lost my red scarf. Can you help me?");
+                    if (valid && WindowsFoundationPlayer.Stage == "save")
+                        yield return CaptureScreen("guardian-published", "Village Camera");
+                    yield return Click("Để sau", true);
+                }
+            }
+            finally
+            {
+                if (original == null) File.Delete(path);
+                else File.WriteAllBytes(path, original);
+                reset.Invoke(null, null);
+                if (oldProfile == "") PlayerPrefs.DeleteKey(ProfileKey); else PlayerPrefs.SetString(ProfileKey, oldProfile);
+                if (oldTrial < 0) PlayerPrefs.DeleteKey(trial); else PlayerPrefs.SetInt(trial, oldTrial);
+                if (oldReward < 0) PlayerPrefs.DeleteKey(reward); else PlayerPrefs.SetInt(reward, oldReward);
+                next.SetValue(null, null);
+            }
+        }
+
+        private static IEnumerator CheckPlayerProfiles()
+        {
+            const string second = "Learner1." + ProfileKey;
+            const string cursor = "Learner1." + PlacementFormKey + ".Child.A1";
+            string original = PlayerPrefs.GetString(ProfileKey);
+            string savedSecond = PlayerPrefs.GetString(second);
+            bool hadSecond = PlayerPrefs.HasKey(second);
+            int previous = PlayerPrefs.GetInt(cursor, -1);
+            try
+            {
+                PlayerPrefs.DeleteKey(second);
+                PlayerPrefs.DeleteKey(cursor);
+                yield return Click("Đổi hồ sơ · 1");
+                if (WindowsFoundationPlayer.Stage == "save") yield return CaptureScreen("local-profiles");
+                yield return Click("Hồ sơ 2", true);
+                yield return WaitForScene("Bootstrap");
+                Assert.That(PlayerPrefs.GetInt(ActiveLearnerKey), Is.EqualTo(1));
+                Assert.That(GameObject.Find("Interface/Safe Area/Bắt đầu chơi"), Is.Null);
+                yield return Click("Dưới 13 tuổi", true);
+                yield return Click("Học ở trường", true);
+                yield return Click("A1", true);
+                Assert.That(PlayerPrefs.GetInt(cursor), Is.EqualTo(1));
+                Assert.That(PlayerPrefs.HasKey(PlacementFormKey + ".Child.A1"), Is.False);
+                yield return SceneManager.LoadSceneAsync("Bootstrap");
+                yield return null;
+                yield return Click("Đổi hồ sơ · 2", true);
+                yield return Click("Hồ sơ 1", true);
+                yield return WaitForScene("MainMenu");
+                Assert.That(PlayerPrefs.GetInt(ActiveLearnerKey), Is.Zero);
+                Assert.That(PlayerPrefs.GetString(ProfileKey), Is.EqualTo(original));
+                Assert.That(PlayerPrefs.HasKey(second), Is.False);
+            }
+            finally
+            {
+                PlayerPrefs.DeleteKey(ActiveLearnerKey);
+                if (hadSecond) PlayerPrefs.SetString(second, savedSecond);
+                else PlayerPrefs.DeleteKey(second);
+                if (previous < 0) PlayerPrefs.DeleteKey(cursor);
+                else PlayerPrefs.SetInt(cursor, previous);
+                PlayerPrefs.Save();
+            }
         }
 
         private static IEnumerator WaitForScene(string name)
